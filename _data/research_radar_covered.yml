@@ -130,3 +130,5 @@ held:
     reason: "arXiv API unreachable (proxy 403 Forbidden: export.arxiv.org blocked by network policy). Ninth Radar hold. No article published since 2026-11-18 (15 days). Alternation prevents Frontier from running while Radar is blocked. Owner action still required."
   - date: 2026-12-04
     reason: "arXiv API unreachable (proxy 403 Forbidden: export.arxiv.org blocked by network policy). Tenth Radar hold. No article published since 2026-11-18 (16 days). Alternation prevents Frontier from running while Radar is blocked. Owner action required: enable export.arxiv.org in environment network policy, or explicitly authorize Frontier to run on Radar days when arXiv is unavailable."
+  - date: 2026-12-05
+    reason: "arXiv API unreachable (proxy 403 Forbidden: export.arxiv.org blocked by network policy). Eleventh Radar hold. No article published since 2026-11-18 (17 days). Alternation prevents Frontier from running while Radar is blocked. Owner action required: enable export.arxiv.org in environment network policy, or explicitly authorize Frontier to run on Radar days when arXiv is unavailable."
