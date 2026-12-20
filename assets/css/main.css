@@ -446,3 +446,17 @@ body.filtered .home-hero, body.filtered .editions { display: none; }
 /* ── "More from" cards on post pages keep the simple stacked card ── */
 .more-grid .post-card { display: block; padding: 0; border-bottom: none; }
 .more-grid .card-title { font-size: 1.15rem; }
+
+/* ── Two-column layouts hold down to tablet width (fix 2026-12-20) ──
+   The flex-basis version stacked the hero card, the archive sidebar and
+   the about columns on screens narrower than about 1100px. */
+.home-hero .wrap, .about-hero .wrap, .story .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem;
+}
+.posts-inner { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 3rem; align-items: start; }
+.people { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+.posts-side { position: sticky; top: 88px; }
+@media (max-width: 880px) {
+  .home-hero .wrap, .about-hero .wrap, .story .wrap, .posts-inner, .people { grid-template-columns: minmax(0, 1fr); }
+  .posts-side { position: static; }
+}
