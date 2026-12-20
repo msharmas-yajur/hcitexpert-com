@@ -1,5 +1,15 @@
-title: HCITExperts Blog
-description: "India's leading Healthcare IT blog. Expert analysis, news, and insights on Digital Health, EMR, EHR, HIS, telemedicine, and healthcare technology — by Yajur Healthcare since 2013."
+title: HCITExpert
+# Brand names the site claims in search (used in structured data and llms.txt).
+# Keep "HCITExpert" first: it matches the domain.
+brand_names:
+  - HCITExpert
+  - HCIT Expert
+  - HCIT Experts
+  - HCITExperts
+  - Healthcare Information Technology Experts
+  - Healthcare IT Experts
+  - HCITExperts Blog
+description: "HCITExpert (HCIT Experts) is the Healthcare Information Technology Experts blog: India's Healthcare IT publication since 2013 on digital health, EMR, EHR, ABDM, telemedicine and healthcare AI, by Yajur Healthcare."
 url: "https://hcitexpert.com"
 baseurl: ""
 lang: en-IN
@@ -17,12 +27,20 @@ twitter:
 
 # jekyll-seo-tag: social sameAs for Knowledge Panel
 social:
-  name: HCITExperts
+  name: HCITExpert
   links:
     - https://twitter.com/HCITExpert
     - https://www.linkedin.com/company/hcitexpert
     - https://www.facebook.com/HCITExpert/
     - https://telegram.me/HCITExpertDHNews
+
+# Search engine and SEO tool ownership checks. Paste only the code from each
+# tool's "HTML tag" option (the content="..." value), then push.
+# Uncomment a line when its code is ready (an empty value would print an empty tag).
+# webmaster_verifications:
+#   google: "CODE"      # Google Search Console, URL-prefix property
+#   bing: "CODE"        # Bing Webmaster Tools
+# ahrefs_site_verification: "CODE"   # Ahrefs Webmaster Tools
 
 # Open Graph image fallback (used when post has no featured_image)
 logo: /assets/images/logo.png

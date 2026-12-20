@@ -1,10 +1,19 @@
 ---
-title: About The Healthcare IT Expert Blog
+title: "About HCITExpert (HCIT Experts)"
 layout: default
 date: 2019-02-05 14:28:00 +0000
 permalink: /about-hcitexpert/
 original_url: https://hcitexpert.com/about-hcitexpert/
-description: "The Healthcare IT Experts Blog: India's Healthcare IT publication since 2013, covering Digital Health, EMR, EHR, telemedicine, ABDM and healthcare AI, by Yajur Healthcare."
+description: "HCITExpert (HCIT Expert, HCIT Experts) is the Healthcare Information Technology Experts blog: India's Healthcare IT publication since 2013, covering Digital Health, EMR, EHR, telemedicine, ABDM and healthcare AI, by Yajur Healthcare."
+faq:
+  - q: "What is HCITExpert?"
+    a: "HCITExpert, also written HCIT Expert or HCIT Experts, is the Healthcare Information Technology Experts blog at hcitexpert.com. It is an Indian publication on healthcare IT and digital health, published by Yajur Healthcare since 2013."
+  - q: "What does HCIT stand for?"
+    a: "HCIT stands for HealthCare Information Technology. The \"Experts\" in HCIT Experts is the standard the blog holds every contributor to: IT people who understand healthcare, and healthcare people who understand IT."
+  - q: "Who runs HCITExpert?"
+    a: "HCITExpert was founded and is edited by Manish Sharma, with Anusha Ashwin as consulting editor. It is published by Yajur Healthcare."
+  - q: "What does HCITExpert publish?"
+    a: "Two regular editions, The Clinical Frontier and The Research Radar, which read new AI, research and regulation against primary sources for health systems in India, the Middle East and the US, plus the Building the Caladrius PHR with agents series and guest articles from the digital health community."
 ---
 {% assign frontier_posts = site.posts | where_exp: "p", "p.description contains 'The Clinical Frontier, Issue '" %}
 {% assign radar_posts = site.posts | where_exp: "p", "p.description contains 'The Research Radar, Issue '" %}
@@ -13,7 +22,7 @@ description: "The Healthcare IT Experts Blog: India's Healthcare IT publication 
 <section class="about-hero dots">
   <div class="wrap">
     <div class="about-hero-copy">
-      <p class="kicker">About the HCITExperts Blog</p>
+      <p class="kicker">About HCITExpert &middot; HCIT Experts</p>
       <h1>Since 2013, telling the story of how India <span class="hl">adopts digital health.</span></h1>
       <p class="lede">HCIT stands for HealthCare Information Technology. We added "Experts" as the goal we hold every contributor to: IT people who understand healthcare, and healthcare people who understand IT.</p>
     </div>
@@ -87,6 +96,18 @@ description: "The Healthcare IT Experts Blog: India's Healthcare IT publication 
       <li><p class="news-when">Oct 2016</p><p class="news-what"><a href="http://www.onalytica.com/blog/posts/augmented-reality-top-100-influencers-and-brands/" target="_blank" rel="noopener">Top 100 Influencers and Brands: Augmented Reality</a> <span class="news-who">&middot; Onalytica</span></p></li>
       <li><p class="news-when">May 2016</p><p class="news-what"><a href="http://www.onalytica.com/blog/posts/digital-health-2016-top-100-influencers-and-brands/" target="_blank" rel="noopener">Digital Health 2016: Top 100 Influencers and Brands</a> <span class="news-who">&middot; Onalytica</span></p></li>
     </ol>
+  </div>
+</section>
+
+<section class="about-section about-faq" id="faq">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <h2 class="section-title">HCITExpert in brief</h2>
+    <dl class="faq-list">
+      {%- for item in page.faq %}
+      <div class="faq-item"><dt>{{ item.q }}</dt><dd>{{ item.a }}</dd></div>
+      {%- endfor %}
+    </dl>
   </div>
 </section>
 

@@ -1,5 +1,6 @@
 {%- assign site_url = site.url | default: 'https://hcitexpert.com' -%}
-{%- if page.date -%}
+{%- assign brand_alt = site.brand_names | shift -%}
+{%- if page.collection == 'posts' -%}
 {%- assign post_url = page.url | absolute_url -%}
 {%- assign author_name = page.author | default: 'Manish Sharma' -%}
 {%- assign words = page.content | strip_html | number_of_words -%}
@@ -31,7 +32,7 @@
       "publisher": {
         "@type": "Organization",
         "@id": "{{ site_url }}/#organization",
-        "name": "HCITExperts",
+        "name": "HCITExpert",
         "url": "{{ site_url }}",
         "logo": {
           "@type": "ImageObject",
@@ -52,7 +53,7 @@
       "isPartOf": {
         "@type": "Blog",
         "@id": "{{ site_url }}/#blog",
-        "name": "HCITExperts Blog"
+        "name": "HCITExpert, the Healthcare Information Technology Experts blog"
       }
     },
     {
@@ -110,11 +111,22 @@
     {
       "@type": "Organization",
       "@id": "{{ site_url }}/#organization",
-      "name": "HCITExperts",
-      "alternateName": "The Healthcare IT Experts Blog",
+      "name": "HCITExpert",
+      "alternateName": {{ brand_alt | jsonify }},
       "url": "{{ site_url }}",
-      "description": "India's leading Healthcare IT blog. Expert insights by Yajur Healthcare since 2013.",
+      "description": {{ site.description | jsonify }},
       "foundingDate": "2013",
+      "founder": {
+        "@type": "Person",
+        "@id": "{{ site_url }}/about-hcitexpert/#author",
+        "name": "Manish Sharma"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Yajur Healthcare",
+        "url": "https://yajur.ai"
+      },
+      "knowsAbout": ["Healthcare information technology", "Digital health", "Electronic health records", "Ayushman Bharat Digital Mission", "Health information exchange", "Healthcare AI"],
       "inLanguage": "en-IN",
       "logo": {
         "@type": "ImageObject",
@@ -136,9 +148,10 @@
     {
       "@type": "WebSite",
       "@id": "{{ site_url }}/#website",
-      "name": "HCITExperts",
+      "name": "HCITExpert",
+      "alternateName": {{ brand_alt | jsonify }},
       "url": "{{ site_url }}",
-      "description": "India's leading Healthcare IT blog",
+      "description": {{ site.description | jsonify }},
       "inLanguage": "en-IN",
       "publisher": {
         "@id": "{{ site_url }}/#organization"
@@ -151,7 +164,22 @@
         },
         "query-input": "required name=search_term_string"
       }
-    }
+    }{% if page.faq.size > 0 %},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ page.url | absolute_url }}#faq",
+      "url": "{{ page.url | absolute_url }}",
+      "mainEntity": [{% for item in page.faq %}{% unless forloop.first %},{% endunless %}
+        {
+          "@type": "Question",
+          "name": {{ item.q | jsonify }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ item.a | jsonify }}
+          }
+        }{% endfor %}
+      ]
+    }{% endif %}
   ]
 }
 </script>
