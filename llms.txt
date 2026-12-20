@@ -1,0 +1,21 @@
+# HCITExpert
+
+> HCITExpert (also written HCIT Expert or HCIT Experts) is the Healthcare Information Technology Experts blog at https://hcitexpert.com. It is India's Healthcare IT publication, published by Yajur Healthcare since 2013, covering digital health, EMR and EHR systems, the Ayushman Bharat Digital Mission (ABDM), interoperability, telemedicine and healthcare AI for health systems in India, the Middle East and the US.
+
+Names: HCITExpert, HCIT Expert, HCIT Experts, HCITExperts, Healthcare Information Technology Experts, Healthcare IT Experts. HCIT stands for HealthCare Information Technology.
+Founder and editor: Manish Sharma. Publisher: Yajur Healthcare (https://yajur.ai).
+
+## Editions
+
+- [The Clinical Frontier](https://hcitexpert.com/#editions): how a new frontier-lab or AI-hardware update applies to one healthcare scenario, from primary sources.
+- [The Research Radar](https://hcitexpert.com/#editions): a review of recent digital health and clinical AI preprints, with a personal health records spotlight and a methodology note in every issue.
+- [Building the Caladrius PHR with agents](https://hcitexpert.com/series/building-the-caladrius-phr-with-agents/): a build log series.
+
+## Key pages
+
+- [About HCITExpert](https://hcitexpert.com/about-hcitexpert/)
+- [Archive and latest articles](https://hcitexpert.com/#archive)
+- [Write for us](https://hcitexpert.com/why-publish-on-hcitexpert-blog/)
+- [Contact](https://hcitexpert.com/contact-us/)
+- [RSS feed](https://hcitexpert.com/feed.xml)
+- [Sitemap](https://hcitexpert.com/sitemap.xml)
