@@ -1,0 +1,13 @@
+{%- assign target = site.documents | where: "relative_path", page.target_path | first -%}
+{%- assign to = target.url | default: "/" | absolute_url -%}
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>{{ target.title | default: "Moved" | escape }}</title>
+<link rel="canonical" href="{{ to }}">
+<meta http-equiv="refresh" content="0; url={{ to }}">
+<script>location.replace({{ to | jsonify }} + location.hash)</script>
+</head>
+<body><p>This page has moved to <a href="{{ to }}">{{ to }}</a>.</p></body>
+</html>

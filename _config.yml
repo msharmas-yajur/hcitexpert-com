@@ -66,9 +66,18 @@ collections:
   pages:
     output: true
     permalink: /:path/
+  # Redirect stubs for old WordPress/Blogger addresses (scripts/make_legacy_redirects.py)
+  legacy_redirects:
+    output: true
 
 # Defaults
 defaults:
+  - scope:
+      path: ""
+      type: "legacy_redirects"
+    values:
+      layout: "legacy-redirect"
+      sitemap: false
   - scope:
       path: ""
       type: "posts"
