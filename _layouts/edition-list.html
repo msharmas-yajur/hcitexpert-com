@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{%- comment -%}
+  Lists every post of one edition or series.
+  Front matter: kicker, title, description (the lede), and either
+  edition_match (text the post description contains, e.g. "The Clinical Frontier, Issue ")
+  or series_key (the post's `series:` value; listed oldest first).
+{%- endcomment -%}
+{%- if page.series_key -%}
+  {%- assign list_posts = site.posts | where: "series", page.series_key | sort: "date" -%}
+{%- else -%}
+  {%- assign list_posts = site.posts | where_exp: "p", "p.description contains page.edition_match" -%}
+{%- endif -%}
+
+<section class="about-hero dots list-hero">
+  <div class="wrap list-hero-wrap">
+    <div>
+      <p class="kicker">{{ page.kicker }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="lede">{{ page.description }}</p>
+      <p class="list-hero-meta">{{ list_posts.size }} {% if page.series_key %}{% if list_posts.size == 1 %}entry{% else %}entries{% endif %}{% else %}{% if list_posts.size == 1 %}issue{% else %}issues{% endif %}{% endif %}{% if list_posts.size > 0 %} &middot; {% if page.series_key %}started {{ list_posts.first.date | date: "%-d %b %Y" }}{% else %}latest {{ list_posts.first.date | date: "%-d %b %Y" }}{% endif %}{% endif %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="posts-section">
+  <div class="posts-inner list-only">
+    <div class="posts-main">
+      {{ content }}
+      <div class="posts-grid">
+        {% for post in list_posts %}
+          {% include edition.html post=post %}
+          {% assign words = post.content | strip_html | number_of_words %}
+          <article class="post-card">
+            <div class="card-date">{{ post.date | date: "%-d %b" }}<br>{{ post.date | date: "%Y" }}</div>
+            <div class="card-body">
+              <span class="card-ed is-{{ ed_kind }}">{{ ed_label }}</span>
+              <a href="{{ post.url | relative_url }}" class="card-title-link"><h2 class="card-title">{{ post.title | escape }}</h2></a>
+              {% if ed_deck != "" %}<p class="card-excerpt">{{ ed_deck | strip_html | truncate: 200 }}</p>{% endif %}
+              <span class="card-rt">{{ words | divided_by: 200 | plus: 1 }} min read</span>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <p class="list-back"><a href="{{ '/#editions' | relative_url }}">&larr; All editions and series</a></p>
+    </div>
+  </div>
+</section>
