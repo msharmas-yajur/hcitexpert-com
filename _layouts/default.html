@@ -34,7 +34,7 @@
   <!-- Fonts (external CSS – Googlebot treats as separate 2MB resource) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 
   <!-- Favicons -->
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
@@ -50,13 +50,15 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="site-logo" href="{{ '/' | relative_url }}">
-        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="HCITExperts" height="36">
+        <img src="{{ '/assets/images/logo-wordmark.png' | relative_url }}" alt="HCITExpert, home" width="183" height="32">
       </a>
-      <nav class="header-nav">
-        <a href="{{ '/' | relative_url }}">Blog</a>
-        <a href="{{ '/about-hcitexpert/' | relative_url }}">About</a>
-        <a href="{{ '/contact-us/' | relative_url }}">Contact</a>
-        <a href="{{ site.feed.path | default: '/feed.xml' | relative_url }}" class="btn-subscribe">Subscribe</a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="{{ '/#editions' | relative_url }}" class="nav-hide-sm">Editions</a>
+        <a href="{{ '/series/building-the-caladrius-phr-with-agents/' | relative_url }}" class="nav-hide-sm">Series</a>
+        <a href="{{ '/#archive' | relative_url }}" class="nav-hide-sm">Archive</a>
+        <a href="{{ '/about-hcitexpert/' | relative_url }}"{% if page.url == '/about-hcitexpert/' %} aria-current="page"{% endif %}>About</a>
+        <a href="{{ '/contact-us/' | relative_url }}" class="nav-hide-sm">Contact</a>
+        <a href="{{ '/#follow' | relative_url }}" class="btn-subscribe">Subscribe</a>
       </nav>
     </div>
   </header>
@@ -67,24 +69,32 @@
     <div class="footer-inner">
 
       <div class="footer-brand">
-        <img src="{{ '/assets/images/logo-full.png' | relative_url }}" alt="HCITExperts" height="52">
-        <p>India's leading Healthcare IT blog.<br>Insights by Yajur Healthcare since 2013.</p>
+        <a class="footer-logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo-wordmark.png' | relative_url }}" alt="HCITExpert, home" width="160" height="28"></a>
+        <p>India's Healthcare IT blog. Published by Yajur Healthcare since 2013.</p>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Explore</h4>
-        <a href="{{ '/' | relative_url }}">Blog</a>
-        <a href="{{ '/about-hcitexpert/' | relative_url }}">About</a>
+        <h4 class="footer-col-title">Read</h4>
+        <a href="{{ '/#editions' | relative_url }}">The Clinical Frontier</a>
+        <a href="{{ '/#editions' | relative_url }}">The Research Radar</a>
+        <a href="{{ '/series/building-the-caladrius-phr-with-agents/' | relative_url }}">Caladrius PHR series</a>
+        <a href="{{ '/#archive' | relative_url }}">Archive</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">About</h4>
+        <a href="{{ '/about-hcitexpert/' | relative_url }}">About us</a>
+        <a href="{{ '/why-publish-on-hcitexpert-blog/' | relative_url }}">Write for us</a>
         <a href="{{ '/contact-us/' | relative_url }}">Contact</a>
-        <a href="{{ site.feed.path | default: '/feed.xml' | relative_url }}">RSS Feed</a>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Follow Us</h4>
-        <a href="https://twitter.com/HCITExpert" target="_blank" rel="noopener">Twitter / X</a>
+        <h4 class="footer-col-title">Follow</h4>
         <a href="http://www.linkedin.com/company/hcitexpert" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://twitter.com/HCITExpert" target="_blank" rel="noopener">X / Twitter</a>
         <a href="http://www.facebook.com/HCITExpert/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://telegram.me/HCITExpertDHNews" target="_blank" rel="noopener">Telegram</a>
+        <a href="{{ site.feed.path | default: '/feed.xml' | relative_url }}">RSS feed</a>
       </div>
 
     </div>
