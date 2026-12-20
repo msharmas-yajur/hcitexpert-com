@@ -109,6 +109,52 @@ covered:
       - {rank: 2, url: "https://arxiv.org/abs/2611.18772", title: "Vibe synthesis: hierarchical agentic decision-making for intent-driven multistep molecule synthesis", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
       - {rank: 3, url: "https://arxiv.org/abs/2611.14511", title: "Pyrite: Building and Benchmarking Protein-Ligand Pose Ranking Agents", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
 
+  - date: 2026-12-20
+    slug: 2026-12-20-the-research-radar-issue-003-ten-digital-health-preprints-december-2026
+    issue: 003
+    window: {start: 2026-12-06, end: 2026-12-20}
+    as_of: "2026-12-20T14:42Z"
+    pool_size: 945
+    in_scope: 246
+    ranked_by_hf_upvotes: 1
+    papers:
+      - {rank: 1, url: "https://arxiv.org/abs/2612.16318", title: "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence", rank_basis: hf_upvotes, hf_upvotes: 113}
+      - {rank: 4, url: "https://arxiv.org/abs/2612.10515", title: "BioMedEureka: Turning Real-World Patient Journeys Into A Self-Improving Biomedical Discovery Engine", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 5, url: "https://arxiv.org/abs/2612.27409", title: "Leveraging Similar Patient Context from Longitudinal EHRs to Enhance LLM Clinical Prediction", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 6, url: "https://arxiv.org/abs/2612.19135", title: "SurgBoardBench: A Multimodal Benchmark of Surgical Knowledge Work Across the Course of the Surgical Patient", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 7, url: "https://arxiv.org/abs/2612.24852", title: "FIWARE-Based Internet of Robotic Things (IoRT) Platform for Secure, Scalable, and Remote Clinical Monitoring of Neurodegenerative Patients", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 8, url: "https://arxiv.org/abs/2612.23765", title: "A multi-sequence MRI foundation model for rectal cancer assessment", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 9, url: "https://arxiv.org/abs/2612.23655", title: "Evidence-Bottleneck Agent for Psychiatric Diagnosis: Measuring and Restricting What Moves the Decision", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 10, url: "https://arxiv.org/abs/2612.22498", title: "CSAF: Machine Learning for Survival Analysis in Colon Cancer", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 11, url: "https://arxiv.org/abs/2612.19656", title: "Simulating Patient Trajectories at Health-System Scale with a Generative EHR Foundation Model", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 12, url: "https://arxiv.org/abs/2612.09457", title: "Simulating the Patient, Not Just the Population: Aligning Autoregressive Patient Simulators for Clinical Faithfulness", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    version: 3
+    phr_window: {start: 2026-09-21, end: 2026-12-20}
+    phr_as_of: "2026-12-20T14:43Z"
+    phr_pool_size: 2771
+    phr_in_scope: 9
+    phr_papers:
+      - {rank: 1, url: "https://arxiv.org/abs/2611.34024", title: "JHealthBench-L: Clinician-Reviewed Localization of HealthBench for Rubric-Based Medical LLM Evaluation in Japan", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 2, url: "https://arxiv.org/abs/2611.22045", title: "Beyond Acuity Accuracy: A Multidimensional Framework for Evaluating Patient-Facing Emergency Triage AI Tools", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 3, url: "https://arxiv.org/abs/2612.28533", title: "A Benchmarking and Evaluation Framework for Measuring the Performance of Large Language Models in Open-Ended Medical Question Answering", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    phr_apps:
+      - {name: "Ayushman App", market: India, context: "government scheme beneficiary app with treatment history, not a full PHR (Aarogya Setu 2.0 is in rotation)", sources: ["https://pib.gov.in/PressReleasePage.aspx?PRID=2349453"]}
+      - {name: "Sahatna", market: "Middle East (UAE, Abu Dhabi)", context: "Department of Health Abu Dhabi app, on TAMM, integrated with Malaffi", sources: ["https://www.mediaoffice.abudhabi/en/health/department-of-health-abu-dhabi-launches-digital-initiatives-spanning-prevention-maternity-care-and-emergency-response-at-gitex-global-2026/", "https://www.doh.gov.ae/en/news/abu-dhabi-advances-smart-and-intelligent-health-system-with-launch-of-sahatna-space-on-tamm"]}
+      - {name: "Epic MyChart (Emmie)", market: US, context: "EHR vendor patient portal with AI assistant", sources: ["https://www.epic.com/epic/post/community-health-network-adopts-emmie-an-ai-assistant-in-mychart-to-enhance-patient-experience/"]}
+    agents_window: {start: 2026-12-06, end: 2026-12-20}
+    agents_as_of: "2026-12-20T14:43Z"
+    agents_pool_size: 401
+    agents_in_scope: 21
+    agents_papers:
+      - {rank: 3, url: "https://arxiv.org/abs/2612.25928", title: "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring", rank_basis: hf_upvotes, hf_upvotes: 19}
+      - {rank: 4, url: "https://arxiv.org/abs/2612.01540", title: "MedSWE-Bench: A Benchmark for Biomedical Software Engineering Agents", rank_basis: hf_upvotes, hf_upvotes: 17}
+      - {rank: 5, url: "https://arxiv.org/abs/2612.24873", title: "Memory Enables Continual Improvement of Biomedical AI Agents", rank_basis: hf_upvotes, hf_upvotes: 5}
+    skipped:
+      - {url: "https://arxiv.org/abs/2612.01540", track: main, reason: "Biomedical software engineering agents benchmark, not clinical care; skipped on reading and passed to Track 3 with --allow. Shortlist rank 2, 17 upvotes at as_of."}
+      - {url: "https://arxiv.org/abs/2612.24873", track: main, reason: "Memory for biomedical research agents (DiME), not clinical care; skipped on reading and passed to Track 3 with --allow. Shortlist rank 3, 5 upvotes at as_of."}
+      - {url: "https://arxiv.org/abs/2612.25628", track: agents, reason: "FEAL tests agents on laboratory experiments across nine fields (general laboratory science, not biomedical). Shortlist rank 1, 51 upvotes at as_of."}
+      - {url: "https://arxiv.org/abs/2612.13082", track: agents, reason: "OpticsLab simulates optics experiments (physics, not biomedical science). Shortlist rank 2, 49 upvotes at as_of."}
+
 held:
   - date: 2026-11-21
     reason: "arXiv API unreachable after two attempts (DNS resolution failed: Name or service not known). Do not substitute a hand-picked list."
@@ -156,5 +202,3 @@ held:
     reason: "arXiv API unreachable (HTTP 403: export.arxiv.org blocked by network policy). Twenty-second consecutive Radar hold. No article published since 2026-11-18 (30 days). Alternation prevents Frontier from running while Radar is blocked. Owner action required: enable export.arxiv.org in environment network policy, or explicitly authorize Frontier to run on Radar days when arXiv is unavailable."
   - date: 2026-12-19
     reason: "arXiv API unreachable (HTTP 403: export.arxiv.org blocked by network policy). Twenty-third consecutive Radar hold. No article published since 2026-11-18 (31 days). Alternation prevents Frontier from running while Radar is blocked. Owner action required: enable export.arxiv.org in environment network policy, or explicitly authorize Frontier to run on Radar days when arXiv is unavailable."
-  - date: 2026-12-20
-    reason: "arXiv API unreachable (HTTP 403: export.arxiv.org blocked by network policy). Twenty-fourth consecutive Radar hold. No article published since 2026-11-18 (32 days). Alternation prevents Frontier from running while Radar is blocked. Owner action required: enable export.arxiv.org in environment network policy, or explicitly authorize Frontier to run on Radar days when arXiv is unavailable."
