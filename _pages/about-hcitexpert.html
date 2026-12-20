@@ -1,0 +1,105 @@
+---
+title: About The Healthcare IT Expert Blog
+layout: default
+date: 2019-02-05 14:28:00 +0000
+permalink: /about-hcitexpert/
+original_url: https://hcitexpert.com/about-hcitexpert/
+description: "The Healthcare IT Experts Blog: India's Healthcare IT publication since 2013, covering Digital Health, EMR, EHR, telemedicine, ABDM and healthcare AI, by Yajur Healthcare."
+---
+{% assign frontier_posts = site.posts | where_exp: "p", "p.description contains 'The Clinical Frontier, Issue '" %}
+{% assign radar_posts = site.posts | where_exp: "p", "p.description contains 'The Research Radar, Issue '" %}
+{% assign edition_issues = frontier_posts.size | plus: radar_posts.size %}
+
+<section class="about-hero dots">
+  <div class="wrap">
+    <div class="about-hero-copy">
+      <p class="kicker">About the HCITExperts Blog</p>
+      <h1>Since 2013, telling the story of how India <span class="hl">adopts digital health.</span></h1>
+      <p class="lede">HCIT stands for HealthCare Information Technology. We added "Experts" as the goal we hold every contributor to: IT people who understand healthcare, and healthcare people who understand IT.</p>
+    </div>
+    <div class="about-logo">
+      <img src="{{ '/assets/images/logo-full-transparent.png' | relative_url }}" alt="HCITExpert, The Healthcare IT Experts Blog, by Yajur Healthcare" width="887" height="163">
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><p class="stat-n">2013</p><p class="stat-l">Year the blog launched</p></div>
+  <div class="stat"><p class="stat-n">{{ site.posts.size }}</p><p class="stat-l">Articles in the archive</p></div>
+  <div class="stat"><p class="stat-n">{{ edition_issues }}</p><p class="stat-l">Issues of our two editions so far</p></div>
+  <div class="stat is-yellow"><p class="stat-n">7</p><p class="stat-l">"Top 100" listings, 2016 to 2020</p></div>
+</div>
+
+<section class="story">
+  <div class="wrap">
+    <div class="story-copy">
+      <p class="kicker">Our story</p>
+      <h2>We start with the "why", then get the ball rolling.</h2>
+      <p>The blog began as a place for the people building digital health in India to share what they were learning: the "Indovations", innovations from India, alongside lessons from the rest of the world.</p>
+      <p>Today it also publishes two editions, <a href="{{ frontier_posts.first.url | relative_url }}" style="color:#fff;text-decoration:underline">The Clinical Frontier</a> and <a href="{{ radar_posts.first.url | relative_url }}" style="color:#fff;text-decoration:underline">The Research Radar</a>, that read new AI, research and regulation against primary sources, for health systems in India, the Middle East and the US.</p>
+    </div>
+    <div class="story-points">
+      <div class="story-point"><h3>India focused</h3><p>India's journey to adopt digital health, from ABDM and interoperability to the hospital floor.</p></div>
+      <div class="story-point"><h3>A niche, on purpose</h3><p>Digital health, health tech, medtech, telehealth and medical informatics.</p></div>
+      <div class="story-point"><h3>Checked against the source</h3><p>Every edition is reviewed against its primary sources before it goes live, and each Research Radar issue explains how it was made.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="wrap">
+    <p class="kicker">The people</p>
+    <h2 class="section-title">Team HCITExperts</h2>
+    <div class="people">
+      <div class="person">
+        <div style="display:flex;flex-direction:column;gap:1.25rem;flex:1 1 100%">
+          <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap">
+            <span aria-hidden="true" style="width:72px;height:72px;border-radius:50%;background:#ECE6FF;color:#4500C8;display:flex;align-items:center;justify-content:center;font:600 1.3rem Inter,sans-serif">MS</span>
+            <div class="person-body"><h3>Manish Sharma</h3><p class="person-role">Founder editor</p></div>
+          </div>
+          <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap">
+            <span aria-hidden="true" style="width:72px;height:72px;border-radius:50%;background:#FBF6CF;color:#7A5A00;display:flex;align-items:center;justify-content:center;font:600 1.3rem Inter,sans-serif">AA</span>
+            <div class="person-body"><h3>Anusha Ashwin</h3><p class="person-role">Consulting editor</p></div>
+          </div>
+          <p style="margin:0"><a href="{{ '/contact-us/' | relative_url }}">Contact the editors &rarr;</a></p>
+        </div>
+      </div>
+      <div class="guests">
+        <h3>Our guest authors</h3>
+        <p>The "doers" who have built digital health solutions, and the clinicians and informaticians who use them. Each one brings a view from inside the work.</p>
+        <p><a href="{{ '/authors-on-healthcare-it-experts-blog/' | relative_url }}">Meet the authors &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="wrap">
+    <p class="kicker">In the news</p>
+    <h2 class="section-title">Recognition</h2>
+    <ol class="news">
+      <li><p class="news-when">Apr 2020</p><p class="news-what"><a href="https://blog.feedspot.com/healthcare_blogs/" target="_blank" rel="noopener">Top 100 Healthcare Blogs, Websites and Influencers in 2020</a> <span class="news-who">&middot; Feedspot</span></p></li>
+      <li><p class="news-when">Apr 2020</p><p class="news-what"><a href="https://blog.feedspot.com/healthcare_technology_blogs/" target="_blank" rel="noopener">Top 100 Healthcare Technology Blogs and Websites on the Web in 2020</a> <span class="news-who">&middot; Feedspot</span></p></li>
+      <li><p class="news-when">Dec 2018</p><p class="news-what"><a href="https://blog.feedspot.com/healthcare_blogs/" target="_blank" rel="noopener">Top 100 Healthcare Blogs and Websites to Follow, 2018 to 2020</a> <span class="news-who">&middot; Feedspot</span></p></li>
+      <li><p class="news-when">Oct 2017</p><p class="news-what">Top 100 Healthcare Blogs and Websites to Follow in 2017 to 2018 <span class="news-who">&middot; Feedspot</span></p></li>
+      <li><p class="news-when">Aug 2017</p><p class="news-what">How data is eating the world, and what India needs to do <span class="news-who">&middot; Founding Fuel</span></p></li>
+      <li><p class="news-when">Jun 2017</p><p class="news-what"><a href="http://www.onalytica.com/blog/posts/health-tech-top-100-influencers-brands-and-publications/" target="_blank" rel="noopener">Top 100 HealthTech Publications on Twitter</a> <span class="news-who">&middot; Onalytica</span></p></li>
+      <li><p class="news-when">Oct 2016</p><p class="news-what"><a href="http://www.onalytica.com/blog/posts/augmented-reality-top-100-influencers-and-brands/" target="_blank" rel="noopener">Top 100 Influencers and Brands: Augmented Reality</a> <span class="news-who">&middot; Onalytica</span></p></li>
+      <li><p class="news-when">May 2016</p><p class="news-what"><a href="http://www.onalytica.com/blog/posts/digital-health-2016-top-100-influencers-and-brands/" target="_blank" rel="noopener">Digital Health 2016: Top 100 Influencers and Brands</a> <span class="news-who">&middot; Onalytica</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="margin-top:3rem">
+  <div class="band-inner">
+    <div class="band-copy">
+      <h2>Building something in digital health?</h2>
+      <p>Share your journey with our readers. Tell us what you are building and why it matters.</p>
+    </div>
+    <div class="band-actions">
+      <a class="btn btn-blue" href="{{ '/why-publish-on-hcitexpert-blog/' | relative_url }}">Why publish with us</a>
+      <a class="btn btn-ghost" href="{{ '/contact-us/' | relative_url }}">Contact the editor</a>
+    </div>
+  </div>
+  <p class="logo-credit">The HCITExperts logo was designed by Karunakar Rayker (<a href="https://twitter.com/krayker" target="_blank" rel="noopener">@krayker</a>).</p>
+</section>

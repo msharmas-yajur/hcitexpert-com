@@ -1,0 +1,28 @@
+{%- comment -%}
+  Works out which edition a post belongs to, from its front matter.
+  Input: include.post. Sets ed_kind (frontier | radar | series | other),
+  ed_label (shown above the title) and ed_deck (description without the
+  "The Clinical Frontier, Issue 038." prefix).
+{%- endcomment -%}
+{%- assign _p = include.post -%}
+{%- assign _d = _p.description | default: "" -%}
+{%- assign ed_deck = _d -%}
+{%- if _p.series -%}
+  {%- assign ed_kind = "series" -%}
+  {%- assign ed_label = "Building the Caladrius PHR" -%}
+{%- elsif _d contains "The Clinical Frontier, Issue " -%}
+  {%- assign _n = _d | split: "The Clinical Frontier, Issue " | last | split: "." | first -%}
+  {%- assign ed_kind = "frontier" -%}
+  {%- assign ed_label = "Clinical Frontier · " | append: _n -%}
+  {%- assign _pre = "The Clinical Frontier, Issue " | append: _n | append: ". " -%}
+  {%- assign ed_deck = _d | remove_first: _pre -%}
+{%- elsif _d contains "The Research Radar, Issue " -%}
+  {%- assign _n = _d | split: "The Research Radar, Issue " | last | split: "." | first -%}
+  {%- assign ed_kind = "radar" -%}
+  {%- assign ed_label = "Research Radar · " | append: _n -%}
+  {%- assign _pre = "The Research Radar, Issue " | append: _n | append: ". " -%}
+  {%- assign ed_deck = _d | remove_first: _pre -%}
+{%- else -%}
+  {%- assign ed_kind = "other" -%}
+  {%- assign ed_label = _p.categories.first | default: "Healthcare IT" -%}
+{%- endif -%}

@@ -3,102 +3,146 @@ layout: default
 title: HCITExperts — Healthcare IT Blog
 ---
 
-{% assign featured = site.posts | where: "featured", true | first %}
-{% unless featured %}{% assign featured = paginator.posts | first %}{% endunless %}
-{% assign fwords = featured.content | strip_html | number_of_words %}
-{% assign frt = fwords | divided_by: 200 | plus: 1 %}
-{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" | map: 'name' | sort | reverse %}
+{% assign frontier_posts = site.posts | where_exp: "p", "p.description contains 'The Clinical Frontier, Issue '" %}
+{% assign radar_posts = site.posts | where_exp: "p", "p.description contains 'The Research Radar, Issue '" %}
+{% assign series_posts = site.posts | where_exp: "p", "p.series" %}
+{% assign lead = site.posts.first %}
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% assign max_year = 1 %}
+{% for y in years %}{% if y.size > max_year %}{% assign max_year = y.size %}{% endif %}{% endfor %}
 
-<!-- Timeline year filter (sticky) -->
-<nav class="timeline-filter" aria-label="Browse archive by year">
-  <div class="timeline-inner">
-    <button type="button" class="tl-btn tl-all active" data-year="all">All</button>
-    <div class="tl-track">
-      <div class="tl-line"></div>
-      {% for y in years %}
-        <button type="button" class="tl-btn tl-node" data-year="{{ y }}">
-          <span class="tl-dot"></span>
-          <span class="tl-year">{{ y }}</span>
-        </button>
-      {% endfor %}
-    </div>
-  </div>
-</nav>
-
-<!-- Hero / Featured -->
-<section class="hero">
-  <div class="hero-inner">
-    <p class="hero-tag">Featured</p>
-    <a href="{{ featured.url | relative_url }}" class="hero-link">
-      <div class="hero-body">
-        {% if featured.categories.size > 0 %}
-        <span class="cat-badge">{{ featured.categories.first }}</span>
-        {% endif %}
-        <h1 class="hero-title">{{ featured.title }}</h1>
-        {% if featured.excerpt %}
-        <p class="hero-deck">{{ featured.excerpt | strip_html | truncate: 220 }}</p>
-        {% endif %}
-        <div class="post-meta">
-          <span class="meta-avatar">{{ featured.author | default: 'T' | slice: 0 }}</span>
-          <span class="meta-author">{{ featured.author | default: 'Team HCITExperts' }}</span>
-          <span class="meta-sep">&middot;</span>
-          <span>{{ featured.date | date: "%b %-d, %Y" }}</span>
-          <span class="meta-sep">&middot;</span>
-          <span>{{ frt }} min read</span>
-        </div>
+{% if paginator.page == 1 %}
+<!-- Hero: tagline and the latest issue -->
+<section class="home-hero dots">
+  <div class="wrap">
+    <div class="home-hero-copy">
+      <p class="kicker">India's Healthcare IT blog &middot; since 2013</p>
+      <h1>Healthcare IT, read against the <span class="hl">primary source.</span></h1>
+      <p class="home-hero-lede">What the newest AI models, research and regulation mean for hospitals, health records and ABDM, written for people who build and run health systems in India, the Middle East and the US.</p>
+      <div class="home-hero-ctas">
+        <a class="btn btn-yellow" href="{{ lead.url | relative_url }}">Read the latest issue</a>
+        <a class="btn btn-ghost-light" href="#editions">Browse the editions</a>
       </div>
+    </div>
+    {% include edition.html post=lead %}
+    {% assign lwords = lead.content | strip_html | number_of_words %}
+    <a class="latest-card" href="{{ lead.url | relative_url }}">
+      <div class="latest-card-top">
+        <span class="ed-badge">{{ ed_label }}</span>
+        <span>{{ lead.date | date: "%-d %b %Y" }} &middot; {{ lwords | divided_by: 200 | plus: 1 }} min read</span>
+      </div>
+      <h2>{{ lead.title | escape }}</h2>
+      {% if ed_deck != "" %}<p>{{ ed_deck | strip_html | truncate: 240 }}</p>{% endif %}
+      <p class="more">Read the issue &rarr;</p>
     </a>
   </div>
 </section>
 
-<!-- Two-column post grid -->
-<section class="posts-section">
+<!-- Editions and series -->
+<section class="editions" id="editions">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Editions and series</p>
+        <h2>Three ways to read us</h2>
+      </div>
+    </div>
+    <div class="edition-grid">
+      {% assign f = frontier_posts.first %}
+      <a class="edition-card" href="{{ f.url | relative_url }}">
+        <span class="edition-icon ed-frontier"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F6B1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+        <h3>The Clinical Frontier</h3>
+        <p>One fresh frontier-lab or AI-hardware update, applied to one healthcare scenario, from the lab's own announcement.</p>
+        <span class="edition-meta">{{ frontier_posts.size }} issues &middot; latest {{ f.date | date: "%-d %b %Y" }}</span>
+      </a>
+      {% assign r = radar_posts.first %}
+      <a class="edition-card" href="{{ r.url | relative_url }}">
+        <span class="edition-icon ed-radar"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4500C8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></span>
+        <h3>The Research Radar</h3>
+        <p>Ten recent digital health and clinical AI preprints, ranked by a stated method, plus a personal health records spotlight.</p>
+        <span class="edition-meta">{{ radar_posts.size }} issues &middot; latest {{ r.date | date: "%-d %b %Y" }}</span>
+      </a>
+      <a class="edition-card" href="{{ '/series/building-the-caladrius-phr-with-agents/' | relative_url }}">
+        <span class="edition-icon ed-series"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 012-2h12v16H6a2 2 0 00-2 2z"/><path d="M8 7h6M8 11h6"/></svg></span>
+        <h3>Building the Caladrius PHR</h3>
+        <p>A build log: a national-grade personal health record, made with AI agents, from the first plan onward.</p>
+        <span class="edition-meta">Series &middot; {{ series_posts.size }} {% if series_posts.size == 1 %}entry{% else %}entries{% endif %}</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Latest stories + archive by year -->
+<section class="posts-section" id="archive">
   <div class="posts-inner">
+    <div class="posts-main">
+      <div class="list-head">
+        <h2 id="list-title">{% if paginator.page == 1 %}Latest{% else %}Archive, page {{ paginator.page }}{% endif %}</h2>
+        <p class="list-status" id="list-status" aria-live="polite"></p>
+      </div>
 
-    <div class="posts-grid">
-      {% for post in paginator.posts %}
-        {% unless post.url == featured.url %}
-        {% assign words = post.content | strip_html | number_of_words %}
-        {% assign rt = words | divided_by: 200 | plus: 1 %}
-
-        <article class="post-card">
-          <div class="card-body">
-            <div class="card-top-meta">
-              <span>{{ post.date | date: "%b %-d, %Y" }}</span>
-              {% if post.categories.size > 0 %}
-              <span class="meta-sep">&middot;</span>
-              <span class="card-cat">{{ post.categories.first }}</span>
-              {% endif %}
-              <span class="meta-sep">&middot;</span>
-              <span>{{ rt }} min read</span>
+      <div class="posts-grid">
+        {% for post in paginator.posts %}
+          {% include edition.html post=post %}
+          {% assign words = post.content | strip_html | number_of_words %}
+          <article class="post-card">
+            <div class="card-date">{{ post.date | date: "%-d %b" }}<br>{{ post.date | date: "%Y" }}</div>
+            <div class="card-body">
+              <span class="card-ed is-{{ ed_kind }}">{{ ed_label }}</span>
+              <a href="{{ post.url | relative_url }}" class="card-title-link"><h3 class="card-title">{{ post.title | escape }}</h3></a>
+              {% if ed_deck != "" %}<p class="card-excerpt">{{ ed_deck | strip_html | truncate: 200 }}</p>{% endif %}
+              <span class="card-rt">{{ words | divided_by: 200 | plus: 1 }} min read</span>
             </div>
-            <a href="{{ post.url | relative_url }}" class="card-title-link">
-              <h2 class="card-title">{{ post.title }}</h2>
-            </a>
-          </div>
-        </article>
-        {% endunless %}
-      {% endfor %}
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if paginator.total_pages > 1 %}
+      <nav class="pagination" aria-label="Pagination">
+        {% if paginator.previous_page %}
+          <a href="{{ paginator.previous_page_path | relative_url }}" class="page-btn">&larr; Newer</a>
+        {% else %}
+          <span class="page-btn disabled">&larr; Newer</span>
+        {% endif %}
+        <span class="page-num">{{ paginator.page }} of {{ paginator.total_pages }}</span>
+        {% if paginator.next_page %}
+          <a href="{{ paginator.next_page_path | relative_url }}" class="page-btn">Older &rarr;</a>
+        {% else %}
+          <span class="page-btn disabled">Older &rarr;</span>
+        {% endif %}
+      </nav>
+      {% endif %}
+
+      <div id="load-sentinel" data-next="{% if paginator.next_page %}{{ paginator.next_page_path | relative_url }}{% endif %}"></div>
     </div>
 
-    {% if paginator.total_pages > 1 %}
-    <nav class="pagination" aria-label="Pagination fallback">
-      {% if paginator.previous_page %}
-        <a href="{{ paginator.previous_page_path | relative_url }}" class="page-btn">&larr; Newer</a>
-      {% else %}
-        <span class="page-btn disabled">&larr; Newer</span>
-      {% endif %}
-      <span class="page-num">{{ paginator.page }} of {{ paginator.total_pages }}</span>
-      {% if paginator.next_page %}
-        <a href="{{ paginator.next_page_path | relative_url }}" class="page-btn">Older &rarr;</a>
-      {% else %}
-        <span class="page-btn disabled">Older &rarr;</span>
-      {% endif %}
-    </nav>
-    {% endif %}
+    <aside class="posts-side" aria-labelledby="years-title">
+      <h2 class="side-title" id="years-title">{{ years.size }} years of the archive</h2>
+      <p class="side-sub">{{ site.posts.size }} articles. Pick a year.</p>
+      <div class="year-list" role="group" aria-label="Browse the archive by year">
+        <button type="button" class="tl-btn active" data-year="all"><span class="tl-year">All</span><span class="tl-bar"><span style="width:100%"></span></span><span class="tl-n">{{ site.posts.size }}</span></button>
+        {% for y in years %}
+          {% assign pct = y.size | times: 100 | divided_by: max_year %}{% if pct < 3 %}{% assign pct = 3 %}{% endif %}
+          <button type="button" class="tl-btn" data-year="{{ y.name }}"><span class="tl-year">{{ y.name }}</span><span class="tl-bar"><span style="width:{{ pct }}%"></span></span><span class="tl-n">{{ y.size }}</span></button>
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+</section>
 
-    <div id="load-sentinel" data-next="{% if paginator.next_page %}{{ paginator.next_page_path | relative_url }}{% endif %}"></div>
-
+<!-- Follow -->
+<section class="band" id="follow">
+  <div class="band-inner">
+    <div class="band-copy">
+      <h2>Follow every new issue</h2>
+      <p>The Clinical Frontier and The Research Radar, as they publish. Pick the channel you already read.</p>
+    </div>
+    <div class="band-actions">
+      <a class="btn btn-blue" href="http://www.linkedin.com/company/hcitexpert" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://telegram.me/HCITExpertDHNews" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-ghost" href="{{ site.feed.path | default: '/feed.xml' | relative_url }}">RSS feed</a>
+    </div>
   </div>
 </section>
 
@@ -174,18 +218,26 @@ title: HCITExperts — Healthcare IT Blog
     return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
+  function fmtShort(iso) {
+    var d = new Date(iso + 'T00:00:00');
+    return d.getDate() + ' ' + MONTHS[d.getMonth()] + '<br>' + d.getFullYear();
+  }
+
   function makeCard(p) {
     return '<article class="post-card">'
+      + '<div class="card-date">' + fmtShort(p.d) + '</div>'
       + '<div class="card-body">'
-      + '<div class="card-top-meta">'
-      + '<span>' + fmtDate(p.d) + '</span>'
-      + (p.c ? '<span class="meta-sep">&middot;</span><span class="card-cat">' + esc(p.c) + '</span>' : '')
-      + '<span class="meta-sep">&middot;</span><span>' + p.r + ' min read</span>'
-      + '</div>'
-      + '<a href="' + esc(p.u) + '" class="card-title-link"><h2 class="card-title">' + esc(p.t) + '</h2></a>'
+      + '<span class="card-ed is-' + esc(p.k || 'other') + '">' + esc(p.c) + '</span>'
+      + '<a href="' + esc(p.u) + '" class="card-title-link"><h3 class="card-title">' + esc(p.t) + '</h3></a>'
+      + (p.x ? '<p class="card-excerpt">' + esc(p.x) + '</p>' : '')
+      + '<span class="card-rt">' + p.r + ' min read</span>'
       + '</div>'
       + '</article>';
   }
+
+  var listTitle = document.getElementById('list-title');
+  var listStatus = document.getElementById('list-status');
+  var originalTitle = listTitle ? listTitle.textContent : '';
 
   function setActiveBtn(year) {
     document.querySelectorAll('.tl-btn').forEach(function (b) {
@@ -212,6 +264,10 @@ title: HCITExperts — Healthcare IT Blog
         ? '<p class="load-end">' + filtered.length + ' article' + (filtered.length !== 1 ? 's' : '') + ' from ' + year + '</p>'
         : '';
       sentinel.classList.remove('is-loading');
+      if (listTitle) listTitle.textContent = year;
+      if (listStatus) listStatus.innerHTML = filtered.length + ' article' + (filtered.length !== 1 ? 's' : '') + ' <button type="button" class="tl-btn-reset" data-year="all">Show all</button>';
+      var sec = document.getElementById('archive');
+      if (sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView();
     }
 
     if (postsCache) {
@@ -236,13 +292,15 @@ title: HCITExperts — Healthcare IT Blog
     history.replaceState(null, '', location.pathname + location.search);
     grid.innerHTML = originalGrid;
     sentinel.innerHTML = '';
+    if (listTitle) listTitle.textContent = originalTitle;
+    if (listStatus) listStatus.innerHTML = '';
     sentinel.dataset.next = originalNext;
     startScroll();
   }
 
   // Click delegation on the timeline bar
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.tl-btn');
+    var btn = e.target.closest('.tl-btn, .tl-btn-reset');
     if (!btn) return;
     if (btn.dataset.year === 'all') { activateAll(); }
     else { activateYear(btn.dataset.year); }
