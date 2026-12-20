@@ -467,3 +467,12 @@ body.filtered .home-hero, body.filtered .editions { display: none; }
 .faq-item dt { font-family:var(--serif); font-size:1.15rem; font-weight:600; color:var(--text); margin-bottom:.4rem; }
 .faq-item dd { margin:0; color:var(--muted); line-height:1.6; }
 @media (max-width:880px){ .faq-list { grid-template-columns:minmax(0,1fr); } }
+
+/* Edition and series list pages */
+.list-hero .wrap.list-hero-wrap { display:block; max-width:1120px; }
+.list-hero h1 { max-width:22ch; }
+.list-hero .lede { max-width:62ch; }
+.list-hero-meta { font-family:var(--mono); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--yellow); margin-top:1rem; }
+.posts-inner.list-only { grid-template-columns:minmax(0,1fr); max-width:880px; }
+.list-back { margin-top:2rem; }
+.list-back a { color:var(--green); font-weight:600; text-decoration:none; }

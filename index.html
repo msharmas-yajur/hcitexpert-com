@@ -49,14 +49,14 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
     </div>
     <div class="edition-grid">
       {% assign f = frontier_posts.first %}
-      <a class="edition-card" href="{{ f.url | relative_url }}">
+      <a class="edition-card" href="{{ '/clinical-frontier/' | relative_url }}">
         <span class="edition-icon ed-frontier"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F6B1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
         <h3>The Clinical Frontier</h3>
         <p>One fresh frontier-lab or AI-hardware update, applied to one healthcare scenario, from the lab's own announcement.</p>
         <span class="edition-meta">{{ frontier_posts.size }} issues &middot; latest {{ f.date | date: "%-d %b %Y" }}</span>
       </a>
       {% assign r = radar_posts.first %}
-      <a class="edition-card" href="{{ r.url | relative_url }}">
+      <a class="edition-card" href="{{ '/research-radar/' | relative_url }}">
         <span class="edition-icon ed-radar"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4500C8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></span>
         <h3>The Research Radar</h3>
         <p>Ten recent digital health and clinical AI preprints, ranked by a stated method, plus a personal health records spotlight.</p>
