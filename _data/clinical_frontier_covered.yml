@@ -393,4 +393,13 @@ covered:
       - https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014
       - https://hl7.org/fhir/observation.html
 
+  - date: 2026-12-21
+    slug: 2026-12-21-anthropic-claude-conjectures-ai-generated-hypotheses-translational-research-india
+    angle: ai-generated-hypothesis-triage-translational-research-india
+    regions: [India]
+    models: ["Claude agents (Claude Conjectures)", "VIA-align (open-source protein structure matching tool)"]
+    sources:
+      - https://www.anthropic.com/conjectures
+      - https://www.anthropic.com/news/life-sciences-verification-program
+
 held: []
