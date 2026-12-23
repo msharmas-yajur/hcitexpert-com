@@ -1,9 +1,12 @@
 User-agent: *
 Allow: /
 Disallow: /shares/
+# Cloudflare's own endpoints (such as the email-protection links), not site pages
+Disallow: /cdn-cgi/
 
 # Allow Googlebot full asset access for accurate rendering
 User-agent: Googlebot
 Allow: /assets/
+Disallow: /cdn-cgi/
 
 Sitemap: https://hcitexpert.com/sitemap.xml
