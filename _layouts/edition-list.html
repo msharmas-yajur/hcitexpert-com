@@ -2,13 +2,22 @@
 layout: default
 ---
 {%- comment -%}
-  Lists every post of one edition or series.
-  Front matter: kicker, title, description (the lede), and either
+  Lists every post of one edition, series or category.
+  Front matter: kicker, title, description (the lede), and one of
   edition_match (text the post description contains, e.g. "The Clinical Frontier, Issue ")
-  or series_key (the post's `series:` value; listed oldest first).
+  series_key (the post's `series:` value; listed oldest first)
+  or category_names (list of exact post category names; post.html links its
+  category labels to the page that lists them).
 {%- endcomment -%}
 {%- if page.series_key -%}
   {%- assign list_posts = site.posts | where: "series", page.series_key | sort: "date" -%}
+{%- elsif page.category_names -%}
+  {%- assign list_posts = "" | split: "" -%}
+  {%- for name in page.category_names -%}
+    {%- assign named = site.posts | where_exp: "p", "p.categories contains name" -%}
+    {%- assign list_posts = list_posts | concat: named -%}
+  {%- endfor -%}
+  {%- assign list_posts = list_posts | uniq | sort: "date" | reverse -%}
 {%- else -%}
   {%- assign list_posts = site.posts | where_exp: "p", "p.description contains page.edition_match" -%}
 {%- endif -%}
@@ -19,7 +28,7 @@ layout: default
       <p class="kicker">{{ page.kicker }}</p>
       <h1>{{ page.title | escape }}</h1>
       <p class="lede">{{ page.description }}</p>
-      <p class="list-hero-meta">{{ list_posts.size }} {% if page.series_key %}{% if list_posts.size == 1 %}entry{% else %}entries{% endif %}{% else %}{% if list_posts.size == 1 %}issue{% else %}issues{% endif %}{% endif %}{% if list_posts.size > 0 %} &middot; {% if page.series_key %}started {{ list_posts.first.date | date: "%-d %b %Y" }}{% else %}latest {{ list_posts.first.date | date: "%-d %b %Y" }}{% endif %}{% endif %}</p>
+      <p class="list-hero-meta">{{ list_posts.size }} {% if page.series_key %}{% if list_posts.size == 1 %}entry{% else %}entries{% endif %}{% elsif page.category_names %}{% if list_posts.size == 1 %}article{% else %}articles{% endif %}{% else %}{% if list_posts.size == 1 %}issue{% else %}issues{% endif %}{% endif %}{% if list_posts.size > 0 %} &middot; {% if page.series_key %}started {{ list_posts.first.date | date: "%-d %b %Y" }}{% else %}latest {{ list_posts.first.date | date: "%-d %b %Y" }}{% endif %}{% endif %}</p>
     </div>
   </div>
 </section>
