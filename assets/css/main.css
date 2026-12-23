@@ -368,6 +368,14 @@ body.filtered .home-hero, body.filtered .editions { display: none; }
 .post-body th, .post-body td { border: 1px solid var(--border); padding: .6rem .9rem; text-align: left; }
 .post-body th { background: var(--faint); font-weight: 700; }
 
+/* Highlight box that sends readers to a longer series elsewhere */
+.post-body .diary-callout { background: var(--blue-d); color: #fff; border-radius: 12px; padding: 2rem; margin: 2.5rem 0; font-family: 'Inter', sans-serif; }
+.post-body .diary-callout .kicker { color: var(--yellow); margin-bottom: .75rem; }
+.post-body .diary-callout h2 { color: #fff; margin: 0 0 .75rem; }
+.post-body .diary-callout p { font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; }
+.post-body .diary-callout p.kicker { font-size: .75rem; }
+.post-body .diary-callout a.btn { color: var(--blue-d); text-decoration: none; }
+
 /* WP block compat */
 .post-body .wp-block-image, .post-body .wp-block-embed { margin: 2rem 0; }
 .post-body .alignfull, .post-body .alignwide { width: 100%; }
