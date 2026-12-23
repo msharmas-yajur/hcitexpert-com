@@ -50,6 +50,13 @@ If the script fails (arXiv or Hugging Face unreachable), retry once; if it still
 fails, record the day in `held` with the reason. Do not substitute a hand-picked
 list.
 
+**Publishing a missed edition later (only when the owner asks).** Pass
+`--end <missed date>` to all three script runs so the window matches the missed
+slot, date the post and its ledger entry with the missed date, set
+`last_modified_at` to the real publish time, disclose the late publication near the
+top, and remove that date's `held` line. The alternation then continues from the
+missed date, so the day of publishing still gets its own edition.
+
 ### Track 2: personal health records (PHR) spotlight, papers
 
 Every Radar edition includes a PHR spotlight (see Article format). Its three papers
