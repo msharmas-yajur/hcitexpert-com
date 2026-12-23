@@ -47,5 +47,5 @@ https://soundcloud.com/the-hcitexperts-blog/4-dr-guriqbal-singh-jaiya-talks-abou
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Author</strong><strong> </strong><strong>Team HCITExperts</strong> Your partner in Digital Health Transformation using innovative and insightful ideas <a href="https://in.linkedin.com/in/hcitexpert" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="http://www.twitter.com/hcitexpert" target="_blank" rel="noreferrer noopener">@HCITExpert</a><a href="http://blog.hcitexpert.com/" target="_blank" rel="noreferrer noopener">Website</a></p>
+<p><strong>Author</strong><strong> </strong><strong>Team HCITExperts</strong> Your partner in Digital Health Transformation using innovative and insightful ideas <a href="https://in.linkedin.com/in/hcitexpert" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="http://www.twitter.com/hcitexpert" target="_blank" rel="noreferrer noopener">@HCITExpert</a><a href="https://hcitexpert.com/" target="_blank" rel="noreferrer noopener">Website</a></p>
 <!-- /wp:paragraph -->

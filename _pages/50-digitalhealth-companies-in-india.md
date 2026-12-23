@@ -18,7 +18,7 @@ original_url: https://hcitexpert.com/50-digitalhealth-companies-in-india/
 <!-- /wp:html -->
 
 <!-- wp:list -->
-<ul><li><em>the companies that have participated in the India Connectathon 2016 in Bangalore (look up our article on the proceedings <a href="http://blog.hcitexpert.com/p/connectathon-2016.html">here</a>)&nbsp;</em></li><li><em>and, the companies that were listed in the CIO Review's 2016 <a href="http://www.cioreviewindia.com/magazines/healthcare-special-june-2016-1/" target="_blank" rel="noreferrer noopener">List of 20 Most Promising Healthcare Solution Providers</a>, India.</em></li></ul>
+<ul><li><em>the companies that have participated in the India Connectathon 2016 in Bangalore (look up our article on the proceedings <a href="https://hcitexpert.com/indian-connectathon-2016-via-indian_assn_mi-bangalore-21-22-may2016/">here</a>)&nbsp;</em></li><li><em>and, the companies that were listed in the CIO Review's 2016 <a href="http://www.cioreviewindia.com/magazines/healthcare-special-june-2016-1/" target="_blank" rel="noreferrer noopener">List of 20 Most Promising Healthcare Solution Providers</a>, India.</em></li></ul>
 <!-- /wp:list -->
 
 <!-- wp:paragraph -->
@@ -26,7 +26,7 @@ original_url: https://hcitexpert.com/50-digitalhealth-companies-in-india/
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>If you are a #DigitalHealth company, and would like us to include your company information, please send us an email at: &nbsp;<br><a href="mailto:manish.sharma@hcitexpert.com">manish.sharma@hcitexpert.com</a>, and we will be glad to include you in the listing. The listing is NOT A RANKING LIST, the numbers denote the "Serial Numbers" only.&nbsp; We appreciate you considering sharing information about your company via <a href="http://blog.hcitexpert.com/">The HCITExpert Blog</a> Team @HCITExperts [Updated: 7th Feb 2017]</p>
+<p>If you are a #DigitalHealth company, and would like us to include your company information, please send us an email at: &nbsp;<br><a href="mailto:manish.sharma@hcitexpert.com">manish.sharma@hcitexpert.com</a>, and we will be glad to include you in the listing. The listing is NOT A RANKING LIST, the numbers denote the "Serial Numbers" only.&nbsp; We appreciate you considering sharing information about your company via <a href="https://hcitexpert.com/">The HCITExpert Blog</a> Team @HCITExperts [Updated: 7th Feb 2017]</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->

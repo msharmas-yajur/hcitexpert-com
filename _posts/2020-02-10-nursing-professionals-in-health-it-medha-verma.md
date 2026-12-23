@@ -122,9 +122,9 @@ tags:
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank"> </a></p>
+<p><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank"> </a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a></p>
+<p><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a></p>
 <!-- /wp:paragraph -->

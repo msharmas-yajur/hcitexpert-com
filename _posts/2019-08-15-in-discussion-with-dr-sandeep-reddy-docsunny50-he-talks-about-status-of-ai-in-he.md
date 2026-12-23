@@ -34,7 +34,7 @@ https://soundcloud.com/the-hcitexperts-blog/3-dr-sandeep-reddy-talks-about-statu
 <!-- /wp:core-embed/soundcloud -->
 
 <!-- wp:paragraph -->
-<p><br><br><strong><em>Disclaimer :- the views, thoughts, and opinions expressed in the text belong solely to the author, and not necessarily to the author's employer, organization, committee or other group or individual.</em></strong><br><br>STAY Tuned to the Latest Episodes of the HCITExperts Podcast: And there you go, its fairly simple and we look forward to you sharing your experiences with our community of readers. We appreciate you considering sharing your knowledge via <a href="http://blog.hcitexpert.com/">The HCITExpert Blog</a> </p>
+<p><br><br><strong><em>Disclaimer :- the views, thoughts, and opinions expressed in the text belong solely to the author, and not necessarily to the author's employer, organization, committee or other group or individual.</em></strong><br><br>STAY Tuned to the Latest Episodes of the HCITExperts Podcast: And there you go, its fairly simple and we look forward to you sharing your experiences with our community of readers. We appreciate you considering sharing your knowledge via <a href="https://hcitexpert.com/">The HCITExpert Blog</a> </p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -42,5 +42,5 @@ https://soundcloud.com/the-hcitexperts-blog/3-dr-sandeep-reddy-talks-about-statu
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><strong>Team HCITExperts</strong> Your partner in Digital Health Transformation using innovative and insightful ideas <a rel="noreferrer noopener" href="https://in.linkedin.com/in/hcitexpert" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a></p>
+<p><strong>Team HCITExperts</strong> Your partner in Digital Health Transformation using innovative and insightful ideas <a rel="noreferrer noopener" href="https://in.linkedin.com/in/hcitexpert" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a></p>
 <!-- /wp:paragraph -->

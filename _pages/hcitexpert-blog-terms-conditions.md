@@ -6,7 +6,7 @@ original_url: https://hcitexpert.com/hcitexpert-blog-terms-conditions/
 ---
 
 <!-- wp:paragraph -->
-<p>BY VISITING <a href="https://blog.hcitexpert.com/">blog.hcitexpert.com</a>, YOU ARE CONSENTING TO OUR POLICIES, TERMS AND CONDITIONS AS OUTLINED BELOW.</p>
+<p>BY VISITING <a href="https://hcitexpert.com/">hcitexpert.com</a>, YOU ARE CONSENTING TO OUR POLICIES, TERMS AND CONDITIONS AS OUTLINED BELOW.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->

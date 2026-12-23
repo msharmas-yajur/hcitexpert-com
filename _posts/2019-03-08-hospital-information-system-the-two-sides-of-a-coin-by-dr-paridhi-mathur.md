@@ -51,5 +51,5 @@ tags:
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><strong>Dr. Paridhi Mathur</strong> TISS, Mumbai <a rel="noreferrer noopener" href="https://www.linkedin.com/in/dr-paridhi-mathur-58a9a328/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a></p>
+<p><strong>Dr. Paridhi Mathur</strong> TISS, Mumbai <a rel="noreferrer noopener" href="https://www.linkedin.com/in/dr-paridhi-mathur-58a9a328/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a></p>
 <!-- /wp:paragraph -->
