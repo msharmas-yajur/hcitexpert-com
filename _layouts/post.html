@@ -14,7 +14,8 @@ layout: default
       {% if page.categories.size > 0 %}
       <div class="post-cats">
         {% for cat in page.categories limit:2 %}
-          <a class="cat-badge" href="{{ '/category/' | append: cat | slugify | relative_url }}">{{ cat }}</a>
+          {% assign cat_page = site.pages | where_exp: "p", "p.category_names contains cat" | first %}
+          {% if cat_page %}<a class="cat-badge" href="{{ cat_page.url | relative_url }}">{{ cat }}</a>{% else %}<span class="cat-badge">{{ cat }}</span>{% endif %}
         {% endfor %}
       </div>
       {% endif %}
