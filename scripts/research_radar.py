@@ -306,8 +306,9 @@ def covered_ids(path=LEDGER, track="main"):
     return ids
 
 
-def build(days, top, reserve, cap, min_relevance=3, track="main", exclude=None, allow=None):
-    end = dt.date.today()
+def build(days, top, reserve, cap, min_relevance=3, track="main", exclude=None, allow=None,
+          end=None):
+    end = end or dt.date.today()
     start = end - dt.timedelta(days=days)
     pool = arxiv_pool(start, end, cap, track)
     hf = hf_feed(start, end)
@@ -379,6 +380,8 @@ def to_markdown(res):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--days", type=int, default=14)
+    ap.add_argument("--end", type=dt.date.fromisoformat, default=None,
+                    help="last day of the window, YYYY-MM-DD (default today); use to build a missed edition")
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--reserve", type=int, default=10)
     ap.add_argument("--cap", type=int, default=600, help="max arXiv results fetched per query")
@@ -399,7 +402,7 @@ if __name__ == "__main__":
     for path in a.exclude:
         prev = json.load(open(path, encoding="utf-8"))
         excl += [r["id"] for r in prev.get("top", []) + prev.get("reserve", [])]
-    res = build(a.days, a.top, a.reserve, a.cap, a.min_relevance, a.track, excl, a.allow)
+    res = build(a.days, a.top, a.reserve, a.cap, a.min_relevance, a.track, excl, a.allow, a.end)
     json.dump(res, open(a.out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     if a.md:
         open(a.md, "w", encoding="utf-8").write(to_markdown(res))

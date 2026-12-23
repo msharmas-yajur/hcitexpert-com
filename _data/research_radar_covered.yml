@@ -155,6 +155,53 @@ covered:
       - {url: "https://arxiv.org/abs/2612.25628", track: agents, reason: "FEAL tests agents on laboratory experiments across nine fields (general laboratory science, not biomedical). Shortlist rank 1, 51 upvotes at as_of."}
       - {url: "https://arxiv.org/abs/2612.13082", track: agents, reason: "OpticsLab simulates optics experiments (physics, not biomedical science). Shortlist rank 2, 49 upvotes at as_of."}
 
+  # Built and published 2026-12-23 for the missed 2026-12-22 slot (that day was first held: arXiv blocked), window fixed with --end.
+  # Three Hugging Face feed days (2026-10-06, 10-09, 11-03) returned 429 in the phr run; re-fetched by hand, none held an in-scope PHR paper.
+  - date: 2026-12-22
+    slug: 2026-12-22-the-research-radar-issue-004-ten-digital-health-preprints-december-2026
+    issue: 004
+    window: {start: 2026-12-08, end: 2026-12-22}
+    as_of: "2026-12-23T03:23Z"
+    pool_size: 965
+    in_scope: 244
+    ranked_by_hf_upvotes: 1
+    papers:
+      - {rank: 1, url: "https://arxiv.org/abs/2612.34550", title: "Ichnia: From General to Medical Deep Research", rank_basis: hf_upvotes, hf_upvotes: 46}
+      - {rank: 2, url: "https://arxiv.org/abs/2612.35253", title: "Building comorbidity networks using prevalence-preserving null models: the impact of censoring, low co-occurrences, and EHR datasets", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 3, url: "https://arxiv.org/abs/2612.32494", title: "Knowing the Patient Before Treating: ICU Foundation Models Built on Medical History", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 4, url: "https://arxiv.org/abs/2612.35396", title: "AI readers of medical images share more misses with each other than with human readers", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 5, url: "https://arxiv.org/abs/2612.36143", title: "MedPreceptor: Decoupled Process Supervision for Active Clinical Inquiry in Multi-Turn Medical Consultations", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 6, url: "https://arxiv.org/abs/2612.32973", title: "Stress testing clinical time-series prediction models under missing data: retained discrimination does not ensure reliable risk probabilities", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 7, url: "https://arxiv.org/abs/2612.30413", title: "Ask Less, Ask Right: Evaluating Multi-Turn History Taking in Single- and Multi-Specialty Clinical LLM Agents", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 8, url: "https://arxiv.org/abs/2612.26959", title: "Alambic: Open Medical Rerankers", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 9, url: "https://arxiv.org/abs/2612.22219", title: "When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 10, url: "https://arxiv.org/abs/2612.20856", title: "LLM Agents for Clinical Communication Training: Voice-Based Patient Simulation and OSCE-Style Assessment", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    version: 3
+    phr_window: {start: 2026-09-23, end: 2026-12-22}
+    phr_as_of: "2026-12-23T03:24Z"
+    phr_pool_size: 2663
+    phr_in_scope: 6
+    phr_papers:
+      - {rank: 2, url: "https://arxiv.org/abs/2611.34539", title: "EPPC-CARE: Staged Hierarchical Annotation of Communication Behaviors in Secure Patient-Provider Messages", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 3, url: "https://arxiv.org/abs/2611.20643", title: "Safety-Preserving Medical LLM Fine-Tuning via Bilevel Data Selection", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 4, url: "https://arxiv.org/abs/2610.25773", title: "When Care Expands and Control Declines: Understanding Digital Privacy in End-of-Life Care", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    phr_apps:
+      - {name: "ABHA app", market: India, context: "ABDM patient app; source is a PIB backgrounder on the mission, not an app announcement", sources: ["https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466"]}
+      - {name: "Lbaih", market: "Middle East (Qatar)", context: "Hamad Medical Corporation app", sources: ["https://hamad.qa/EN/news/2026/July/Pages/HMC-Introduces-New-Digital-Services-on-Its-Lbaih-Mobile-Application.aspx"]}
+      - {name: "Health in ChatGPT", market: US, context: "consumer AI assistant feature that connects medical records", sources: ["https://openai.com/index/health-in-chatgpt/"]}
+    agents_window: {start: 2026-12-08, end: 2026-12-22}
+    agents_as_of: "2026-12-23T03:25Z"
+    agents_pool_size: 427
+    agents_in_scope: 25
+    agents_papers:
+      - {rank: 3, url: "https://arxiv.org/abs/2612.18048", title: "Benchmarking Agentic Protein Design across Model Development and Candidate Screening", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 4, url: "https://arxiv.org/abs/2612.34691", title: "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 5, url: "https://arxiv.org/abs/2612.34245", title: "Agentic Virtual Cells for Genome-Scale Metabolic Simulation", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    skipped:
+      - {url: "https://arxiv.org/abs/2612.18852", track: phr, reason: "Tests AI in internal healthcare work (documentation, utilization review); matched only by a passing contrast with patient-facing benchmarks. Shortlist rank 1, not on Hugging Face."}
+      - {url: "https://arxiv.org/abs/2612.34082", track: agents, reason: "RealQ-Bench tests agents on quantum laboratory workflows, not biomedical science. Shortlist rank 1, 15 upvotes at as_of."}
+      - {url: "https://arxiv.org/abs/2612.35038", track: agents, reason: "LabAtlas simulates experiments across eight disciplines including mechanics, optics, chemistry and biology; general laboratory science. Shortlist rank 2, 8 upvotes at as_of."}
+
 held:
   - date: 2026-11-21
     reason: "arXiv API unreachable after two attempts (DNS resolution failed: Name or service not known). Do not substitute a hand-picked list."
@@ -202,5 +249,3 @@ held:
     reason: "arXiv API unreachable (HTTP 403: export.arxiv.org blocked by network policy). Twenty-second consecutive Radar hold. No article published since 2026-11-18 (30 days). Alternation prevents Frontier from running while Radar is blocked. Owner action required: enable export.arxiv.org in environment network policy, or explicitly authorize Frontier to run on Radar days when arXiv is unavailable."
   - date: 2026-12-19
     reason: "arXiv API unreachable (HTTP 403: export.arxiv.org blocked by network policy). Twenty-third consecutive Radar hold. No article published since 2026-11-18 (31 days). Alternation prevents Frontier from running while Radar is blocked. Owner action required: enable export.arxiv.org in environment network policy, or explicitly authorize Frontier to run on Radar days when arXiv is unavailable."
-  - date: 2026-12-22
-    reason: "arXiv API unreachable after two attempts (HTTPS proxy 403: export.arxiv.org blocked by network policy; script run failed with DNS error). Radar day by alternation (latest edition was the Frontier on 2026-12-21), so the Frontier did not run and no article was published. Owner action required: enable export.arxiv.org in the environment network policy, or explicitly authorize the Frontier to run on Radar days when arXiv is unavailable."
