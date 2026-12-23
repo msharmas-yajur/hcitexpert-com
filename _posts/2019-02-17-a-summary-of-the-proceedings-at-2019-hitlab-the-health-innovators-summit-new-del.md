@@ -82,7 +82,7 @@ tags:
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Author<strong> </strong><strong>Team HCITExperts</strong> Your partner in Digital Health Transformation using innovative and insightful ideas <a href="https://in.linkedin.com/in/hcitexpert" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="http://www.twitter.com/hcitexpert" target="_blank" rel="noreferrer noopener">@HCITExpert</a><a href="http://blog.hcitexpert.com/" target="_blank" rel="noreferrer noopener">Website</a></p>
+<p>Author<strong> </strong><strong>Team HCITExperts</strong> Your partner in Digital Health Transformation using innovative and insightful ideas <a href="https://in.linkedin.com/in/hcitexpert" target="_blank" rel="noreferrer noopener">LinkedIn</a><a href="http://www.twitter.com/hcitexpert" target="_blank" rel="noreferrer noopener">@HCITExpert</a><a href="https://hcitexpert.com/" target="_blank" rel="noreferrer noopener">Website</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:more -->

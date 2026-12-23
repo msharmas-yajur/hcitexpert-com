@@ -210,7 +210,7 @@ original_url: https://hcitexpert.com/authors-on-healthcare-it-experts-blog/
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Free time, I enjoy gardening and I work out to keep fit. I write blogs on topics close to my heart. drchandrikakambam.com<a rel="noreferrer noopener" href="https://www.linkedin.com/in/drchandrikakambam/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="https://twitter.com/Ckambam" target="_blank">@Ckambam</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
+<p>Free time, I enjoy gardening and I work out to keep fit. I write blogs on topics close to my heart. drchandrikakambam.com<a rel="noreferrer noopener" href="https://www.linkedin.com/in/drchandrikakambam/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="https://twitter.com/Ckambam" target="_blank">@Ckambam</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -238,11 +238,11 @@ original_url: https://hcitexpert.com/authors-on-healthcare-it-experts-blog/
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>He is a clinician and healthcare management professional, worked in India, Middle East and Maldives.<a rel="noreferrer noopener" href="https://www.linkedin.com/in/dr-karan-sharma-626858a/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
+<p>He is a clinician and healthcare management professional, worked in India, Middle East and Maldives.<a rel="noreferrer noopener" href="https://www.linkedin.com/in/dr-karan-sharma-626858a/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Dr. (Maj) Anuradha Monga</strong> A versatile military veteran with expertise in healthcare management, Anuradha has acquired real world experience in areas of Hospital operations, Health insurance claims management and mass insurance, Healthcare IT, NABH implementation and digital marketing. <a rel="noreferrer noopener" href="https://www.linkedin.com/in/dranuradhamonga/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
+<p><strong>Dr. (Maj) Anuradha Monga</strong> A versatile military veteran with expertise in healthcare management, Anuradha has acquired real world experience in areas of Hospital operations, Health insurance claims management and mass insurance, Healthcare IT, NABH implementation and digital marketing. <a rel="noreferrer noopener" href="https://www.linkedin.com/in/dranuradhamonga/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -294,7 +294,7 @@ original_url: https://hcitexpert.com/authors-on-healthcare-it-experts-blog/
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Nishita Mehta</strong> Ph.D. Scholar at SYMBIOSIS INTERNATIONAL UNIVERSITY <a rel="noreferrer noopener" href="https://www.linkedin.com/in/nishita-mehta-3869b864/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
+<p><strong>Nishita Mehta</strong> Ph.D. Scholar at SYMBIOSIS INTERNATIONAL UNIVERSITY <a rel="noreferrer noopener" href="https://www.linkedin.com/in/nishita-mehta-3869b864/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -326,11 +326,11 @@ original_url: https://hcitexpert.com/authors-on-healthcare-it-experts-blog/
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Dr. Vicky Parikh</strong> Healthcare Executive who combines clinical, public heath, and data management knowledge and success, transforming healthcare systems and improving delivery and quality. Leads continuous improvement processes, creating fundamental change in healthcare industry with new value-based care delivery systems, innovative collaborations, and partnerships for a sustainable healthcare model. Strives to improve quality of healthcare while lowering costs. Specializes in advancing efforts in population health and care delivery models, addressing increased healthcare costs and improving quality of patient care. <a rel="noreferrer noopener" href="https://www.linkedin.com/in/vickyparikh/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="https://twitter.com/ParikhVicky" target="_blank">@ParikhVicky</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
+<p><strong>Dr. Vicky Parikh</strong> Healthcare Executive who combines clinical, public heath, and data management knowledge and success, transforming healthcare systems and improving delivery and quality. Leads continuous improvement processes, creating fundamental change in healthcare industry with new value-based care delivery systems, innovative collaborations, and partnerships for a sustainable healthcare model. Strives to improve quality of healthcare while lowering costs. Specializes in advancing efforts in population health and care delivery models, addressing increased healthcare costs and improving quality of patient care. <a rel="noreferrer noopener" href="https://www.linkedin.com/in/vickyparikh/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="https://twitter.com/ParikhVicky" target="_blank">@ParikhVicky</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Ishaq Quadri</strong> Senior IT Executive with 20+ years of experience on Software Development and Implementation. <a rel="noreferrer noopener" href="https://www.linkedin.com/in/ishaq-quadri-6617538/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="https://twitter.com/Ishaq_Quadri" target="_blank">@Ishaq_Quadri</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
+<p><strong>Ishaq Quadri</strong> Senior IT Executive with 20+ years of experience on Software Development and Implementation. <a rel="noreferrer noopener" href="https://www.linkedin.com/in/ishaq-quadri-6617538/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="https://twitter.com/Ishaq_Quadri" target="_blank">@Ishaq_Quadri</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -410,7 +410,7 @@ original_url: https://hcitexpert.com/authors-on-healthcare-it-experts-blog/
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Specialties: Digital health, Green business, Start-up facilitator, Business Analysis, Consulting, Entrepreneur, Marketing, Social Media, Project Management, Presentation Skills, Networking. Connect with me <a rel="noreferrer noopener" href="https://www.linkedin.com/in/swethachandrasekarjegannathan/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/csweths" target="_blank">@csweths </a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
+<p>Specialties: Digital health, Green business, Start-up facilitator, Business Analysis, Consulting, Entrepreneur, Marketing, Social Media, Project Management, Presentation Skills, Networking. Connect with me <a rel="noreferrer noopener" href="https://www.linkedin.com/in/swethachandrasekarjegannathan/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/csweths" target="_blank">@csweths </a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -418,7 +418,7 @@ original_url: https://hcitexpert.com/authors-on-healthcare-it-experts-blog/
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Rajesh Batra</strong> VP-IT at Kokilaben Dhirubai Ambani Hospital. Responsible for HIS, ERP implementation along with IT infrastructure initiatives and IT Operations and new IT initiatives. Connect with me <a rel="noreferrer noopener" href="https://www.linkedin.com/in/rajesh-batra-95a3452/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="https://twitter.com/rbatra868" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/2017/05/IoT-in-Healthcare-By-Rajesh-Batra-rbatra868.html" target="_blank">Website</a><strong> </strong></p>
+<p><strong>Rajesh Batra</strong> VP-IT at Kokilaben Dhirubai Ambani Hospital. Responsible for HIS, ERP implementation along with IT infrastructure initiatives and IT Operations and new IT initiatives. Connect with me <a rel="noreferrer noopener" href="https://www.linkedin.com/in/rajesh-batra-95a3452/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="https://twitter.com/rbatra868" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="https://hcitexpert.com/2017/05/22/blog-series-iot-in-healthcare-by-rajesh-batra-rbatra868/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -442,11 +442,11 @@ original_url: https://hcitexpert.com/authors-on-healthcare-it-experts-blog/
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>JP Pattanaik</strong> Healthcare Management and IT Consulting Connect with me <a rel="noreferrer noopener" href="https://in.linkedin.com/in/jyotipravapattanaik" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/jppattanaik%E2%80%9D%20rel=" target="_blank">@JPpattanaik</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
+<p><strong>JP Pattanaik</strong> Healthcare Management and IT Consulting Connect with me <a rel="noreferrer noopener" href="https://in.linkedin.com/in/jyotipravapattanaik" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/jppattanaik%E2%80%9D%20rel=" target="_blank">@JPpattanaik</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Akanksha Rajeev</strong> Healthcare Management and IT Consulting Connect with me <a rel="noreferrer noopener" href="https://in.linkedin.com/in/akanksha-rajeev-51038a3" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert%E2%80%9D%20rel=" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
+<p><strong>Akanksha Rajeev</strong> Healthcare Management and IT Consulting Connect with me <a rel="noreferrer noopener" href="https://in.linkedin.com/in/akanksha-rajeev-51038a3" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert%E2%80%9D%20rel=" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a><strong> </strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

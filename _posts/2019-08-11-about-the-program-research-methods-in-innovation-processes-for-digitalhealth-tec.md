@@ -64,5 +64,5 @@ tags:
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Bipin Kumar Rathod</strong> Assistant Professor of Health Informatics &amp; Telemedicine, Mahatma Gandhi University of Medical Sciences and Technology <a rel="noreferrer noopener" href="https://www.linkedin.com/in/bipinkumar-rathod-b900b414/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/bipin4uk" target="_blank">@bipin4uk</a><a rel="noreferrer noopener" href="https://blog.hcitexpert.com/search/label/Bipin%20Rathod" target="_blank">Websit</a></p>
+<p><strong>Bipin Kumar Rathod</strong> Assistant Professor of Health Informatics &amp; Telemedicine, Mahatma Gandhi University of Medical Sciences and Technology <a rel="noreferrer noopener" href="https://www.linkedin.com/in/bipinkumar-rathod-b900b414/" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/bipin4uk" target="_blank">@bipin4uk</a><a rel="noreferrer noopener" href="https://hcitexpert.com/authors-on-healthcare-it-experts-blog/" target="_blank">Websit</a></p>
 <!-- /wp:paragraph -->

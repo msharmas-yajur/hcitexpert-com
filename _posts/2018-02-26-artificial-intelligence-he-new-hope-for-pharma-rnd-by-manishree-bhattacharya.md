@@ -93,9 +93,9 @@ Has over 8 years of experience in strategic research across healthcare, life sci
 [content title="Latest Articles"]
 <div id="Author-box-outer">
 <ol style="text-align:left;">
- 	<li><a href="https://blog.hcitexpert.com/search/label/Manishree%20Bhattacharya" rel="nofollow noopener noreferrer" target="_blank">Articles by Manishree Bhattacharya </a></li>
- 	<li><a href="http://blog.hcitexpert.com/2018/02/Artificial-Intelligence-he-new-hope-for-Pharma-RnD-By-Manishree-Bhattacharya.html" rel="nofollow noopener noreferrer" target="_blank">Artificial Intelligence – the new hope for Pharma R&amp;D - By Manishree Bhattacharya @ManishreeBhatt1</a></li>
- 	<li><a href="https://blog.hcitexpert.com/2017/05/blog-series-iot-in-healthcare-by-ManishreeBhattacharya.html" rel="nofollow noopener noreferrer" target="_blank"> BLOG SERIES: #IOT IN HEALTHCARE BY MANISHREE BHATTACHARYA @MANISHREEBHATT1 </a></li>
+ 	<li><a href="https://hcitexpert.com/authors-on-healthcare-it-experts-blog/" rel="nofollow noopener noreferrer" target="_blank">Articles by Manishree Bhattacharya </a></li>
+ 	<li><a href="https://hcitexpert.com/2018/02/26/artificial-intelligence-he-new-hope-for-pharma-rnd-by-manishree-bhattacharya/" rel="nofollow noopener noreferrer" target="_blank">Artificial Intelligence – the new hope for Pharma R&amp;D - By Manishree Bhattacharya @ManishreeBhatt1</a></li>
+ 	<li><a href="https://hcitexpert.com/2017/05/02/blog-series-iot-in-healthcare-by-manishree-bhattacharya-manishreebhatt1/" rel="nofollow noopener noreferrer" target="_blank"> BLOG SERIES: #IOT IN HEALTHCARE BY MANISHREE BHATTACHARYA @MANISHREEBHATT1 </a></li>
 </ol>
 </div>
 [/content]   [/tab]

@@ -44,7 +44,7 @@ tags:
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>There is a group of us who have had good success in showcasing the capabilities of HealthTech companies here in India. The first in the series was a Testathon conducted at Philips, Bangalore in 2012. The next was a <a href="https://blog.hcitexpert.com/p/connectathon-2016.html" target="_blank" rel="noreferrer noopener">Connect-A-thon at St. John’s, Bangalore in 2016</a>. The third in line was an Interoperability Showcase at the Medicall Conference in Chennai in the year 2017.&nbsp;<br><br>This year CAHO - 2019 carries the torch.</p>
+<p>There is a group of us who have had good success in showcasing the capabilities of HealthTech companies here in India. The first in the series was a Testathon conducted at Philips, Bangalore in 2012. The next was a <a href="https://hcitexpert.com/indian-connectathon-2016-via-indian_assn_mi-bangalore-21-22-may2016/" target="_blank" rel="noreferrer noopener">Connect-A-thon at St. John’s, Bangalore in 2016</a>. The third in line was an Interoperability Showcase at the Medicall Conference in Chennai in the year 2017.&nbsp;<br><br>This year CAHO - 2019 carries the torch.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->

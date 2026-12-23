@@ -39,5 +39,5 @@ https://soundcloud.com/the-hcitexperts-blog/2-dr-pramod-and-dr-thanga-discuss-th
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Team HCITExperts</strong> Your partner in Digital Health Transformation using innovative and insightful ideas <a rel="noreferrer noopener" href="https://in.linkedin.com/in/hcitexpert" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="http://blog.hcitexpert.com/" target="_blank">Website</a></p>
+<p><strong>Team HCITExperts</strong> Your partner in Digital Health Transformation using innovative and insightful ideas <a rel="noreferrer noopener" href="https://in.linkedin.com/in/hcitexpert" target="_blank">LinkedIn</a><a rel="noreferrer noopener" href="http://www.twitter.com/hcitexpert" target="_blank">@HCITExpert</a><a rel="noreferrer noopener" href="https://hcitexpert.com/" target="_blank">Website</a></p>
 <!-- /wp:paragraph -->
