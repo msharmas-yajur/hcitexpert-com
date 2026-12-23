@@ -5,7 +5,7 @@ author: Team HCITExpert
 description: "What Ambarish Giliyar, the Bengaluru healthtech marketer-analyst at Jinjr Health, posted on LinkedIn in November 2026. Selected posts are embedded and every post is linked, grouped by theme: clinical AI and agents, India's healthcare system, wearables and health coaching, elder care and resilience, US healthcare, and the business of AI."
 keywords: "Ambarish Giliyar, Jinjr Health, healthtech LinkedIn roundup, clinical AI, healthcare AI agents, ChatGPT Health, Claude for Healthcare, Gemini for Healthcare, India wearables, elder care, dementia technology, healthcare GCC, India diagnostics, enterprise AI"
 image: /assets/images/logo.png
-reading_time: "8 min read"
+reading_time: "11 min read"
 categories:
   - Healthcare Technology
   - Digital Health
@@ -217,6 +217,88 @@ These are our reading of the posts, for anyone building health technology.
 
 November's posts pair interest in AI agents with caution about evidence. The strongest examples are his notes on where a number came from, and how much weight it can carry.
 
-**See also:** [the top ten trends in his posts from September to December](/2026/12/23/healthtech-this-month-ambarish-giliyar-december-2026/#top-ten-trends-in-his-posts-22-september-to-23-december).
+## Top ten trends in his November posts
+
+This is a market view drawn from this article's 71 LinkedIn posts. The trends are ordered by how many of those posts touch on each one. We did the sorting, a post can count towards more than one trend, and some fit none. The ranking shows where his attention went, not the size of a market.
+
+### 1. Enterprise AI spending jumps
+
+*9 LinkedIn posts*
+
+[Menlo Ventures' report](https://www.linkedin.com/feed/update/urn:li:activity:7523552543206158336/) puts enterprise spending on AI deployment at $177 billion, up from $33 billion a year earlier. He also shared BCG's view of [the opportunity for technology services firms](https://www.linkedin.com/feed/update/urn:li:activity:7523231309972795392/) and a post on [the new role of system integrators](https://www.linkedin.com/feed/update/urn:li:activity:7527225817693569024/).
+
+**Our reading:** Buyers will need help putting AI to work, not only licences.
+
+### 2. Wearables and health coaching look for proof
+
+*7 LinkedIn posts*
+
+He shared Google research on [detecting signs of hypertension](https://www.linkedin.com/feed/update/urn:li:activity:7524302503300112384/) and [a health age people can improve](https://www.linkedin.com/feed/update/urn:li:activity:7526465364684062722/). He also [challenged a headline](https://www.linkedin.com/feed/update/urn:li:activity:7529027686833508352/) that 90% of Indians use health apps or wearables, and called personal health coaching in India [early and unproven](https://www.linkedin.com/feed/update/urn:li:activity:7531196986855727104/).
+
+**Our reading:** The product that shows an outcome will stand out from the one that counts steps.
+
+### 3. Healthcare AI agents start with paperwork
+
+*6 LinkedIn posts*
+
+[He noted](https://www.linkedin.com/feed/update/urn:li:activity:7528287474628849664/) that ambient scribes, coding and billing lead healthcare AI spending. After [Google announced its healthcare agents](https://www.linkedin.com/feed/update/urn:li:activity:7526113419855339520/), Jinjr [compared them with those from OpenAI and Anthropic](https://www.linkedin.com/feed/update/urn:li:activity:7528652022615728128/).
+
+**Our reading:** Administrative work is where budgets exist today. Clinical uses will need stronger evidence.
+
+### 4. India builds its AI base
+
+*5 LinkedIn posts*
+
+[He wrote](https://www.linkedin.com/feed/update/urn:li:activity:7526132116452200448/) that India makes a fifth of the world's data and keeps 3% of it. He followed that with an article on [the physical limits of AI-grade data centres](https://www.linkedin.com/feed/update/urn:li:activity:7527239155748061184/), and maps of India's [AI agent](https://www.linkedin.com/feed/update/urn:li:activity:7526497158867415040/) and [physical AI](https://www.linkedin.com/feed/update/urn:li:activity:7529018854648381440/) companies.
+
+**Our reading:** Local capacity will shape where Indian health data can be processed, and at what cost.
+
+### 5. Public health looks at resilience, inactivity and inequality
+
+*5 LinkedIn posts*
+
+In [Roland Berger's study](https://www.linkedin.com/feed/update/urn:li:activity:7530827718020534272/), 81% of experts say resilience is more important, but few organisations have a separate budget for it. WHO figures he shared put the [cost of physical inactivity](https://www.linkedin.com/feed/update/urn:li:activity:7526140150830211072/) at about US$27 billion by 2030, and [a global report](https://www.linkedin.com/feed/update/urn:li:activity:7531575359146778624/) looks at how countries monitor health inequality.
+
+**Our reading:** Resilience and prevention need their own budget lines to become real programmes.
+
+### 6. Access and affordability shape Indian healthcare
+
+*4 LinkedIn posts*
+
+[He posted](https://www.linkedin.com/feed/update/urn:li:activity:7528284239742705665/) that the government's share of health spending has risen to 43.5% while the household share has fallen to 42.7%. His piece on [blood diagnostics](https://www.linkedin.com/feed/update/urn:li:activity:7526521484010352640/) says the main problem is access to tests, not a lack of them.
+
+**Our reading:** Low-cost testing close to the patient is a clear need, if quality travels with it.
+
+### 7. US healthcare is being rearranged
+
+*4 LinkedIn posts*
+
+He shared posts on [vertical dis-integration](https://www.linkedin.com/feed/update/urn:li:activity:7523581642662211584/), [the consumerization of healthcare](https://www.linkedin.com/feed/update/urn:li:activity:7526461301628309504/), [hospital outsourcing in 2027](https://www.linkedin.com/feed/update/urn:li:activity:7531593044102492160/) and [what the midterms could mean](https://www.linkedin.com/feed/update/urn:li:activity:7522893270717415424/) for providers and payers.
+
+**Our reading:** Anyone selling into the US should check who the buyer will be a year from now.
+
+### 8. Clinical AI needs evidence from the real world
+
+*3 LinkedIn posts*
+
+[A review he summarised](https://www.linkedin.com/feed/update/urn:li:activity:7522864948725882880/) says fewer than 5% of FDA-cleared AI devices have been evaluated in peer-reviewed studies. [He wrote](https://www.linkedin.com/feed/update/urn:li:activity:7533035173836255232/) that many Indian hospitals lack the means to check whether AI delivers, and that [models are improving faster than health outcomes](https://www.linkedin.com/feed/update/urn:li:activity:7533021341000622080/).
+
+**Our reading:** Evaluation is a service hospitals may pay for in its own right.
+
+### 9. Elder care gets mapped as a market
+
+*3 LinkedIn posts*
+
+Jinjr published [its elder care matrix](https://www.linkedin.com/feed/update/urn:li:activity:7529393285203910656/), and he summarised a [map of more than 100 dementia technology companies](https://www.linkedin.com/feed/update/urn:li:activity:7530478210988470272/) covering detection, home safety, caregiver support and virtual care.
+
+**Our reading:** With so many point products, linking them for families may be the more useful business.
+
+### 10. Health skills are short
+
+*3 LinkedIn posts*
+
+He shared a projection that the [US workforce gap will nearly double by 2040](https://www.linkedin.com/feed/update/urn:li:activity:7527941727635247105/), and a summary of [India's shortages and digital skills needs](https://www.linkedin.com/feed/update/urn:li:activity:7531923104936288256/). India's healthcare capability centres, meanwhile, are [hiring experienced specialists](https://www.linkedin.com/feed/update/urn:li:activity:7523609325123137536/).
+
+**Our reading:** Training in digital health and AI is a market of its own.
 
 *The embedded and linked posts are public and belong to [Ambarish Giliyar](https://www.linkedin.com/in/ambarishgiliyar/) and the authors he shared. Follow and engage with them on LinkedIn and X. Roundup and signals compiled by [HCITExperts](https://hcitexpert.com/).*

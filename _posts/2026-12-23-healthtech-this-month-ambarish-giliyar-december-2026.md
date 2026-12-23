@@ -5,7 +5,7 @@ author: Team HCITExpert
 description: "What Ambarish Giliyar, the Bengaluru healthtech marketer-analyst at Jinjr Health, posted on LinkedIn from 1 to 23 December 2026. Selected posts are embedded and every post is linked, grouped by theme: AI and the front door to care, AI inside the hospital, India's health data and care gaps, the cost of care, and the business of AI."
 keywords: "Ambarish Giliyar, Jinjr Health, healthtech LinkedIn roundup, AI primary care, patient front door, ABDM, NHCX, DPDP, India digital health, healthcare AI, sovereign hospital stack, US healthcare spending, health insurance costs"
 image: /assets/images/logo.png
-reading_time: "11 min read"
+reading_time: "10 min read"
 categories:
   - Healthcare Technology
   - Digital Health
@@ -195,88 +195,88 @@ These are our reading of the posts, for anyone building health technology.
 
 December's posts return often to two questions: who the patient reaches first, and whether the data behind that contact can be used again. This article covers posts up to the morning of 23 December.
 
-## Top ten trends in his posts, 22 September to 23 December
+## Top ten trends in his December posts
 
-This is a market view drawn from all 232 of his LinkedIn posts across the October, November and December articles, with a few from X. The trends are ordered by how many of his LinkedIn posts touch on each one. We did the sorting, and a post can count towards more than one trend. The ranking shows where his attention went, not the size of a market.
+This is a market view drawn from this article's 59 LinkedIn posts. The trends are ordered by how many of those posts touch on each one. We did the sorting, a post can count towards more than one trend, and some fit none. The ranking shows where his attention went, not the size of a market.
 
-### 1. AI spending climbs, and India wants its own capacity
+### 1. AI moves into the hospital's core systems
 
-*28 LinkedIn posts*
+*8 LinkedIn posts*
 
-He shared [Menlo Ventures' figure](https://www.linkedin.com/feed/update/urn:li:activity:7523552543206158336/) of enterprise AI spending rising from $33 billion to $177 billion in a year, and [Goldman Sachs' estimate](https://www.linkedin.com/feed/update/urn:li:activity:7508366358112538624/) of about $7.6 trillion of AI infrastructure investment from 2026 to 2031. On India, [he wrote](https://www.linkedin.com/feed/update/urn:li:activity:7526132116452200448/) that the country makes a fifth of the world's data and keeps 3% of it.
+US hospitals can now [connect OpenEvidence to their health records for free](https://www.linkedin.com/feed/update/urn:li:activity:7535551940529930240/), and he asked whether [the AI scribe's future is the EHR](https://www.linkedin.com/feed/update/urn:li:activity:7538810991057379329/) itself. He also shared Google's [MedGemma 2](https://www.linkedin.com/feed/update/urn:li:activity:7534452543133728768/), which runs offline.
 
-**Our reading:** Health technology teams will buy AI from a market that is still being built. Ask where the model runs, who controls it and what happens when prices change.
+**Our reading:** Stand-alone tools will have to explain why they are not part of the record system.
 
-### 2. The cost of care stays in the spotlight
-
-*17 LinkedIn posts*
-
-[A WTW survey he shared](https://www.linkedin.com/feed/update/urn:li:activity:7534095311015743490/) expects health benefit costs to rise 10.3% globally in 2027. For India, [he posted](https://www.linkedin.com/feed/update/urn:li:activity:7528284239742705665/) that the government's share of health spending has grown while the household share has fallen, and he followed the [revised prices of cancer medicines](https://www.linkedin.com/feed/update/urn:li:activity:7521404413119434752/).
-
-**Our reading:** Products that show patients or payers the real cost have an opening.
-
-### 3. The hard part of health AI is proof, integration and governance
-
-*17 LinkedIn posts*
-
-[He wrote](https://www.linkedin.com/feed/update/urn:li:activity:7508731431427395585/) that the hard part is integrating AI into hospital workflows, [relayed](https://www.linkedin.com/feed/update/urn:li:activity:7522864948725882880/) that fewer than 5% of FDA-cleared AI devices have been evaluated in peer-reviewed studies, and [noted](https://www.linkedin.com/feed/update/urn:li:activity:7533035173836255232/) that many Indian hospitals lack the means to check whether these systems deliver.
-
-**Our reading:** Plan the evaluation, the oversight and the liability before the pilot.
-
-### 4. AI agents move from answering to doing
-
-*13 LinkedIn posts*
-
-[Epic's Connectors](https://www.linkedin.com/feed/update/urn:li:activity:7518875638678777857/), [Zocdoc's opening to agents](https://www.linkedin.com/feed/update/urn:li:activity:7521769443958583297/) and [Google's healthcare agents](https://www.linkedin.com/feed/update/urn:li:activity:7526113419855339520/) all appeared in his feed within three weeks. [His US market map](https://www.linkedin.com/feed/update/urn:li:activity:7523327007259238401/) describes AI starting to prepare notes, support billing and manage insurance approvals.
-
-**Our reading:** Give agents narrow permissions, a clear record of what they did and a named person who answers for them.
-
-### 5. The contest to be the patient's first stop
-
-*13 LinkedIn posts*
-
-[His year-end summary](https://www.linkedin.com/feed/update/urn:li:activity:7541346165372370944/) opens with who controls the patient's first touchpoint. The contenders in his posts include [AI primary care](https://www.linkedin.com/feed/update/urn:li:activity:7533734094967369728/), [the Oura ring](https://www.linkedin.com/feed/update/urn:li:activity:7538804172377464833/), [Google Search](https://www.linkedin.com/feed/update/urn:li:activity:7533738717166006273/) and, in India, [Apollo 24|7, Tata 1mg, eSanjeevani and others](https://www.linkedin.com/feed/update/urn:li:activity:7519232787028201473/).
-
-**Our reading:** Hospitals and clinics may meet patients who have already asked an AI. Decide how your service picks up from there.
-
-### 6. Hospitals in India are investing, expanding and being compared
-
-*12 LinkedIn posts*
-
-He followed [bed growth](https://www.linkedin.com/feed/update/urn:li:activity:7513798930074214400/), [expansion models](https://www.linkedin.com/feed/update/urn:li:activity:7518873563765043200/) and [hospital rankings](https://www.linkedin.com/feed/update/urn:li:activity:7531909124557774848/), asked whether hospitals are ready for [quality grading](https://www.linkedin.com/feed/update/urn:li:activity:7510897996813807617/), and asked whether corporatisation leads to [a US-like system or an Indian one](https://www.linkedin.com/feed/update/urn:li:activity:7513428654731726849/). On X he said [investment flows mainly](https://x.com/iAmGiliyar/status/2124732140885811244) to private hospitals, specialty chains and pharma manufacturing.
-
-**Our reading:** Growth and quality measurement are arriving together. Outcome data will matter to investors as well as patients.
-
-### 7. Wearables and prevention look for proof
-
-*12 LinkedIn posts*
-
-He shared research on [detecting signs of hypertension](https://www.linkedin.com/feed/update/urn:li:activity:7524302503300112384/) and on [a health age people can improve](https://www.linkedin.com/feed/update/urn:li:activity:7526465364684062722/), but he [challenged a headline](https://www.linkedin.com/feed/update/urn:li:activity:7529027686833508352/) that 90% of Indians use health apps or wearables, and called personal health coaching [early and unproven](https://www.linkedin.com/feed/update/urn:li:activity:7531196986855727104/).
-
-**Our reading:** The product that shows an outcome will stand out from the one that shows steps.
-
-### 8. Health skills are short, and India is a talent hub
-
-*11 LinkedIn posts*
-
-He shared projections of [a widening US workforce gap](https://www.linkedin.com/feed/update/urn:li:activity:7527941727635247105/), an account of [India's shortages and skills needs](https://www.linkedin.com/feed/update/urn:li:activity:7531923104936288256/), and a report that India's healthcare capability centres are [hiring experienced specialists](https://www.linkedin.com/feed/update/urn:li:activity:7523609325123137536/). [CBRE's guidebook](https://www.linkedin.com/feed/update/urn:li:activity:7539582362419011584/) puts India ahead of the US and mainland China for AI talent.
-
-**Our reading:** Tools that save clinicians time can ease the shortage. Training in digital health and AI is a market of its own.
-
-### 9. Senior care is moving from housing to services
-
-*9 LinkedIn posts*
-
-[Silver Surge 2.0](https://www.linkedin.com/feed/update/urn:li:activity:7519253006836523008/) argues that building senior housing is no longer enough. He also covered [dementia technology](https://www.linkedin.com/feed/update/urn:li:activity:7530478210988470272/), [US home-based care](https://www.linkedin.com/feed/update/urn:li:activity:7513799977719205888/) and Jinjr's own [elder care matrix](https://www.linkedin.com/feed/update/urn:li:activity:7529393285203910656/), and [noted](https://www.linkedin.com/feed/update/urn:li:activity:7538911835991891968/) that basic care is out of reach for many older Indians.
-
-**Our reading:** We see an opening in connected care at home that ordinary families can afford.
-
-### 10. India's health data rails need to move from sign-up to use
+### 2. The contest to be the patient's first stop
 
 *7 LinkedIn posts*
 
-[One post](https://www.linkedin.com/feed/update/urn:li:activity:7535906392877096960/) ties ABDM, the NHCX claims exchange and the DPDP law to one problem: hospitals re-enter data they already hold. [Another](https://www.linkedin.com/feed/update/urn:li:activity:7535941812746612737/) says a consent-based federated data system is what makes AI work at national scale. On X, [an article he shared](https://x.com/iAmGiliyar/status/2112050683721789561) says registration works but records and claims stall.
+[His year-end summary](https://www.linkedin.com/feed/update/urn:li:activity:7541346165372370944/) opens with who controls the patient's first touchpoint. The contenders in his December posts include [AI primary care](https://www.linkedin.com/feed/update/urn:li:activity:7533734094967369728/), [the Oura ring](https://www.linkedin.com/feed/update/urn:li:activity:7538804172377464833/) and [Google Search](https://www.linkedin.com/feed/update/urn:li:activity:7533738717166006273/).
 
-**Our reading:** Structured data and consent are the groundwork for everything else on this list. Build them in first.
+**Our reading:** Patients may arrive having already asked an AI. Decide how your service picks up from there.
+
+### 3. AI companies start selling the finished work
+
+*6 LinkedIn posts*
+
+The [Battery Ventures report](https://www.linkedin.com/feed/update/urn:li:activity:7538805336296669184/) he called a must-read argues that AI makes it possible to sell the work itself, not just the tool. In [a report on enterprise AI](https://www.linkedin.com/feed/update/urn:li:activity:7536271565131386880/), 90% of leaders expect industry-specific reasoning to be a competitive requirement by the end of 2027.
+
+**Our reading:** Health technology firms have the industry knowledge. Pricing by outcome is the next question.
+
+### 4. Work and skills are being reshaped
+
+*6 LinkedIn posts*
+
+He shared the [Future of Jobs Report 2027](https://www.linkedin.com/feed/update/urn:li:activity:7534079312598196224/), and [CBRE's guidebook](https://www.linkedin.com/feed/update/urn:li:activity:7539582362419011584/) placing India ahead of the US and mainland China for AI talent. A post he shared put the average primary care visit in India at [about two minutes](https://www.linkedin.com/feed/update/urn:li:activity:7536308181283627008/).
+
+**Our reading:** AI talent is plentiful in India while doctors' time is scarce. Tools that give time back connect the two.
+
+### 5. Healthcare costs keep rising
+
+*5 LinkedIn posts*
+
+[A WTW survey](https://www.linkedin.com/feed/update/urn:li:activity:7534095311015743490/) expects health benefit costs to rise 10.3% globally in 2027. [An article he summarised](https://www.linkedin.com/feed/update/urn:li:activity:7533359659768868865/) asks whether US healthcare will be a $23 trillion industry by 2050, and what that money will buy.
+
+**Our reading:** Buyers will ask what a product saves as well as what it does.
+
+### 6. Gaps in Indian care draw attention and capital
+
+*5 LinkedIn posts*
+
+He shared [the role of private capital](https://www.linkedin.com/feed/update/urn:li:activity:7539577163310837760/) in closing the gap, and [two versions of ageing](https://www.linkedin.com/feed/update/urn:li:activity:7538911835991891968/) in which basic care is out of reach for many. [A MediBuddy report](https://www.linkedin.com/feed/update/urn:li:activity:7540986083766013952/) found moderate to high diabetes risk in 22% of women employees aged 18 to 30.
+
+**Our reading:** Early screening at work and affordable senior care are two needs his posts make visible.
+
+### 7. Health data becomes the groundwork for AI
+
+*4 LinkedIn posts*
+
+[One article he shared](https://www.linkedin.com/feed/update/urn:li:activity:7535941812746612737/) says a consent-based federated data system is what makes AI work at national scale. [Another](https://www.linkedin.com/feed/update/urn:li:activity:7535906392877096960/) ties ABDM, the NHCX claims exchange and the DPDP law to structured data that hospitals do not have to type twice.
+
+**Our reading:** Build consent and structured records first. The AI depends on them.
+
+### 8. Control and security move up the agenda
+
+*4 LinkedIn posts*
+
+He shared [a sovereign hospital stack](https://www.linkedin.com/feed/update/urn:li:activity:7540629938261876736/) and [a post on sovereign AI](https://www.linkedin.com/feed/update/urn:li:activity:7538447498965770240/) about owning the intelligence and keeping the freedom, along with [a cloud security report](https://www.linkedin.com/feed/update/urn:li:activity:7538916544781631488/) and [market map](https://www.linkedin.com/feed/update/urn:li:activity:7539167373770092544/).
+
+**Our reading:** Expect hospital buyers to ask where the model runs and who can see the data.
+
+### 9. Robotics reaches healthcare
+
+*3 LinkedIn posts*
+
+[An a16z article](https://www.linkedin.com/feed/update/urn:li:activity:7539169277732450304/) describes a goal of giving every patient access to a specialist's hands-on skills, wherever they live. He also shared posts on [physical AI in healthcare](https://www.linkedin.com/feed/update/urn:li:activity:7534077815168692224/) and [in Japan](https://www.linkedin.com/feed/update/urn:li:activity:7541340195779018752/).
+
+**Our reading:** This is an early signal to watch, not yet a buying decision for most hospitals.
+
+### 10. Insurance in India looks beyond paying claims
+
+*3 LinkedIn posts*
+
+He shared [BCG's report on insurance in the age of AI](https://www.linkedin.com/feed/update/urn:li:activity:7536994848650964992/), [PwC India's 2047 agenda](https://www.linkedin.com/feed/update/urn:li:activity:7533711242683637760/) and Even Healthcare's [model that joins payer and provider](https://www.linkedin.com/feed/update/urn:li:activity:7536624826594267136/) for preventive health.
+
+**Our reading:** Insurers that fund prevention will need data links with clinics and patients.
 
 *The embedded and linked posts are public and belong to [Ambarish Giliyar](https://www.linkedin.com/in/ambarishgiliyar/) and the authors he shared. Follow and engage with them on LinkedIn and X. Roundup and signals compiled by [HCITExperts](https://hcitexpert.com/).*

@@ -5,7 +5,7 @@ author: Team HCITExpert
 description: "What Ambarish Giliyar, the Bengaluru healthtech marketer-analyst at Jinjr Health, posted on LinkedIn from 22 September to 31 October 2026. Selected posts are embedded and every post is linked, grouped by theme: clinical AI in practice, India's hospitals and primary care, senior care and longevity, US healthcare, and the business of AI."
 keywords: "Ambarish Giliyar, Jinjr Health, healthtech LinkedIn roundup, clinical AI, hospital AI integration, India hospitals, ABDM model digital health facility, IRDAI insurance distribution, primary care India, senior care, longevity, prior authorization, US healthcare"
 image: /assets/images/logo.png
-reading_time: "10 min read"
+reading_time: "14 min read"
 categories:
   - Healthcare Technology
   - Digital Health
@@ -234,6 +234,88 @@ These are our reading of the posts, for anyone building health technology.
 
 The period's posts keep coming back to delivery: how AI fits into hospital work, how quality is measured, and how care reaches people outside large hospitals. This article picks up from our [September roundup](/2026/09/21/healthtech-this-week-ambarish-giliyar-jinjr-health/), so it includes his posts from the last days of September.
 
-**See also:** [the top ten trends in his posts from September to December](/2026/12/23/healthtech-this-month-ambarish-giliyar-december-2026/#top-ten-trends-in-his-posts-22-september-to-23-december).
+## Top ten trends in his October posts
+
+This is a market view drawn from this article's 102 LinkedIn posts. The trends are ordered by how many of those posts touch on each one. We did the sorting, a post can count towards more than one trend, and some fit none. The ranking shows where his attention went, not the size of a market.
+
+### 1. The hard part of health AI is integration and governance
+
+*11 LinkedIn posts*
+
+[He wrote](https://www.linkedin.com/feed/update/urn:li:activity:7508731431427395585/) that the next challenge is fitting AI into real hospital workflows, not building smarter models. He also shared a paper asking whether health systems are [equipped to hold models to account](https://www.linkedin.com/feed/update/urn:li:activity:7513079612441186304/), and research on [who pays when an agent gets it wrong](https://www.linkedin.com/feed/update/urn:li:activity:7517899109060653056/).
+
+**Our reading:** Settle integration, oversight and liability before the pilot starts.
+
+### 2. Indian hospitals are expanding, and being asked to show quality
+
+*9 LinkedIn posts*
+
+He shared material on [bed growth](https://www.linkedin.com/feed/update/urn:li:activity:7513798930074214400/), [expansion models](https://www.linkedin.com/feed/update/urn:li:activity:7518873563765043200/) and [which numbers matter in hospital finances](https://www.linkedin.com/feed/update/urn:li:activity:7511277938147819520/). He also asked whether hospitals are ready for [a national quality framework and grading](https://www.linkedin.com/feed/update/urn:li:activity:7510897996813807617/).
+
+**Our reading:** Outcome data will matter to investors as well as to patients.
+
+### 3. AI agents enter healthcare workflows
+
+*9 LinkedIn posts*
+
+[Epic announced Connectors](https://www.linkedin.com/feed/update/urn:li:activity:7518875638678777857/) for agents, [Zocdoc opened to agents](https://www.linkedin.com/feed/update/urn:li:activity:7521769443958583297/) and [a primary care tool arrived in Claude](https://www.linkedin.com/feed/update/urn:li:activity:7518148031884636160/). He also compared [today's drug approval workflow with a target one](https://www.linkedin.com/feed/update/urn:li:activity:7508725796358815744/).
+
+**Our reading:** Give each agent narrow permissions, a record of its actions and a named person who answers for it.
+
+### 4. The cost of care stays in view, from cancer drugs to US spending
+
+*7 LinkedIn posts*
+
+In India he followed the [regulator's revised cancer drug prices](https://www.linkedin.com/feed/update/urn:li:activity:7521404413119434752/) and a site for [checking them](https://www.linkedin.com/feed/update/urn:li:activity:7521768726095032320/). On the US, he cited [projected spending of $5.6 trillion](https://www.linkedin.com/feed/update/urn:li:activity:7508011680287633409/) in 2025 and a report that [hospital and insurer AI are pushing costs up](https://www.linkedin.com/feed/update/urn:li:activity:7509082613110915072/).
+
+**Our reading:** Products that show patients or payers the real price have an opening.
+
+### 5. Senior care is moving from housing to services
+
+*6 LinkedIn posts*
+
+[Silver Surge 2.0](https://www.linkedin.com/feed/update/urn:li:activity:7519253006836523008/) argues that building senior housing is no longer enough. He also covered [US home-based care](https://www.linkedin.com/feed/update/urn:li:activity:7513799977719205888/) and [the longevity field](https://www.linkedin.com/feed/update/urn:li:activity:7521787386209640448/), noting there is no reliable evidence yet that ageing can be reversed in people.
+
+**Our reading:** Connected care at home looks like a steadier opportunity than age reversal.
+
+### 6. India weighs its place in AI
+
+*6 LinkedIn posts*
+
+He pointed to [a solid foundation](https://www.linkedin.com/feed/update/urn:li:activity:7508016705101516802/) in India's digital stack, data centres and software, but also to [an AI gap that is hard to ignore](https://www.linkedin.com/feed/update/urn:li:activity:7512677396123254784/), asking whether the country can create companies that lead.
+
+**Our reading:** Healthcare is one field where local data, languages and needs could favour Indian builders.
+
+### 7. AI capital flows into infrastructure
+
+*5 LinkedIn posts*
+
+He cited [Goldman Sachs' estimate](https://www.linkedin.com/feed/update/urn:li:activity:7508366358112538624/) of about $7.6 trillion of AI infrastructure investment from 2026 to 2031. [He wrote](https://www.linkedin.com/feed/update/urn:li:activity:7517826558678568960/) that lasting value is moving to whoever controls compute and whoever governs the workflows.
+
+**Our reading:** Most health technology firms will not own the compute. Owning the workflow is the realistic position.
+
+### 8. Companies want business value from AI, not just activity
+
+*5 LinkedIn posts*
+
+[He wrote](https://www.linkedin.com/feed/update/urn:li:activity:7509080875234529280/) that AI is bringing operational gains and that the next step is lasting financial value. He also shared [BCG's formula for value from agents](https://www.linkedin.com/feed/update/urn:li:activity:7511284011357478913/) and its [AI maturity matrix](https://www.linkedin.com/feed/update/urn:li:activity:7518540477965619200/).
+
+**Our reading:** Agree on the financial measure as well as the time saved.
+
+### 9. India's primary care needs trust, access and digital foundations
+
+*4 LinkedIn posts*
+
+He shared a new design lab's work on [trusted primary care](https://www.linkedin.com/feed/update/urn:li:activity:7517814253060534272/), the finding that [two in five overnight trips in rural India](https://www.linkedin.com/feed/update/urn:li:activity:7509087870272520192/) are for medical care, and the [ABDM guidebook for a model digital facility](https://www.linkedin.com/feed/update/urn:li:activity:7511003377724641281/).
+
+**Our reading:** Care closer to home, with records that travel, would address both problems.
+
+### 10. Digital players compete for the front door to care
+
+*3 LinkedIn posts*
+
+[His post on India's race](https://www.linkedin.com/feed/update/urn:li:activity:7519232787028201473/) names Apollo 24|7, Tata 1mg, Amazon India, PharmEasy, Flipkart Health and eSanjeevani among the contenders. He also shared a map of [direct-to-consumer health companies in the US](https://www.linkedin.com/feed/update/urn:li:activity:7513941999692009474/).
+
+**Our reading:** Hospitals need a plan for patients who arrive through someone else's app.
 
 *The embedded and linked posts are public and belong to [Ambarish Giliyar](https://www.linkedin.com/in/ambarishgiliyar/) and the authors he shared. Follow and engage with them on LinkedIn and X. Roundup and signals compiled by [HCITExperts](https://hcitexpert.com/).*
