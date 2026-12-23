@@ -36,7 +36,7 @@ layout: default
     </header>
 
     <div class="post-body">
-      {{ content }}
+      {% include fix-images.html html=content %}
     </div>
 
     <footer class="post-footer">
