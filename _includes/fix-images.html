@@ -1,0 +1,27 @@
+{%- comment -%}
+  Rewrites old WordPress image links in the rendered body (see
+  scripts/make_missing_images.py and _data/missing_images.yml).
+  local:   CDN copies whose file is committed under wp-content/ are served from it.
+  missing: files that were never archived are hidden, and links to them are
+           dropped, so no broken image or 404 link is shown.
+  Usage: {% include fix-images.html html=content %}
+{%- endcomment -%}
+{%- assign fix_html = include.html -%}
+{%- assign fix = site.data.missing_images[page.path] -%}
+{%- if fix -%}
+  {%- assign pix = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" -%}
+  {%- for l in fix.local -%}
+    {%- assign fix_html = fix_html | replace: l.from, l.to -%}
+  {%- endfor -%}
+  {%- for raw in fix.missing -%}
+  {%- assign amp = raw | replace: '&amp;', '&' | replace: '&', '&amp;' -%}
+  {%- assign forms = raw | append: '|' | append: amp | split: '|' | uniq -%}
+  {%- for u in forms -%}
+    {%- assign s = 'src="' | append: u | append: '"' -%}
+    {%- assign h = 'href="' | append: u | append: '"' -%}
+    {%- assign s_new = 'hidden src="' | append: pix | append: '"' -%}
+    {%- assign fix_html = fix_html | replace: s, s_new | replace: h, 'data-image-gone=""' | replace: u, pix -%}
+  {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}
+{{- fix_html -}}
