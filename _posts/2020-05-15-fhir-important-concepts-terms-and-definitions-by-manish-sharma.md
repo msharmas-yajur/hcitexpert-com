@@ -237,7 +237,7 @@ tags:
 <!-- /wp:paragraph -->
 
 <!-- wp:coblocks/highlight -->
-<p class="wp-block-coblocks-highlight"><mark class="wp-block-coblocks-highlight__content">Stay tuned for the HL7 India CONNECTATHON happening in june. <br><br>A big thanks to <a href="https://hcitexpert.com/tag/kumar-satyam/">Kumar Satyam</a></mark></p>
+<p class="wp-block-coblocks-highlight"><mark class="wp-block-coblocks-highlight__content">Stay tuned for the HL7 India CONNECTATHON happening in june. <br><br>A big thanks to Kumar Satyam</mark></p>
 <!-- /wp:coblocks/highlight -->
 
 <!-- wp:block {"ref":6100} /-->

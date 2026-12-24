@@ -79,6 +79,10 @@ defaults:
       layout: "legacy-redirect"
       sitemap: false
   - scope:
+      path: "shares"
+    values:
+      sitemap: false
+  - scope:
       path: ""
       type: "posts"
     values:
@@ -99,4 +103,5 @@ exclude:
   - "*.py"
   - README.md
   - CLAUDE.md
+  - DESIGN.md
   - AGENTS.md

@@ -3,6 +3,7 @@ title: "YAJUR HEALTHCARE - THE MEDICAL DATA INFRASTRUCTURE COMPANY"
 date: 2025-03-06 12:15:40 +0000
 permalink: /yajur-healthcare/
 original_url: https://hcitexpert.com/yajur-healthcare/
+sitemap: false
 ---
 
 <h3>yajur.ai</h3>				

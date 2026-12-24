@@ -1,0 +1,68 @@
+---
+layout: page
+title: "Resources"
+permalink: /resources/
+description: "Every topic page on the HCITExpert blog, plus reference lists, policy mind maps, event recaps, infographics and older pages from the archive."
+---
+<p>Browse the blog by topic, or open the reference pages, mind maps, event recaps and older pages that sit outside the regular articles.</p>
+
+<h2>Browse by topic</h2>
+{%- assign topics = site.pages | where_exp: "p", "p.category_names" | sort: "title" %}
+<ul>
+{%- for t in topics %}
+  <li><a href="{{ t.url | relative_url }}">{{ t.title | escape }}</a></li>
+{%- endfor %}
+</ul>
+
+<h2>Reference lists</h2>
+<ul>
+  <li><a href="/glossary-of-healthcare-and-health-it-terms-and-acronyms/">Glossary of Healthcare and Health IT Terms and Acronyms</a></li>
+  <li><a href="/india-disease-registries-html/">List of Disease Registries in India</a></li>
+  <li><a href="/60-books-to-read-goodreads-hitsmind/">60+ Books To Read #goodreads #HITsmIND</a></li>
+  <li><a href="/the-wallofstats-hitsmind/">The #WallofStats #HITSMIND</a></li>
+  <li><a href="/digitalhealth-trends/">#DigitalHealth Trends</a></li>
+  <li><a href="/worldwide-digitalhealth-events-calendar/">Worldwide DigitalHealth Events Calendar</a></li>
+</ul>
+
+<h2>Policy mind maps</h2>
+<ul>
+  <li><a href="/national-digital-health-blueprint-mind-map-2019/">National Digital Health Blueprint Mind Map - 2019</a></li>
+  <li><a href="/disha-digital-information-security-in-healthcare-act/">DISHA: Digital Information Security in Healthcare Act</a></li>
+  <li><a href="/national-health-policy-2017-interactive-mind-map/">National Health Policy 2017 Interactive Mind Map</a></li>
+</ul>
+
+<h2>Events</h2>
+<ul>
+  <li><a href="/hl7-india-virtual-connectathon-03-july-05-july-2020/">HL7 India Virtual Connectathon, 03 July - 05 July, 2020</a></li>
+  <li><a href="/himss-india-2018-conference/">HIMSS India 2018 Conference</a></li>
+  <li><a href="/philips-digital4health-conclave-2016-bengaluru-a-recap/">Philips #Digital4Health Conclave 2016, Bengaluru - A Recap</a></li>
+  <li><a href="/our-future-health-2016-ofh16-livestream-for-conference-global/">Our Future Health 2016 #OFH16 - Livestream for Conference &amp; Global</a></li>
+  <li><a href="/the-twitter-collection-of-himss16-official-hashtags/">The Twitter Collection of #HIMSS16 Official Hashtags</a></li>
+</ul>
+
+<h2>Startups, stories and infographics</h2>
+<ul>
+  <li><a href="/startup-showcase-zini-the-healthcare-ai-democratizing-healthcare-for-people/">#STARTUP SHOWCASE: "Zini"- The Healthcare #AI: Democratizing healthcare for People</a></li>
+  <li><a href="/ddmm-heart-institute-a-cardiac-supxer-specialty-hospital-in-tier-ii-city-becomes-self-sufficient-for-ppe-need-by-aniruddha-nene/">DDMM Heart Institute, a cardiac super specialty hospital in tier II city becomes self sufficient for PPE need by Aniruddha Nene</a></li>
+  <li><a href="/a-tribute-to-all-startups-by-swetha-jegannathan-csweths/">A Tribute to all Startups by Swetha Jegannathan @csweths</a></li>
+  <li><a href="/infographic-overcoming-hazards-in-connected-healthcare-by-tuvsud/">#INFOGRAPHIC: Overcoming Hazards in Connected Healthcare by @TUVSUD</a></li>
+  <li><a href="/infographic-the-rise-of-the-internet-of-things-iot/">#Infographic: The Rise of the Internet of Things #IoT</a></li>
+  <li><a href="/philipschat-insights-iot-in-healthcare-by-prsdsrnvs-drvikram/">#PhilipsChat Insights: #IoT in Healthcare by @prsdsrnvs &amp; @drvikram</a></li>
+  <li><a href="/predictions16-hitsmind-the-digitalhealth-predictions-for-2016/">#Predictions16 #HITsmIND : The #DigitalHealth Predictions for 2016</a></li>
+</ul>
+
+<h2>Social media</h2>
+<ul>
+  <li><a href="/social-media-technographics/">Social Media Technographics</a></li>
+  <li><a href="/twitter-background-and-header-images/">Twitter Background and Header Images</a></li>
+  <li><a href="/hcitexpert-live-2/">HCITExpert Live</a></li>
+  <li><a href="/the-week-that-was/">The Week that Was</a></li>
+</ul>
+
+<h2>About the blog</h2>
+<ul>
+  <li><a href="/submit-your-blog/">Submit Your Blog</a></li>
+  <li><a href="/newsletter/">Newsletter</a></li>
+  <li><a href="/healthit-jobs-at-hcitexperts-blog/">HealthIT Jobs at HCITExperts Blog</a></li>
+  <li><a href="/hcitexpert-blog-terms-conditions/">HCITExpert Blog Terms &amp; Conditions</a></li>
+</ul>

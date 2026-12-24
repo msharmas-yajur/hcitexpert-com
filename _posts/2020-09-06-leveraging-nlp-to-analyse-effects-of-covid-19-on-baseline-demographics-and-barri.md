@@ -18,10 +18,6 @@ tags:
 <p>It has been more than 8 months now since the COVID-19 pandemic. With cases skyrocketing, everything remains very uncertain till now. What we do have now is information, data and huge amounts of research going on globally (Kaggle currently has 220K scholarly articles which is approximately 17GB of data) Healthcare is a very dynamic field as many parameters keeps changing. It becomes difficult to keep a track of this, because there is a huge amount of data online. But how is one supposed to analyse such huge amounts of data with a plethora of information out there? Being a healthcare student, I realised that this is not just COVID-oriented problem, wherever there is data there will always be the goal to analyse it. But how easy would it be to analyse this data and provide a conclusion?</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><a href="https://hcitexpert.com/wp-admin/edit.php?post_type=post">All Posts</a></p>
-<!-- /wp:paragraph -->
-
 <!-- wp:more -->
 <!--more-->
 <!-- /wp:more -->

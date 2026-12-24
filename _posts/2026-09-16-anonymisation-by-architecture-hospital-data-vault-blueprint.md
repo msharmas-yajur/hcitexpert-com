@@ -5,6 +5,7 @@ author: Manish Sharma
 description: "A summary of Yajur Healthcare's concept paper on building a hospital health data vault where identity is structurally separated from clinical content, so re-identification is not blocked by a rule but is impossible by construction. Read the full whitepaper and try the interactive sandbox on yajur.ai."
 keywords: "health data vault, hospital data anonymisation, de-identification healthcare, DPDP Act 2023 health data, ABDM health data management policy, MIMIC de-identification, SAIL Databank architecture, break-glass re-identification, pseudonymisation vs anonymisation, on-premise LLM healthcare, data sovereignty India, trusted research environment, Yajur Health Vault"
 image: /assets/images/logo.png
+sitemap: false
 canonical_url: https://yajur.ai/2026/09/16/the-yajur-health-vault-anonymisation-by-architecture.html
 reading_time: "6 min read"
 categories:

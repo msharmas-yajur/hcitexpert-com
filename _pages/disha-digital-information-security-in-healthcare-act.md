@@ -6,7 +6,7 @@ original_url: https://hcitexpert.com/disha-digital-information-security-in-healt
 ---
 
 <!-- wp:html -->
-<iframe src="https://embed.kumu.io/a9dc7c2187e75abac8e68c0cbb1cbf58" width=100% height="1200" frameborder="0"></iframe>
+<iframe src="https://embed.kumu.io/a9dc7c2187e75abac8e68c0cbb1cbf58" width="100%" height="1200" frameborder="0"></iframe>
 <!-- /wp:html -->
 
 <!-- wp:heading -->
