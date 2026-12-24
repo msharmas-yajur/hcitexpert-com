@@ -17,6 +17,13 @@ This series is a working diary. Over the coming days I'll walk through how we bu
 
 I'll be specific about the technical choices: the stack, the architecture, the security model, the tests, and the process changes we made as the agents took on more of the work. Day 0 covers the three days before the repository existed and the day it was created.
 
+<aside class="diary-callout" aria-labelledby="diary-callout-title">
+  <p class="kicker">The complete diary</p>
+  <h2 id="diary-callout-title">Read the full PHR build diary</h2>
+  <p>This article is Day 0. The day-by-day diary continues on the Caladrius Health site: the first calls to ABDM, what the live sandbox taught us, production readiness, and giving Cally a voice. It is best read in order, and new parts are added as the work continues.</p>
+  <a class="btn btn-yellow" href="https://caladriushealth.ai/solutions/phr-build-diary/">Open the PHR build diary</a>
+</aside>
+
 ---
 
 ## 1. The starting point: an integration plan, not a product
