@@ -1,10 +1,17 @@
-{%- assign target = site.documents | where: "relative_path", page.target_path | first -%}
-{%- assign to = target.url | default: "/" | absolute_url -%}
+{%- comment -%} target_url (a full address) is for pages that moved to another site. {%- endcomment -%}
+{%- if page.target_url -%}
+  {%- assign to = page.target_url -%}
+  {%- assign to_title = page.title -%}
+{%- else -%}
+  {%- assign target = site.documents | where: "relative_path", page.target_path | first -%}
+  {%- assign to = target.url | default: "/" | absolute_url -%}
+  {%- assign to_title = target.title | default: "Moved" -%}
+{%- endif -%}
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<title>{{ target.title | default: "Moved" | escape }}</title>
+<title>{{ to_title | escape }}</title>
 <link rel="canonical" href="{{ to }}">
 <meta http-equiv="refresh" content="0; url={{ to }}">
 <script>location.replace({{ to | jsonify }} + location.hash)</script>

@@ -6,7 +6,7 @@ original_url: https://hcitexpert.com/national-health-policy-2017-interactive-min
 ---
 
 <!-- wp:html -->
-<iframe src="https://embed.kumu.io/8aded5b4f7d35a48a262df570209452f" width=100% height="1200" frameborder="0"></iframe>
+<iframe src="https://embed.kumu.io/8aded5b4f7d35a48a262df570209452f" width="100%" height="1200" frameborder="0"></iframe>
 <!-- /wp:html -->
 
 <!-- wp:heading -->

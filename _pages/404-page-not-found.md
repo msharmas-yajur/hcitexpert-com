@@ -3,6 +3,7 @@ title: "404 Error: Page not found"
 date: 2017-11-20 19:45:00 +0000
 permalink: /404-page-not-found/
 original_url: https://hcitexpert.com/404-page-not-found/
+sitemap: false
 ---
 
 <!-- wp:paragraph {"align":"left"} -->
@@ -37,7 +38,7 @@ original_url: https://hcitexpert.com/404-page-not-found/
 <!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:paragraph -->
-<p><strong>90+ Startups in DigitalHealth in India </strong><em><a href="https://hcitexpert.com/90-digitalhealth-startups-from-india-a-list-by-the-hcitexpert-blog/"></a><a href="https://hcitexpert.com/90-digitalhealth-startups-from-india-a-list-by-the-hcitexpert-blog/">https://hcitexpert.com/90-digitalhealth-startups-from-india-a-list-by-the-hcitexpert-blog/</a><br></em><a href="https://hcitexpert.com/90-digitalhealth-startups-from-india-a-list-by-the-hcitexpert-blog/">Read more &gt;</a></p>
+<p><strong>90+ Startups in DigitalHealth in India </strong><em><a href="https://hcitexpert.com/2020/05/28/startup-showcase-analysis-of-the-200-startups-on-the-hcitexperts-blog/"></a><a href="https://hcitexpert.com/2020/05/28/startup-showcase-analysis-of-the-200-startups-on-the-hcitexperts-blog/">https://hcitexpert.com/2020/05/28/startup-showcase-analysis-of-the-200-startups-on-the-hcitexperts-blog/</a><br></em><a href="https://hcitexpert.com/2020/05/28/startup-showcase-analysis-of-the-200-startups-on-the-hcitexperts-blog/">Read more &gt;</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -53,7 +54,7 @@ original_url: https://hcitexpert.com/404-page-not-found/
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:paragraph -->
-<p><strong>Write for Us<br></strong><a href="https://hcitexpert.com/write-for-us/">https://hcitexpert.com/write-for-us/</a><em><a href="https://hcitexpert.com/write-for-us/"><br></a></em><a href="https://hcitexpert.com/write-for-us/">Read more &gt;</a></p>
+<p><strong>Write for Us<br></strong><a href="https://hcitexpert.com/why-publish-on-hcitexpert-blog/">https://hcitexpert.com/why-publish-on-hcitexpert-blog/</a><em><a href="https://hcitexpert.com/why-publish-on-hcitexpert-blog/"><br></a></em><a href="https://hcitexpert.com/why-publish-on-hcitexpert-blog/">Read more &gt;</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
