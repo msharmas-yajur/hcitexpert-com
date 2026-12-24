@@ -43,7 +43,7 @@ def main():
         rel = os.path.relpath(f, ROOT)
         text = open(f, encoding="utf-8").read()
         local, missing = [], []
-        for url in sorted(set(URL_RE.findall(text)), key=len, reverse=True):
+        for url in sorted(set(URL_RE.findall(text)), key=lambda u: (-len(u), u)):
             path = url.split("/wp-content/", 1)[1].split("?", 1)[0].split("#", 1)[0]
             path = "wp-content/" + path.replace("&amp;", "&")
             exists = os.path.isfile(os.path.join(ROOT, path))
