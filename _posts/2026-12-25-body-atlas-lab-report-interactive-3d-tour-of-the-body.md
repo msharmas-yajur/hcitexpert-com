@@ -2,23 +2,51 @@
 title: "Body Atlas: A Lab Report as an Interactive 3D Tour of the Body"
 date: 2026-12-25 11:11:02 +0530
 author: Manish Sharma
-description: "Body Atlas turns a lab report into a guided 3D tour of the body. Try it with a fictional sample report, see what it explains and what it does not, and copy the prompt to build a private version from your own report."
-keywords: "Body Atlas, digital twin, digital twins in healthcare, lab report explained, blood test 3D, interactive anatomy, patient education, health literacy, Three.js, Claude prompt, personal health records"
+description: "Body Atlas is a free 3D body that explains a lab report organ by organ, in plain English. Try the synthetic sample and copy the prompt to make your own."
+keywords: "Body Atlas, digital twin, digital twins in healthcare, human digital twin, lab report explained, blood test results explained, 3D human body, interactive anatomy, patient education, health literacy, Claude prompt"
 image: /assets/body-atlas/share-vitruvian.jpg
 categories:
   - Healthcare Technology
   - AI/ML/DL
 tags:
   - Body Atlas
+  - Digital Twin
   - Lab Reports
   - Patient Education
   - Health Literacy
   - Claude
+last_modified_at: 2026-12-25 17:20:54 +0530
+mentions:
+  - name: "Digital twin"
+    description: "A virtual representation of a natural or engineered system that is updated with data from its physical counterpart"
+    url: "https://doi.org/10.17226/26894"
+  - name: "Building digital twins and hearts"
+    description: "US National Heart, Lung, and Blood Institute article on heart simulations"
+    url: "https://www.nhlbi.nih.gov/news/2025/building-digital-twins-and-hearts"
+  - name: "Virtual Human Twins Initiative"
+    description: "European Commission initiative on virtual human twins"
+    url: "https://digital-strategy.ec.europa.eu/en/policies/virtual-human-twins"
+  - name: "Human Reference Atlas"
+    description: "HuBMAP reference atlas, the source of the female organs"
+    url: "https://humanatlas.io/"
+faq:
+  - q: "What is Body Atlas?"
+    a: "Body Atlas is a free, interactive 3D body on HCITExpert that explains a lab report in plain English. It places each blood and urine result on the organ it relates to, shows it beside the lab range, and links to medical sources."
+  - q: "Does Body Atlas use real patient data?"
+    a: "No. Both people, the lab and every value are invented. Nobody's health data is on the site, and the page does not ask for a report."
+  - q: "Is Body Atlas a digital twin?"
+    a: "It is a showcase of the visible part of the idea. By the US National Academies definition, a digital twin is dynamically updated with data from its physical twin and has a predictive capability. Body Atlas is not updated by a real person's data, and it predicts nothing."
+  - q: "Does a result outside the lab range mean something is wrong?"
+    a: "Not by itself. A flag means a number is outside the range that one lab prints. It does not say that something is wrong, or that the number needs fixing. A clinician can say what it means for you."
+  - q: "Can I make a Body Atlas from my own lab report?"
+    a: "Yes. The full prompt, by @AnshMehraaa on X, is in this article. Paste it into an AI assistant that can write and run code, cover your personal details first, compare every value with your report, and keep the file private."
+  - q: "Is Body Atlas medical advice?"
+    a: "No. It is general education and it does not diagnose. No clinician has reviewed the explanations. If a result worries you, or you feel unwell, speak to a clinician."
 ---
 
-A lab report is a table written for clinicians. Most people see a column of numbers, a few letters in bold, and no hint of which part of the body each one belongs to.
+Body Atlas is a free, interactive 3D body that explains a lab report in plain English. It places each blood and urine result on the organ it relates to, and shows it beside the lab range.
 
-Body Atlas is an attempt at a different first page. It places each result on the organ it relates to, shows it beside the lab range, and explains it in plain English.
+It is an attempt at a different first page. A lab report is a table written for clinicians. Most people see a column of numbers, a few letters in bold, and no hint of which part of the body each one belongs to.
 
 <aside class="diary-callout" aria-labelledby="body-atlas-title">
   <p class="kicker">Interactive</p>
@@ -41,19 +69,23 @@ The US National Academies of Sciences, Engineering, and Medicine published a [re
 
 By that definition, Body Atlas shows only the visible part of the idea. It puts results on a body, but it is not updated by a real person's data, and it predicts nothing. The same report says many researchers hold that digital twins "are not yet in practical use for decision-making in the biomedical space", while extensive work on them continues.
 
-**Read and watch more**
+<aside class="resource-box" aria-label="Digital twin resources" markdown="1">
+
+### Read and watch more
 
 - [Building digital twins and hearts](https://www.nhlbi.nih.gov/news/2025/building-digital-twins-and-hearts), US National Heart, Lung, and Blood Institute, January 2025. It describes how Johns Hopkins researchers build a computer simulation of a patient's heart to plan treatment for atrial fibrillation. The article also includes [this video](https://youtu.be/EjY4DMva6wk).
 - [Building Digital Twins for Cardiovascular Health: From Principles to Clinical Impact](https://www.ahajournals.org/doi/full/10.1161/JAHA.123.031981), Journal of the American Heart Association, 2024. It covers models of the heart and circulation, and how to check that such models can be trusted.
 - [Foundational Research Gaps and Future Directions for Digital Twins](https://www.nationalacademies.org/projects/DEPS-BMSA-21-03), National Academies, 2024. This is the project page for the report quoted above.
 
-**Projects to follow**
+### Projects to follow
 
 - [Virtual Human Twins Initiative](https://digital-strategy.ec.europa.eu/en/policies/virtual-human-twins), European Commission. It calls a virtual human twin "a digital representation of a human health or disease state", and supports the development and use of such twins in health and care.
 - [Duke Digital Twin Initiative](https://comphealth.duke.edu/digital-twin-initiative/), Duke University, US. Its first pilot is a heart failure twin, with the long-term aim of spotting a decline before symptoms or a hospital stay.
 - [Neurotwin](https://www.neurotwin.eu/), funded by the European Union. It builds personal brain models to plan non-invasive brain stimulation, with a focus on Alzheimer's disease.
 - [Human Digital Twin Platform](https://techport.nasa.gov/projects/154412), NASA, completed in 2024. It paired a 3D avatar with wearable sensors to track vital signs, sleep and readiness, with long space missions in mind.
 - [Twin Health India](https://ind.twinhealth.com/), a company. It says its AI digital twin uses daily data to model a member's metabolism and guide a care plan for conditions such as type 2 diabetes. We have not checked the results it reports, and this link is not a recommendation.
+
+</aside>
 
 ## What you can do in it
 
@@ -122,3 +154,29 @@ document.getElementById('copy-prompt').addEventListener('click', function () {
 ## Limits
 
 Body Atlas is general education, not medical advice, and it does not diagnose. It covers the common tests in the sample report, not every test a lab can run. If a result worries you, or you feel unwell, speak to a clinician.
+
+## Common questions
+
+### What is Body Atlas?
+
+Body Atlas is a free, interactive 3D body on HCITExpert that explains a lab report in plain English. It places each blood and urine result on the organ it relates to, shows it beside the lab range, and links to medical sources.
+
+### Does Body Atlas use real patient data?
+
+No. Both people, the lab and every value are invented. Nobody's health data is on the site, and the page does not ask for a report.
+
+### Is Body Atlas a digital twin?
+
+It is a showcase of the visible part of the idea. By the US National Academies definition, a digital twin is dynamically updated with data from its physical twin and has a predictive capability. Body Atlas is not updated by a real person's data, and it predicts nothing.
+
+### Does a result outside the lab range mean something is wrong?
+
+Not by itself. A flag means a number is outside the range that one lab prints. It does not say that something is wrong, or that the number needs fixing. A clinician can say what it means for you.
+
+### Can I make a Body Atlas from my own lab report?
+
+Yes. The full prompt, by @AnshMehraaa on X, is in this article. Paste it into an AI assistant that can write and run code, cover your personal details first, compare every value with your report, and keep the file private.
+
+### Is Body Atlas medical advice?
+
+No. It is general education and it does not diagnose. No clinician has reviewed the explanations. If a result worries you, or you feel unwell, speak to a clinician.

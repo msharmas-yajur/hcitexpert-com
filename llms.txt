@@ -15,7 +15,8 @@ Founder and editor: Manish Sharma. Publisher: Yajur Healthcare (https://yajur.ai
 
 - [Paper Tracker](https://hcitexpert.com/papers/): new papers on healthcare AI, healthcare agents, agentic AI and revenue cycle intelligence, refreshed daily from arXiv and Europe PMC.
 - [Researchers to follow](https://hcitexpert.com/papers/researchers/): the people with the most recent arXiv papers on those topics.
-- [Body Atlas](https://hcitexpert.com/body-atlas/): an interactive 3D body that explains fictional sample lab reports, for a male and a female body, in plain English, with medical sources.
+- [Body Atlas](https://hcitexpert.com/body-atlas/): an interactive 3D body that explains fictional sample lab reports, for a male and a female body, in plain English, with medical sources. A digital twin showcase; every person and value is synthetic.
+- [Body Atlas article](https://hcitexpert.com/2026/12/25/body-atlas-lab-report-interactive-3d-tour-of-the-body/): how Body Atlas was made, what a digital twin is, digital twin projects to follow, and the full prompt.
 - [About HCITExpert](https://hcitexpert.com/about-hcitexpert/)
 - [Archive and latest articles](https://hcitexpert.com/#archive)
 - [Write for us](https://hcitexpert.com/why-publish-on-hcitexpert-blog/)

@@ -415,6 +415,12 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .post-body .diary-callout p.kicker { font-size: .75rem; }
 .post-body .diary-callout a.btn { color: var(--blue-d); text-decoration: none; }
 
+/* Light grey box for a list of links inside a post */
+.post-body .resource-box { background: #E9EBF0; border-left: 4px solid var(--blue); border-radius: 12px; padding: 1.75rem 2rem; margin: 2.5rem 0; }
+.post-body .resource-box h3 { margin: 0 0 1rem; }
+.post-body .resource-box ul + h3 { margin-top: 1.75rem; }
+.post-body .resource-box > :last-child { margin-bottom: 0; }
+
 /* WP block compat */
 .post-body .wp-block-image, .post-body .wp-block-embed { margin: 2rem 0; }
 .post-body .alignfull, .post-body .alignwide { width: 100%; }
