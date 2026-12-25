@@ -38,6 +38,7 @@ Body Atlas is an attempt at a different first page. It places each result on the
 - **Move along the body.** Zoom in, then drag up or down to travel from head to feet at the same zoom. One button stops or starts the rotation.
 - **Open any result.** Each one shows the value, the lab range, what the test measures, what higher or lower can mean, one practical step, and links to medical sources.
 - **See the links between results.** In the male sample, low iron could be making HbA1c read higher than it should, so the blood results change how the sugar result is read.
+- **Listen to it.** Turn on narration for a spoken explanation at each stop, with a different voice for each body.
 - **Search and filter.** All results are in one list, with trends where there are earlier readings.
 - **Leave with questions.** The last stop is a list of priorities and questions for a doctor.
 
@@ -49,7 +50,7 @@ A flag means a number is outside the range that one lab prints. It does not say 
 
 The prompt is by [@AnshMehraaa on X](https://x.com/AnshMehraaa/status/2134361337862254860). Claude built this version from it, and the full text is below. The explanations cite sources such as MedlinePlus, the US National Institutes of Health, the NHS and the World Health Organization. A second, independent Claude checked them against those sources and asked for corrections before publication. No clinician has reviewed them.
 
-The anatomy comes from BodyParts3D, © The Database Center for Life Science, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The female organs come from the [Human Reference Atlas](https://humanatlas.io/), HuBMAP (CC BY 4.0), and the female body from MakeHuman (CC0). All of it was adapted by the [open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d) project. It was smoothed and textured for this page, and the thyroid was drawn for it. It is illustrative, and not a scan of anyone.
+The anatomy comes from BodyParts3D, © The Database Center for Life Science, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The female organs come from the [Human Reference Atlas](https://humanatlas.io/), HuBMAP (CC BY 4.0), and the female body from MakeHuman (CC0). All of it was adapted by the [open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d) project. It was smoothed and textured for this page, and the thyroid was drawn for it. It is illustrative, and not a scan of anyone. The narration is computer generated with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an open speech model.
 
 ## Make a private one from your own report
 

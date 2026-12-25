@@ -5,6 +5,7 @@ Source for https://hcitexpert.com/body-atlas/: a lab report as a guided 3D tour 
 - `src/library.js`: plain-English explanations and sources for each test. No patient data.
 - `src/sample-report.js`, `sample-report-female.js`: the two fictional reports on the public page. The Male and Female buttons switch the body and its report together, because several lab ranges differ.
 - `src/app.js`, `scene.js`, `materials.js`, `model.js`: panel, 3D scene, textures, range logic.
+- `src/narration.js`: what the narrator says at each stop. `scripts/build-voice.py` records it with the Kokoro speech model (steps at the top of that file). Run it again after changing a report, `library.js` or `narration.js`; a line whose text changed falls back to the visitor's own device voice until then.
 - `scripts/build-anatomy.mjs`: makes `assets/body-atlas/anatomy.glb` and `anatomy-female.glb` from the open-anatomy-3d package.
 
 ```

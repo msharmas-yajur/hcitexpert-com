@@ -1,5 +1,6 @@
 import { build, suggestion, STATUS, fmt, rangeText } from './model.js';
 import { SOURCES } from './library.js';
+import { line } from './narration.js';
 import avatar from './avatar.svg';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -56,7 +57,7 @@ export function mount(root, cfg) {
     <button data-a="up" aria-label="Move towards the head" title="Move towards the head">${ic('up')}</button><button data-a="down" aria-label="Move towards the feet" title="Move towards the feet">${ic('down')}</button>
     <span class="ba-pop"><button data-a="layers" aria-expanded="false" aria-label="Layers" title="Layers">${ic('layers')}</button><span class="ba-layers" hidden>${['skin', 'skeleton', 'vessels', 'organs'].map((l) => `<label><input type="checkbox" data-layer="${l}" checked> ${l[0].toUpperCase() + l.slice(1)}</label>`).join('')}</span></span>
     <button data-a="pause" aria-pressed="false" aria-label="Pause animation" title="Pause animation">${ic('pause')}</button>
-    <button data-a="motion" aria-pressed="${S.reduced}" aria-label="Reduced motion" title="Reduced motion">${ic('motion')}</button><button data-a="voice" aria-pressed="false" aria-label="Narration" title="Narration, on this device">${ic('voice')}</button></div>
+    <button data-a="motion" aria-pressed="${S.reduced}" aria-label="Reduced motion" title="Reduced motion">${ic('motion')}</button><button data-a="voice" aria-pressed="false" aria-label="Narration" title="Narration">${ic('voice')}</button></div>
   <section class="ba-panel" aria-label="Report"><div class="ba-body" tabindex="-1"></div><div class="ba-foot"><button data-a="back">${ic('left')}Back</button><span></span><button data-a="next" class="go">Next${ic('right')}</button></div></section>
   <dialog class="ba-dialog"></dialog><p class="ba-live" role="status"></p>`;
   const $ = (q) => root.querySelector(q), $$ = (q) => [...root.querySelectorAll(q)];
@@ -136,18 +137,24 @@ export function mount(root, cfg) {
     if (scene) { scene.resize(W, H, inset); buildMarks(); }
   }
 
-  // ---- narration: voices installed on this device only
-  const localVoice = () => window.speechSynthesis?.getVoices().filter((v) => v.localService && v.lang.startsWith('en')).sort((a, b) => (b.lang === 'en-IN') - (a.lang === 'en-IN'))[0];
+  // ---- narration: a recording for each stop on the public page, otherwise the best voice installed on this device
+  const NICE = /natural|premium|enhanced|neural|siri/i, FEMALE = /female|samantha|karen|moira|tessa|serena|veena|isha|zira|heera|susan|hazel|aria|jenny/i, MALE = /\bmale|daniel|alex|rishi|aaron|arthur|david|mark|ravi|george|guy|ryan/i;
+  const localVoice = () => { const mine = now.id === 'female' ? FEMALE : now.id === 'male' ? MALE : null, rank = (v) => (NICE.test(v.name) ? 4 : 0) + (mine?.test(v.name) ? 2 : 0) + (v.lang === 'en-IN' ? 1 : 0); return window.speechSynthesis?.getVoices().filter((v) => v.localService && v.lang.startsWith('en')).sort((a, b) => rank(b) - rank(a))[0]; };
   const live = (t) => { $('.ba-live').textContent = t; clearTimeout(live.t); live.t = setTimeout(() => { $('.ba-live').textContent = ''; }, 4500); };
-  function speak() { if (!window.speechSynthesis) return; speechSynthesis.cancel(); if (!S.voice) return; const v = localVoice(); if (!v) return; let t = '';
-    if (S.view === 'home') t = `${R.headline} ${M.counts.in} results are inside the lab ranges, ${M.counts.out} are outside, and ${M.counts.none} are unclassified.`; else if (S.view === 'system') { const s = M.systems.find((x) => x.id === S.sys); t = `${s.name}. ${s.blurb} ${s.out} of ${s.results.length} results are outside the lab range. ${s.link}`; } else if (S.view === 'test') { const r = M.byId[S.test]; t = `${r.name}. ${r.t.m} The result is ${r.text} ${r.unit}. Lab range: ${r.rangeText}. ${suggestion(r)} ${r.t.step}`; } else if (S.view === 'priorities') t = R.priorities.map((p, i) => `${i + 1}. ${p.t}.`).join(' ');
-    if (t) { const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .98; speechSynthesis.speak(u); } }
+  const player = new Audio(); player.preload = 'none'; const hush = () => { player.pause(); window.speechSynthesis?.cancel(); };
+  const deviceSay = (t) => { const v = localVoice(); if (!v) return false; const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .96; speechSynthesis.speak(u); return true; };
+  function speak() {
+    hush(); if (!S.voice) return; const l = line(M, S.view, S.view === 'system' ? S.sys : S.test); if (!l) return;
+    const clip = cfg.recording?.(now.id, l), lost = () => { if (!S.voice || player.token !== l) return; if (!deviceSay(l.text)) live('The narration could not be played.'); };
+    if (!clip) { deviceSay(l.text); return; }
+    player.token = l; player.src = clip; player.play().catch((e) => { if (e.name !== 'AbortError') lost(); });
+  }
 
   // ---- dialogs
   const caseFile = () => { dlg.innerHTML = `<button class="x" data-a="closed" aria-label="Close">${ic('close')}</button><div class="ba-file"><img src="${esc(portrait)}" width="120" height="120" alt="${P.portrait ? 'Portrait of ' + esc(P.name) : 'Neutral avatar'}"><div><h2>${esc(P.name)}</h2><p>${esc(P.detail)}</p><p>${esc(R.lab)}, ${day(R.date)}</p></div></div>
     <h3>Results on each page</h3><table><tr><th>Page</th><th>Printed</th><th>In this app</th></tr>${Object.keys(R.pages).map((p) => `<tr><td>${p}</td><td>${R.pages[p]}</td><td>${M.pages[p] || 0}</td></tr>`).join('')}<tr><th>Total</th><th>${Object.values(R.pages).reduce((a, b) => a + b, 0)}</th><th>${M.counts.all}</th></tr></table>
     ${R.previousDates?.length ? `<p>Earlier reports used for trends: ${R.previousDates.map(day).join(' and ')}.</p>` : ''}<h3>About this app</h3><p>${R.sample ? 'Everything in this case file is invented.' : 'Your report stays inside this file. Nothing is sent anywhere.'} The explanations are general education, not medical advice. The anatomy is illustrative.</p>
-    <p class="ba-note">Anatomy: BodyParts3D © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, ${now.credit ? now.credit + ' All ' : ''}modified by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> and by Body Atlas. The thyroid is drawn by Body Atlas. Built with Three.js and GSAP.</p>`; dlg.showModal(); };
+    <p class="ba-note">Anatomy: BodyParts3D © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, ${now.credit ? now.credit + ' All ' : ''}modified by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> and by Body Atlas. The thyroid is drawn by Body Atlas. ${cfg.recording ? 'The narration is computer generated with Kokoro, an open speech model. ' : ''}Built with Three.js and GSAP.</p>`; dlg.showModal(); };
 
   const act = {
     home: () => show('home'), all: () => show('all'), priorities: () => show('priorities'), tour: () => go(1), explore: () => { show('all', { q: '', f: 'all', fs: 'all' }); live('Choose any organ, label or result.'); }, next: () => go(1), back: () => go(-1), case: caseFile, closed: () => dlg.close(),
@@ -156,7 +163,7 @@ export function mount(root, cfg) {
     spin: () => scene?.spin(!scene.spinning),
     pause: () => { S.paused = !S.paused; const b = $('[data-a=pause]'); press('pause', S.paused); b.innerHTML = ic(S.paused ? 'play' : 'pause'); b.title = S.paused ? 'Resume animation' : 'Pause animation'; b.setAttribute('aria-label', 'Pause animation'); scene?.pause(S.paused); },
     motion: () => { S.reduced = !S.reduced; press('motion', S.reduced); root.classList.toggle('calm', S.reduced); scene?.reduce(S.reduced); live(S.reduced ? 'Reduced motion is on.' : 'Reduced motion is off.'); },
-    voice: () => { if (!S.voice && !localVoice()) { live('No English voice is installed on this device, so narration is unavailable.'); return; } S.voice = !S.voice; press('voice', S.voice); speak(); },
+    voice: () => { if (!S.voice && !cfg.recording && !localVoice()) { live('No English voice is installed on this device, so narration is unavailable.'); return; } S.voice = !S.voice; press('voice', S.voice); speak(); },
     layers: () => { const l = $('.ba-layers'); l.hidden = !l.hidden; $('[data-a=layers]').setAttribute('aria-expanded', !l.hidden); },
     copyq: async () => { const t = R.questions.map((q, i) => `${i + 1}. ${q}`).join('\n'); try { await navigator.clipboard.writeText(t); live('Questions copied.'); } catch { live('Copying is blocked here. Select the text instead.'); } },
   };
@@ -165,7 +172,7 @@ export function mount(root, cfg) {
   root.addEventListener('input', (e) => { if (e.target.type === 'search') { S.q = e.target.value; hits(); } });
   root.addEventListener('change', (e) => { const t = e.target; if (t.dataset.layer) scene?.layer(t.dataset.layer, t.checked); else if (t.tagName === 'SELECT') { if (t.getAttribute('aria-label').includes('status')) S.f = t.value; else S.fs = t.value; hits(); } });
   root.addEventListener('keydown', (e) => { if (e.target.matches('input,select') || dlg.open) return; if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Escape') { if (S.isolate) act.isolate(); else if (S.view === 'test') show('system', { sys: S.sys }); } });
-  addEventListener('pagehide', () => window.speechSynthesis?.cancel());
+  addEventListener('pagehide', hush);
   let down = null; stage.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; }); stage.addEventListener('pointerup', (e) => { if (!down || !scene || e.target.tagName !== 'CANVAS' || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const b = stage.getBoundingClientRect(), id = scene.pick(e.clientX - b.left, e.clientY - b.top); if (id && id !== S.sys) show('system', { sys: id }); });
   new ResizeObserver(size).observe(root);
 
@@ -194,5 +201,5 @@ export function mount(root, cfg) {
     spinButton(!stopped); const l = $('.ba-load'); l.hidden = false; l.classList.remove('done'); load(stopped);
   }
   const t = document.createElement('canvas'), ready = (async () => cfg.forceFlat || !t.getContext('webgl2') ? flat('no WebGL 2') : load())();
-  return { ready, get scene() { return scene; }, get model() { return M; }, get body() { return now.id; }, state: S, show };
+  return { ready, get scene() { return scene; }, get model() { return M; }, get body() { return now.id; }, player, state: S, show };
 }
