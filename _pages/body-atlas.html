@@ -1,0 +1,28 @@
+---
+layout: default
+title: "Body Atlas: A Lab Report as a 3D Tour of the Body"
+permalink: /body-atlas/
+description: "Explore a sample blood and urine report on an interactive 3D body. Click an organ to see each result, its lab range, what it means in plain English and which medical source explains it."
+image: /assets/body-atlas/share.jpg
+full_bleed: true
+---
+<link rel="stylesheet" href="{{ '/assets/body-atlas/app.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<style>
+  body.full-bleed { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #050b1f; }
+  body.full-bleed .site-header { flex: none; }
+  body.full-bleed main { flex: 1; min-height: 0; }
+  #body-atlas { height: 100%; --ba-h: 100%; min-height: 0; }
+  .ba-intro { max-width: 640px; margin: 0 auto; padding: 48px 24px; color: #e8eefb; }
+  .ba-intro h1 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 2.2rem; line-height: 1.15; margin-bottom: 1rem; }
+  .ba-intro p { line-height: 1.6; margin-bottom: .8rem; }
+  .ba-intro a { color: #6fe3f5; text-decoration: underline; }
+</style>
+<div id="body-atlas" data-anatomy="{{ '/assets/body-atlas/anatomy.glb' | relative_url }}?v={{ site.time | date: '%s' }}" data-still="{{ '/assets/body-atlas/still.jpg' | relative_url }}" data-story="{{ '/2026/12/25/body-atlas-lab-report-interactive-3d-tour-of-the-body/' | relative_url }}">
+  <div class="ba-intro">
+    <h1>Body Atlas: a lab report as a 3D tour of the body</h1>
+    <p>Body Atlas places each blood and urine result on an illustrated 3D body, shows it beside the lab range and explains it in plain English with medical sources. It is a digital twin showcase: the person and every value are synthetic.</p>
+    <p>It covers the heart and blood fats, iron and red cells, immune cells, blood sugar, liver, kidneys, urine, bones, thyroid and inflammation markers. It is general education, not medical advice.</p>
+    <noscript><p>The interactive tour needs JavaScript. You can still <a href="{{ '/2026/12/25/body-atlas-lab-report-interactive-3d-tour-of-the-body/' | relative_url }}">read how it was made</a>.</p></noscript>
+  </div>
+</div>
+<script type="module" src="{{ '/assets/body-atlas/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

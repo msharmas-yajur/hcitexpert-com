@@ -48,7 +48,7 @@
   <!-- Stylesheet (external CSS – Googlebot treats as separate 2MB resource) -->
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body>
+<body{% if page.full_bleed %} class="full-bleed"{% endif %}>
 
   <header class="site-header">
     <div class="header-inner">
@@ -68,6 +68,8 @@
 
   <main>{{ content }}</main>
 
+  {%- comment -%} `full_bleed: true` in front matter: header only, content fills the rest of the screen {%- endcomment %}
+  {% unless page.full_bleed %}
   <footer class="site-footer">
     <div class="footer-inner">
 
@@ -106,6 +108,7 @@
       <p>&copy; {{ site.time | date: '%Y' }} HCITExpert &middot; Yajur Healthcare. All rights reserved.</p>
     </div>
   </footer>
+  {% endunless %}
 
 </body>
 </html>

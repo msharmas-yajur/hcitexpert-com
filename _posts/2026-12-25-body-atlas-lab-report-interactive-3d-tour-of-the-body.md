@@ -1,0 +1,97 @@
+---
+title: "Body Atlas: A Lab Report as an Interactive 3D Tour of the Body"
+date: 2026-12-25 11:11:02 +0530
+author: Manish Sharma
+description: "Body Atlas turns a lab report into a guided 3D tour of the body. Try it with a fictional sample report, see what it explains and what it does not, and copy the prompt to build a private version from your own report."
+keywords: "Body Atlas, lab report explained, blood test 3D, interactive anatomy, patient education, health literacy, Three.js, Claude prompt, personal health records"
+image: /assets/body-atlas/share.jpg
+categories:
+  - Healthcare Technology
+  - AI/ML/DL
+tags:
+  - Body Atlas
+  - Lab Reports
+  - Patient Education
+  - Health Literacy
+  - Claude
+---
+
+A lab report is a table written for clinicians. Most people see a column of numbers, a few letters in bold, and no hint of which part of the body each one belongs to.
+
+Body Atlas is an attempt at a different first page. It places each result on the organ it relates to, shows it beside the lab range, and explains it in plain English.
+
+<aside class="diary-callout" aria-labelledby="body-atlas-title">
+  <p class="kicker">Interactive</p>
+  <h2 id="body-atlas-title">Open Body Atlas</h2>
+  <p>Take the guided tour or explore freely. It works on a phone, and it is best on a larger screen.</p>
+  <a class="btn btn-yellow" href="/body-atlas/">Open the 3D tour</a>
+</aside>
+
+<a href="/body-atlas/"><img src="/assets/body-atlas/share.jpg" width="1200" height="630" alt="The Body Atlas heart close-up, with muscle fibres and the large vessels, inside a translucent body"></a>
+
+**This is a digital twin showcase, and all of its data is synthetic.** The person, the lab and all 67 values are invented. Nobody's health data is on this site.
+
+## What you can do in it
+
+- **Take the tour.** Next and Back fly the camera from the heart to the bone marrow, spleen, pancreas, liver, kidneys, bladder, skeleton and thyroid.
+- **Open any result.** Each one shows the value, the lab range, what the test measures, what higher or lower can mean, one practical step, and links to medical sources.
+- **See the links between results.** In the sample, low iron could be making HbA1c read higher than it should, so the blood results change how the sugar result is read.
+- **Search and filter.** All results are in one list, with trends where there are earlier readings.
+- **Leave with questions.** The last stop is a list of priorities and questions for a doctor.
+
+## Lab range is not the same as your goal
+
+A flag means a number is outside the range that one lab prints. It does not say that something is wrong, or that the number needs fixing. LDL cholesterol is a good example: the American Heart Association says [there isn't one normal LDL level that works for everyone](https://www.heart.org/en/health-topics/cholesterol/about-cholesterol/what-your-cholesterol-levels-mean), because the goal depends on personal risk. Body Atlas shows the two separately where it matters.
+
+## How it was made
+
+Claude built it from the prompt below. The explanations cite sources such as MedlinePlus, the US National Institutes of Health, the NHS and the World Health Organization. A second, independent Claude checked them against those sources and asked for corrections before publication. No clinician has reviewed them.
+
+The anatomy comes from BodyParts3D, © The Database Center for Life Science, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as adapted by the [open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d) project. It was smoothed and textured for this page, and the thyroid was drawn for it. It is illustrative, and not a scan of anyone.
+
+## Make a private one from your own report
+
+Paste this prompt into an AI assistant that can write and run code, and attach your report when it asks. Before you do:
+
+- Cover your ID numbers, address, phone number and barcodes.
+- Check the assistant's privacy settings, because you are sharing health data with it.
+- Compare every value in the finished app with your report.
+- Keep the file to yourself. The prompt asks for one that works offline.
+
+<p><button type="button" class="btn btn-yellow" id="copy-prompt" style="border:0;cursor:pointer">Copy the prompt</button> <span id="copy-status" role="status"></span></p>
+
+<pre id="body-atlas-prompt" tabindex="0" style="white-space:pre-wrap;max-height:28rem;overflow:auto">Build me Body Atlas, a private, interactive 3D web app that turns my lab report into a guided tour of my body. Create, test and deliver the working app.
+First, ask me for any missing items in one message.
+
+1. My complete blood report as a PDF or clear images of every page. Include other lab results in the same report, such as urine tests.
+2. An optional front-facing photo for my case file and the name or initials I want displayed. If I skip the photo, use a neutral avatar.
+
+Remind me I can cover IDs, addresses, phone numbers and barcodes. Wait for the report. Never send my files or personal details to external services, include them in web searches or publish the app. Once you have the report, make the design decisions yourself.
+
+READ THE REPORT
+Extract every result into one dataset. Preserve dates, exact values, units, inequality signs, lab reference ranges, flags, previous readings and page numbers. Include non-numeric findings. Remove duplicates and reconcile the total against every page. Ask about unreadable results instead of guessing. Group tests by relevant body system. Explain indirect links and keep a whole-body section for tests that involve several systems.
+
+MAKE IT FEEL LIKE A MEDICAL LAB
+Use Three.js and GSAP. Open on a large, rotatable, translucent human body against a midnight-blue lab with cyan scanner rings, subtle particles and glowing blood flow. Build anatomically positioned 3D organs, a skeleton and branching vessels. Animate the heartbeat and breathing. Add custom surface textures, fine vessels, soft shadows and highlights that move with the light. Make heart muscle fibres, the smooth liver surface and the lobules of the pancreas look distinct at close range. Label the anatomy as illustrative. It is not a scan of me.
+Pin my portrait in a clickable case file at the top left. Embed it as a real image with explicit dimensions, including on mobile. Put the body-system menu on the left, anatomy in the centre and a readable report panel on the right. On phones, stack the model above the report.
+
+TELL A STORY
+Start with a summary of results inside and outside the lab ranges, plus anything unclassified. Offer Start guided tour and Explore freely. Clicking an organ, its label, Next or Back should smoothly fly the camera to that organ, fade surrounding tissue and reveal clickable result tags. Add Isolate organ for an unobstructed close-up, rotate, zoom, reset, layers, pause, optional on-device narration and reduced motion.
+
+EXPLAIN EVERY TEST
+Show my value beside the lab range, with a visual marker where appropriate. Explain in plain English what the test measures, what my result suggests, what higher or lower values can mean, and one practical step to improve or maintain it. Distinguish lab ranges from personal treatment goals. Explain relevant habits, supplement evidence, risks and when to speak to a clinician. Cite reliable medical sources. Never diagnose, prescribe or assume every flagged number needs fixing.
+Add searchable All results, filters, trends where available and a final list of priorities and questions for my doctor.
+
+DELIVER
+Package everything into one offline BodyAtlas.html with embedded assets and a fallback for devices without WebGL. Test the portrait, every result, camera moves, controls and desktop and phone layouts. Give me the file, opening instructions and any limitations. If usage records are available, also give me the full build token breakdown and estimated API cost in INR using dated rates. If records are missing, say so and clearly label any estimate.</pre>
+
+<script>
+document.getElementById('copy-prompt').addEventListener('click', function () {
+  var box = document.getElementById('body-atlas-prompt'), status = document.getElementById('copy-status');
+  navigator.clipboard.writeText(box.textContent).then(function () { status.textContent = 'Copied.'; }, function () { getSelection().selectAllChildren(box); status.textContent = 'Selected. Press Ctrl or Cmd and C to copy.'; });
+});
+</script>
+
+## Limits
+
+Body Atlas is general education, not medical advice, and it does not diagnose. It covers the common tests in the sample report, not every test a lab can run. If a result worries you, or you feel unwell, speak to a clinician.

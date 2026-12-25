@@ -10,7 +10,9 @@ claim checks differ, and they are set out here.
 ## Step 0: which edition runs today?
 
 1. `git checkout main && git pull --rebase origin main`.
-2. If a file `_posts/<today IST>-*.md` already exists, or today is in either
+2. If an edition post for today already exists (a `_posts/<today IST>-*.md` file
+   whose `description` starts with "The Clinical Frontier, Issue" or "The Research
+   Radar, Issue"; any other post does not count), or today is in either
    ledger's `covered` or `held`, **stop**: today is done.
 3. Find the most recent entry across `_data/clinical_frontier_covered.yml` and
    `_data/research_radar_covered.yml` (latest `date`; a `held` day does not
