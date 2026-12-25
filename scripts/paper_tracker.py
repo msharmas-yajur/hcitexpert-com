@@ -406,7 +406,10 @@ def researchers(pool, topics):
             slug = re.sub(r"[^\w]+", "-", x["name"].lower()).strip("-")
             listed.setdefault(slug, {**x, "id": slug, "ranks": {}})["ranks"][k] = place
     out = []
-    for x in sorted(listed.values(), key=lambda x: rank(x, len(x["ids"]))):
+    # Like the papers: each topic's first person, then each topic's second, and so on.
+    def turn(x):
+        return min((place, topics.index(k)) for k, place in x["ranks"].items())
+    for x in sorted(listed.values(), key=turn):
         ids = sorted(x["ids"], key=lambda i: (pool[i]["date"], i), reverse=True)
         partners = {}
         for i in ids:

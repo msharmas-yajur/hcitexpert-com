@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:07:26Z",
+ "updated": "2026-12-25T10:09:41Z",
  "counts": {
   "healthcare-ai": 16,
   "healthcare-agents": 30,
@@ -28,7 +28,16 @@
     "healthcare-ai": 1
    },
    "best": 1,
-   "people": [],
+   "people": [
+    {
+     "id": "junjun-he",
+     "name": "Junjun He"
+    },
+    {
+     "id": "ming-hu",
+     "name": "Ming Hu"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -622,6 +631,10 @@
    "best": 4,
    "people": [
     {
+     "id": "xin-liu",
+     "name": "Xin Liu"
+    },
+    {
      "id": "avinatan-hassidim",
      "name": "Avinatan Hassidim"
     },
@@ -630,40 +643,64 @@
      "name": "Yossi Matias"
     },
     {
-     "id": "dale-r-webster",
-     "name": "Dale R. Webster"
-    },
-    {
-     "id": "tao-tu",
-     "name": "Tao Tu"
+     "id": "tim-strother",
+     "name": "Tim Strother"
     },
     {
      "id": "valentin-liévin",
      "name": "Valentin Liévin"
     },
     {
-     "id": "yun-liu",
-     "name": "Yun Liu"
+     "id": "vivek-natarajan",
+     "name": "Vivek Natarajan"
     },
     {
-     "id": "ines-mezerreg",
-     "name": "Ines Mezerreg"
+     "id": "dale-r-webster",
+     "name": "Dale R. Webster"
+    },
+    {
+     "id": "david-racz",
+     "name": "David Racz"
+    },
+    {
+     "id": "jihyeon-lee",
+     "name": "Jihyeon Lee"
     },
     {
      "id": "meet-shah",
      "name": "Meet Shah"
     },
     {
-     "id": "mike-schaekermann",
-     "name": "Mike Schaekermann"
+     "id": "pushmeet-kohli",
+     "name": "Pushmeet Kohli"
     },
     {
      "id": "samuel-schmidgall",
      "name": "Samuel Schmidgall"
     },
     {
-     "id": "vivek-natarajan",
-     "name": "Vivek Natarajan"
+     "id": "tao-tu",
+     "name": "Tao Tu"
+    },
+    {
+     "id": "yun-liu",
+     "name": "Yun Liu"
+    },
+    {
+     "id": "euan-a-ashley",
+     "name": "Euan A. Ashley"
+    },
+    {
+     "id": "ines-mezerreg",
+     "name": "Ines Mezerreg"
+    },
+    {
+     "id": "james-manyika",
+     "name": "James Manyika"
+    },
+    {
+     "id": "mike-schaekermann",
+     "name": "Mike Schaekermann"
     }
    ],
    "slides": [
@@ -705,7 +742,7 @@
    "pdf": "https://arxiv.org/pdf/2612.31967",
    "code": "https://github.com/NoetixAI/awesome-org-agi",
    "stars": 6,
-   "upvotes": 61,
+   "upvotes": 62,
    "topics": {
     "agentic-ai": 4
    },
@@ -839,16 +876,7 @@
     "healthcare-agents": 5
    },
    "best": 5,
-   "people": [
-    {
-     "id": "guanhua-chen",
-     "name": "Guanhua Chen"
-    },
-    {
-     "id": "siqing-li",
-     "name": "Siqing Li"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1140,10 +1168,6 @@
     {
      "id": "ines-mezerreg",
      "name": "Ines Mezerreg"
-    },
-    {
-     "id": "matthew-thompson",
-     "name": "Matthew Thompson"
     }
    ],
    "slides": [
@@ -1235,7 +1259,16 @@
     "agentic-ai": 7
    },
    "best": 7,
-   "people": [],
+   "people": [
+    {
+     "id": "alan-yuille",
+     "name": "Alan Yuille"
+    },
+    {
+     "id": "yixiong-chen",
+     "name": "Yixiong Chen"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -1678,20 +1711,8 @@
    "best": 10,
    "people": [
     {
-     "id": "mei-liu",
-     "name": "Mei Liu"
-    },
-    {
-     "id": "qi-xu",
-     "name": "Qi Xu"
-    },
-    {
      "id": "hongyu-chen",
      "name": "Hongyu Chen"
-    },
-    {
-     "id": "zijian-xu",
-     "name": "Zijian Xu"
     }
    ],
    "slides": [
@@ -1876,20 +1897,8 @@
    "best": 11,
    "people": [
     {
-     "id": "mei-liu",
-     "name": "Mei Liu"
-    },
-    {
-     "id": "qi-xu",
-     "name": "Qi Xu"
-    },
-    {
      "id": "hongyu-chen",
      "name": "Hongyu Chen"
-    },
-    {
-     "id": "zijian-xu",
-     "name": "Zijian Xu"
     }
    ],
    "slides": [
@@ -2548,12 +2557,7 @@
     "revenue-cycle": 14
    },
    "best": 14,
-   "people": [
-    {
-     "id": "carlos-morato",
-     "name": "Carlos Morato"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -4089,12 +4093,7 @@
     "healthcare-agents": 26
    },
    "best": 26,
-   "people": [
-    {
-     "id": "carlos-morato",
-     "name": "Carlos Morato"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
