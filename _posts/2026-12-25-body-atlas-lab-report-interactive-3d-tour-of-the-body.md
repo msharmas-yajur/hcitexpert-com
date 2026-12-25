@@ -29,13 +29,15 @@ Body Atlas is an attempt at a different first page. It places each result on the
 
 <a href="/body-atlas/"><img src="/assets/body-atlas/share.jpg" width="1200" height="630" alt="The Body Atlas heart close-up, with muscle fibres and the large vessels, inside a translucent body"></a>
 
-**This is a digital twin showcase, and all of its data is synthetic.** The person, the lab and all 67 values are invented. Nobody's health data is on this site.
+**This is a digital twin showcase, and all of its data is synthetic.** Both people, the lab and every value are invented. Nobody's health data is on this site.
 
 ## What you can do in it
 
+- **Switch between a male and a female body.** Each has its own sample report of 67 results, because labs print different ranges for some tests, such as haemoglobin and HDL cholesterol.
 - **Take the tour.** Next and Back fly the camera from the heart to the bone marrow, spleen, pancreas, liver, kidneys, bladder, skeleton and thyroid.
+- **Move along the body.** Zoom in, then drag up or down to travel from head to feet at the same zoom. One button stops or starts the rotation.
 - **Open any result.** Each one shows the value, the lab range, what the test measures, what higher or lower can mean, one practical step, and links to medical sources.
-- **See the links between results.** In the sample, low iron could be making HbA1c read higher than it should, so the blood results change how the sugar result is read.
+- **See the links between results.** In the male sample, low iron could be making HbA1c read higher than it should, so the blood results change how the sugar result is read.
 - **Search and filter.** All results are in one list, with trends where there are earlier readings.
 - **Leave with questions.** The last stop is a list of priorities and questions for a doctor.
 
@@ -45,13 +47,13 @@ A flag means a number is outside the range that one lab prints. It does not say 
 
 ## How it was made
 
-Claude built it from the prompt below. The explanations cite sources such as MedlinePlus, the US National Institutes of Health, the NHS and the World Health Organization. A second, independent Claude checked them against those sources and asked for corrections before publication. No clinician has reviewed them.
+The prompt is by [@AnshMehraaa on X](https://x.com/AnshMehraaa/status/2134361337862254860). Claude built this version from it, and the full text is below. The explanations cite sources such as MedlinePlus, the US National Institutes of Health, the NHS and the World Health Organization. A second, independent Claude checked them against those sources and asked for corrections before publication. No clinician has reviewed them.
 
-The anatomy comes from BodyParts3D, © The Database Center for Life Science, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as adapted by the [open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d) project. It was smoothed and textured for this page, and the thyroid was drawn for it. It is illustrative, and not a scan of anyone.
+The anatomy comes from BodyParts3D, © The Database Center for Life Science, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The female organs come from the [Human Reference Atlas](https://humanatlas.io/), HuBMAP (CC BY 4.0), and the female body from MakeHuman (CC0). All of it was adapted by the [open-anatomy-3d](https://github.com/MervinR07/open-anatomy-3d) project. It was smoothed and textured for this page, and the thyroid was drawn for it. It is illustrative, and not a scan of anyone.
 
 ## Make a private one from your own report
 
-Paste this prompt into an AI assistant that can write and run code, and attach your report when it asks. Before you do:
+This is [@AnshMehraaa's prompt](https://x.com/AnshMehraaa/status/2134361337862254860). Paste it into an AI assistant that can write and run code, and attach your report when it asks. Before you do:
 
 - Cover your ID numbers, address, phone number and barcodes.
 - Check the assistant's privacy settings, because you are sharing health data with it.
