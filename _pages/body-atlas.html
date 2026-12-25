@@ -1,8 +1,8 @@
 ---
 layout: default
-title: "Body Atlas: A Lab Report as a 3D Tour of the Body"
+title: "Body Atlas: Lab Results on an Interactive 3D Body"
 permalink: /body-atlas/
-description: "Explore a sample blood and urine report on an interactive 3D body. Click an organ to see each result, its lab range, what it means in plain English and which medical source explains it."
+description: "Click an organ on a 3D body to see sample blood and urine results, the lab range and what each one means in plain English. Free, with synthetic data."
 image: /assets/body-atlas/share-vitruvian.jpg
 full_bleed: true
 ---
@@ -22,7 +22,38 @@ full_bleed: true
     <h1>Body Atlas: a lab report as a 3D tour of the body</h1>
     <p>Body Atlas places each blood and urine result on an illustrated 3D body, shows it beside the lab range and explains it in plain English with medical sources. It is a digital twin showcase: both people, one male and one female, and every value are synthetic.</p>
     <p>It covers the heart and blood fats, iron and red cells, immune cells, blood sugar, liver, kidneys, urine, bones, thyroid and inflammation markers. It is general education, not medical advice.</p>
-    <noscript><p>The interactive tour needs JavaScript. You can still <a href="{{ '/2026/12/25/body-atlas-lab-report-interactive-3d-tour-of-the-body/' | relative_url }}">read how it was made</a>.</p></noscript>
+    <p><a href="{{ '/2026/12/25/body-atlas-lab-report-interactive-3d-tour-of-the-body/' | relative_url }}">Read how it was made, and what a digital twin is</a>.</p>
+    <noscript><p>The interactive tour needs JavaScript. You can still read the article above.</p></noscript>
   </div>
 </div>
 <script type="module" src="{{ '/assets/body-atlas/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page.url | absolute_url }}#app",
+      "name": "Body Atlas",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "image": "{{ page.image | absolute_url }}",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. The 3D view needs WebGL.",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "publisher": { "@id": "{{ site.url }}/#organization" },
+      "subjectOf": { "@id": "{{ '/2026/12/25/body-atlas-lab-report-interactive-3d-tour-of-the-body/' | absolute_url }}#article" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Body Atlas", "item": "{{ page.url | absolute_url }}" }
+      ]
+    }
+  ]
+}
+</script>
