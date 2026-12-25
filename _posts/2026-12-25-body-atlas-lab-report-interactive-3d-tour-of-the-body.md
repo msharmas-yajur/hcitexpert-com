@@ -180,3 +180,10 @@ Yes. The full prompt, by @AnshMehraaa on X, is in this article. Paste it into an
 ### Is Body Atlas medical advice?
 
 No. It is general education and it does not diagnose. No clinician has reviewed the explanations. If a result worries you, or you feel unwell, speak to a clinician.
+
+<aside class="diary-callout" aria-labelledby="body-atlas-end-title">
+  <p class="kicker">Interactive</p>
+  <h2 id="body-atlas-end-title">Open Body Atlas</h2>
+  <p>Take the guided tour or explore freely. It works on a phone, and it is best on a larger screen.</p>
+  <a class="btn btn-yellow" href="/body-atlas/">Open the 3D tour</a>
+</aside>
