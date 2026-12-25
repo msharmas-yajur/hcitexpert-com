@@ -24,3 +24,5 @@ node scripts/build.mjs --report /private/report.js --out /private/BodyAtlas.html
 This repository is public. Never commit a real report, a photo or a private `BodyAtlas.html`. The build refuses to write a private file inside the repository.
 
 Anatomy: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0. Female organs: Human Reference Atlas, HuBMAP, CC BY 4.0. Female body: MakeHuman, CC0. Modified by open-anatomy-3d and Body Atlas.
+
+After a deploy, never open the address of a new script file before the deploy has finished: Cloudflare keeps the "not found" answer for 4 hours and the page then fails to load its 3D part. Check `app.js` on the page first, or add a made-up query to the address.

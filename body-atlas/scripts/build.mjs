@@ -19,6 +19,6 @@ if (arg('report')) {
   console.log('wrote', out);
 } else {
   for (const f of await readdir(assets)) if (/\.js$/.test(f)) await rm(path.join(assets, f));
-  await build({ ...common, entryPoints: { app: path.join(root, 'src/public.js') }, format: 'esm', splitting: true, outdir: assets, chunkNames: '[name]-[hash]' });
+  await build({ ...common, entryPoints: { app: path.join(root, 'src/public.js') }, format: 'esm', splitting: true, outdir: assets, chunkNames: 'part-[name]-[hash]' });
   await build({ ...common, entryPoints: [path.join(root, 'src/app.css')], outdir: assets });
 }
