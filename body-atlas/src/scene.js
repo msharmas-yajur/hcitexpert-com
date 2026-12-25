@@ -38,8 +38,8 @@ const STOPS = {
 export async function createScene(host, { buffer, reduced }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  let ratio = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(ratio);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; // shadows refresh every second frame, which pays for the sharper picture
+  const sharp = Math.min(window.devicePixelRatio || 1, 2); let ratio = sharp; renderer.setPixelRatio(ratio);
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .42; pm.dispose();
@@ -151,7 +151,8 @@ export async function createScene(host, { buffer, reduced }) {
       if (d) p.tw = gsap.to(q, { v, duration: d, ease: 'power2.inOut', onUpdate: () => setO(p, q.v) }); else setO(p, v);
       if (p.mat.userData.glow) gsap.to(p.mat.userData.glow, { value: on ? 1 : 0, duration: d });
     }
-    const labO = st.stop ? 0 : 1; gsap.to(st, { scanOn: labO, duration: d, onUpdate: () => { dirty = true; } });
+    const labO = st.stop && !(st.roam && !st.isolate) ? 0 : 1; // rings scan whenever the whole body is shown
+    gsap.to(st, { scanOn: labO, duration: d, overwrite: true, onUpdate: () => { dirty = true; } });
   };
 
   const sphereOf = (id) => {
@@ -186,7 +187,7 @@ export async function createScene(host, { buffer, reduced }) {
   };
 
   // ---- frame
-  let simT = 0, pace = 16, last = performance.now(), slow = 0, frames = 0; const tmp = V(), beatAt = (t) => { const x = (t * 1.05) % 1; const g = (c, w) => Math.exp(-Math.pow((x - c) / w, 2)); return g(.12, .055) + .55 * g(.32, .07); };
+  let simT = 0, tick = false, pace = 16, last = performance.now(), slow = 0, frames = 0; const tmp = V(), beatAt = (t) => { const x = (t * 1.05) % 1; const g = (c, w) => Math.exp(-Math.pow((x - c) / w, 2)); return g(.12, .055) + .55 * g(.32, .07); };
   const gone = new AbortController(), pointer = { x: 0, y: 0 }; host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); pointer.x = (e.clientX - r.left) / r.width * 2 - 1; pointer.y = (e.clientY - r.top) / r.height * 2 - 1; dirty = true; }, { passive: true, signal: gone.signal });
   const held = new Map(), up = (e) => held.delete(e.pointerId);
   host.addEventListener('pointerdown', (e) => { if (e.target === renderer.domElement) held.set(e.pointerId, [e.clientY, e.button === 0 && !e.shiftKey && !e.ctrlKey && !e.metaKey]); }, { capture: true, signal: gone.signal });
@@ -221,15 +222,20 @@ export async function createScene(host, { buffer, reduced }) {
     tmp.set(.8, .35, -1).multiplyScalar(d).applyQuaternion(camera.quaternion); rim.position.copy(controls.target).add(tmp); rim.target.position.copy(controls.target);
   };
   const api = {
-    onFrame: null, onSpin: null, onRoam: null, get roaming() { return st.roam; }, STOPS, renderer, camera, controls, parts,
-    render(dt = 0) { step(dt); renderer.render(scene, camera); api.onFrame?.(); },
+    onFrame: null, onSpin: null, onRoam: null, get roaming() { return st.roam; }, get scan() { return { y: rings[0].position.y, on: st.scanOn }; }, STOPS, renderer, camera, controls, parts,
+    render(dt = 0) { step(dt); if (!dt || (tick = !tick)) renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); api.onFrame?.(); },
     loop(now) {
       const raw = now - last; last = now; pace += (Math.min(50, raw) - pace) * .15; const dt = pace / 1000; // evened out, so one late frame is not a jump
       if (document.hidden) return;
       const moving = !st.paused && !st.reduced; const before = camera.position.x + camera.position.y + camera.position.z;
       if (!moving && !dirty && !tween && !spinV && !autoSpin && !slide && !zoomTo) { controls.update(); if (Math.abs(before - camera.position.x - camera.position.y - camera.position.z) < 1e-6) return; }
       dirty = false; api.render(dt);
-      if (++frames > 30 && raw < 400) { slow = slow * .95 + raw * .05; if (slow > 21 && ratio > 1) { ratio = Math.max(1, ratio - .25); renderer.setPixelRatio(ratio); renderer.setSize(st.w, st.h, false); slow = 16; frames = 0; } else if (slow > 55 && key.shadow.mapSize.x > 512) { key.shadow.mapSize.set(512, 512); key.shadow.map?.dispose(); key.shadow.map = null; slow = 16; frames = 0; } }
+      // Only a slow stretch lowers the detail, never one late frame, and never so far that the outline turns soft.
+      if (++frames > 90 && raw < 400) {
+        slow = slow * .98 + raw * .02; const floor = Math.min(sharp, slow > 45 ? 1.25 : 1.5);
+        if (slow > 26 && ratio > floor) { ratio = Math.max(floor, ratio - .25); renderer.setPixelRatio(ratio); renderer.setSize(st.w, st.h, false); slow = 16; frames = 0; }
+        else if (slow > 55 && key.shadow.mapSize.x > 512) { key.shadow.mapSize.set(512, 512); key.shadow.map?.dispose(); key.shadow.map = null; renderer.shadowMap.needsUpdate = true; slow = 16; frames = 0; }
+      }
     },
     start() { renderer.setAnimationLoop(api.loop); }, stop() { renderer.setAnimationLoop(null); },
     resize(w, h, inset) { const first = st.w === 1; const changed = w !== st.w || h !== st.h; Object.assign(st, { w, h, inset }); camera.aspect = w / h; applyInset(); renderer.setSize(w, h, false); dirty = true; if (first || (changed && !tween)) fly(st.stop, 0); },
@@ -269,7 +275,7 @@ export async function createScene(host, { buffer, reduced }) {
   };
   // Draw everything once now, so no shader or model part is prepared in the middle of a camera move.
   for (const n in parts) { parts[n].mesh.visible = true; parts[n].mesh.castShadow = parts[n].layer === 'organs'; parts[n].mesh.frustumCulled = false; }
-  camera.position.set(0, .9, 4); camera.lookAt(0, .9, 0); renderer.setSize(64, 64, false); renderer.render(scene, camera);
+  camera.position.set(0, .9, 4); camera.lookAt(0, .9, 0); renderer.setSize(64, 64, false); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera);
   for (const n in parts) { parts[n].mesh.frustumCulled = true; setO(parts[n], target(n)); }
   return api;
 }
