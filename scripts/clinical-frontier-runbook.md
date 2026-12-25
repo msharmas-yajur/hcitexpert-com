@@ -6,9 +6,9 @@ frontier AI labs and publishes **one** article on how a recent frontier-model or
 AI-hardware update applies to a **specific healthcare scenario**, written for an
 Indian health-IT audience.
 
-**Schedule.** The cloud routine starts at **15:00 IST** (09:30 UTC). Research,
-writing and checking take 30 to 60 minutes, so the article goes live at about
-**16:00 IST**. Publishing is direct to the live site (push to `main`); there is
+**Schedule.** The cloud routine starts at **19:00 IST** (13:30 UTC) and publishes
+either edition, whichever Step 0 says is due. The article goes live once it is written
+and checked, later in the evening on Radar days. Publishing is direct to the live site (push to `main`); there is
 no human approval gate. The maker-checker process below is the gate.
 
 Runs automatically via a scheduled cloud routine, but is written so a human can
@@ -27,7 +27,8 @@ run it identically.
    (`scripts/research-radar-runbook.md`). Take the most recent entry (latest
    `date`) across those two ledgers; a `held` day does not count. If it is a
    **Frontier** (every entry in `clinical_frontier_covered.yml` is one), today is a
-   Research Radar: follow that runbook instead of this one and stop reading here.
+   Research Radar: follow that runbook instead of this one, start to finish, and publish
+   it. An unattended run does this too (see "Unattended runs" there).
    If it is a Radar, continue with this runbook.
    If the two ledgers share the latest date (a double-edition day), the Radar
    counts as the later edition, so the next day is a Frontier.
