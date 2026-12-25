@@ -12,7 +12,7 @@ description: "The people with the most recent arXiv papers on healthcare AI, hea
     <div>
       <p class="kicker"><a href="{{ '/papers/' | relative_url }}">Paper Tracker</a></p>
       <h1>Researchers to follow</h1>
-      <p class="lede">The people with the most papers on our four topics in the last {{ data.days }} days. Follow someone to see their new papers in one place.</p>
+      <p class="lede">The people with the most recent papers on our four topics. Follow someone to see their new papers in one place.</p>
       <p class="list-hero-meta">{{ data.people.size }} researchers &middot; updated {{ data.updated | date: "%-d %b %Y" }}</p>
     </div>
   </div>
@@ -58,7 +58,7 @@ description: "The people with the most recent arXiv papers on healthcare AI, hea
     </div>
     <div class="pt-how rs-how">
       <h2 class="side-title" id="how">How this list is made</h2>
-      <p>A script counts arXiv papers that match each topic. For agentic AI, a much larger field, it counts papers featured on Hugging Face. A person needs at least {{ data.min | default: 2 }} papers in a topic, and each topic lists up to 20 people. The count shows recent activity, not quality or standing.</p>
+      <p>A script counts arXiv papers that match each topic. For agentic AI, a much larger field, it counts papers featured on Hugging Face. A person needs at least {{ data.min | default: 2 }} papers in a topic, and each topic lists up to 20 people. It looks back {% for t in topics %}{{ t.people_days | divided_by: 30 }} months for {{ t.name | downcase | replace: " ai", " AI" }}{% unless forloop.last %}, {% endunless %}{% endfor %}. The count shows recent activity, not quality or standing.</p>
       <p>arXiv does not say which person a name belongs to. We count papers under one name together only when they share another author, but mistakes are possible. When a whole team shares the same papers, we list the first and last authors.</p>
       <p>To correct or remove an entry, <a href="{{ '/contact-us/' | relative_url }}">contact us</a>. The people you follow are remembered only in this browser.</p>
     </div>

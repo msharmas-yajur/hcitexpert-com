@@ -14,7 +14,7 @@ For each topic
   3. Rank: Hugging Face upvotes, topic match and age combined (see `score`).
 
 It also writes `_data/researchers.json` for /papers/researchers/: the people with the most
-papers in each topic over PEOPLE_DAYS (see `researchers`).
+papers in each topic over its "people_days" (see `researchers`).
 
 Paper text is never rewritten. The slides on the page are the authors' abstract,
 split into parts by sentence. Journal abstracts are kept only when the article is open
@@ -56,7 +56,6 @@ EUROPEPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 PER_TOPIC = 30       # papers kept per topic
 NEWEST = 12          # of those, how many are guaranteed to be the newest matches
 SLIDE_CHARS = 430    # longest text on one slide
-PEOPLE_DAYS = 180    # how far back the researchers page counts papers
 PEOPLE_MIN = 2       # papers in one topic needed to be listed
 PEOPLE_PER_TOPIC = 20
 ARXIV_PAUSE = 3.2    # arXiv asks for at least 3 seconds between calls
@@ -187,7 +186,7 @@ def bare_id(aid):
     return re.sub(r"v\d+$", "", aid.strip())
 
 
-def arxiv_search(query, start, end, limit=400):
+def arxiv_search(query, start, end, limit=500):
     q = f"({query}) AND submittedDate:[{start:%Y%m%d}0000 TO {end:%Y%m%d}2359]"
     url = ARXIV + "?" + urllib.parse.urlencode({
         "search_query": q, "max_results": limit, "sortBy": "submittedDate", "sortOrder": "descending"})
@@ -302,15 +301,16 @@ def valid_date(p, start, end):
 
 
 def collect(config, previous, today):
-    people_start = today - dt.timedelta(days=PEOPLE_DAYS)
-    hf = hf_daily(people_start, today)
+    hf_days = max(t["people_days"] for t in config["topics"] if t.get("huggingface"))
+    hf = hf_daily(today - dt.timedelta(days=hf_days), today)
     papers, ranked, failures = {}, {}, 0
-    pool = {}  # every matching arXiv paper of the last PEOPLE_DAYS, for the researchers page
+    pool = {}  # every matching arXiv paper in its topic's "people_days", for the researchers page
 
     for topic in config["topics"]:
         topic["_re"] = [[term_regex(t) for t in group] for group in topic["all_of"]]
         topic["_boost"] = [term_regex(t) for t in topic.get("boost", [])]
         start = today - dt.timedelta(days=topic["days"])
+        people_start = today - dt.timedelta(days=topic["people_days"])
         found = {}
         kept = [p for p in previous.get("papers", []) if topic["key"] in p.get("topics", {})]
         try:
@@ -318,7 +318,7 @@ def collect(config, previous, today):
             # researchers are counted from the Hugging Face daily papers instead.
             since = start if topic.get("huggingface") else min(start, people_start)
             found.update({p["id"]: p for p in arxiv_search(topic["arxiv"], since, today,
-                                                           200 if topic.get("huggingface") else 400)})
+                                                           200 if topic.get("huggingface") else 500)})
         except Exception as e:  # noqa: BLE001 - keep the previous run's papers
             warn(f"arXiv, {topic['key']}: {e}")
             failures += 1
@@ -528,7 +528,7 @@ def main():
         with open(PEOPLE_OUT, encoding="utf-8") as f:
             people = json.load(f)
     else:
-        people = {"days": PEOPLE_DAYS, "min": PEOPLE_MIN, "updated": f"{now:%Y-%m-%d}", "people": researchers(pool, topic_keys)}
+        people = {"min": PEOPLE_MIN, "updated": f"{now:%Y-%m-%d}", "people": researchers(pool, topic_keys)}
     listed_on = {}  # paper -> the listed researchers who wrote it
     for x in people["people"]:
         for p in x["papers"]:

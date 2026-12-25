@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:17:57Z",
+ "updated": "2026-12-25T10:07:26Z",
  "counts": {
   "healthcare-ai": 16,
   "healthcare-agents": 30,
@@ -28,6 +28,7 @@
     "healthcare-ai": 1
    },
    "best": 1,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -72,9 +73,10 @@
    "upvotes": 114,
    "topics": {
     "healthcare-agents": 1,
-    "agentic-ai": 10
+    "agentic-ai": 11
    },
    "best": 1,
+   "people": [],
    "slides": [
     {
      "label": "Approach",
@@ -114,11 +116,12 @@
    "pdf": "https://arxiv.org/pdf/2612.39766",
    "code": "https://github.com/TIGER-AI-Lab/WebsiteBench",
    "stars": 1202,
-   "upvotes": 208,
+   "upvotes": 215,
    "topics": {
     "agentic-ai": 1
    },
    "best": 1,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -167,6 +170,7 @@
     "revenue-cycle": 1
    },
    "best": 1,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -209,6 +213,7 @@
     "healthcare-ai": 2
    },
    "best": 2,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -253,6 +258,7 @@
     "healthcare-agents": 2
    },
    "best": 2,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -300,11 +306,12 @@
    "pdf": "https://arxiv.org/pdf/2612.37536",
    "code": null,
    "stars": null,
-   "upvotes": 209,
+   "upvotes": 210,
    "topics": {
     "agentic-ai": 2
    },
    "best": 2,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -354,6 +361,7 @@
     "revenue-cycle": 2
    },
    "best": 2,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -402,6 +410,7 @@
     "healthcare-ai": 3
    },
    "best": 3,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -434,6 +443,7 @@
     "healthcare-agents": 3
    },
    "best": 3,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -478,6 +488,7 @@
     "agentic-ai": 3
    },
    "best": 3,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -526,6 +537,7 @@
     "revenue-cycle": 3
    },
    "best": 3,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -566,6 +578,7 @@
     "healthcare-ai": 4
    },
    "best": 4,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -607,6 +620,52 @@
     "healthcare-agents": 4
    },
    "best": 4,
+   "people": [
+    {
+     "id": "avinatan-hassidim",
+     "name": "Avinatan Hassidim"
+    },
+    {
+     "id": "yossi-matias",
+     "name": "Yossi Matias"
+    },
+    {
+     "id": "dale-r-webster",
+     "name": "Dale R. Webster"
+    },
+    {
+     "id": "tao-tu",
+     "name": "Tao Tu"
+    },
+    {
+     "id": "valentin-liévin",
+     "name": "Valentin Liévin"
+    },
+    {
+     "id": "yun-liu",
+     "name": "Yun Liu"
+    },
+    {
+     "id": "ines-mezerreg",
+     "name": "Ines Mezerreg"
+    },
+    {
+     "id": "meet-shah",
+     "name": "Meet Shah"
+    },
+    {
+     "id": "mike-schaekermann",
+     "name": "Mike Schaekermann"
+    },
+    {
+     "id": "samuel-schmidgall",
+     "name": "Samuel Schmidgall"
+    },
+    {
+     "id": "vivek-natarajan",
+     "name": "Vivek Natarajan"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -631,46 +690,51 @@
    ]
   },
   {
-   "id": "2612.22396",
-   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+   "id": "2612.31967",
+   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
    "authors": [
-    "Hao Ai",
-    "Qi Cai",
-    "Jingwen Chen"
+    "Cheng Yang",
+    "Youjin Wang",
+    "Kun Liu"
    ],
-   "author_count": 23,
-   "org": "HiDream.ai",
-   "date": "2026-12-14",
+   "author_count": 12,
+   "org": null,
+   "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22396",
-   "pdf": "https://arxiv.org/pdf/2612.22396",
-   "code": "https://github.com/HiDream-ai/API-World",
-   "stars": 259,
-   "upvotes": 116,
+   "url": "https://arxiv.org/abs/2612.31967",
+   "pdf": "https://arxiv.org/pdf/2612.31967",
+   "code": "https://github.com/NoetixAI/awesome-org-agi",
+   "stars": 6,
+   "upvotes": 61,
    "topics": {
     "agentic-ai": 4
    },
    "best": 4,
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
+     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
     },
     {
      "label": "Background",
-     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
+     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
     },
     {
      "label": "Background",
-     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
-    },
-    {
-     "label": "Background",
-     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
+     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
     },
     {
      "label": "Approach",
-     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
+     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
+    },
+    {
+     "label": "Findings",
+     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
+    },
+    {
+     "label": "Findings",
+     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
     }
    ]
   },
@@ -693,6 +757,7 @@
     "revenue-cycle": 4
    },
    "best": 4,
+   "people": [],
    "slides": [
     {
      "label": "Abstract",
@@ -729,6 +794,7 @@
     "healthcare-ai": 5
    },
    "best": 5,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -773,6 +839,16 @@
     "healthcare-agents": 5
    },
    "best": 5,
+   "people": [
+    {
+     "id": "guanhua-chen",
+     "name": "Guanhua Chen"
+    },
+    {
+     "id": "siqing-li",
+     "name": "Siqing Li"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -797,50 +873,47 @@
    ]
   },
   {
-   "id": "2612.35514",
-   "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+   "id": "2612.22396",
+   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
    "authors": [
-    "Runpei Dong",
-    "Xialin He",
-    "Saurabh Gupta"
+    "Hao Ai",
+    "Qi Cai",
+    "Jingwen Chen"
    ],
-   "author_count": 4,
-   "org": "Amazon Frontier AI & Robotics",
-   "date": "2026-12-21",
+   "author_count": 23,
+   "org": "HiDream.ai",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.35514",
-   "pdf": "https://arxiv.org/pdf/2612.35514",
-   "code": null,
-   "stars": null,
-   "upvotes": 60,
+   "url": "https://arxiv.org/abs/2612.22396",
+   "pdf": "https://arxiv.org/pdf/2612.22396",
+   "code": "https://github.com/HiDream-ai/API-World",
+   "stars": 259,
+   "upvotes": 116,
    "topics": {
     "agentic-ai": 5
    },
    "best": 5,
+   "people": [],
    "slides": [
     {
-     "label": "Approach",
-     "text": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning."
+     "label": "Background",
+     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
+    },
+    {
+     "label": "Background",
+     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
+    },
+    {
+     "label": "Background",
+     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
+    },
+    {
+     "label": "Background",
+     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
     },
     {
      "label": "Approach",
-     "text": "Our approach rests on three insights: (1) high-DoF whole-body motion can be produced by editable code, (2) comparing kinematic references with physical execution reveals kinematic-dynamic mismatches, and (3) language-only recursive self-improvement distills verified reflections, tools, and skills into transferable context without weight updates."
-    },
-    {
-     "label": "Approach",
-     "text": "We present SIMON, built on code as self-improving motion synthesis: it writes 50 Hz whole-body motion programs, executes them via a physical verifier (our odometry-aware global tracker HERO-S), diagnoses failures, and distills skills."
-    },
-    {
-     "label": "Findings",
-     "text": "From scratch, with language specifications and no motion priors or walking policy, SIMON solves 98.4% of 1,856 simulated scenes in one session/group (100.0% across eight), beating a learned-walking agent (76.5%) and a local tracker (56.6%). Transferred context lifts first-attempt manipulation success from 34.7% to 77.3% (vs. 20.7% isolated)."
-    },
-    {
-     "label": "Findings",
-     "text": "On public benchmarks with onboard vision, zero demos, and zero weight updates, SIMON solves 89/90 SIMPLE layouts agent-free over HERO-S (90/90 online, vs. 87/90 ATLAS, 84/90 best 100-demo policy) and reaches 48.3% on 40-task HumanoidDojo under disclosed low-level control (vs. 30.8% best 50-demo policy; 48.8% vs. 4.8% GPT-6-Astra on default starts)."
-    },
-    {
-     "label": "Findings",
-     "text": "Beyond simulation, SIMON enables three applications: compiling skills into an agent-free generator yields ~600K episodes for agentic sim-to-real (53/60 real trials); running on hardware without simulation enables test-time RGB-D learning across six two-stage tasks (60.0% over 10 trials/task; 54.0% on five unseen tasks without task priors); and rollout revision improves agentic motion retargeting by +2.1% to +4.8%."
+     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
     }
    ]
   },
@@ -864,6 +937,7 @@
     "revenue-cycle": 5
    },
    "best": 5,
+   "people": [],
    "slides": [
     {
      "label": "Abstract",
@@ -904,6 +978,7 @@
     "healthcare-agents": 6
    },
    "best": 6,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -928,46 +1003,51 @@
    ]
   },
   {
-   "id": "2612.18501",
-   "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+   "id": "2612.35514",
+   "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
    "authors": [
-    "Yixiong Chen",
-    "Yue Ma",
-    "Shujia Liang"
+    "Runpei Dong",
+    "Xialin He",
+    "Saurabh Gupta"
    ],
-   "author_count": 73,
-   "org": "OpenRSI-Physics",
-   "date": "2026-12-11",
+   "author_count": 4,
+   "org": "Amazon Frontier AI & Robotics",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.18501",
-   "pdf": "https://arxiv.org/pdf/2612.18501",
-   "code": "https://github.com/OpenRSI-Foundation/openphysics-bench",
-   "stars": 15,
-   "upvotes": 156,
+   "url": "https://arxiv.org/abs/2612.35514",
+   "pdf": "https://arxiv.org/pdf/2612.35514",
+   "code": null,
+   "stars": null,
+   "upvotes": 60,
    "topics": {
     "agentic-ai": 6
    },
    "best": 6,
+   "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown."
+     "label": "Approach",
+     "text": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning."
     },
     {
      "label": "Approach",
-     "text": "We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits."
+     "text": "Our approach rests on three insights: (1) high-DoF whole-body motion can be produced by editable code, (2) comparing kinematic references with physical execution reveals kinematic-dynamic mismatches, and (3) language-only recursive self-improvement distills verified reflections, tools, and skills into transferable context without weight updates."
     },
     {
      "label": "Approach",
-     "text": "Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization."
+     "text": "We present SIMON, built on code as self-improving motion synthesis: it writes 50 Hz whole-body motion programs, executes them via a physical verifier (our odometry-aware global tracker HERO-S), diagnoses failures, and distills skills."
     },
     {
-     "label": "Approach",
-     "text": "Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison."
+     "label": "Findings",
+     "text": "From scratch, with language specifications and no motion priors or walking policy, SIMON solves 98.4% of 1,856 simulated scenes in one session/group (100.0% across eight), beating a learned-walking agent (76.5%) and a local tracker (56.6%). Transferred context lifts first-attempt manipulation success from 34.7% to 77.3% (vs. 20.7% isolated)."
     },
     {
-     "label": "Approach",
-     "text": "Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell."
+     "label": "Findings",
+     "text": "On public benchmarks with onboard vision, zero demos, and zero weight updates, SIMON solves 89/90 SIMPLE layouts agent-free over HERO-S (90/90 online, vs. 87/90 ATLAS, 84/90 best 100-demo policy) and reaches 48.3% on 40-task HumanoidDojo under disclosed low-level control (vs. 30.8% best 50-demo policy; 48.8% vs. 4.8% GPT-6-Astra on default starts)."
+    },
+    {
+     "label": "Findings",
+     "text": "Beyond simulation, SIMON enables three applications: compiling skills into an agent-free generator yields ~600K episodes for agentic sim-to-real (53/60 real trials); running on hardware without simulation enables test-time RGB-D learning across six two-stage tasks (60.0% over 10 trials/task; 54.0% on five unseen tasks without task priors); and rollout revision improves agentic motion retargeting by +2.1% to +4.8%."
     }
    ]
   },
@@ -991,6 +1071,7 @@
     "revenue-cycle": 6
    },
    "best": 6,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1039,6 +1120,32 @@
     "healthcare-ai": 7
    },
    "best": 7,
+   "people": [
+    {
+     "id": "avinatan-hassidim",
+     "name": "Avinatan Hassidim"
+    },
+    {
+     "id": "yossi-matias",
+     "name": "Yossi Matias"
+    },
+    {
+     "id": "dale-r-webster",
+     "name": "Dale R. Webster"
+    },
+    {
+     "id": "yun-liu",
+     "name": "Yun Liu"
+    },
+    {
+     "id": "ines-mezerreg",
+     "name": "Ines Mezerreg"
+    },
+    {
+     "id": "matthew-thompson",
+     "name": "Matthew Thompson"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -1083,6 +1190,7 @@
     "healthcare-agents": 7
    },
    "best": 7,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1107,50 +1215,47 @@
    ]
   },
   {
-   "id": "2612.39625",
-   "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+   "id": "2612.18501",
+   "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
    "authors": [
-    "Venus Team",
-    "Weizhi Chen",
-    "Sunhao Dai"
+    "Yixiong Chen",
+    "Yue Ma",
+    "Shujia Liang"
    ],
-   "author_count": 55,
-   "org": "inclusionAI",
-   "date": "2026-12-23",
+   "author_count": 73,
+   "org": "OpenRSI-Physics",
+   "date": "2026-12-11",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.39625",
-   "pdf": "https://arxiv.org/pdf/2612.39625",
-   "code": "https://github.com/inclusionAI/Agent-Venus",
-   "stars": 61,
-   "upvotes": 54,
+   "url": "https://arxiv.org/abs/2612.18501",
+   "pdf": "https://arxiv.org/pdf/2612.18501",
+   "code": "https://github.com/OpenRSI-Foundation/openphysics-bench",
+   "stars": 15,
+   "upvotes": 156,
    "topics": {
     "agentic-ai": 7
    },
    "best": 7,
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions."
+     "text": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown."
     },
     {
      "label": "Approach",
-     "text": "We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision."
+     "text": "We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits."
     },
     {
      "label": "Approach",
-     "text": "On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work."
+     "text": "Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization."
     },
     {
      "label": "Approach",
-     "text": "We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators."
+     "text": "Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison."
     },
     {
-     "label": "Findings",
-     "text": "Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%)."
-    },
-    {
-     "label": "Findings",
-     "text": "On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1."
+     "label": "Approach",
+     "text": "Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell."
     }
    ]
   },
@@ -1175,6 +1280,7 @@
     "revenue-cycle": 7
    },
    "best": 7,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1211,6 +1317,7 @@
     "healthcare-ai": 8
    },
    "best": 8,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1259,6 +1366,7 @@
     "healthcare-agents": 8
    },
    "best": 8,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1291,54 +1399,51 @@
    ]
   },
   {
-   "id": "2612.22951",
-   "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+   "id": "2612.39625",
+   "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
    "authors": [
-    "Canyu Zhao",
-    "Xunzhi Xiang",
-    "Zhu Yu"
+    "Venus Team",
+    "Weizhi Chen",
+    "Sunhao Dai"
    ],
-   "author_count": 13,
-   "org": "ARC Lab, Tencent",
-   "date": "2026-12-14",
+   "author_count": 55,
+   "org": "inclusionAI",
+   "date": "2026-12-23",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22951",
-   "pdf": "https://arxiv.org/pdf/2612.22951",
-   "code": "https://github.com/TencentARC/JiT-World",
-   "stars": 136,
-   "upvotes": 75,
+   "url": "https://arxiv.org/abs/2612.39625",
+   "pdf": "https://arxiv.org/pdf/2612.39625",
+   "code": "https://github.com/inclusionAI/Agent-Venus",
+   "stars": 61,
+   "upvotes": 56,
    "topics": {
     "agentic-ai": 8
    },
    "best": 8,
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
-    },
-    {
-     "label": "Background",
-     "text": "Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time."
-    },
-    {
-     "label": "Background",
-     "text": "Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors."
+     "text": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions."
     },
     {
      "label": "Approach",
-     "text": "Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose."
+     "text": "We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision."
     },
     {
      "label": "Approach",
-     "text": "Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction."
+     "text": "On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work."
+    },
+    {
+     "label": "Approach",
+     "text": "We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators."
     },
     {
      "label": "Findings",
-     "text": "Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone."
+     "text": "Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%)."
     },
     {
      "label": "Findings",
-     "text": "By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically."
+     "text": "On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1."
     }
    ]
   },
@@ -1363,6 +1468,7 @@
     "revenue-cycle": 8
    },
    "best": 8,
+   "people": [],
    "slides": []
   },
   {
@@ -1386,6 +1492,7 @@
     "healthcare-ai": 9
    },
    "best": 9,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1426,6 +1533,7 @@
     "healthcare-agents": 9
    },
    "best": 9,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1450,50 +1558,55 @@
    ]
   },
   {
-   "id": "2612.18102",
-   "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+   "id": "2612.22951",
+   "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
    "authors": [
-    "Yiyang Chen",
-    "Longfei Chen",
-    "Junjie Li"
+    "Canyu Zhao",
+    "Xunzhi Xiang",
+    "Zhu Yu"
    ],
-   "author_count": 9,
-   "org": "Tsinghua University",
-   "date": "2026-12-11",
+   "author_count": 13,
+   "org": "ARC Lab, Tencent",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.18102",
-   "pdf": "https://arxiv.org/pdf/2612.18102",
-   "code": "https://github.com/cyberplayground-bench/cyberplayground",
-   "stars": 102,
-   "upvotes": 91,
+   "url": "https://arxiv.org/abs/2612.22951",
+   "pdf": "https://arxiv.org/pdf/2612.22951",
+   "code": "https://github.com/TencentARC/JiT-World",
+   "stars": 136,
+   "upvotes": 75,
    "topics": {
     "agentic-ai": 9
    },
    "best": 9,
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism."
+     "text": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
     },
     {
      "label": "Background",
-     "text": "More fundamentally, with inflexible designs and outcome-only evaluation, prior benchmarks mostly reveal which models find more vulnerabilities, while providing limited insight into why auditing agents find some and miss others."
+     "text": "Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time."
+    },
+    {
+     "label": "Background",
+     "text": "Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors."
     },
     {
      "label": "Approach",
-     "text": "We introduce CyberPlayground, a controllable, realistic, and challenging benchmark to systematically evaluate repository-level agentic vulnerability discovery. CyberPlayground comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects."
+     "text": "Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose."
     },
     {
      "label": "Approach",
-     "text": "Rather than transplanting known CVEs, which is constrained by their limited portability and fixed patterns, CyberPlayground synthesizes novel vulnerabilities, from local flaws to project-level flaws that require agents to connect clues scattered across the codebase, and systematically verifies their realism."
-    },
-    {
-     "label": "Approach",
-     "text": "This synthesis offers considerable flexibility in where vulnerabilities reside, what patterns they exhibit, and how coexisting ones interact, enabling us to curate a multi-dimensional benchmark to analyze how each of these factors shapes agentic auditing behavior."
+     "text": "Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction."
     },
     {
      "label": "Findings",
-     "text": "Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall. Our multi-dimensional analysis exposes key structural bottlenecks across exploration scaling, vulnerability identification, and audit exhaustiveness, revealing that current agentic auditing paradigms still leave substantial model capability untapped."
+     "text": "Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone."
+    },
+    {
+     "label": "Findings",
+     "text": "By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically."
     }
    ]
   },
@@ -1518,6 +1631,7 @@
     "revenue-cycle": 9
    },
    "best": 9,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1562,6 +1676,24 @@
     "healthcare-ai": 10
    },
    "best": 10,
+   "people": [
+    {
+     "id": "mei-liu",
+     "name": "Mei Liu"
+    },
+    {
+     "id": "qi-xu",
+     "name": "Qi Xu"
+    },
+    {
+     "id": "hongyu-chen",
+     "name": "Hongyu Chen"
+    },
+    {
+     "id": "zijian-xu",
+     "name": "Zijian Xu"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -1606,6 +1738,16 @@
     "healthcare-agents": 10
    },
    "best": 10,
+   "people": [
+    {
+     "id": "jingyao-cai",
+     "name": "Jingyao Cai"
+    },
+    {
+     "id": "xiaosong-yang",
+     "name": "Xiaosong Yang"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -1622,6 +1764,55 @@
     {
      "label": "Findings",
      "text": "These findings support the feasibility of structured pathway generation within the evaluated setting. The framework could support clinical scenario exploration, while its outputs could provide synthetic pathway data for demonstrating and comparing care options. With further validation and adaptation for patients, these outputs may also support clearer communication about anticipated care."
+    }
+   ]
+  },
+  {
+   "id": "2612.18102",
+   "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+   "authors": [
+    "Yiyang Chen",
+    "Longfei Chen",
+    "Junjie Li"
+   ],
+   "author_count": 9,
+   "org": "Tsinghua University",
+   "date": "2026-12-11",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.18102",
+   "pdf": "https://arxiv.org/pdf/2612.18102",
+   "code": "https://github.com/cyberplayground-bench/cyberplayground",
+   "stars": 102,
+   "upvotes": 91,
+   "topics": {
+    "agentic-ai": 10
+   },
+   "best": 10,
+   "people": [],
+   "slides": [
+    {
+     "label": "Background",
+     "text": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism."
+    },
+    {
+     "label": "Background",
+     "text": "More fundamentally, with inflexible designs and outcome-only evaluation, prior benchmarks mostly reveal which models find more vulnerabilities, while providing limited insight into why auditing agents find some and miss others."
+    },
+    {
+     "label": "Approach",
+     "text": "We introduce CyberPlayground, a controllable, realistic, and challenging benchmark to systematically evaluate repository-level agentic vulnerability discovery. CyberPlayground comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects."
+    },
+    {
+     "label": "Approach",
+     "text": "Rather than transplanting known CVEs, which is constrained by their limited portability and fixed patterns, CyberPlayground synthesizes novel vulnerabilities, from local flaws to project-level flaws that require agents to connect clues scattered across the codebase, and systematically verifies their realism."
+    },
+    {
+     "label": "Approach",
+     "text": "This synthesis offers considerable flexibility in where vulnerabilities reside, what patterns they exhibit, and how coexisting ones interact, enabling us to curate a multi-dimensional benchmark to analyze how each of these factors shapes agentic auditing behavior."
+    },
+    {
+     "label": "Findings",
+     "text": "Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall. Our multi-dimensional analysis exposes key structural bottlenecks across exploration scaling, vulnerability identification, and audit exhaustiveness, revealing that current agentic auditing paradigms still leave substantial model capability untapped."
     }
    ]
   },
@@ -1646,6 +1837,7 @@
     "revenue-cycle": 10
    },
    "best": 10,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1682,6 +1874,24 @@
     "healthcare-ai": 11
    },
    "best": 11,
+   "people": [
+    {
+     "id": "mei-liu",
+     "name": "Mei Liu"
+    },
+    {
+     "id": "qi-xu",
+     "name": "Qi Xu"
+    },
+    {
+     "id": "hongyu-chen",
+     "name": "Hongyu Chen"
+    },
+    {
+     "id": "zijian-xu",
+     "name": "Zijian Xu"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -1730,6 +1940,7 @@
     "healthcare-agents": 11
    },
    "best": 11,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1762,46 +1973,6 @@
    ]
   },
   {
-   "id": "2612.11844",
-   "title": "Coding2Anything",
-   "authors": [
-    "Ke Wang",
-    "Jingtong Tan",
-    "Chengyu Shen"
-   ],
-   "author_count": 25,
-   "org": "OpenDCAI",
-   "date": "2026-12-06",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.11844",
-   "pdf": "https://arxiv.org/pdf/2612.11844",
-   "code": "https://github.com/OpenDCAI/Coding2Anything",
-   "stars": 57,
-   "upvotes": 139,
-   "topics": {
-    "agentic-ai": 11
-   },
-   "best": 11,
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions."
-    },
-    {
-     "label": "Approach",
-     "text": "We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated."
-    },
-    {
-     "label": "Approach",
-     "text": "Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions."
-    },
-    {
-     "label": "Findings",
-     "text": "By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations."
-    }
-   ]
-  },
-  {
    "id": "MED-42953166",
    "title": "A machine learning framework for predicting healthcare insurance claim denials",
    "authors": [
@@ -1822,6 +1993,7 @@
     "revenue-cycle": 11
    },
    "best": 11,
+   "people": [],
    "slides": [
     {
      "label": "Abstract",
@@ -1872,6 +2044,7 @@
     "healthcare-ai": 12
    },
    "best": 12,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1924,6 +2097,7 @@
     "healthcare-agents": 12
    },
    "best": 12,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -1940,50 +2114,48 @@
    ]
   },
   {
-   "id": "2612.25628",
-   "title": "FEAL: The First Exam for Agentic Laboratories",
+   "id": "2612.11844",
+   "title": "Coding2Anything",
    "authors": [
-    "Renxiong Wang",
-    "Jingxuan Fan",
-    "Xueying Ding"
+    "Ke Wang",
+    "Jingtong Tan",
+    "Chengyu Shen"
    ],
-   "author_count": 103,
-   "org": "Scale AI",
-   "date": "2026-12-15",
+   "author_count": 25,
+   "org": "OpenDCAI",
+   "date": "2026-12-06",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.25628",
-   "pdf": "https://arxiv.org/pdf/2612.25628",
-   "code": null,
-   "stars": null,
-   "upvotes": 53,
+   "url": "https://arxiv.org/abs/2612.11844",
+   "pdf": "https://arxiv.org/pdf/2612.11844",
+   "code": "https://github.com/OpenDCAI/Coding2Anything",
+   "stars": 57,
+   "upvotes": 139,
    "topics": {
     "agentic-ai": 12
    },
    "best": 12,
+   "people": [
+    {
+     "id": "wentao-zhang",
+     "name": "Wentao Zhang"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
-     "text": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked."
+     "text": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions."
     },
     {
      "label": "Approach",
-     "text": "To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely."
+     "text": "We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated."
     },
     {
      "label": "Approach",
-     "text": "We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories. Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help. Scientists who have run the experiments review how the instruments behave and what counts as a successful run."
-    },
-    {
-     "label": "Approach",
-     "text": "We tested 12 models on 90 experiment families across 9 fields, with 2317 instances per model covering different specimens or operating conditions. GPT-6 Astra passed every instance in only 15/90 tasks, the highest task pass rate."
+     "text": "Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions."
     },
     {
      "label": "Findings",
-     "text": "Across all 90 experiments, 50.1% of classified model failures involved misreading measurements, mistaking artefacts for signal or drawing conclusions from too little evidence. In a separate audit of 2,800 runs across 14 experiments, 6.4% of runs showed safety violations by the agents."
-    },
-    {
-     "label": "Findings",
-     "text": "We release FEAL with 90 experiments and will work with more laboratories to extend the benchmark to the instruments they use and the failures they encounter."
+     "text": "By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations."
     }
    ]
   },
@@ -2008,6 +2180,7 @@
     "revenue-cycle": 12
    },
    "best": 12,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2048,6 +2221,7 @@
     "healthcare-ai": 13
    },
    "best": 13,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2092,6 +2266,7 @@
     "healthcare-agents": 13
    },
    "best": 13,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2116,50 +2291,51 @@
    ]
   },
   {
-   "id": "2612.31967",
-   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+   "id": "2612.25628",
+   "title": "FEAL: The First Exam for Agentic Laboratories",
    "authors": [
-    "Cheng Yang",
-    "Youjin Wang",
-    "Kun Liu"
+    "Renxiong Wang",
+    "Jingxuan Fan",
+    "Xueying Ding"
    ],
-   "author_count": 12,
-   "org": null,
-   "date": "2026-12-24",
+   "author_count": 103,
+   "org": "Scale AI",
+   "date": "2026-12-15",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.31967",
-   "pdf": "https://arxiv.org/pdf/2612.31967",
-   "code": "https://github.com/NoetixAI/awesome-org-agi",
-   "stars": 6,
-   "upvotes": 28,
+   "url": "https://arxiv.org/abs/2612.25628",
+   "pdf": "https://arxiv.org/pdf/2612.25628",
+   "code": null,
+   "stars": null,
+   "upvotes": 53,
    "topics": {
     "agentic-ai": 13
    },
    "best": 13,
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
-    },
-    {
-     "label": "Background",
-     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
-    },
-    {
-     "label": "Background",
-     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
+     "text": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked."
     },
     {
      "label": "Approach",
-     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
+     "text": "To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely."
+    },
+    {
+     "label": "Approach",
+     "text": "We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories. Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help. Scientists who have run the experiments review how the instruments behave and what counts as a successful run."
+    },
+    {
+     "label": "Approach",
+     "text": "We tested 12 models on 90 experiment families across 9 fields, with 2317 instances per model covering different specimens or operating conditions. GPT-6 Astra passed every instance in only 15/90 tasks, the highest task pass rate."
     },
     {
      "label": "Findings",
-     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
+     "text": "Across all 90 experiments, 50.1% of classified model failures involved misreading measurements, mistaking artefacts for signal or drawing conclusions from too little evidence. In a separate audit of 2,800 runs across 14 experiments, 6.4% of runs showed safety violations by the agents."
     },
     {
      "label": "Findings",
-     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
+     "text": "We release FEAL with 90 experiments and will work with more laboratories to extend the benchmark to the instruments they use and the failures they encounter."
     }
    ]
   },
@@ -2184,6 +2360,7 @@
     "revenue-cycle": 13
    },
    "best": 13,
+   "people": [],
    "slides": [
     {
      "label": "Abstract",
@@ -2228,6 +2405,7 @@
     "healthcare-ai": 14
    },
    "best": 14,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2276,6 +2454,7 @@
     "healthcare-agents": 14
    },
    "best": 14,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2318,12 +2497,13 @@
    "url": "https://arxiv.org/abs/2612.17181",
    "pdf": "https://arxiv.org/pdf/2612.17181",
    "code": "https://github.com/Halley-Lab/Awesome-3D-Coding",
-   "stars": 273,
+   "stars": 274,
    "upvotes": 101,
    "topics": {
     "agentic-ai": 14
    },
    "best": 14,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2368,6 +2548,12 @@
     "revenue-cycle": 14
    },
    "best": 14,
+   "people": [
+    {
+     "id": "carlos-morato",
+     "name": "Carlos Morato"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -2415,6 +2601,7 @@
     "healthcare-ai": 15
    },
    "best": 15,
+   "people": [],
    "slides": [
     {
      "label": "Abstract",
@@ -2463,6 +2650,7 @@
     "healthcare-agents": 15
    },
    "best": 15,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2515,6 +2703,7 @@
     "agentic-ai": 15
    },
    "best": 15,
+   "people": [],
    "slides": [
     {
      "label": "Approach",
@@ -2551,6 +2740,7 @@
     "revenue-cycle": 15
    },
    "best": 15,
+   "people": [],
    "slides": []
   },
   {
@@ -2573,6 +2763,7 @@
     "healthcare-ai": 16
    },
    "best": 16,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2589,50 +2780,51 @@
    ]
   },
   {
-   "id": "2612.35410",
-   "title": "BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout",
+   "id": "2612.30173",
+   "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
    "authors": [
-    "Xintian Li",
-    "Zhishuai Zhang",
-    "Lu Jie"
+    "Wei Wang",
+    "Xinchen Yu",
+    "Junchen Zhu"
    ],
-   "author_count": 3,
-   "org": "Tsinghua University",
-   "date": "2026-12-21",
+   "author_count": 6,
+   "org": "galbot",
+   "date": "2026-12-18",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.35410",
-   "pdf": "https://arxiv.org/pdf/2612.35410",
-   "code": "https://github.com/LiixTT/BeyondDRC",
-   "stars": 51,
-   "upvotes": 37,
+   "url": "https://arxiv.org/abs/2612.30173",
+   "pdf": "https://arxiv.org/pdf/2612.30173",
+   "code": null,
+   "stars": null,
+   "upvotes": 46,
    "topics": {
     "agentic-ai": 16
    },
    "best": 16,
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Passing basic verification covering DRC, LVS, parasitic extraction, and post-layout SPICE simulation is the standard success criterion for LLM-generated analog IC layouts. Yet \"verified\" agent layouts can still fail or degrade severely under layout-dependent and reliability effects."
+     "text": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation. Robots with proactive standing roles in open spaces shared with people must operate continuously as people come and go."
     },
     {
      "label": "Background",
-     "text": "Existing benchmarks miss this gap: they lack open same-verifier human references and grade visible specs, area, or geometric heuristics rather than stress-induced circuit degradation."
+     "text": "Such roles include engaging passersby, welcoming customers at storefronts, and guiding visitors. The environment continues to change while the robot deliberates, and people may interrupt or revise their requests during execution. The robot must maintain autonomy across successive interactions."
     },
     {
      "label": "Approach",
-     "text": "We introduce BeyondDRC, an open benchmark of 30 SkyWater SKY130A analog circuits anchored by 248 hours of full-custom human-expert reference layouts. BeyondDRC scores verified layouts with Stress-Win%, a strict Pareto win rate built on five representative, deterministic first-order physical stress tests: via redundancy, electromigration, resistive substrate coupling, process gradient, and well proximity effect."
+     "text": "We present AstraBrain-Agent, a real-time agentic robotics architecture with a fault-isolated, dual-rate runtime harness governed by five explicit invariants. System~1 handles live spoken interaction and safety stops, while System~2 manages the role asynchronously."
     },
     {
-     "label": "Findings",
-     "text": "Across 270 runs of nine LLM agents, frontier models pass basic verification on 86.7%-100% of circuits, whereas all six non-frontier models fail every large circuit (>60 devices). Under held-out stress evaluation, however, 94.5% of passing agent layouts fall behind human experts on at least one stress test."
+     "label": "Approach",
+     "text": "The runtime combines bounded event-sourced memory, causal ownership of outputs to prevent stale decisions from taking effect, and declarative skills with enforced guardrails. Its design is independent of the skill executor and supports reuse across robot embodiments. It also allows for future extensions, including manipulation policies and gated self-improvement."
     },
     {
-     "label": "Findings",
-     "text": "Omission of via redundancy is near-universal, and even beyond vias, 45.9% still trail on at least one of the other four physical stress tests. Overall, human experts lead the strongest agent by a significant 15.0 percentage points on Stress-Win%. Finally, we evaluate test-time interventions to close this gap."
+     "label": "Approach",
+     "text": "We hold the foundation models fixed across comparisons to isolate the effects of the architecture. In extended on-robot runs, AstraBrain-Agent operates stably, with no observed increase in foreground interaction latency during concurrent reasoning. We also conduct controlled ablations of self-action provenance and task guidance."
     },
     {
-     "label": "Findings",
-     "text": "Visual feedback alone fails to reduce stress-test losses, while in-loop stress diagnostics face high solver runtimes and tend toward reactive local patches. By contrast, concise layout guidelines sharply cut these losses at zero stress-solver cost."
+     "label": "Approach",
+     "text": "Finally, we present a reproducible evaluation protocol that keeps the environment active during deliberation and uses a minimal-pair benchmark for proactive social interaction."
     }
    ]
   },
@@ -2657,6 +2849,7 @@
     "revenue-cycle": 16
    },
    "best": 16,
+   "people": [],
    "slides": [
     {
      "label": "Abstract",
@@ -2709,6 +2902,7 @@
     "healthcare-agents": 17
    },
    "best": 17,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2733,50 +2927,51 @@
    ]
   },
   {
-   "id": "2612.30173",
-   "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+   "id": "2612.35410",
+   "title": "BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout",
    "authors": [
-    "Wei Wang",
-    "Xinchen Yu",
-    "Junchen Zhu"
+    "Xintian Li",
+    "Zhishuai Zhang",
+    "Lu Jie"
    ],
-   "author_count": 6,
-   "org": "galbot",
-   "date": "2026-12-18",
+   "author_count": 3,
+   "org": "Tsinghua University",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.30173",
-   "pdf": "https://arxiv.org/pdf/2612.30173",
-   "code": null,
-   "stars": null,
-   "upvotes": 45,
+   "url": "https://arxiv.org/abs/2612.35410",
+   "pdf": "https://arxiv.org/pdf/2612.35410",
+   "code": "https://github.com/LiixTT/BeyondDRC",
+   "stars": 52,
+   "upvotes": 37,
    "topics": {
     "agentic-ai": 17
    },
    "best": 17,
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation. Robots with proactive standing roles in open spaces shared with people must operate continuously as people come and go."
+     "text": "Passing basic verification covering DRC, LVS, parasitic extraction, and post-layout SPICE simulation is the standard success criterion for LLM-generated analog IC layouts. Yet \"verified\" agent layouts can still fail or degrade severely under layout-dependent and reliability effects."
     },
     {
      "label": "Background",
-     "text": "Such roles include engaging passersby, welcoming customers at storefronts, and guiding visitors. The environment continues to change while the robot deliberates, and people may interrupt or revise their requests during execution. The robot must maintain autonomy across successive interactions."
+     "text": "Existing benchmarks miss this gap: they lack open same-verifier human references and grade visible specs, area, or geometric heuristics rather than stress-induced circuit degradation."
     },
     {
      "label": "Approach",
-     "text": "We present AstraBrain-Agent, a real-time agentic robotics architecture with a fault-isolated, dual-rate runtime harness governed by five explicit invariants. System~1 handles live spoken interaction and safety stops, while System~2 manages the role asynchronously."
+     "text": "We introduce BeyondDRC, an open benchmark of 30 SkyWater SKY130A analog circuits anchored by 248 hours of full-custom human-expert reference layouts. BeyondDRC scores verified layouts with Stress-Win%, a strict Pareto win rate built on five representative, deterministic first-order physical stress tests: via redundancy, electromigration, resistive substrate coupling, process gradient, and well proximity effect."
     },
     {
-     "label": "Approach",
-     "text": "The runtime combines bounded event-sourced memory, causal ownership of outputs to prevent stale decisions from taking effect, and declarative skills with enforced guardrails. Its design is independent of the skill executor and supports reuse across robot embodiments. It also allows for future extensions, including manipulation policies and gated self-improvement."
+     "label": "Findings",
+     "text": "Across 270 runs of nine LLM agents, frontier models pass basic verification on 86.7%-100% of circuits, whereas all six non-frontier models fail every large circuit (>60 devices). Under held-out stress evaluation, however, 94.5% of passing agent layouts fall behind human experts on at least one stress test."
     },
     {
-     "label": "Approach",
-     "text": "We hold the foundation models fixed across comparisons to isolate the effects of the architecture. In extended on-robot runs, AstraBrain-Agent operates stably, with no observed increase in foreground interaction latency during concurrent reasoning. We also conduct controlled ablations of self-action provenance and task guidance."
+     "label": "Findings",
+     "text": "Omission of via redundancy is near-universal, and even beyond vias, 45.9% still trail on at least one of the other four physical stress tests. Overall, human experts lead the strongest agent by a significant 15.0 percentage points on Stress-Win%. Finally, we evaluate test-time interventions to close this gap."
     },
     {
-     "label": "Approach",
-     "text": "Finally, we present a reproducible evaluation protocol that keeps the environment active during deliberation and uses a minimal-pair benchmark for proactive social interaction."
+     "label": "Findings",
+     "text": "Visual feedback alone fails to reduce stress-test losses, while in-loop stress diagnostics face high solver runtimes and tend toward reactive local patches. By contrast, concise layout guidelines sharply cut these losses at zero stress-solver cost."
     }
    ]
   },
@@ -2801,6 +2996,7 @@
     "revenue-cycle": 17
    },
    "best": 17,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2845,6 +3041,7 @@
     "healthcare-agents": 18
    },
    "best": 18,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2889,6 +3086,7 @@
     "agentic-ai": 18
    },
    "best": 18,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -2929,6 +3127,7 @@
     "revenue-cycle": 18
    },
    "best": 18,
+   "people": [],
    "slides": [
     {
      "label": "Abstract",
@@ -2969,6 +3168,7 @@
     "healthcare-agents": 19
    },
    "best": 19,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3013,6 +3213,7 @@
     "agentic-ai": 19
    },
    "best": 19,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3064,6 +3265,7 @@
     "revenue-cycle": 19
    },
    "best": 19,
+   "people": [],
    "slides": []
   },
   {
@@ -3087,6 +3289,7 @@
     "healthcare-agents": 20
    },
    "best": 20,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3133,6 +3336,7 @@
     "agentic-ai": 20
    },
    "best": 20,
+   "people": [],
    "slides": [
     {
      "label": "Abstract",
@@ -3181,6 +3385,7 @@
     "revenue-cycle": 20
    },
    "best": 20,
+   "people": [],
    "slides": []
   },
   {
@@ -3203,6 +3408,7 @@
     "healthcare-agents": 21
    },
    "best": 21,
+   "people": [],
    "slides": [
     {
      "label": "Abstract",
@@ -3247,6 +3453,7 @@
     "agentic-ai": 21
    },
    "best": 21,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3287,6 +3494,7 @@
     "revenue-cycle": 21
    },
    "best": 21,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3335,6 +3543,7 @@
     "healthcare-agents": 22
    },
    "best": 22,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3382,6 +3591,7 @@
     "agentic-ai": 22
    },
    "best": 22,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3426,6 +3636,7 @@
     "revenue-cycle": 22
    },
    "best": 22,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3478,6 +3689,7 @@
     "healthcare-agents": 23
    },
    "best": 23,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3522,6 +3734,7 @@
     "agentic-ai": 23
    },
    "best": 23,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3570,6 +3783,7 @@
     "revenue-cycle": 23
    },
    "best": 23,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3614,6 +3828,7 @@
     "healthcare-agents": 24
    },
    "best": 24,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3660,6 +3875,7 @@
     "agentic-ai": 24
    },
    "best": 24,
+   "people": [],
    "slides": [
     {
      "label": "Approach",
@@ -3712,6 +3928,7 @@
     "revenue-cycle": 24
    },
    "best": 24,
+   "people": [],
    "slides": [
     {
      "label": "Approach",
@@ -3756,6 +3973,7 @@
     "healthcare-agents": 25
    },
    "best": 25,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3800,6 +4018,7 @@
     "agentic-ai": 25
    },
    "best": 25,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3846,6 +4065,7 @@
     "revenue-cycle": 25
    },
    "best": 25,
+   "people": [],
    "slides": []
   },
   {
@@ -3869,6 +4089,12 @@
     "healthcare-agents": 26
    },
    "best": 26,
+   "people": [
+    {
+     "id": "carlos-morato",
+     "name": "Carlos Morato"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
@@ -3912,6 +4138,7 @@
     "agentic-ai": 26
    },
    "best": 26,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -3956,6 +4183,7 @@
     "revenue-cycle": 26
    },
    "best": 26,
+   "people": [],
    "slides": []
   },
   {
@@ -3979,6 +4207,7 @@
     "healthcare-agents": 27
    },
    "best": 27,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -4019,6 +4248,7 @@
     "agentic-ai": 27
    },
    "best": 27,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -4061,6 +4291,7 @@
     "revenue-cycle": 27
    },
    "best": 27,
+   "people": [],
    "slides": []
   },
   {
@@ -4084,6 +4315,7 @@
     "healthcare-agents": 28
    },
    "best": 28,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -4134,6 +4366,7 @@
     "agentic-ai": 28
    },
    "best": 28,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -4182,6 +4415,7 @@
     "revenue-cycle": 28
    },
    "best": 28,
+   "people": [],
    "slides": []
   },
   {
@@ -4205,6 +4439,7 @@
     "healthcare-agents": 29
    },
    "best": 29,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -4245,6 +4480,7 @@
     "agentic-ai": 29
    },
    "best": 29,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -4285,6 +4521,7 @@
     "revenue-cycle": 29
    },
    "best": 29,
+   "people": [],
    "slides": []
   },
   {
@@ -4306,6 +4543,7 @@
     "healthcare-agents": 30
    },
    "best": 30,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -4350,6 +4588,7 @@
     "agentic-ai": 30
    },
    "best": 30,
+   "people": [],
    "slides": [
     {
      "label": "Background",
@@ -4398,6 +4637,7 @@
     "revenue-cycle": 30
    },
    "best": 30,
+   "people": [],
    "slides": []
   }
  ],
