@@ -12,10 +12,23 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
 {% for y in years %}{% if y.size > max_year %}{% assign max_year = y.size %}{% endif %}{% endfor %}
 
 {% if paginator.page == 1 %}
+<!-- Christmas look for the hero (owner request, 2026-12-25). Shows until the end of 1 Jan 2027 IST, then
+     the normal hero returns by itself. Preview or hide it with ?xmas=1 or ?xmas=0. To remove it:
+     delete the marked blocks here and the "Home: Christmas hero" section in main.css. -->
+<script>
+(function () {
+  var force = /[?&]xmas=([01])/.exec(location.search);
+  if (force ? force[1] === '1' : Date.now() < Date.parse('2027-01-02T00:00:00+05:30')) {
+    document.documentElement.classList.add('xmas');
+  }
+}());
+</script>
 <!-- Hero: tagline and the latest issue -->
 <section class="home-hero dots">
+  {% include xmas-scene.html %}
   <div class="wrap">
     <div class="home-hero-copy">
+      <p class="xmas-only xmas-greeting">Merry Christmas, and a happy New Year</p>
       <p class="kicker">HCIT Experts &middot; India's Healthcare IT blog since 2013</p>
       <h1>Healthcare IT, read against the <span class="hl">primary source.</span></h1>
       <p class="home-hero-lede">What the newest AI models, research and regulation mean for hospitals, health records and ABDM, written for people who build and run health systems in India, the Middle East and the US.</p>
