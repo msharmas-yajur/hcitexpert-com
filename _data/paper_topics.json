@@ -39,6 +39,7 @@
       "blurb": "Medical coding, prior authorization, claims, denials, billing and payment integrity. A small field on arXiv, so this topic looks back further and adds journal articles.",
       "days": 180,
       "first_min": 2,
+      "boost": ["artificial intelligence", "ai", "machine learning", "language model*", "llm*", "agent*", "agentic", "automat*", "predict*", "deep learning"],
       "arxiv": "all:\"revenue cycle\" OR all:\"medical coding\" OR all:\"clinical coding\" OR all:\"ICD coding\" OR all:\"prior authorization\" OR all:\"claim denial\" OR all:\"claims denial\" OR all:\"healthcare claims\" OR all:\"medical claims\" OR all:\"medical billing\" OR all:\"healthcare billing\" OR all:\"healthcare fraud\" OR all:\"clinical documentation improvement\" OR all:\"claims adjudication\"",
       "europepmc": "(TITLE:\"revenue cycle\" OR TITLE:\"prior authorization\" OR TITLE:\"claim denial\" OR TITLE:\"claim denials\" OR TITLE:\"claims denials\" OR TITLE:\"medical billing\" OR TITLE:\"medical coding\" OR TITLE:\"clinical coding\" OR TITLE:\"ICD coding\" OR TITLE:\"clinical documentation improvement\")",
       "all_of": [

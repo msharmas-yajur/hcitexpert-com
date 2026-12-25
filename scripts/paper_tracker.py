@@ -160,13 +160,17 @@ def topic_match(topic, title, abstract):
     """Number of distinct topic terms matched (title counts double); 0 if out of topic.
 
     "first_min" asks for more than one hit in the first list, so that a paper that only
-    mentions a term in passing stays out."""
+    mentions a term in passing stays out. "boost" terms are optional and lift a paper."""
     total = 0
     for i, group in enumerate(topic["_re"]):
         hits = sum(2 if rx.search(title) else 1 if rx.search(abstract) else 0 for rx in group)
         if hits < (topic.get("first_min", 1) if i == 0 else 1):
             return 0
         total += hits
+    if any(rx.search(title) for rx in topic["_boost"]):
+        total += 8
+    elif any(rx.search(abstract) for rx in topic["_boost"]):
+        total += 4
     return total
 
 
@@ -268,7 +272,7 @@ def europepmc_search(query, start, end, limit=60):
             "show_abstract": open_text,
             "authors": [clean(a.get("fullName")) for a in (r.get("authorList") or {}).get("author", []) if a.get("fullName")],
             "date": r.get("firstPublicationDate") or "",
-            "source": clean(journal or publisher or "Journal article"),
+            "source": clean(journal or publisher or "Journal article").split(" : ")[0],
             "url": f"https://doi.org/{doi}" if re.match(r"10\.\d{4,}/\S+$", doi)
                    else f"https://europepmc.org/article/{r.get('source', 'MED')}/{r['id']}",
         })
@@ -280,7 +284,7 @@ def europepmc_search(query, start, end, limit=60):
 def score(paper, match, window, today):
     """Upvotes count most (log scale), then how well the paper fits the topic, then how new it is."""
     age = max(0, (today - dt.date.fromisoformat(paper["date"])).days)
-    return 2 * math.log2(1 + (paper.get("upvotes") or 0)) + min(match, 12) / 2 + 4 * (1 - age / max(window, 1))
+    return 2 * math.log2(1 + (paper.get("upvotes") or 0)) + min(match, 16) / 2 + 4 * (1 - age / max(window, 1))
 
 
 def valid_date(p, start, end):
@@ -297,6 +301,7 @@ def collect(config, previous, today):
 
     for topic in config["topics"]:
         topic["_re"] = [[term_regex(t) for t in group] for group in topic["all_of"]]
+        topic["_boost"] = [term_regex(t) for t in topic.get("boost", [])]
         start = today - dt.timedelta(days=topic["days"])
         found = {}
         kept = [p for p in previous.get("papers", []) if topic["key"] in p.get("topics", {})]

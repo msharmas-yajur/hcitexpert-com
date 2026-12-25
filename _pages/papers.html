@@ -216,5 +216,7 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
   if (t && bar.querySelector('[data-topic="' + CSS.escape(t) + '"]')) state.topic = t;
   if (p.get('sort') === 'new') state.sort = 'new';
   countSaved(); render(); openCard();
+  var tabs = bar.querySelector('.pt-tabs'), on = tabs.querySelector('[aria-pressed="true"]');
+  tabs.scrollLeft = on.offsetLeft - tabs.offsetLeft - 16;
 }());
 </script>
