@@ -1,5 +1,5 @@
-// Fictional report for the public page. The person, the lab and every value are invented.
-const D = ['2025-11-08', '2026-05-16'];
+// Fictional report for the male view of the public page. The person, the lab and every value are invented.
+export const D = ['2025-11-08', '2026-05-16'];
 // [id, page, value, unit, range, printed flag, previous readings, reading]
 // range: { lo, hi } inclusive, { lt } "below", { gt } "above", { is } expected finding, null = none printed
 const rows = [
@@ -71,13 +71,15 @@ const rows = [
   ['upus', 6, '1 to 2', 'per HPF', { lo: 0, hi: 5 }, ''],
   ['acr', 6, 12, 'mg/g', { lt: 30 }, ''],
 ];
+// Turns the rows above into the report shape. Shared with the female sample.
+export const results = (list) => list.map(([id, page, value, unit, range, flag, prev, reading]) => ({ id, page, value, unit, range, flag, reading, prev: prev ? prev.map((v, i) => ({ date: D[i], value: v })) : [] }));
 
 export default {
   sample: true,
   person: { name: 'Sample Person', detail: 'Male, 42 years', portrait: null },
   lab: 'Fictional laboratory', date: '2026-12-10', previousDates: D,
   pages: { 1: 14, 2: 7, 3: 12, 4: 10, 5: 14, 6: 10 },
-  results: rows.map(([id, page, value, unit, range, flag, prev, reading]) => ({ id, page, value, unit, range, flag, reading, prev: prev ? prev.map((v, i) => ({ date: D[i], value: v })) : [] })),
+  results: results(rows),
   headline: 'Most results sit inside the lab ranges. The ones outside fall into five stories: low iron and B12, blood fats and sugar edging up, a mildly raised liver enzyme, low vitamin D, and slightly high uric acid.',
   priorities: [
     { t: 'Find out why iron stores are falling', ids: ['ferritin', 'tsat', 'iron', 'mcv', 'mch', 'rdw'], why: 'Ferritin has dropped from 46 to 18 in a year. In an adult man, the cause matters as much as the correction, and slow bleeding or poor absorption in the gut is one thing a doctor will want to rule out.' },

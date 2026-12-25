@@ -7,7 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import gsap from 'gsap';
 import { organMaterial, vesselMaterial, skinMaterial, shared, ADD } from './materials.js';
 
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 const LOOK = { // colour, pattern, options
   heart: ['#98221f', 'muscle', { relief: 1.1, coat: .32 }], liver: ['#68201a', 'liver', { relief: .5, coat: 1 }], pancreas: ['#e0a878', 'lobule', { relief: 2.2, coat: .3 }],
   kidney_l: ['#741f1e', 'kidney', { coat: .7 }], kidney_r: ['#741f1e', 'kidney', { coat: .7 }], spleen: ['#6d2436', 'spleen', { coat: .6 }],
@@ -16,6 +16,8 @@ const LOOK = { // colour, pattern, options
   adrenal_l: ['#d8a24a', 'lobule', {}], adrenal_r: ['#d8a24a', 'lobule', {}], brain: ['#d8a39b', 'brain', {}], cerebellum: ['#c98f88', 'brain', {}], brainstem: ['#d9b3a0', 'brain', {}],
   thymus: ['#d99a86', 'lobule', {}], trachea: ['#d9c6b8', 'plain', {}], bronchi: ['#d9c6b8', 'plain', {}], esophagus: ['#b9705f', 'gut', {}], larynx: ['#dfcdbd', 'plain', {}],
   coronary_arteries: ['#d3363b', 'plain', { coat: .6 }], thyroid: ['#93302f', 'thyroid', { relief: 1.4, coat: .5 }],
+  // female model only
+  uterus: ['#b9605f', 'gut', { coat: .6 }], ovary_l: ['#e3b9a0', 'lobule', { coat: .4 }], ovary_r: ['#e3b9a0', 'lobule', { coat: .4 }], fallopian_tubes: ['#cf8a80', 'plain', { coat: .4 }],
 };
 const PIVOT = { coronary_arteries: 'heart' };
 const MARROW = ['pelvis', 'sternum', 'spine_lumbar', 'spine_thoracic'];
@@ -28,7 +30,7 @@ const STOPS = {
   pancreas: { on: ['pancreas'], dir: V(-.12, .22, 1), fit: 1.35, near: [] },
   liver: { on: ['liver', 'gallbladder'], dir: V(-.4, .02, 1), fit: 1.35, near: [] },
   kidneys: { on: ['kidney_l', 'kidney_r', 'ureter_l', 'ureter_r', 'adrenal_l', 'adrenal_r'], frame: ['kidney_l', 'kidney_r'], dir: V(.18, .12, 1), fit: 1.2, near: [] },
-  urine: { on: ['bladder', 'ureter_l', 'ureter_r'], frame: ['bladder'], dir: V(.3, .35, 1), fit: 2.1, near: [] },
+  urine: { on: ['bladder', 'ureter_l', 'ureter_r'], frame: ['bladder'], dir: V(.3, .35, 1), fit: 2.1, near: ['uterus', 'ovary_l', 'ovary_r', 'fallopian_tubes'] },
   bones: { on: ['bones'], frame: ['pelvis', 'femur_l', 'femur_r', 'patella_l', 'patella_r'], dir: V(.6, .1, 1), fit: 1.12, near: [] },
   thyroid: { on: ['thyroid'], dir: V(.28, .06, 1), fit: 2.5, near: ['trachea', 'larynx'] },
 };
@@ -37,13 +39,13 @@ export async function createScene(host, { buffer, reduced }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  let ratio = Math.min(window.devicePixelRatio || 1, 2); renderer.setPixelRatio(ratio);
+  let ratio = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(ratio);
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .42; pm.dispose();
   const camera = new THREE.PerspectiveCamera(30, 1, .02, 30);
   const controls = new OrbitControls(camera, renderer.domElement);
-  Object.assign(controls, { enableDamping: true, dampingFactor: .08, enablePan: false, minDistance: .12, maxDistance: 6, rotateSpeed: .75 });
+  Object.assign(controls, { enableDamping: true, dampingFactor: .08, minDistance: .12, maxDistance: 6, rotateSpeed: .75 }); // right drag or two fingers moves the body freely
 
   const key = new THREE.DirectionalLight('#fff1e2', 2.5); key.castShadow = true; key.shadow.mapSize.set(1536, 1536); key.shadow.radius = 5; key.shadow.bias = -.0004; key.shadow.normalBias = .003;
   const rim = new THREE.DirectionalLight('#5fd6ff', 2.2); const fill = new THREE.HemisphereLight('#9fc4ff', '#1a1030', .55);
@@ -75,6 +77,7 @@ export async function createScene(host, { buffer, reduced }) {
   const boxes = {}; Object.keys(geo).forEach((n) => { boxes[n] = box(n).clone(); });
   const heartC = boxes.heart.getCenter(V()); shared.uHeart.value.copy(heartC);
   for (const n of Object.keys(LOOK)) {
+    if (!geo[n]) continue;
     const m = add(n, geo[n], organMaterial(...LOOK[n]), 'organs', PIVOT[n] ? boxes[PIVOT[n]].getCenter(V()) : null);
     m.castShadow = m.receiveShadow = true;
   }
@@ -107,14 +110,23 @@ export async function createScene(host, { buffer, reduced }) {
 
   // ---- state
   const layers = { skin: true, skeleton: true, vessels: true, organs: true };
-  const st = { stop: null, isolate: false, paused: false, reduced, inset: { l: 0, r: 0, t: 0, b: 0 }, w: 1, h: 1, scanOn: 1 };
-  let tween = null, autoSpin = true, dirty = true;
-  controls.addEventListener('start', () => { tween?.kill(); tween = null; controls.enabled = true; autoSpin = false; });
+  const st = { stop: null, roam: false, isolate: false, paused: false, reduced, inset: { l: 0, r: 0, t: 0, b: 0 }, w: 1, h: 1, scanOn: 1 };
+  // Rotation runs by itself on the whole body. spinOff remembers that the visitor stopped it; organs only turn when asked.
+  let tween = null, autoSpin = false, spinOff = false, dirty = true;
+  const spin = (v) => { if (v !== autoSpin) { autoSpin = v; api.onSpin?.(v); } dirty = true; }, spinHere = () => !st.stop && !spinOff && !st.paused && !st.reduced;
+  // Close up, dragging up or down slides along the body at the same zoom. With the whole body in view it tilts.
+  let slide = 0, zoomTo = 0, spinV = 0; const close = () => camera.position.distanceTo(controls.target) < viewFor(null).d * .72;
+  const tiltLock = (on) => { const a = controls.getPolarAngle(); controls.minPolarAngle = on ? a : 0; controls.maxPolarAngle = on ? a : Math.PI; };
+  const settle = () => { slide = zoomTo = 0; tiltLock(false); controls._sphericalDelta?.set(0, 0, 0); controls._panOffset?.set(0, 0, 0); };
+  controls.addEventListener('start', () => { tween?.kill(); tween = null; controls.enabled = true; zoomTo = 0; tiltLock(close()); spin(false); });
+  const perPixel = () => 2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / st.h;
+  const shift = (x, y, z) => { // moves the camera and what it looks at together, and keeps both beside the body
+    const t = controls.target, b = boxes.skin, c = (v, a, z) => Math.max(a, Math.min(z, v)); tmp.set(c(t.x + x, b.min.x, b.max.x), c(t.y + y, b.min.y + .03, b.max.y - .03), c(t.z + z, -.15, .15)).sub(t); t.add(tmp); camera.position.add(tmp); };
 
   const target = (name) => {
     const p = parts[name]; const s = st.stop && STOPS[st.stop];
     if (!layers[p.layer] && p.layer !== 'extra' && !(s && s.on.includes(name))) return 0;
-    if (!s) { // whole body
+    if (!s || (st.roam && !st.isolate)) { // whole body
       return { skin: 1, bones: .30, marrow: 0, arteries: .95, veins: .75, great_veins: .75, lung_l: .5, lung_r: .5, small_intestine: .8, colon: .8, stomach: .9 }[name] ?? 1;
     }
     if (s.on.includes(name)) return 1;
@@ -128,7 +140,7 @@ export async function createScene(host, { buffer, reduced }) {
   const setO = (p, v) => {
     p.o = v; p.mesh.visible = v > .012;
     if (p.mat.uniforms?.uOpacity) p.mat.uniforms.uOpacity.value = v;
-    else { p.mat.opacity = v; p.mat.depthWrite = v > .25; const solid = v > .985; if (p.mat.transparent === solid) { p.mat.transparent = !solid; p.mat.needsUpdate = true; } }
+    else { p.mat.opacity = v; p.mat.depthWrite = v > .25; p.mesh.renderOrder = v > .985 ? 0 : 5; } // solid parts draw first; always transparent, because switching would recompile the shader mid-move
     p.mesh.castShadow = p.layer === 'organs' && v > .6; dirty = true;
   };
   const refresh = (dur = 1) => {
@@ -154,18 +166,19 @@ export async function createScene(host, { buffer, reduced }) {
     const need = id ? sp.radius * s.fit * (st.isolate ? .82 : 1) : sp.radius * s.fit;
     const halfW = id ? need : boxes.skin.max.x * 1.15;
     const dist = Math.max(need / tan * (st.h / vh), halfW / tan * (st.h / vw));
-    return { t: sp.center, p: sp.center.clone().addScaledVector(s.dir.clone().normalize(), dist + (id ? sp.radius * .3 : 0)) };
+    return { d: dist, t: sp.center, p: sp.center.clone().addScaledVector(s.dir.clone().normalize(), dist + (id ? sp.radius * .3 : 0)) };
   };
   const applyInset = () => { const x = (st.inset.r - st.inset.l) / 2, y = (st.inset.b - st.inset.t) / 2; camera.setViewOffset(st.w, st.h, x, y, st.w, st.h); };
-  const fly = (id, dur = 1.9, done) => {
-    const to = viewFor(id); tween?.kill(); autoSpin = false;
-    const fin = () => { tween = null; controls.enabled = true; autoSpin = !id; done?.(); };
-    if (st.reduced || !dur) { camera.position.copy(to.p); controls.target.copy(to.t); controls.update(); dirty = true; fin(); return; }
+  const setRoam = (v) => { if (v === st.roam) return; st.roam = v; refresh(.7); api.onRoam?.(v); };
+  const fly = (id, dur = 2.2, done) => {
+    const to = viewFor(id); tween?.kill(); settle(); setRoam(false); spin(spinHere());
+    const fin = () => { tween = null; controls.enabled = true; done?.(); };
+    if (st.reduced || !dur) { camera.position.copy(to.p); controls.target.copy(to.t); controls.update(); camera.updateMatrixWorld(); dirty = true; fin(); return; }
     controls.enabled = false;
     const t0 = controls.target.clone(), a = new THREE.Spherical().setFromVector3(camera.position.clone().sub(t0)), b = new THREE.Spherical().setFromVector3(to.p.clone().sub(to.t));
     let dt = b.theta - a.theta; dt = ((dt + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
     const far = Math.min(1.6, t0.distanceTo(to.t) * 1.5), q = { k: 0 }, cur = new THREE.Spherical();
-    tween = gsap.to(q, { k: 1, duration: dur, ease: 'power3.inOut', onComplete: fin, onUpdate: () => {
+    tween = gsap.to(q, { k: 1, duration: dur, ease: 'sine.inOut', onComplete: fin, onUpdate: () => {
       const k = q.k, r = Math.exp(THREE.MathUtils.lerp(Math.log(a.radius), Math.log(b.radius), k)) + Math.sin(Math.PI * k) * far * .35;
       cur.set(r, THREE.MathUtils.lerp(a.phi, b.phi, k), a.theta + dt * k); controls.target.lerpVectors(t0, to.t, k);
       camera.position.setFromSpherical(cur).add(controls.target); camera.lookAt(controls.target); dirty = true;
@@ -173,8 +186,13 @@ export async function createScene(host, { buffer, reduced }) {
   };
 
   // ---- frame
-  let simT = 0, last = performance.now(), slow = 0, frames = 0; const tmp = V(), beatAt = (t) => { const x = (t * 1.05) % 1; const g = (c, w) => Math.exp(-Math.pow((x - c) / w, 2)); return g(.12, .055) + .55 * g(.32, .07); };
-  const pointer = { x: 0, y: 0 }; host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); pointer.x = (e.clientX - r.left) / r.width * 2 - 1; pointer.y = (e.clientY - r.top) / r.height * 2 - 1; dirty = true; }, { passive: true });
+  let simT = 0, pace = 16, last = performance.now(), slow = 0, frames = 0; const tmp = V(), beatAt = (t) => { const x = (t * 1.05) % 1; const g = (c, w) => Math.exp(-Math.pow((x - c) / w, 2)); return g(.12, .055) + .55 * g(.32, .07); };
+  const gone = new AbortController(), pointer = { x: 0, y: 0 }; host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); pointer.x = (e.clientX - r.left) / r.width * 2 - 1; pointer.y = (e.clientY - r.top) / r.height * 2 - 1; dirty = true; }, { passive: true, signal: gone.signal });
+  const held = new Map(), up = (e) => held.delete(e.pointerId);
+  host.addEventListener('pointerdown', (e) => { if (e.target === renderer.domElement) held.set(e.pointerId, [e.clientY, e.button === 0 && !e.shiftKey && !e.ctrlKey && !e.metaKey]); }, { capture: true, signal: gone.signal });
+  window.addEventListener('pointermove', (e) => { const h = held.get(e.pointerId); if (!h) return; const dy = e.clientY - h[0]; h[0] = e.clientY; if (h[1] && held.size === 1 && controls.minPolarAngle === controls.maxPolarAngle) slide += dy * perPixel(); }, { signal: gone.signal });
+  for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, up, { signal: gone.signal });
+  host.addEventListener('wheel', (e) => { e.preventDefault(); e.stopPropagation(); api.zoom(Math.exp(Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode ? 30 : 1))) * (e.ctrlKey ? .008 : .0022))); }, { capture: true, passive: false, signal: gone.signal });
   const step = (dt) => {
     const moving = !st.paused && !st.reduced; if (moving) simT += dt;
     shared.uTime.value = simT;
@@ -186,36 +204,49 @@ export async function createScene(host, { buffer, reduced }) {
     shared.uScan.value = yy; shared.uScanOn.value = st.scanOn; rings[0].position.y = yy; rings[1].position.y = THREE.MathUtils.lerp(boxes.skin.max.y, boxes.skin.min.y + .02, sy);
     lab.visible = st.scanOn > .01; lab.traverse((o) => { const m = o.material; if (m && m.opacity !== undefined && !m.isShaderMaterial) { m.userData.o ??= m.opacity; m.opacity = m.userData.o * st.scanOn; } });
     dust.rotation.y = simT * .02; ticks.rotation.y = simT * .06;
-    if (autoSpin && !tween && moving && !st.stop) { const o = camera.position.clone().sub(controls.target).applyAxisAngle(V(0, 1, 0), dt * .09); camera.position.copy(controls.target).add(o); }
-    if (!tween) controls.update();
+    const ease = (rate) => st.reduced ? 1 : 1 - Math.exp(-dt * rate); // same feel at any frame rate
+    spinV += ((autoSpin && !tween ? .11 : 0) - spinV) * ease(3.5); if (!autoSpin && spinV < .0004) spinV = 0;
+    if (!tween) {
+      if (spinV) camera.position.sub(controls.target).applyAxisAngle(UP, dt * spinV).add(controls.target);
+      if (zoomTo) { const l = camera.position.distanceTo(controls.target), k = ease(9), n = l * Math.pow(zoomTo / l, k); camera.position.sub(controls.target).setLength(n).add(controls.target); if (Math.abs(n / zoomTo - 1) < .001) zoomTo = 0; }
+      if (slide) { const d = slide * ease(14); slide = Math.abs(slide - d) < 2e-5 ? 0 : slide - d; shift(0, d, 0); }
+      controls.update(dt || null); shift(0, 0, 0);
+      if (st.stop) { const sp = sphereOf(st.stop), off = Math.abs(controls.target.y - sp.center.y) / sp.radius; if (off > 1.3) setRoam(true); else if (off < .9) setRoam(false); }
+    }
     // the key light trails the pointer and drifts, so highlights slide over wet surfaces
     const d = Math.max(.35, camera.position.distanceTo(controls.target));
     tmp.set(-.55 + pointer.x * .7 + Math.sin(simT * .35) * .22, .75 - pointer.y * .4, .85).multiplyScalar(d * .9).applyQuaternion(camera.quaternion);
     key.position.copy(controls.target).add(tmp); key.target.position.copy(controls.target);
-    const sr = st.stop ? sphereOf(st.stop).radius * 1.8 : .95; const sc = key.shadow.camera; if (Math.abs(sc.right - sr) > .001) { Object.assign(sc, { left: -sr, right: sr, top: sr, bottom: -sr, near: .01, far: d * 3 }); sc.updateProjectionMatrix(); } else { sc.far = d * 3; sc.updateProjectionMatrix(); }
+    const sr = st.stop && !st.roam ? sphereOf(st.stop).radius * 1.8 : .95; const sc = key.shadow.camera; if (Math.abs(sc.right - sr) > .001) { Object.assign(sc, { left: -sr, right: sr, top: sr, bottom: -sr, near: .01, far: d * 3 }); sc.updateProjectionMatrix(); } else { sc.far = d * 3; sc.updateProjectionMatrix(); }
     tmp.set(.8, .35, -1).multiplyScalar(d).applyQuaternion(camera.quaternion); rim.position.copy(controls.target).add(tmp); rim.target.position.copy(controls.target);
-    return moving;
   };
   const api = {
-    onFrame: null, STOPS, renderer, camera, controls, parts,
+    onFrame: null, onSpin: null, onRoam: null, get roaming() { return st.roam; }, STOPS, renderer, camera, controls, parts,
     render(dt = 0) { step(dt); renderer.render(scene, camera); api.onFrame?.(); },
     loop(now) {
-      const dt = Math.min(.05, (now - last) / 1000); const raw = now - last; last = now;
+      const raw = now - last; last = now; pace += (Math.min(50, raw) - pace) * .15; const dt = pace / 1000; // evened out, so one late frame is not a jump
       if (document.hidden) return;
       const moving = !st.paused && !st.reduced; const before = camera.position.x + camera.position.y + camera.position.z;
-      if (!moving && !dirty && !tween) { controls.update(); if (Math.abs(before - camera.position.x - camera.position.y - camera.position.z) < 1e-6) return; }
+      if (!moving && !dirty && !tween && !spinV && !autoSpin && !slide && !zoomTo) { controls.update(); if (Math.abs(before - camera.position.x - camera.position.y - camera.position.z) < 1e-6) return; }
       dirty = false; api.render(dt);
-      if (++frames > 30 && raw < 400) { slow = slow * .95 + raw * .05; if (slow > 34 && ratio > 1) { ratio = Math.max(1, ratio - .5); renderer.setPixelRatio(ratio); renderer.setSize(st.w, st.h, false); slow = 16; frames = 0; } else if (slow > 55 && key.shadow.mapSize.x > 512) { key.shadow.mapSize.set(512, 512); key.shadow.map?.dispose(); key.shadow.map = null; slow = 16; frames = 0; } }
+      if (++frames > 30 && raw < 400) { slow = slow * .95 + raw * .05; if (slow > 21 && ratio > 1) { ratio = Math.max(1, ratio - .25); renderer.setPixelRatio(ratio); renderer.setSize(st.w, st.h, false); slow = 16; frames = 0; } else if (slow > 55 && key.shadow.mapSize.x > 512) { key.shadow.mapSize.set(512, 512); key.shadow.map?.dispose(); key.shadow.map = null; slow = 16; frames = 0; } }
     },
     start() { renderer.setAnimationLoop(api.loop); }, stop() { renderer.setAnimationLoop(null); },
     resize(w, h, inset) { const first = st.w === 1; const changed = w !== st.w || h !== st.h; Object.assign(st, { w, h, inset }); camera.aspect = w / h; applyInset(); renderer.setSize(w, h, false); dirty = true; if (first || (changed && !tween)) fly(st.stop, 0); },
-    go(id, instant) { const s = id && STOPS[id] ? id : null; st.isolate = s ? st.isolate : false; st.stop = s; refresh(instant ? 0 : 1.2); fly(s, instant ? 0 : 1.9); },
+    go(id, instant) { const s = id && STOPS[id] ? id : null; st.isolate = s ? st.isolate : false; st.stop = s; refresh(instant ? 0 : 1.2); fly(s, instant ? 0 : 2.2); },
     isolate(v) { st.isolate = v && !!st.stop; refresh(.8); fly(st.stop, 1.1); return st.isolate; },
     isolateOff() { st.isolate = false; },
-    layer(n, v) { layers[n] = v; refresh(.5); }, pause(v) { st.paused = v; dirty = true; },
-    reduce(v) { st.reduced = v; refresh(0); if (tween) fly(st.stop, 0); dirty = true; },
-    reset() { fly(st.stop, 1.1); }, zoom(f) { const o = camera.position.clone().sub(controls.target); const l = THREE.MathUtils.clamp(o.length() * f, controls.minDistance, controls.maxDistance); camera.position.copy(controls.target).add(o.setLength(l)); dirty = true; },
-    turn(a) { autoSpin = false; const o = camera.position.clone().sub(controls.target).applyAxisAngle(V(0, 1, 0), a); camera.position.copy(controls.target).add(o); dirty = true; },
+    layer(n, v) { layers[n] = v; refresh(.5); }, pause(v) { st.paused = v; spin(spinHere()); },
+    spin(v) { spinOff = !v; spin(v); }, get spinning() { return autoSpin; }, get stopped() { return spinOff; },
+    reduce(v) { st.reduced = v; spin(spinHere()); refresh(0); if (tween) fly(st.stop, 0); dirty = true; },
+    reset() { fly(st.stop, 1.4); }, zoom(f) { if (tween) return; zoomTo = THREE.MathUtils.clamp((zoomTo || camera.position.distanceTo(controls.target)) * f, controls.minDistance, controls.maxDistance); dirty = true; },
+    move(k) { if (tween) return; slide += k * perPixel() * (st.h - st.inset.t - st.inset.b) * .3; spin(false); }, // 1 = towards the head, -1 = towards the feet
+    turn(a) { spin(false); const o = camera.position.clone().sub(controls.target).applyAxisAngle(V(0, 1, 0), a); camera.position.copy(controls.target).add(o); dirty = true; },
+    dispose() {
+      gone.abort(); tween?.kill(); gsap.killTweensOf(st); renderer.setAnimationLoop(null); controls.dispose();
+      for (const n in parts) { parts[n].tw?.kill(); if (parts[n].mat.userData.glow) gsap.killTweensOf(parts[n].mat.userData.glow); }
+      scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); scene.environment.dispose(); key.shadow.map?.dispose(); renderer.dispose(); renderer.domElement.remove(); renderer.forceContextLoss();
+    },
     project(v) { tmp.copy(v).project(camera); return { x: (tmp.x + 1) / 2 * st.w, y: (1 - tmp.y) / 2 * st.h }; },
     anchor(id) { return id === 'whole' ? V(0, boxes.skin.max.y - .28, .05) : id === 'blood' ? boxes.pelvis.getCenter(V()).add(V(.09, .03, 0)) : id === 'bones' ? boxes.patella_l.getCenter(V()) : id === 'kidneys' ? boxes.kidney_l.getCenter(V()) : boxes[STOPS[id].on[0]].getCenter(V()); },
     // points on the surface of the organ, one per result tag
@@ -236,6 +267,9 @@ export async function createScene(host, { buffer, reduced }) {
       return null;
     },
   };
-  for (const n in parts) setO(parts[n], target(n));
+  // Draw everything once now, so no shader or model part is prepared in the middle of a camera move.
+  for (const n in parts) { parts[n].mesh.visible = true; parts[n].mesh.castShadow = parts[n].layer === 'organs'; parts[n].mesh.frustumCulled = false; }
+  camera.position.set(0, .9, 4); camera.lookAt(0, .9, 0); renderer.setSize(64, 64, false); renderer.render(scene, camera);
+  for (const n in parts) { parts[n].mesh.frustumCulled = true; setO(parts[n], target(n)); }
   return api;
 }

@@ -1,5 +1,6 @@
-// Builds the web-sized anatomy model used by Body Atlas.
-// Source: open-anatomy-3d (CC BY 4.0), adapted from BodyParts3D (c) DBCLS (CC BY 4.0).
+// Builds the web-sized anatomy models used by Body Atlas. Usage: node scripts/build-anatomy.mjs [male|female]
+// Source: open-anatomy-3d (CC BY 4.0), adapted from BodyParts3D (c) DBCLS (CC BY 4.0). The female model adds
+// organs from the Human Reference Atlas, HuBMAP (CC BY 4.0) and a MakeHuman body (CC0).
 // Keeps the structures the tour needs, smooths the coarse organs and decimates the dense ones.
 import { NodeIO, Document } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
@@ -12,8 +13,9 @@ import { remesh, implicit } from './remesh.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('..', import.meta.url);
-const src = fileURLToPath(new URL('node_modules/open-anatomy-3d/models/anatomy-male.glb', root));
-const out = fileURLToPath(new URL('../assets/body-atlas/anatomy.glb', root));
+const female = process.argv[2] === 'female';
+const src = fileURLToPath(new URL(`node_modules/open-anatomy-3d/models/anatomy-${female ? 'female' : 'male'}.glb`, root));
+const out = fileURLToPath(new URL(`../assets/body-atlas/anatomy${female ? '-female' : ''}.glb`, root));
 
 await MeshoptDecoder.ready; await MeshoptEncoder.ready; await MeshoptSimplifier.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
@@ -34,12 +36,14 @@ const organs = {
   kidney_l: { voxel: .0011, blur: 3, tris: 8000 }, kidney_r: { voxel: .0011, blur: 3, tris: 8000 }, adrenal_l: { voxel: .0007, blur: 2, tris: 2500 }, adrenal_r: { voxel: .0007, blur: 2, tris: 2500 }, ureter_l: { sub: 1 }, ureter_r: { sub: 1 },
   bladder: { voxel: .0011, blur: 3, tris: 6000 }, thymus: { sub: 1 }, trachea: { sub: 1 }, bronchi: { sub: 1 }, esophagus: { sub: 1 }, larynx: 3500,
 };
+if (female) Object.assign(organs, { uterus: 6000, ovary_l: { sub: 1 }, ovary_r: { sub: 1 }, fallopian_tubes: 5000 });
 const plan = { skin: 22000, ...organs };
 const long = new Set(['femur_l', 'femur_r', 'humerus_l', 'humerus_r', 'forearm_l', 'forearm_r', 'lower_leg_l', 'lower_leg_r', 'clavicle_l', 'clavicle_r', 'patella_l', 'patella_r']);
 for (const b of bones) plan[b] = long.has(b) ? { sub: 1 } : 0.4;
 for (const v of vessels) plan[v] = 0.45;
 
-const REGION = { x: .062, y0: .70, y1: .90, z: -.02 };
+// Parts of the skin that are relaxed so the body outline stays neutral.
+const REGIONS = female ? [{ x: .05, y0: .72, y1: .84, z: -.03 }] : [{ x: .062, y0: .70, y1: .90, z: -.02 }];
 
 const input = await io.read(src);
 await input.transform(dequantize());
@@ -57,7 +61,7 @@ for (const node of input.getRoot().listNodes()) {
   g.setIndex(new BufferAttribute(new Uint32Array(prim.getIndices().getArray()), 1));
   g = mergeVertices(g, 1e-5);
   if (name === 'bladder') g = keep(g, (y) => y > bladderNeck(g)); // drop the urethra
-  if (name === 'skin') smoothFront(g);
+  if (name === 'skin') REGIONS.forEach((R) => relax(g, R));
   if (p.voxel) g = simplify(remesh(g, p), p.tris);
   else if (typeof p === 'object') g = mergeVertices(stripped(LoopSubdivision.modify(g, p.sub, { split: false, uvSmooth: false, preserveEdges: false, flatOnly: false })), 1e-5);
   else if (p) g = simplify(g, p < 1 ? (g.index.count / 3) * p : p);
@@ -74,7 +78,7 @@ function write(name, g) {
   scene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(np)));
 }
 if (Object.keys(plan).length) throw new Error('Missing structures: ' + Object.keys(plan));
-doc.getRoot().getAsset().copyright = 'Anatomy: BodyParts3D (c) The Database Center for Life Science, CC BY 4.0. Modified by open-anatomy-3d and Body Atlas, CC BY 4.0.';
+doc.getRoot().getAsset().copyright = 'Anatomy: BodyParts3D (c) The Database Center for Life Science, CC BY 4.0.' + (female ? ' Female organs: Human Reference Atlas, HuBMAP, CC BY 4.0. Female body: MakeHuman, CC0.' : '') + ' Modified by open-anatomy-3d and Body Atlas, CC BY 4.0.';
 await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 13, quantizeNormal: 8 }));
 await io.write(out, doc);
 console.log('triangles', total);
@@ -92,11 +96,10 @@ function simplify(g, tris) {
 function keep(g, ok) { const p = g.attributes.position, o = []; const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) if (ok((p.getY(ix[i]) + p.getY(ix[i + 1]) + p.getY(ix[i + 2])) / 3)) o.push(ix[i], ix[i + 1], ix[i + 2]); g.setIndex(o); return compact(g); }
 // Height where the bladder narrows into the urethra: the first level, from the bottom, wider than 25 mm.
 function bladderNeck(g) { const p = g.attributes.position; g.computeBoundingBox(); const { min, max } = g.boundingBox; for (let y = min.y; y < max.y; y += .002) { let a = 1, b = -1; for (let i = 0; i < p.count; i++) if (Math.abs(p.getY(i) - y) < .004) { a = Math.min(a, p.getX(i)); b = Math.max(b, p.getX(i)); } if (b - a > .025) return y; } return min.y; }
-// Relaxes the front of the pelvis so the body outline stays neutral.
-function smoothFront(g) {
+function relax(g, R) {
   const p = g.attributes.position, n = p.count, nb = Array.from({ length: n }, () => new Set()), ix = g.index.array;
   for (let i = 0; i < ix.length; i += 3) for (let k = 0; k < 3; k++) { nb[ix[i + k]].add(ix[i + (k + 1) % 3]); nb[ix[i + (k + 1) % 3]].add(ix[i + k]); }
-  const R = REGION, free = []; for (let i = 0; i < n; i++) if (Math.abs(p.getX(i)) < R.x && p.getY(i) > R.y0 && p.getY(i) < R.y1 && p.getZ(i) > R.z) free.push(i);
+  const free = []; for (let i = 0; i < n; i++) if (Math.abs(p.getX(i)) < R.x && p.getY(i) > R.y0 && p.getY(i) < R.y1 && p.getZ(i) > R.z) free.push(i);
   for (let t = 0; t < 1500; t++) for (const i of free) { let x = 0, y = 0, z = 0; for (const j of nb[i]) { x += p.getX(j); y += p.getY(j); z += p.getZ(j); } const c = nb[i].size; p.setXYZ(i, x / c, y / c, z / c); }
   console.log('relaxed', free.length);
 }

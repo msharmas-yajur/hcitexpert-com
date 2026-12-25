@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Body Atlas: a lab report as a guided 3D tour of the body",
   "scripts": {
-    "anatomy": "node scripts/build-anatomy.mjs",
+    "anatomy": "node scripts/build-anatomy.mjs male && node scripts/build-anatomy.mjs female",
     "build": "node scripts/build.mjs",
     "test": "node scripts/test.mjs"
   },

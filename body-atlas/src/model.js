@@ -26,7 +26,7 @@ export function rangeText(r) {
   return `${g.lo} to ${g.hi}${u}`;
 }
 export const fmt = (v, id) => typeof v !== 'number' ? String(v) : id === 'usg' ? v.toFixed(3)
-  : ['creat'].includes(id) ? v.toFixed(2) : ['mcv', 'mchc', 'hba1c', 'uph'].includes(id) ? v.toFixed(1) : String(v);
+  : ['creat'].includes(id) ? v.toFixed(2) : ['mcv', 'mchc', 'hba1c', 'uph', 'pcv', 'hb', 'mch', 'rdw'].includes(id) ? v.toFixed(1) : String(v);
 
 export const STATUS = {
   in: { t: 'In lab range', c: 'in' }, low: { t: 'Below lab range', c: 'out' }, high: { t: 'Above lab range', c: 'out' },
@@ -45,7 +45,7 @@ export function build(report) {
   });
   const systems = SYSTEMS.map((s) => {
     const rs = results.filter((r) => r.sys === s.id);
-    return { ...s, results: rs, out: rs.filter((r) => r.cls === 'out').length };
+    return { ...s, link: report.links?.[s.id] || s.link, results: rs, out: rs.filter((r) => r.cls === 'out').length };
   }).filter((s) => s.results.length);
   const pages = {}; results.forEach((r) => { pages[r.page] = (pages[r.page] || 0) + 1; });
   const count = (c) => results.filter((r) => r.cls === c).length;
