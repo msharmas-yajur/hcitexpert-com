@@ -33,8 +33,19 @@ const PATTERNS = {
   plain: `hgt=0.; rough=.4;`,
 };
 
-// Adds light without darkening the page behind the transparent canvas.
+// Adds light. The canvas is opaque (see backdrop), because some browsers drop light that is added over an empty, see-through canvas.
 export const ADD = { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
+
+// The dark blue page background, drawn inside the canvas. Matches .ba-stage in app.css.
+export function backdrop() {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    depthTest: false, depthWrite: false, uniforms: { uMid: { value: new THREE.Vector2(.5, .52) } },
+    vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,1.,1.);}',
+    fragmentShader: `varying vec2 u; uniform vec2 uMid; void main(){ float r=length((u-uMid)/vec2(.7,.75)); vec3 a=vec3(16.,48.,99.)/255., b=vec3(10.,28.,66.)/255., c=vec3(5.,11.,31.)/255.;
+      vec3 k=r<.45?mix(a,b,r/.45):mix(b,c,min(1.,(r-.45)/.55)); k+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.; gl_FragColor=vec4(k,1.); }`,
+  }));
+  m.frustumCulled = false; m.renderOrder = -100; return m;
+}
 
 export const shared = { uTime: { value: 0 }, uScan: { value: 1 }, uScanOn: { value: 1 }, uHeart: { value: new THREE.Vector3() } };
 
@@ -74,15 +85,24 @@ export function vesselMaterial(color, glow, dir) {
   return m;
 }
 
-export function skinMaterial() {
+// ghost: the second set of limbs, which fades out towards the trunk
+export function skinMaterial(ghost) {
   return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.FrontSide, ...ADD,
-    uniforms: { ...shared, uOpacity: { value: 1 } },
-    vertexShader: `varying vec3 vN,vV,vW; void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 v=viewMatrix*w;vV=-v.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*v;}`,
-    fragmentShader: `varying vec3 vN,vV,vW; uniform float uOpacity,uScan,uScanOn,uTime;
+    uniforms: { ...shared, uOpacity: { value: 1 } }, defines: ghost ? { GHOST: 1 } : {},
+    vertexShader: `varying vec3 vN,vV,vW; varying float vF;
+#ifdef GHOST
+attribute float fade;
+#endif
+void main(){vF=1.;
+#ifdef GHOST
+vF=fade;
+#endif
+vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 v=viewMatrix*w;vV=-v.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*v;}`,
+    fragmentShader: `varying vec3 vN,vV,vW; varying float vF; uniform float uOpacity,uScan,uScanOn,uTime;
       void main(){ float nv=clamp(dot(normalize(vN),normalize(vV)),0.,1.); float f=pow(1.-nv,2.1);
         float band=exp(-pow((vW.y-uScan)*26.,2.))*uScanOn; float line=.5+.5*sin(vW.y*520.);
-        vec3 c=mix(vec3(.10,.36,.62),vec3(.42,.90,1.),f); float a=.075+f*.62+band*(.25+.18*line);
-        gl_FragColor=vec4(c*a*uOpacity,1.); }`,
+        vec3 c=mix(vec3(.10,.36,.62),vec3(.42,.90,1.),f); float a=.10+f*.66+band*(.25+.18*line);
+        gl_FragColor=vec4(c*a*uOpacity*vF,1.); }`,
   });
 }

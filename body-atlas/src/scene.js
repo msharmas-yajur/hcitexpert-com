@@ -5,7 +5,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import gsap from 'gsap';
-import { organMaterial, vesselMaterial, skinMaterial, shared, ADD } from './materials.js';
+import { organMaterial, vesselMaterial, skinMaterial, backdrop, shared, ADD } from './materials.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 const LOOK = { // colour, pattern, options
@@ -19,6 +19,7 @@ const LOOK = { // colour, pattern, options
   // female model only
   uterus: ['#b9605f', 'gut', { coat: .6 }], ovary_l: ['#e3b9a0', 'lobule', { coat: .4 }], ovary_r: ['#e3b9a0', 'lobule', { coat: .4 }], fallopian_tubes: ['#cf8a80', 'plain', { coat: .4 }],
 };
+const FRAME_Z = -.06; // the circle and square stand just behind the body
 const PIVOT = { coronary_arteries: 'heart' };
 const MARROW = ['pelvis', 'sternum', 'spine_lumbar', 'spine_thoracic'];
 const LEGS = ['femur_l', 'femur_r', 'patella_l', 'patella_r', 'lower_leg_l', 'lower_leg_r', 'pelvis'];
@@ -36,16 +37,16 @@ const STOPS = {
 };
 
 export async function createScene(host, { buffer, reduced }) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; // shadows refresh every second frame, which pays for the sharper picture
   const sharp = Math.min(window.devicePixelRatio || 1, 2); let ratio = sharp; renderer.setPixelRatio(ratio);
   host.appendChild(renderer.domElement);
-  const scene = new THREE.Scene();
+  const scene = new THREE.Scene(), back = backdrop(); scene.add(back);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .42; pm.dispose();
   const camera = new THREE.PerspectiveCamera(30, 1, .02, 30);
   const controls = new OrbitControls(camera, renderer.domElement);
-  Object.assign(controls, { enableDamping: true, dampingFactor: .08, minDistance: .12, maxDistance: 6, rotateSpeed: .75 }); // right drag or two fingers moves the body freely
+  Object.assign(controls, { enableDamping: true, dampingFactor: .08, minDistance: .12, maxDistance: 9, rotateSpeed: .75 }); // right drag or two fingers moves the body freely
 
   const key = new THREE.DirectionalLight('#fff1e2', 2.5); key.castShadow = true; key.shadow.mapSize.set(1536, 1536); key.shadow.radius = 5; key.shadow.bias = -.0004; key.shadow.normalBias = .003;
   const rim = new THREE.DirectionalLight('#5fd6ff', 2.2); const fill = new THREE.HemisphereLight('#9fc4ff', '#1a1030', .55);
@@ -63,6 +64,7 @@ export async function createScene(host, { buffer, reduced }) {
       for (let i = 0; i < a.count; i++) { f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); }
       g.setAttribute(n, new THREE.BufferAttribute(f, 3));
     }
+    if (src.attributes._fade) { const a = src.attributes._fade; g.setAttribute('fade', new THREE.BufferAttribute(Float32Array.from({ length: a.count }, (_, i) => a.getX(i)), 1)); }
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(src.index.array), 1)); g.applyMatrix4(o.matrixWorld);
     geo[o.name || o.parent.name] = g;
   });
@@ -92,6 +94,7 @@ export async function createScene(host, { buffer, reduced }) {
   add('arteries', mergeGeometries(art.map((n) => geo[n])), vesselMaterial('#c22a33', '#ff4a42', 1), 'vessels');
   add('veins', mergeGeometries(ven.map((n) => geo[n])), vesselMaterial('#28428f', '#3f7dff', -1), 'vessels');
   const skinMat = skinMaterial(); add('skin', geo.skin, skinMat, 'skin'); parts.skin.mesh.renderOrder = 10;
+  add('ghost', geo.ghost, skinMaterial(true), 'skin'); parts.ghost.mesh.renderOrder = 10; // second set of arms and legs, whole body only
 
   // ---- lab: platform, scanner rings, particles
   const lab = new THREE.Group(); scene.add(lab);
@@ -103,6 +106,11 @@ export async function createScene(host, { buffer, reduced }) {
   for (let i = 0; i < 72; i++) { const l = i % 6 ? .02 : .05; const t = new THREE.Mesh(new THREE.PlaneGeometry(.0025, l), glow('#4fe0f5', i % 6 ? .35 : .8)); const a = i / 72 * Math.PI * 2; t.position.set(Math.cos(a) * .56, floorY, Math.sin(a) * .56); t.rotation.set(-Math.PI / 2, 0, -a + Math.PI / 2); ticks.add(t); }
   const pool = flat(new THREE.CircleGeometry(.95, 64), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, ...ADD, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;void main(){float r=length(u);gl_FragColor=vec4(vec3(.05,.34,.52)*pow(max(0.,1.-r),1.6)*.8,1.);}' })); pool.position.y -= .002;
   const rings = [0, 1].map((i) => { const g = new THREE.Group(); const r = .40 + i * .05; g.add(new THREE.Mesh(new THREE.TorusGeometry(r, .0022, 8, 160), glow('#7df0ff', .95)), new THREE.Mesh(new THREE.TorusGeometry(r, .009, 8, 160), glow('#2fbfe6', .18))); g.children.forEach((c) => { c.rotation.x = Math.PI / 2; }); lab.add(g); return g; });
+  // Leonardo's circle and square: the square holds the standing body, the circle runs through the ground and the raised fingertips
+  const ground = boxes.skin.min.y, tall = boxes.skin.max.y - ground, reach = boxes.ghost.max, circleR = (() => { const y = boxes.ghost.max.y - ground - .01, x = reach.x; return (x * x + y * y) / (2 * y); })();
+  const strip = (pts, c, o) => { const m = new THREE.Mesh(new THREE.TubeGeometry(pts, 256, .0028, 6, true), glow(c, o)); m.position.set(0, ground, FRAME_Z); lab.add(m); };
+  const h = tall / 2, sq = new THREE.CurvePath(); [[-h, 0], [h, 0], [h, tall], [-h, tall]].forEach(([x, y], i, a) => { const q = a[(i + 1) % 4]; sq.add(new THREE.LineCurve3(V(x, y, 0), V(q[0], q[1], 0))); });
+  strip(sq, '#ffb95e', .34); strip(new THREE.CatmullRomCurve3(Array.from({ length: 96 }, (_, i) => V(Math.sin(i / 48 * Math.PI) * circleR, circleR + Math.cos(i / 48 * Math.PI) * circleR, 0)), true), '#ffb95e', .5);
   const N = 260, pp = new Float32Array(N * 3); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < N; i++) { const a = rnd() * 6.283, r = .55 + rnd() * 1.6; pp[i * 3] = Math.cos(a) * r; pp[i * 3 + 1] = rnd() * 2.1 - .1; pp[i * 3 + 2] = Math.sin(a) * r; }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
@@ -127,10 +135,11 @@ export async function createScene(host, { buffer, reduced }) {
     const p = parts[name]; const s = st.stop && STOPS[st.stop];
     if (!layers[p.layer] && p.layer !== 'extra' && !(s && s.on.includes(name))) return 0;
     if (!s || (st.roam && !st.isolate)) { // whole body
-      return { skin: 1, bones: .30, marrow: 0, arteries: .95, veins: .75, great_veins: .75, lung_l: .5, lung_r: .5, small_intestine: .8, colon: .8, stomach: .9 }[name] ?? 1;
+      return { skin: 1, ghost: .62, bones: .30, marrow: 0, arteries: .95, veins: .75, great_veins: .75, lung_l: .5, lung_r: .5, small_intestine: .8, colon: .8, stomach: .9 }[name] ?? 1;
     }
     if (s.on.includes(name)) return 1;
     if (st.isolate) return 0;
+    if (name === 'ghost') return 0;
     if (name === 'skin') return .32;
     if (name === 'bones') return st.stop === 'blood' ? .16 : st.stop === 'heart' ? .05 : .08;
     if (name === 'marrow') return 0;
@@ -156,20 +165,20 @@ export async function createScene(host, { buffer, reduced }) {
   };
 
   const sphereOf = (id) => {
-    if (!id) return new THREE.Sphere(V(0, (boxes.skin.min.y + boxes.skin.max.y) / 2, 0), (boxes.skin.max.y - boxes.skin.min.y) / 2);
+    if (!id) return new THREE.Sphere(V(0, ground + circleR, 0), circleR);
     const s = STOPS[id], b = new THREE.Box3(); (s.frame || s.on).forEach((n) => b.union(boxes[n]));
     const sz = b.getSize(V()); return new THREE.Sphere(b.getCenter(V()), Math.max(sz.x, sz.y) / 2);
   };
   const viewFor = (id) => {
-    const sp = sphereOf(id), s = id ? STOPS[id] : { dir: V(.32, .06, 1), fit: 1.1 };
+    const sp = sphereOf(id), s = id ? STOPS[id] : { dir: V(0, .03, 1), fit: 1.05 };
     const vh = Math.max(120, st.h - st.inset.t - st.inset.b), vw = Math.max(120, st.w - st.inset.l - st.inset.r);
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const need = id ? sp.radius * s.fit * (st.isolate ? .82 : 1) : sp.radius * s.fit;
-    const halfW = id ? need : boxes.skin.max.x * 1.15;
+    const halfW = id ? need : circleR * 1.06;
     const dist = Math.max(need / tan * (st.h / vh), halfW / tan * (st.h / vw));
     return { d: dist, t: sp.center, p: sp.center.clone().addScaledVector(s.dir.clone().normalize(), dist + (id ? sp.radius * .3 : 0)) };
   };
-  const applyInset = () => { const x = (st.inset.r - st.inset.l) / 2, y = (st.inset.b - st.inset.t) / 2; camera.setViewOffset(st.w, st.h, x, y, st.w, st.h); };
+  const applyInset = () => { back.material.uniforms.uMid.value.set((st.inset.l + (st.w - st.inset.l - st.inset.r) / 2) / st.w, .53); const x = (st.inset.r - st.inset.l) / 2, y = (st.inset.b - st.inset.t) / 2; camera.setViewOffset(st.w, st.h, x, y, st.w, st.h); };
   const setRoam = (v) => { if (v === st.roam) return; st.roam = v; refresh(.7); api.onRoam?.(v); };
   const fly = (id, dur = 2.2, done) => {
     const to = viewFor(id); tween?.kill(); settle(); setRoam(false); spin(spinHere());

@@ -10,6 +10,7 @@ import { BufferGeometry, BufferAttribute } from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LoopSubdivision } from 'three-subdivide';
 import { remesh, implicit } from './remesh.mjs';
+import { vitruvian } from './pose.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('..', import.meta.url);
@@ -65,16 +66,19 @@ for (const node of input.getRoot().listNodes()) {
   if (p.voxel) g = simplify(remesh(g, p), p.tris);
   else if (typeof p === 'object') g = mergeVertices(stripped(LoopSubdivision.modify(g, p.sub, { split: false, uvSmooth: false, preserveEdges: false, flatOnly: false })), 1e-5);
   else if (p) g = simplify(g, p < 1 ? (g.index.count / 3) * p : p);
-  write(name, g); delete plan[name];
+  made[name] = g; delete plan[name];
 }
-write('thyroid', simplify(thyroid(), 7000));
+made.thyroid = simplify(thyroid(), 7000);
+vitruvian(made);
+for (const name in made) write(name, made[name]);
 function write(name, g) {
-  g.computeVertexNormals(); made[name] = g;
+  if (name !== 'ghost') g.computeVertexNormals();
   const tris = g.index.count / 3; total += tris;
   const np = doc.createPrimitive()
     .setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(g.index.array)).setBuffer(buf))
     .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(new Float32Array(g.attributes.position.array)).setBuffer(buf))
     .setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(new Float32Array(g.attributes.normal.array)).setBuffer(buf));
+  if (g.attributes.fade) np.setAttribute('_FADE', doc.createAccessor().setType('SCALAR').setArray(new Float32Array(g.attributes.fade.array)).setBuffer(buf));
   scene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(np)));
 }
 if (Object.keys(plan).length) throw new Error('Missing structures: ' + Object.keys(plan));
