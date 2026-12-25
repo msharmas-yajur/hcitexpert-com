@@ -1,6 +1,6 @@
 ---
 title: "Body Atlas: A Lab Report as an Interactive 3D Tour of the Body"
-date: 2026-12-25 07:34:34 +0530
+date: 2026-12-25 11:11:02 +0530
 author: Manish Sharma
 description: "Body Atlas turns a lab report into a guided 3D tour of the body. Try it with a fictional sample report, see what it explains and what it does not, and copy the prompt to build a private version from your own report."
 keywords: "Body Atlas, lab report explained, blood test 3D, interactive anatomy, patient education, health literacy, Three.js, Claude prompt, personal health records"
@@ -29,7 +29,7 @@ Body Atlas is an attempt at a different first page. It places each result on the
 
 <a href="/body-atlas/"><img src="/assets/body-atlas/share.jpg" width="1200" height="630" alt="The Body Atlas heart close-up, with muscle fibres and the large vessels, inside a translucent body"></a>
 
-**The report in the public version is fictional.** The person, the lab and all 67 values are invented. Nobody's health data is on this site.
+**This is a digital twin showcase, and all of its data is synthetic.** The person, the lab and all 67 values are invented. Nobody's health data is on this site.
 
 ## What you can do in it
 
