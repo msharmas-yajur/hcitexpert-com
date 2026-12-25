@@ -4,7 +4,7 @@
 {%- assign post_url = page.url | absolute_url -%}
 {%- assign author_name = page.author | default: 'Manish Sharma' -%}
 {%- assign words = page.content | strip_html | number_of_words -%}
-{%- assign post_image = page.image | default: page.featured_image -%}
+{%- assign post_image = site.data.share_images[page.path] | default: page.image | default: page.featured_image -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

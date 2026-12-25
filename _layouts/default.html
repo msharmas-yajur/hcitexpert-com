@@ -14,7 +14,26 @@
   <!-- Title + canonical + OG + Twitter cards (jekyll-seo-tag) -->
   {%- comment -%} jekyll-seo-tag also prints its own JSON-LD; drop it so search engines see one
   set of brand entities (ours, in seo-structured-data.html, carries the alternate names). {%- endcomment %}
-  {% capture seo_tags %}{% seo %}{% endcapture %}{{ seo_tags | split: '<script type="application/ld+json">' | first }}
+  {% capture seo_tags %}{% seo %}{% endcapture %}{% assign seo_tags = seo_tags | split: '<script type="application/ld+json">' | first %}
+  {%- comment -%} Posts without a picture of their own get one from scripts/share_images.py, which runs
+  before each deploy. Without its data file (a plain local preview) the tags stay as they were. {%- endcomment %}
+  {%- assign share_image = site.data.share_images[page.path] %}
+  {%- if share_image %}
+  {%- assign share_url = share_image | absolute_url %}
+  {%- assign logo_url = '/assets/images/logo.png' | absolute_url %}
+  {%- assign seo_tags = seo_tags | replace: logo_url, share_url | replace: '<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />' %}
+  {%- endif %}
+  {{ seo_tags }}
+  {%- if share_image %}
+  {%- comment -%} og:image:width and the rest describe the og:image tag above them, so they come after it {%- endcomment %}
+  {%- unless seo_tags contains 'property="og:image"' %}
+  <meta property="og:image" content="{{ share_url }}">
+  <meta name="twitter:image" content="{{ share_url }}">
+  {%- endunless %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ page.title | strip_html | escape_once }}">
+  {%- endif %}
   {% if site.ahrefs_site_verification %}<meta name="ahrefs-site-verification" content="{{ site.ahrefs_site_verification | escape }}">{% endif %}
 
   <!-- Open Graph locale override — OG spec requires underscore format (en_IN, not en-IN) -->
