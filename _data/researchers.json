@@ -1,0 +1,2962 @@
+{
+ "min": 2,
+ "updated": "2026-12-25",
+ "people": [
+  {
+   "id": "avinatan-hassidim",
+   "name": "Avinatan Hassidim",
+   "count": 4,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 1,
+     "count": 3
+    }
+   },
+   "with": [
+    "Yossi Matias",
+    "Dale R. Webster",
+    "Yun Liu"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2612.12392",
+     "title": "Measuring What Matters: Introducing LLM-as-a-Judge Metrics for Ambient Medical AI Scribe",
+     "url": "https://arxiv.org/abs/2612.12392",
+     "date": "2026-12-08"
+    },
+    {
+     "id": "2609.17496",
+     "title": "Verifiable Social Reasoning for LLM Assistants",
+     "url": "https://arxiv.org/abs/2609.17496",
+     "date": "2026-09-15"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "id": "chenwei-wu",
+   "name": "Chenwei Wu",
+   "count": 5,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 1,
+     "count": 3
+    }
+   },
+   "with": [
+    "Boyuan Zheng",
+    "Liyue Shen",
+    "Jing Xiong"
+   ],
+   "papers": [
+    {
+     "id": "2611.39516",
+     "title": "GameSWE: Evaluating Coding Agents in Live Game Runtimes",
+     "url": "https://arxiv.org/abs/2611.39516",
+     "date": "2026-11-29"
+    },
+    {
+     "id": "2610.23839",
+     "title": "DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses",
+     "url": "https://arxiv.org/abs/2610.23839",
+     "date": "2026-10-16"
+    },
+    {
+     "id": "2610.21449",
+     "title": "Incentivizing Tool-Use Reinforcement Learning for Post-Arrival Emergency Care Prediction",
+     "url": "https://arxiv.org/abs/2610.21449",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2608.31128",
+     "title": "DIASENTINEL: An Auditable Multi-Agent System for Guideline-Grounded Diabetes Risk Screening",
+     "url": "https://arxiv.org/abs/2608.31128",
+     "date": "2026-08-31"
+    },
+    {
+     "id": "2608.29528",
+     "title": "MedCache: Efficient and Temporally Valid Memory for Longitudinal Clinical Agents",
+     "url": "https://arxiv.org/abs/2608.29528",
+     "date": "2026-08-30"
+    }
+   ]
+  },
+  {
+   "id": "wentao-zhang",
+   "name": "Wentao Zhang",
+   "count": 9,
+   "topics": {
+    "agentic-ai": {
+     "rank": 1,
+     "count": 9
+    }
+   },
+   "with": [
+    "Bohan Zeng",
+    "Yifan Dai",
+    "Yuanxing Zhang"
+   ],
+   "papers": [
+    {
+     "id": "2612.10888",
+     "title": "ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies",
+     "url": "https://arxiv.org/abs/2612.10888",
+     "date": "2026-12-21"
+    },
+    {
+     "id": "2612.18082",
+     "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+     "url": "https://arxiv.org/abs/2612.18082",
+     "date": "2026-12-11"
+    },
+    {
+     "id": "2612.11844",
+     "title": "Coding2Anything",
+     "url": "https://arxiv.org/abs/2612.11844",
+     "date": "2026-12-06"
+    },
+    {
+     "id": "2612.03822",
+     "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
+     "url": "https://arxiv.org/abs/2612.03822",
+     "date": "2026-12-02"
+    },
+    {
+     "id": "2611.32462",
+     "title": "MAGPIE: Agentic Multi-Reference Image Generation via Executable Scene Construction",
+     "url": "https://arxiv.org/abs/2611.32462",
+     "date": "2026-11-24"
+    },
+    {
+     "id": "2611.30013",
+     "title": "3AGameFactory-Motion: Agentic Rigging and Reliable Complex Motion Generation for Diverse 3D Assets",
+     "url": "https://arxiv.org/abs/2611.30013",
+     "date": "2026-11-23"
+    },
+    {
+     "id": "2610.26825",
+     "title": "MemT-1.0: Towards Memory-Native Evolution",
+     "url": "https://arxiv.org/abs/2610.26825",
+     "date": "2026-10-19"
+    },
+    {
+     "id": "2609.19969",
+     "title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression",
+     "url": "https://arxiv.org/abs/2609.19969",
+     "date": "2026-09-17"
+    },
+    {
+     "id": "2607.16617",
+     "title": "DataFlow-Harness: A Grounded Code-Agent Platform for Constructing Editable LLM Data Pipelines",
+     "url": "https://arxiv.org/abs/2607.16617",
+     "date": "2026-07-18"
+    }
+   ]
+  },
+  {
+   "id": "joakim-edin",
+   "name": "Joakim Edin",
+   "count": 3,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 1,
+     "count": 3
+    }
+   },
+   "with": [
+    "Lars Maaløe",
+    "Andreas Motzfeldt"
+   ],
+   "papers": [
+    {
+     "id": "2603.29709",
+     "title": "Symphony for Medical Coding: A Next-Generation Agentic System for Scalable and Explainable Medical Coding",
+     "url": "https://arxiv.org/abs/2603.29709",
+     "date": "2026-03-31"
+    },
+    {
+     "id": "2603.00221",
+     "title": "A medical coding language model trained on clinical narratives from a population-wide cohort of 1.8 million patients",
+     "url": "https://arxiv.org/abs/2603.00221",
+     "date": "2026-02-27"
+    },
+    {
+     "id": "2509.05378",
+     "title": "Code Like Humans: A Multi-Agent Solution for Medical Coding",
+     "url": "https://arxiv.org/abs/2509.05378",
+     "date": "2025-09-04"
+    }
+   ]
+  },
+  {
+   "id": "yossi-matias",
+   "name": "Yossi Matias",
+   "count": 4,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 2,
+     "count": 3
+    }
+   },
+   "with": [
+    "Avinatan Hassidim",
+    "Dale R. Webster",
+    "Yun Liu"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2612.12392",
+     "title": "Measuring What Matters: Introducing LLM-as-a-Judge Metrics for Ambient Medical AI Scribe",
+     "url": "https://arxiv.org/abs/2612.12392",
+     "date": "2026-12-08"
+    },
+    {
+     "id": "2609.17496",
+     "title": "Verifiable Social Reasoning for LLM Assistants",
+     "url": "https://arxiv.org/abs/2609.17496",
+     "date": "2026-09-15"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "id": "david-racz",
+   "name": "David Racz",
+   "count": 3,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 12,
+     "count": 2
+    },
+    "healthcare-agents": {
+     "rank": 2,
+     "count": 3
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "Tao Tu",
+    "Tim Strother"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.26701",
+     "title": "Accelerating Scientific Research with Gemini in the Real-World",
+     "url": "https://arxiv.org/abs/2608.26701",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "id": "tomas-pfister",
+   "name": "Tomas Pfister",
+   "count": 9,
+   "topics": {
+    "agentic-ai": {
+     "rank": 2,
+     "count": 9
+    }
+   },
+   "with": [
+    "Chen-Yu Lee",
+    "Rujun Han",
+    "Bhavana Dalvi Mishra"
+   ],
+   "papers": [
+    {
+     "id": "2611.08452",
+     "title": "ReproBridge: Building Reproducibility into ML Research Artifacts",
+     "url": "https://arxiv.org/abs/2611.08452",
+     "date": "2026-11-05"
+    },
+    {
+     "id": "2610.17184",
+     "title": "DuoDiscover: Scaling Autonomous Discovery Beyond the Evaluation Bottleneck",
+     "url": "https://arxiv.org/abs/2610.17184",
+     "date": "2026-10-12"
+    },
+    {
+     "id": "2610.14224",
+     "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+     "url": "https://arxiv.org/abs/2610.14224",
+     "date": "2026-10-09"
+    },
+    {
+     "id": "2610.00972",
+     "title": "VeriHarness: Scaling Agentic Verification for Long-Horizon Tasks",
+     "url": "https://arxiv.org/abs/2610.00972",
+     "date": "2026-10-01"
+    },
+    {
+     "id": "2609.38445",
+     "title": "AIM: Agentic Idea Management for Automated Research",
+     "url": "https://arxiv.org/abs/2609.38445",
+     "date": "2026-09-29"
+    },
+    {
+     "id": "2609.24972",
+     "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+     "url": "https://arxiv.org/abs/2609.24972",
+     "date": "2026-09-21"
+    },
+    {
+     "id": "2608.30241",
+     "title": "PaperBanana-Interact: Scientific Diagram Refinement with Multi-Turn Human Feedback",
+     "url": "https://arxiv.org/abs/2608.30241",
+     "date": "2026-08-31"
+    },
+    {
+     "id": "2608.19880",
+     "title": "EnvHarness: Awakening Static Worlds for Agent Learning",
+     "url": "https://arxiv.org/abs/2608.19880",
+     "date": "2026-08-20"
+    },
+    {
+     "id": "2607.27853",
+     "title": "FinanceHarness: Autonomous Financial Deep Research Framework",
+     "url": "https://arxiv.org/abs/2607.27853",
+     "date": "2026-08-07"
+    }
+   ]
+  },
+  {
+   "id": "lars-maaløe",
+   "name": "Lars Maaløe",
+   "count": 3,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 2,
+     "count": 3
+    }
+   },
+   "with": [
+    "Joakim Edin",
+    "Andreas Motzfeldt"
+   ],
+   "papers": [
+    {
+     "id": "2603.29709",
+     "title": "Symphony for Medical Coding: A Next-Generation Agentic System for Scalable and Explainable Medical Coding",
+     "url": "https://arxiv.org/abs/2603.29709",
+     "date": "2026-03-31"
+    },
+    {
+     "id": "2603.00221",
+     "title": "A medical coding language model trained on clinical narratives from a population-wide cohort of 1.8 million patients",
+     "url": "https://arxiv.org/abs/2603.00221",
+     "date": "2026-02-27"
+    },
+    {
+     "id": "2509.05378",
+     "title": "Code Like Humans: A Multi-Agent Solution for Medical Coding",
+     "url": "https://arxiv.org/abs/2509.05378",
+     "date": "2025-09-04"
+    }
+   ]
+  },
+  {
+   "id": "dale-r-webster",
+   "name": "Dale R. Webster",
+   "count": 3,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 3,
+     "count": 3
+    }
+   },
+   "with": [
+    "Avinatan Hassidim",
+    "Yossi Matias",
+    "Yun Liu"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2612.12392",
+     "title": "Measuring What Matters: Introducing LLM-as-a-Judge Metrics for Ambient Medical AI Scribe",
+     "url": "https://arxiv.org/abs/2612.12392",
+     "date": "2026-12-08"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "id": "samuel-schmidgall",
+   "name": "Samuel Schmidgall",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 3,
+     "count": 3
+    }
+   },
+   "with": [
+    "Vivek Natarajan",
+    "Alex Bijamov",
+    "Anil Palepu"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.26701",
+     "title": "Accelerating Scientific Research with Gemini in the Real-World",
+     "url": "https://arxiv.org/abs/2608.26701",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2604.14615",
+     "title": "An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data",
+     "url": "https://arxiv.org/abs/2604.14615",
+     "date": "2026-04-16"
+    }
+   ]
+  },
+  {
+   "id": "yuling-shi",
+   "name": "Yuling Shi",
+   "count": 9,
+   "topics": {
+    "agentic-ai": {
+     "rank": 3,
+     "count": 9
+    }
+   },
+   "with": [
+    "Xiaodong Gu",
+    "Chengcheng Wan",
+    "Silin Chen"
+   ],
+   "papers": [
+    {
+     "id": "2611.01484",
+     "title": "CrossSWE: Benchmarking Cross-Repository Joint Development for Coding Agents",
+     "url": "https://arxiv.org/abs/2611.01484",
+     "date": "2026-11-01"
+    },
+    {
+     "id": "2610.21359",
+     "title": "SWE-at-Scale: Scalable Issue Synthesis from Historical Bug Fixes",
+     "url": "https://arxiv.org/abs/2610.21359",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2610.07557",
+     "title": "CheckerBench: Can Long-Horizon Agents Synthesize Static-Analysis Checkers?",
+     "url": "https://arxiv.org/abs/2610.07557",
+     "date": "2026-10-06"
+    },
+    {
+     "id": "2609.02783",
+     "title": "EarlyEval: Cheaper Agent Evaluation via Early Outcome Prediction",
+     "url": "https://arxiv.org/abs/2609.02783",
+     "date": "2026-09-02"
+    },
+    {
+     "id": "2609.27891",
+     "title": "Schrödinger's Code Repository: Have LLMs Learned SWE-bench or Memorized It?",
+     "url": "https://arxiv.org/abs/2609.27891",
+     "date": "2026-08-21"
+    },
+    {
+     "id": "2608.09802",
+     "title": "SWE-Bench ProMax: Benchmarking Agents on Large-Scale Multilingual Code Refactoring",
+     "url": "https://arxiv.org/abs/2608.09802",
+     "date": "2026-08-10"
+    },
+    {
+     "id": "2607.18213",
+     "title": "SWE-Pruner Pro: The Coder LLM Already Knows What to Prune",
+     "url": "https://arxiv.org/abs/2607.18213",
+     "date": "2026-07-20"
+    },
+    {
+     "id": "2607.11111",
+     "title": "Know Before Fix: QA-Driven Repository Knowledge Acquisition for Software Issue Resolution",
+     "url": "https://arxiv.org/abs/2607.11111",
+     "date": "2026-07-13"
+    },
+    {
+     "id": "2607.01211",
+     "title": "Are Performance-Optimization Benchmarks Reliably Measuring Coding Agents?",
+     "url": "https://arxiv.org/abs/2607.01211",
+     "date": "2026-07-01"
+    }
+   ]
+  },
+  {
+   "id": "anthony-nguyen",
+   "name": "Anthony Nguyen",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 3,
+     "count": 2
+    }
+   },
+   "with": [
+    "Jinghui Liu"
+   ],
+   "papers": [
+    {
+     "id": "2605.17775",
+     "title": "Systematic Evaluation of the Quality of Synthetic Clinical Notes Rephrased by LLMs at Million-Note Scale",
+     "url": "https://arxiv.org/abs/2605.17775",
+     "date": "2026-05-18"
+    },
+    {
+     "id": "2605.17755",
+     "title": "Bridging the Version Gap: Multi-version Training Improves ICD Code Prediction, Especially for Rare Codes",
+     "url": "https://arxiv.org/abs/2605.17755",
+     "date": "2026-05-18"
+    }
+   ]
+  },
+  {
+   "id": "jihyeon-lee",
+   "name": "Jihyeon Lee",
+   "count": 3,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 4,
+     "count": 3
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "Meet Shah",
+    "Tim Strother"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    },
+    {
+     "id": "2605.09272",
+     "title": "Towards Conversational Medical AI with Eyes, Ears and a Voice",
+     "url": "https://arxiv.org/abs/2605.09272",
+     "date": "2026-05-10"
+    }
+   ]
+  },
+  {
+   "id": "tao-tu",
+   "name": "Tao Tu",
+   "count": 3,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 18,
+     "count": 2
+    },
+    "healthcare-agents": {
+     "rank": 4,
+     "count": 3
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "David Racz",
+    "Tim Strother"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.26701",
+     "title": "Accelerating Scientific Research with Gemini in the Real-World",
+     "url": "https://arxiv.org/abs/2608.26701",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "id": "zheng-liu",
+   "name": "Zheng Liu",
+   "count": 8,
+   "topics": {
+    "agentic-ai": {
+     "rank": 4,
+     "count": 8
+    }
+   },
+   "with": [
+    "Hongjin Qian",
+    "Qiwei Ye",
+    "Yuyang Hu"
+   ],
+   "papers": [
+    {
+     "id": "2612.34691",
+     "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+     "url": "https://arxiv.org/abs/2612.34691",
+     "date": "2026-12-21"
+    },
+    {
+     "id": "2612.16984",
+     "title": "Can Coding Agents Build Search Engines?",
+     "url": "https://arxiv.org/abs/2612.16984",
+     "date": "2026-12-10"
+    },
+    {
+     "id": "2612.13082",
+     "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+     "url": "https://arxiv.org/abs/2612.13082",
+     "date": "2026-12-09"
+    },
+    {
+     "id": "2610.14018",
+     "title": "RoboHarness: Minimal Coding Harness, General Robot Agents",
+     "url": "https://arxiv.org/abs/2610.14018",
+     "date": "2026-11-29"
+    },
+    {
+     "id": "2610.13361",
+     "title": "AgentSWE: Can Coding Agents Build the Agent You Actually Want?",
+     "url": "https://arxiv.org/abs/2610.13361",
+     "date": "2026-10-09"
+    },
+    {
+     "id": "2609.38288",
+     "title": "AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks",
+     "url": "https://arxiv.org/abs/2609.38288",
+     "date": "2026-09-29"
+    },
+    {
+     "id": "2609.02749",
+     "title": "Repo-To-Skill: Distilling GitHub Repositories Into AI4AI Skills",
+     "url": "https://arxiv.org/abs/2609.02749",
+     "date": "2026-09-02"
+    },
+    {
+     "id": "2607.21461",
+     "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
+     "url": "https://arxiv.org/abs/2607.21461",
+     "date": "2026-07-23"
+    }
+   ]
+  },
+  {
+   "id": "jinghui-liu",
+   "name": "Jinghui Liu",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 4,
+     "count": 2
+    }
+   },
+   "with": [
+    "Anthony Nguyen"
+   ],
+   "papers": [
+    {
+     "id": "2605.17775",
+     "title": "Systematic Evaluation of the Quality of Synthetic Clinical Notes Rephrased by LLMs at Million-Note Scale",
+     "url": "https://arxiv.org/abs/2605.17775",
+     "date": "2026-05-18"
+    },
+    {
+     "id": "2605.17755",
+     "title": "Bridging the Version Gap: Multi-version Training Improves ICD Code Prediction, Especially for Rare Codes",
+     "url": "https://arxiv.org/abs/2605.17755",
+     "date": "2026-05-18"
+    }
+   ]
+  },
+  {
+   "id": "meet-shah",
+   "name": "Meet Shah",
+   "count": 3,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 5,
+     "count": 3
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "Jihyeon Lee",
+    "Tim Strother"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    },
+    {
+     "id": "2605.09272",
+     "title": "Towards Conversational Medical AI with Eyes, Ears and a Voice",
+     "url": "https://arxiv.org/abs/2605.09272",
+     "date": "2026-05-10"
+    }
+   ]
+  },
+  {
+   "id": "tim-strother",
+   "name": "Tim Strother",
+   "count": 4,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 6,
+     "count": 3
+    },
+    "healthcare-agents": {
+     "rank": 5,
+     "count": 3
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "Valentin Liévin",
+    "David Racz"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.26701",
+     "title": "Accelerating Scientific Research with Gemini in the Real-World",
+     "url": "https://arxiv.org/abs/2608.26701",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    },
+    {
+     "id": "2605.09272",
+     "title": "Towards Conversational Medical AI with Eyes, Ears and a Voice",
+     "url": "https://arxiv.org/abs/2605.09272",
+     "date": "2026-05-10"
+    }
+   ]
+  },
+  {
+   "id": "dahua-lin",
+   "name": "Dahua Lin",
+   "count": 8,
+   "topics": {
+    "agentic-ai": {
+     "rank": 5,
+     "count": 8
+    }
+   },
+   "with": [
+    "Bowen Zhou",
+    "Bo Zhang",
+    "Chen Zhang"
+   ],
+   "papers": [
+    {
+     "id": "2610.35138",
+     "title": "Co-Design Bench: Multimodal Collaborative Coding Evaluation for Agentic Models",
+     "url": "https://arxiv.org/abs/2610.35138",
+     "date": "2026-10-26"
+    },
+    {
+     "id": "2610.28578",
+     "title": "Sage-A1.5: From Long-Horizon Execution to Scientific Exploration with Capability Composition",
+     "url": "https://arxiv.org/abs/2610.28578",
+     "date": "2026-10-20"
+    },
+    {
+     "id": "2610.22471",
+     "title": "Has GPT-6-Astra Achieved Embodied Intelligence?",
+     "url": "https://arxiv.org/abs/2610.22471",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2610.23986",
+     "title": "BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References",
+     "url": "https://arxiv.org/abs/2610.23986",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "2610.20442",
+     "title": "Towards Agentic Robots: Model, Data, Environment, and Harness",
+     "url": "https://arxiv.org/abs/2610.20442",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "2609.06703",
+     "title": "DianShi-RxnDB: A Large-Scale, Fine-Grained Organic Reaction Data Platform Built via a Fully Automated Pipeline for Researchers and AI Agents",
+     "url": "https://arxiv.org/abs/2609.06703",
+     "date": "2026-09-06"
+    },
+    {
+     "id": "2608.13505",
+     "title": "Intern-S2-Preview: Scientific Agentic Foundation Model",
+     "url": "https://arxiv.org/abs/2608.13505",
+     "date": "2026-08-13"
+    },
+    {
+     "id": "2606.30616",
+     "title": "Scaling the Horizon, Not the Parameters: Reaching Trillion-Parameter Performance with a 35B Agent",
+     "url": "https://arxiv.org/abs/2606.30616",
+     "date": "2026-06-29"
+    }
+   ]
+  },
+  {
+   "id": "yang-lin",
+   "name": "Yang Lin",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 5,
+     "count": 2
+    }
+   },
+   "with": [
+    "Long Duong",
+    "Thanh Vu",
+    "Yuan-Fang Li"
+   ],
+   "papers": [
+    {
+     "id": "2605.27377",
+     "title": "Enhancing LLM Medical Coding with Structured External Knowledge",
+     "url": "https://arxiv.org/abs/2605.27377",
+     "date": "2026-04-09"
+    },
+    {
+     "id": "2511.13361",
+     "title": "MedDCR: Learning to Design Agentic Workflows for Medical Coding",
+     "url": "https://arxiv.org/abs/2511.13361",
+     "date": "2025-11-17"
+    }
+   ]
+  },
+  {
+   "id": "valentin-liévin",
+   "name": "Valentin Liévin",
+   "count": 4,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 7,
+     "count": 3
+    },
+    "healthcare-agents": {
+     "rank": 6,
+     "count": 3
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "Tim Strother",
+    "David Racz"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.26701",
+     "title": "Accelerating Scientific Research with Gemini in the Real-World",
+     "url": "https://arxiv.org/abs/2608.26701",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    },
+    {
+     "id": "2605.09272",
+     "title": "Towards Conversational Medical AI with Eyes, Ears and a Voice",
+     "url": "https://arxiv.org/abs/2605.09272",
+     "date": "2026-05-10"
+    }
+   ]
+  },
+  {
+   "id": "cheng-qian",
+   "name": "Cheng Qian",
+   "count": 9,
+   "topics": {
+    "agentic-ai": {
+     "rank": 6,
+     "count": 8
+    }
+   },
+   "with": [
+    "Heng Ji",
+    "Jiayu Liu",
+    "Xiusi Chen"
+   ],
+   "papers": [
+    {
+     "id": "2612.33947",
+     "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+     "url": "https://arxiv.org/abs/2612.33947",
+     "date": "2026-12-21"
+    },
+    {
+     "id": "2612.06455",
+     "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+     "url": "https://arxiv.org/abs/2612.06455",
+     "date": "2026-12-03"
+    },
+    {
+     "id": "2611.40844",
+     "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
+     "url": "https://arxiv.org/abs/2611.40844",
+     "date": "2026-11-30"
+    },
+    {
+     "id": "2610.25950",
+     "title": "AdaExploreBench: Benchmarking LLM Agents for Proactive Exploration and Test-time Adaptation in Evolving Environments",
+     "url": "https://arxiv.org/abs/2610.25950",
+     "date": "2026-10-19"
+    },
+    {
+     "id": "2610.22194",
+     "title": "AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning",
+     "url": "https://arxiv.org/abs/2610.22194",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2610.04292",
+     "title": "LMBuild: Evaluating LLM Agents for Generating Buildable and Functional Structures",
+     "url": "https://arxiv.org/abs/2610.04292",
+     "date": "2026-10-03"
+    },
+    {
+     "id": "2609.40111",
+     "title": "Agent Error Dataset: Scaling 50,000 Error-Diagnosis Pairs for Failure Analysis and Error-Aware Post-Training",
+     "url": "https://arxiv.org/abs/2609.40111",
+     "date": "2026-09-30"
+    },
+    {
+     "id": "2608.10299",
+     "title": "Co-Evolution in Agentic Systems: Toward Self-Directed Evolution Beyond Human Design",
+     "url": "https://arxiv.org/abs/2608.10299",
+     "date": "2026-08-10"
+    },
+    {
+     "id": "2601.12538",
+     "title": "A Survey of Agentic Reasoning for Large Language Models: Towards Recursively Self-Improving and Collective Agents",
+     "url": "https://arxiv.org/abs/2601.12538",
+     "date": "2026-01-18"
+    }
+   ]
+  },
+  {
+   "id": "yuan-fang-li",
+   "name": "Yuan-Fang Li",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 6,
+     "count": 2
+    }
+   },
+   "with": [
+    "Long Duong",
+    "Thanh Vu",
+    "Yang Lin"
+   ],
+   "papers": [
+    {
+     "id": "2605.27377",
+     "title": "Enhancing LLM Medical Coding with Structured External Knowledge",
+     "url": "https://arxiv.org/abs/2605.27377",
+     "date": "2026-04-09"
+    },
+    {
+     "id": "2511.13361",
+     "title": "MedDCR: Learning to Design Agentic Workflows for Medical Coding",
+     "url": "https://arxiv.org/abs/2511.13361",
+     "date": "2025-11-17"
+    }
+   ]
+  },
+  {
+   "id": "vivek-natarajan",
+   "name": "Vivek Natarajan",
+   "count": 4,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 19,
+     "count": 2
+    },
+    "healthcare-agents": {
+     "rank": 7,
+     "count": 3
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "Pushmeet Kohli",
+    "Samuel Schmidgall"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.26701",
+     "title": "Accelerating Scientific Research with Gemini in the Real-World",
+     "url": "https://arxiv.org/abs/2608.26701",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2605.09272",
+     "title": "Towards Conversational Medical AI with Eyes, Ears and a Voice",
+     "url": "https://arxiv.org/abs/2605.09272",
+     "date": "2026-05-10"
+    },
+    {
+     "id": "2604.14615",
+     "title": "An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data",
+     "url": "https://arxiv.org/abs/2604.14615",
+     "date": "2026-04-16"
+    }
+   ]
+  },
+  {
+   "id": "zhensu-sun",
+   "name": "Zhensu Sun",
+   "count": 8,
+   "topics": {
+    "agentic-ai": {
+     "rank": 7,
+     "count": 8
+    }
+   },
+   "with": [
+    "David Lo",
+    "Yuling Shi",
+    "Xiaodong Gu"
+   ],
+   "papers": [
+    {
+     "id": "2611.01484",
+     "title": "CrossSWE: Benchmarking Cross-Repository Joint Development for Coding Agents",
+     "url": "https://arxiv.org/abs/2611.01484",
+     "date": "2026-11-01"
+    },
+    {
+     "id": "2610.40753",
+     "title": "\"Shall We Approve?\" Consequence-Aware Approval for Autonomous Coding Agents",
+     "url": "https://arxiv.org/abs/2610.40753",
+     "date": "2026-10-29"
+    },
+    {
+     "id": "2610.21359",
+     "title": "SWE-at-Scale: Scalable Issue Synthesis from Historical Bug Fixes",
+     "url": "https://arxiv.org/abs/2610.21359",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2610.12569",
+     "title": "SWE-Duel: Towards a Self-Scaling Arena for Coding Agents",
+     "url": "https://arxiv.org/abs/2610.12569",
+     "date": "2026-10-08"
+    },
+    {
+     "id": "2609.02783",
+     "title": "EarlyEval: Cheaper Agent Evaluation via Early Outcome Prediction",
+     "url": "https://arxiv.org/abs/2609.02783",
+     "date": "2026-09-02"
+    },
+    {
+     "id": "2608.13667",
+     "title": "Second Thought: Reasoning in Parallel as LLM Agents Act and Observe",
+     "url": "https://arxiv.org/abs/2608.13667",
+     "date": "2026-08-13"
+    },
+    {
+     "id": "2607.01213",
+     "title": "RepoRescue: An Empirical Study of LLM Agents on Whole-Repository Compatibility Rescue",
+     "url": "https://arxiv.org/abs/2607.01213",
+     "date": "2026-07-01"
+    },
+    {
+     "id": "2607.01211",
+     "title": "Are Performance-Optimization Benchmarks Reliably Measuring Coding Agents?",
+     "url": "https://arxiv.org/abs/2607.01211",
+     "date": "2026-07-01"
+    }
+   ]
+  },
+  {
+   "id": "andreas-motzfeldt",
+   "name": "Andreas Motzfeldt",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 7,
+     "count": 2
+    }
+   },
+   "with": [
+    "Joakim Edin",
+    "Lars Maaløe"
+   ],
+   "papers": [
+    {
+     "id": "2603.29709",
+     "title": "Symphony for Medical Coding: A Next-Generation Agentic System for Scalable and Explainable Medical Coding",
+     "url": "https://arxiv.org/abs/2603.29709",
+     "date": "2026-03-31"
+    },
+    {
+     "id": "2509.05378",
+     "title": "Code Like Humans: A Multi-Agent Solution for Medical Coding",
+     "url": "https://arxiv.org/abs/2509.05378",
+     "date": "2025-09-04"
+    }
+   ]
+  },
+  {
+   "id": "yun-liu",
+   "name": "Yun Liu",
+   "count": 3,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 8,
+     "count": 3
+    }
+   },
+   "with": [
+    "Avinatan Hassidim",
+    "Dale R. Webster",
+    "Yossi Matias"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2612.12392",
+     "title": "Measuring What Matters: Introducing LLM-as-a-Judge Metrics for Ambient Medical AI Scribe",
+     "url": "https://arxiv.org/abs/2612.12392",
+     "date": "2026-12-08"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "id": "jingyao-cai",
+   "name": "Jingyao Cai",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 8,
+     "count": 3
+    }
+   },
+   "with": [
+    "Xiaosong Yang",
+    "Xiaowan Li",
+    "Qintian"
+   ],
+   "papers": [
+    {
+     "id": "2612.01897",
+     "title": "SynPath-MAS: Multi-Agent Generation of Patient-Specific Clinical Pathways After Emergency Department Admission",
+     "url": "https://arxiv.org/abs/2612.01897",
+     "date": "2026-12-01"
+    },
+    {
+     "id": "2612.39847",
+     "title": "NurseEdu: A Multi-Agent Nursing Education System with ISBAR Assessment",
+     "url": "https://arxiv.org/abs/2612.39847",
+     "date": "2026-11-13"
+    },
+    {
+     "id": "2607.07824",
+     "title": "CPM-MultiAgent: A CPM-Grounded Appraisal Framework for Simulating Dynamic Patient Emotional Evolution in Healthcare Dialogue",
+     "url": "https://arxiv.org/abs/2607.07824",
+     "date": "2026-07-08"
+    }
+   ]
+  },
+  {
+   "id": "james-zou",
+   "name": "James Zou",
+   "count": 8,
+   "topics": {
+    "agentic-ai": {
+     "rank": 8,
+     "count": 8
+    }
+   },
+   "with": [
+    "Aneesh Pappu",
+    "Jiaru Zou",
+    "Pan Lu"
+   ],
+   "papers": [
+    {
+     "id": "2612.17324",
+     "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+     "url": "https://arxiv.org/abs/2612.17324",
+     "date": "2026-12-10"
+    },
+    {
+     "id": "2612.06945",
+     "title": "AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems",
+     "url": "https://arxiv.org/abs/2612.06945",
+     "date": "2026-12-04"
+    },
+    {
+     "id": "2612.06455",
+     "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+     "url": "https://arxiv.org/abs/2612.06455",
+     "date": "2026-12-03"
+    },
+    {
+     "id": "2611.02633",
+     "title": "Measuring AI Agents as Teammates with Collaborative Intelligence",
+     "url": "https://arxiv.org/abs/2611.02633",
+     "date": "2026-11-02"
+    },
+    {
+     "id": "2610.23839",
+     "title": "DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses",
+     "url": "https://arxiv.org/abs/2610.23839",
+     "date": "2026-10-16"
+    },
+    {
+     "id": "2610.18861",
+     "title": "Hybrid Reasoning Agents",
+     "url": "https://arxiv.org/abs/2610.18861",
+     "date": "2026-10-13"
+    },
+    {
+     "id": "2609.22682",
+     "title": "Self-Organizing Agent Teams Learn to Reason Together",
+     "url": "https://arxiv.org/abs/2609.22682",
+     "date": "2026-09-19"
+    },
+    {
+     "id": "2607.18754",
+     "title": "AgentDebugX: An Open-Source Toolkit for Failure Observability, Attribution, and Recovery in LLM Agents",
+     "url": "https://arxiv.org/abs/2607.18754",
+     "date": "2026-07-21"
+    }
+   ]
+  },
+  {
+   "id": "s-kevin-zhou",
+   "name": "S. Kevin Zhou",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 8,
+     "count": 2
+    }
+   },
+   "with": [
+    "Chenxu Wu",
+    "Kun Zhang",
+    "Rongsheng Wang"
+   ],
+   "papers": [
+    {
+     "id": "2603.15270",
+     "title": "From Documents to Spans: Span-Centric Learning for LLM-based Explainable Medical Coding",
+     "url": "https://arxiv.org/abs/2603.15270",
+     "date": "2026-03-16"
+    },
+    {
+     "id": "2505.18708",
+     "title": "A General Knowledge Injection Framework for ICD Coding",
+     "url": "https://arxiv.org/abs/2505.18708",
+     "date": "2025-05-24"
+    }
+   ]
+  },
+  {
+   "id": "lichao-sun",
+   "name": "Lichao Sun",
+   "count": 6,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 9,
+     "count": 2
+    }
+   },
+   "with": [
+    "Dingjie Song",
+    "Zhiling Yan",
+    "Boyun Zheng"
+   ],
+   "papers": [
+    {
+     "id": "2609.00365",
+     "title": "Dr. Claw: An AI Scientist Workspace for Vibe Research",
+     "url": "https://arxiv.org/abs/2609.00365",
+     "date": "2026-08-31"
+    },
+    {
+     "id": "2607.10522",
+     "title": "Towards Autonomous and Auditable Medical Imaging Model Development",
+     "url": "https://arxiv.org/abs/2607.10522",
+     "date": "2026-07-12"
+    },
+    {
+     "id": "2607.08964",
+     "title": "Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks with Dense Reward-Based Grading",
+     "url": "https://arxiv.org/abs/2607.08964",
+     "date": "2026-07-09"
+    },
+    {
+     "id": "2606.30658",
+     "title": "Agentic AI Enhances Physician Trust in Clinical Decision Making",
+     "url": "https://arxiv.org/abs/2606.30658",
+     "date": "2026-06-16"
+    },
+    {
+     "id": "2603.28589",
+     "title": "Towards a Medical AI Scientist",
+     "url": "https://arxiv.org/abs/2603.28589",
+     "date": "2026-03-30"
+    },
+    {
+     "id": "2602.10367",
+     "title": "LiveMedBench: A Contamination-Free Medical Benchmark for LLMs with Automated Rubric Evaluation",
+     "url": "https://arxiv.org/abs/2602.10367",
+     "date": "2026-02-10"
+    }
+   ]
+  },
+  {
+   "id": "xiaosong-yang",
+   "name": "Xiaosong Yang",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 9,
+     "count": 3
+    }
+   },
+   "with": [
+    "Jingyao Cai",
+    "Xiaowan Li",
+    "Qintian"
+   ],
+   "papers": [
+    {
+     "id": "2612.01897",
+     "title": "SynPath-MAS: Multi-Agent Generation of Patient-Specific Clinical Pathways After Emergency Department Admission",
+     "url": "https://arxiv.org/abs/2612.01897",
+     "date": "2026-12-01"
+    },
+    {
+     "id": "2612.39847",
+     "title": "NurseEdu: A Multi-Agent Nursing Education System with ISBAR Assessment",
+     "url": "https://arxiv.org/abs/2612.39847",
+     "date": "2026-11-13"
+    },
+    {
+     "id": "2607.07824",
+     "title": "CPM-MultiAgent: A CPM-Grounded Appraisal Framework for Simulating Dynamic Patient Emotional Evolution in Healthcare Dialogue",
+     "url": "https://arxiv.org/abs/2607.07824",
+     "date": "2026-07-08"
+    }
+   ]
+  },
+  {
+   "id": "zhicheng-dou",
+   "name": "Zhicheng Dou",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 9,
+     "count": 7
+    }
+   },
+   "with": [
+    "Yuyang Hu",
+    "Zheng Liu",
+    "Hongjin Qian"
+   ],
+   "papers": [
+    {
+     "id": "2612.13082",
+     "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+     "url": "https://arxiv.org/abs/2612.13082",
+     "date": "2026-12-09"
+    },
+    {
+     "id": "2610.17953",
+     "title": "Agent-Reflex: Teaching Language Agents to Act Reflectively",
+     "url": "https://arxiv.org/abs/2610.17953",
+     "date": "2026-10-13"
+    },
+    {
+     "id": "2609.38288",
+     "title": "AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks",
+     "url": "https://arxiv.org/abs/2609.38288",
+     "date": "2026-09-29"
+    },
+    {
+     "id": "2609.15818",
+     "title": "Atria Dawn: The Dawn of Agentic Superintelligence",
+     "url": "https://arxiv.org/abs/2609.15818",
+     "date": "2026-09-14"
+    },
+    {
+     "id": "2609.02749",
+     "title": "Repo-To-Skill: Distilling GitHub Repositories Into AI4AI Skills",
+     "url": "https://arxiv.org/abs/2609.02749",
+     "date": "2026-09-02"
+    },
+    {
+     "id": "2607.21461",
+     "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
+     "url": "https://arxiv.org/abs/2607.21461",
+     "date": "2026-07-23"
+    },
+    {
+     "id": "2607.15257",
+     "title": "SearchOS-V1: Towards Robust Open-Domain Information-Seeking Agent Collaboration",
+     "url": "https://arxiv.org/abs/2607.15257",
+     "date": "2026-07-16"
+    }
+   ]
+  },
+  {
+   "id": "xu-zhang",
+   "name": "Xu Zhang",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 9,
+     "count": 2
+    }
+   },
+   "with": [
+    "Chenxu Wu",
+    "Kun Zhang",
+    "Rongsheng Wang"
+   ],
+   "papers": [
+    {
+     "id": "2603.15270",
+     "title": "From Documents to Spans: Span-Centric Learning for LLM-based Explainable Medical Coding",
+     "url": "https://arxiv.org/abs/2603.15270",
+     "date": "2026-03-16"
+    },
+    {
+     "id": "2505.18708",
+     "title": "A General Knowledge Injection Framework for ICD Coding",
+     "url": "https://arxiv.org/abs/2505.18708",
+     "date": "2025-05-24"
+    }
+   ]
+  },
+  {
+   "id": "junjun-he",
+   "name": "Junjun He",
+   "count": 5,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 10,
+     "count": 2
+    },
+    "healthcare-agents": {
+     "rank": 18,
+     "count": 2
+    }
+   },
+   "with": [
+    "Ming Hu",
+    "Jing Hao",
+    "Yuhong Liu"
+   ],
+   "papers": [
+    {
+     "id": "2612.02356",
+     "title": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+     "url": "https://arxiv.org/abs/2612.02356",
+     "date": "2026-12-01"
+    },
+    {
+     "id": "2611.08935",
+     "title": "SkinMind: Equipping Agentic RAG with Human-Inspired Graph Probing for Reliable Dermatology AI",
+     "url": "https://arxiv.org/abs/2611.08935",
+     "date": "2026-11-06"
+    },
+    {
+     "id": "2608.13505",
+     "title": "Intern-S2-Preview: Scientific Agentic Foundation Model",
+     "url": "https://arxiv.org/abs/2608.13505",
+     "date": "2026-08-13"
+    },
+    {
+     "id": "2605.27378",
+     "title": "OralAgent: Integrating Reasoning, Tools, and Knowledge for Interactive Dental Image Analysis",
+     "url": "https://arxiv.org/abs/2605.27378",
+     "date": "2026-04-09"
+    },
+    {
+     "id": "2602.13332",
+     "title": "MedScope: Incentivizing \"Think with Videos\" for Clinical Reasoning via Coarse-to-Fine Tool Calling",
+     "url": "https://arxiv.org/abs/2602.13332",
+     "date": "2026-02-11"
+    }
+   ]
+  },
+  {
+   "id": "daniel-kang",
+   "name": "Daniel Kang",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 10,
+     "count": 3
+    }
+   },
+   "with": [
+    "Koustuv Saha",
+    "Navin Kumar",
+    "Piyum Zonooz"
+   ],
+   "papers": [
+    {
+     "id": "2608.28974",
+     "title": "From Analytics to Tumor Boards: An Evidence-Linked Multi-Agent Workflow for Oncology Feature Extraction",
+     "url": "https://arxiv.org/abs/2608.28974",
+     "date": "2026-08-29"
+    },
+    {
+     "id": "2608.06366",
+     "title": "Tracing the Heart: An Evidence-Linked Pipeline for Heart-Failure Feature Engineering",
+     "url": "https://arxiv.org/abs/2608.06366",
+     "date": "2026-08-06"
+    },
+    {
+     "id": "2607.06435",
+     "title": "Trust but Verify:Evidence-Linked Multi-Agent Clinical Information Extraction in Pathology",
+     "url": "https://arxiv.org/abs/2607.06435",
+     "date": "2026-07-07"
+    }
+   ]
+  },
+  {
+   "id": "yuyang-hu",
+   "name": "Yuyang Hu",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 10,
+     "count": 7
+    }
+   },
+   "with": [
+    "Zheng Liu",
+    "Zhicheng Dou",
+    "Hongjin Qian"
+   ],
+   "papers": [
+    {
+     "id": "2612.13082",
+     "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+     "url": "https://arxiv.org/abs/2612.13082",
+     "date": "2026-12-09"
+    },
+    {
+     "id": "2610.17953",
+     "title": "Agent-Reflex: Teaching Language Agents to Act Reflectively",
+     "url": "https://arxiv.org/abs/2610.17953",
+     "date": "2026-10-13"
+    },
+    {
+     "id": "2610.13361",
+     "title": "AgentSWE: Can Coding Agents Build the Agent You Actually Want?",
+     "url": "https://arxiv.org/abs/2610.13361",
+     "date": "2026-10-09"
+    },
+    {
+     "id": "2609.38288",
+     "title": "AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks",
+     "url": "https://arxiv.org/abs/2609.38288",
+     "date": "2026-09-29"
+    },
+    {
+     "id": "2609.15818",
+     "title": "Atria Dawn: The Dawn of Agentic Superintelligence",
+     "url": "https://arxiv.org/abs/2609.15818",
+     "date": "2026-09-14"
+    },
+    {
+     "id": "2609.02749",
+     "title": "Repo-To-Skill: Distilling GitHub Repositories Into AI4AI Skills",
+     "url": "https://arxiv.org/abs/2609.02749",
+     "date": "2026-09-02"
+    },
+    {
+     "id": "2607.21461",
+     "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
+     "url": "https://arxiv.org/abs/2607.21461",
+     "date": "2026-07-23"
+    }
+   ]
+  },
+  {
+   "id": "katharina-beckh",
+   "name": "Katharina Beckh",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 10,
+     "count": 2
+    }
+   },
+   "with": [
+    "Stefan Rüping"
+   ],
+   "papers": [
+    {
+     "id": "2511.07055",
+     "title": "Complete Evidence Extraction with Model Ensembles: A Case Study on Medical Coding",
+     "url": "https://arxiv.org/abs/2511.07055",
+     "date": "2025-11-10"
+    },
+    {
+     "id": "2507.01802",
+     "title": "The Anatomy of Evidence: An Investigation Into Explainable ICD Coding",
+     "url": "https://arxiv.org/abs/2507.01802",
+     "date": "2025-07-02"
+    }
+   ]
+  },
+  {
+   "id": "ming-hu",
+   "name": "Ming Hu",
+   "count": 4,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 11,
+     "count": 2
+    },
+    "healthcare-agents": {
+     "rank": 19,
+     "count": 2
+    }
+   },
+   "with": [
+    "Junjun He",
+    "Yuhong Liu"
+   ],
+   "papers": [
+    {
+     "id": "2612.02356",
+     "title": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+     "url": "https://arxiv.org/abs/2612.02356",
+     "date": "2026-12-01"
+    },
+    {
+     "id": "2608.13505",
+     "title": "Intern-S2-Preview: Scientific Agentic Foundation Model",
+     "url": "https://arxiv.org/abs/2608.13505",
+     "date": "2026-08-13"
+    },
+    {
+     "id": "2605.27378",
+     "title": "OralAgent: Integrating Reasoning, Tools, and Knowledge for Interactive Dental Image Analysis",
+     "url": "https://arxiv.org/abs/2605.27378",
+     "date": "2026-04-09"
+    },
+    {
+     "id": "2602.13332",
+     "title": "MedScope: Incentivizing \"Think with Videos\" for Clinical Reasoning via Coarse-to-Fine Tool Calling",
+     "url": "https://arxiv.org/abs/2602.13332",
+     "date": "2026-02-11"
+    }
+   ]
+  },
+  {
+   "id": "navin-kumar",
+   "name": "Navin Kumar",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 11,
+     "count": 3
+    }
+   },
+   "with": [
+    "Daniel Kang",
+    "Koustuv Saha",
+    "Piyum Zonooz"
+   ],
+   "papers": [
+    {
+     "id": "2608.28974",
+     "title": "From Analytics to Tumor Boards: An Evidence-Linked Multi-Agent Workflow for Oncology Feature Extraction",
+     "url": "https://arxiv.org/abs/2608.28974",
+     "date": "2026-08-29"
+    },
+    {
+     "id": "2608.06366",
+     "title": "Tracing the Heart: An Evidence-Linked Pipeline for Heart-Failure Feature Engineering",
+     "url": "https://arxiv.org/abs/2608.06366",
+     "date": "2026-08-06"
+    },
+    {
+     "id": "2607.06435",
+     "title": "Trust but Verify:Evidence-Linked Multi-Agent Clinical Information Extraction in Pathology",
+     "url": "https://arxiv.org/abs/2607.06435",
+     "date": "2026-07-07"
+    }
+   ]
+  },
+  {
+   "id": "kang-liu",
+   "name": "Kang Liu",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 11,
+     "count": 7
+    }
+   },
+   "with": [
+    "Jun Zhao",
+    "Jiaxiang Liu",
+    "Rui Wang"
+   ],
+   "papers": [
+    {
+     "id": "2611.06483",
+     "title": "What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?",
+     "url": "https://arxiv.org/abs/2611.06483",
+     "date": "2026-11-04"
+    },
+    {
+     "id": "2610.19698",
+     "title": "RuleTrek: Benchmarking Agentic Rule Reasoning in Complex Scenarios",
+     "url": "https://arxiv.org/abs/2610.19698",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "2609.15818",
+     "title": "Atria Dawn: The Dawn of Agentic Superintelligence",
+     "url": "https://arxiv.org/abs/2609.15818",
+     "date": "2026-09-14"
+    },
+    {
+     "id": "2609.09113",
+     "title": "SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?",
+     "url": "https://arxiv.org/abs/2609.09113",
+     "date": "2026-09-08"
+    },
+    {
+     "id": "2608.02499",
+     "title": "SWE-Touch: Benchmarking Coding Agents When Users Touch the Code",
+     "url": "https://arxiv.org/abs/2608.02499",
+     "date": "2026-08-03"
+    },
+    {
+     "id": "2607.24720",
+     "title": "The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation",
+     "url": "https://arxiv.org/abs/2607.24720",
+     "date": "2026-07-27"
+    },
+    {
+     "id": "2607.21461",
+     "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
+     "url": "https://arxiv.org/abs/2607.21461",
+     "date": "2026-07-23"
+    }
+   ]
+  },
+  {
+   "id": "stefan-rüping",
+   "name": "Stefan Rüping",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 11,
+     "count": 2
+    }
+   },
+   "with": [
+    "Katharina Beckh"
+   ],
+   "papers": [
+    {
+     "id": "2511.07055",
+     "title": "Complete Evidence Extraction with Model Ensembles: A Case Study on Medical Coding",
+     "url": "https://arxiv.org/abs/2511.07055",
+     "date": "2025-11-10"
+    },
+    {
+     "id": "2507.01802",
+     "title": "The Anatomy of Evidence: An Investigation Into Explainable ICD Coding",
+     "url": "https://arxiv.org/abs/2507.01802",
+     "date": "2025-07-02"
+    }
+   ]
+  },
+  {
+   "id": "shaoting-zhang",
+   "name": "Shaoting Zhang",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 12,
+     "count": 3
+    }
+   },
+   "with": [
+    "Xiaofan Zhang",
+    "Linjie Mu",
+    "Zhongzhen Huang"
+   ],
+   "papers": [
+    {
+     "id": "2608.24570",
+     "title": "EviDx: Evidence-Aware Active Diagnosis with Scaffolded LLM Agents",
+     "url": "https://arxiv.org/abs/2608.24570",
+     "date": "2026-08-25"
+    },
+    {
+     "id": "2603.10492",
+     "title": "Human-AI Co-reasoning for Clinical Diagnosis with Evidence-Integrated Language Agent",
+     "url": "https://arxiv.org/abs/2603.10492",
+     "date": "2026-03-11"
+    },
+    {
+     "id": "2603.00123",
+     "title": "CT-Flow: Orchestrating CT Interpretation Workflow with Model Context Protocol Servers",
+     "url": "https://arxiv.org/abs/2603.00123",
+     "date": "2026-02-23"
+    }
+   ]
+  },
+  {
+   "id": "jun-zhao",
+   "name": "Jun Zhao",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 12,
+     "count": 7
+    }
+   },
+   "with": [
+    "Kang Liu",
+    "Jiaxiang Liu",
+    "Qi Zhang"
+   ],
+   "papers": [
+    {
+     "id": "2611.06483",
+     "title": "What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?",
+     "url": "https://arxiv.org/abs/2611.06483",
+     "date": "2026-11-04"
+    },
+    {
+     "id": "2610.19698",
+     "title": "RuleTrek: Benchmarking Agentic Rule Reasoning in Complex Scenarios",
+     "url": "https://arxiv.org/abs/2610.19698",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "2610.09872",
+     "title": "LiveMACE: Process-Aware Evaluation of LLM Agent Capabilities in Evolving Markets",
+     "url": "https://arxiv.org/abs/2610.09872",
+     "date": "2026-10-07"
+    },
+    {
+     "id": "2609.15818",
+     "title": "Atria Dawn: The Dawn of Agentic Superintelligence",
+     "url": "https://arxiv.org/abs/2609.15818",
+     "date": "2026-09-14"
+    },
+    {
+     "id": "2609.09113",
+     "title": "SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?",
+     "url": "https://arxiv.org/abs/2609.09113",
+     "date": "2026-09-08"
+    },
+    {
+     "id": "2608.02499",
+     "title": "SWE-Touch: Benchmarking Coding Agents When Users Touch the Code",
+     "url": "https://arxiv.org/abs/2608.02499",
+     "date": "2026-08-03"
+    },
+    {
+     "id": "2607.24720",
+     "title": "The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation",
+     "url": "https://arxiv.org/abs/2607.24720",
+     "date": "2026-07-27"
+    }
+   ]
+  },
+  {
+   "id": "goran-nenadic",
+   "name": "Goran Nenadic",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 12,
+     "count": 2
+    }
+   },
+   "with": [
+    "Mingyang Li",
+    "Tingting Mu",
+    "Viktor Schlegel"
+   ],
+   "papers": [
+    {
+     "id": "2509.09699",
+     "title": "Structured Information Matters: Explainable ICD Coding with Patient-Level Knowledge Graphs",
+     "url": "https://arxiv.org/abs/2509.09699",
+     "date": "2025-09-04"
+    },
+    {
+     "id": "2508.16777",
+     "title": "Evaluation and LLM-Guided Learning of ICD Coding Rationales",
+     "url": "https://arxiv.org/abs/2508.16777",
+     "date": "2025-08-22"
+    }
+   ]
+  },
+  {
+   "id": "euan-a-ashley",
+   "name": "Euan A. Ashley",
+   "count": 2,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 13,
+     "count": 2
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "Jihyeon Lee",
+    "Meet Shah"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2605.09272",
+     "title": "Towards Conversational Medical AI with Eyes, Ears and a Voice",
+     "url": "https://arxiv.org/abs/2605.09272",
+     "date": "2026-05-10"
+    }
+   ]
+  },
+  {
+   "id": "xiaofan-zhang",
+   "name": "Xiaofan Zhang",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 13,
+     "count": 3
+    }
+   },
+   "with": [
+    "Shaoting Zhang",
+    "Linjie Mu",
+    "Zhongzhen Huang"
+   ],
+   "papers": [
+    {
+     "id": "2608.24570",
+     "title": "EviDx: Evidence-Aware Active Diagnosis with Scaffolded LLM Agents",
+     "url": "https://arxiv.org/abs/2608.24570",
+     "date": "2026-08-25"
+    },
+    {
+     "id": "2603.10492",
+     "title": "Human-AI Co-reasoning for Clinical Diagnosis with Evidence-Integrated Language Agent",
+     "url": "https://arxiv.org/abs/2603.10492",
+     "date": "2026-03-11"
+    },
+    {
+     "id": "2603.00123",
+     "title": "CT-Flow: Orchestrating CT Interpretation Workflow with Model Context Protocol Servers",
+     "url": "https://arxiv.org/abs/2603.00123",
+     "date": "2026-02-23"
+    }
+   ]
+  },
+  {
+   "id": "yu-cheng",
+   "name": "Yu Cheng",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 13,
+     "count": 7
+    }
+   },
+   "with": [
+    "Tong Zhu",
+    "Yafu Li",
+    "Yang Yang"
+   ],
+   "papers": [
+    {
+     "id": "2612.02084",
+     "title": "Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation",
+     "url": "https://arxiv.org/abs/2612.02084",
+     "date": "2026-12-01"
+    },
+    {
+     "id": "2611.35765",
+     "title": "Agent Learning from Single-Feedback Deployment Experience",
+     "url": "https://arxiv.org/abs/2611.35765",
+     "date": "2026-11-26"
+    },
+    {
+     "id": "2610.27999",
+     "title": "Matrix-Game 4.0: Harnessing Video Models for Real-Time Playable Game Worlds",
+     "url": "https://arxiv.org/abs/2610.27999",
+     "date": "2026-10-20"
+    },
+    {
+     "id": "2610.21767",
+     "title": "From Research Goals to Scientific Closure: Evaluating Agents Through Evidence-Supported Physics Research",
+     "url": "https://arxiv.org/abs/2610.21767",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2610.07250",
+     "title": "Internalizing Agent Experience into Diffusion Model Weights via On-Policy Context Distillation",
+     "url": "https://arxiv.org/abs/2610.07250",
+     "date": "2026-10-05"
+    },
+    {
+     "id": "2607.22529",
+     "title": "Skill Self-Play: Pushing the Frontier of LLM Capability with Co-Evolving Skills",
+     "url": "https://arxiv.org/abs/2607.22529",
+     "date": "2026-07-24"
+    },
+    {
+     "id": "2607.02440",
+     "title": "EvoPolicyGym: Evaluating Autonomous Policy Evolution in Interactive Environments",
+     "url": "https://arxiv.org/abs/2607.02440",
+     "date": "2026-07-02"
+    }
+   ]
+  },
+  {
+   "id": "mingyang-li",
+   "name": "Mingyang Li",
+   "count": 2,
+   "topics": {
+    "revenue-cycle": {
+     "rank": 13,
+     "count": 2
+    }
+   },
+   "with": [
+    "Goran Nenadic",
+    "Tingting Mu",
+    "Viktor Schlegel"
+   ],
+   "papers": [
+    {
+     "id": "2509.09699",
+     "title": "Structured Information Matters: Explainable ICD Coding with Patient-Level Knowledge Graphs",
+     "url": "https://arxiv.org/abs/2509.09699",
+     "date": "2025-09-04"
+    },
+    {
+     "id": "2508.16777",
+     "title": "Evaluation and LLM-Guided Learning of ICD Coding Rationales",
+     "url": "https://arxiv.org/abs/2508.16777",
+     "date": "2025-08-22"
+    }
+   ]
+  },
+  {
+   "id": "ines-mezerreg",
+   "name": "Ines Mezerreg",
+   "count": 2,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 14,
+     "count": 2
+    }
+   },
+   "with": [
+    "Avinatan Hassidim",
+    "Dale R. Webster",
+    "Yossi Matias"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2612.12392",
+     "title": "Measuring What Matters: Introducing LLM-as-a-Judge Metrics for Ambient Medical AI Scribe",
+     "url": "https://arxiv.org/abs/2612.12392",
+     "date": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "id": "hung-cao",
+   "name": "Hung Cao",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 14,
+     "count": 3
+    }
+   },
+   "with": [
+    "Hélène Fournier",
+    "Makoto Itoh",
+    "Piper Jackson"
+   ],
+   "papers": [
+    {
+     "id": "2608.05391",
+     "title": "Adaptive Arena-based Contestable Argumentative Network-of-Experts for Open-Ended Care Plan Coordination",
+     "url": "https://arxiv.org/abs/2608.05391",
+     "date": "2026-08-05"
+    },
+    {
+     "id": "2608.05107",
+     "title": "CoPlan: A Trustworthy Co-Intelligence Interface for Care Planning through Role-Based Contestable Argument Graphs",
+     "url": "https://arxiv.org/abs/2608.05107",
+     "date": "2026-08-05"
+    },
+    {
+     "id": "2603.20595",
+     "title": "Position: Multi-Agent Algorithmic Care Systems Demand Contestability for Trustworthy AI",
+     "url": "https://arxiv.org/abs/2603.20595",
+     "date": "2026-03-21"
+    }
+   ]
+  },
+  {
+   "id": "mike-zheng-shou",
+   "name": "Mike Zheng Shou",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 14,
+     "count": 7
+    }
+   },
+   "with": [
+    "Kevin Qinghong Lin",
+    "Yanzhe Chen",
+    "Alex Jinpeng Wang"
+   ],
+   "papers": [
+    {
+     "id": "2612.18082",
+     "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+     "url": "https://arxiv.org/abs/2612.18082",
+     "date": "2026-12-11"
+    },
+    {
+     "id": "2611.39431",
+     "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
+     "url": "https://arxiv.org/abs/2611.39431",
+     "date": "2026-11-29"
+    },
+    {
+     "id": "2611.37149",
+     "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
+     "url": "https://arxiv.org/abs/2611.37149",
+     "date": "2026-11-27"
+    },
+    {
+     "id": "2611.33457",
+     "title": "Playfulness as Feedback for Agentic Game Development",
+     "url": "https://arxiv.org/abs/2611.33457",
+     "date": "2026-11-24"
+    },
+    {
+     "id": "2610.40191",
+     "title": "Video Generation Meets Agent Harness: Agentic Video Generation, Agentic World Modeling and Recursive Self-Improvement",
+     "url": "https://arxiv.org/abs/2610.40191",
+     "date": "2026-10-29"
+    },
+    {
+     "id": "2610.28630",
+     "title": "SolarRenderer: Few-Step Generative Reference Rendering",
+     "url": "https://arxiv.org/abs/2610.28630",
+     "date": "2026-10-20"
+    },
+    {
+     "id": "2609.10522",
+     "title": "Show-Harness: Just a VLM Agent Can Play Robots",
+     "url": "https://arxiv.org/abs/2609.10522",
+     "date": "2026-09-09"
+    }
+   ]
+  },
+  {
+   "id": "james-manyika",
+   "name": "James Manyika",
+   "count": 2,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 15,
+     "count": 2
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "Avinatan Hassidim",
+    "Dale R. Webster"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "id": "xiang-li",
+   "name": "Xiang Li",
+   "count": 5,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 15,
+     "count": 3
+    }
+   },
+   "with": [
+    "Quanzheng Li",
+    "Kailong Fan",
+    "Lichao Sun"
+   ],
+   "papers": [
+    {
+     "id": "2606.30658",
+     "title": "Agentic AI Enhances Physician Trust in Clinical Decision Making",
+     "url": "https://arxiv.org/abs/2606.30658",
+     "date": "2026-06-16"
+    },
+    {
+     "id": "2605.09366",
+     "title": "Towards a Virtual Neuroscientist: Autonomous Neuroimaging Analysis via Multi-Agent Collaboration",
+     "url": "https://arxiv.org/abs/2605.09366",
+     "date": "2026-05-10"
+    },
+    {
+     "id": "2603.08987",
+     "title": "MAPLE: Elevating Medical Reasoning from Statistical Consensus to Process-Led Alignment",
+     "url": "https://arxiv.org/abs/2603.08987",
+     "date": "2026-03-09"
+    },
+    {
+     "id": "2602.10367",
+     "title": "LiveMedBench: A Contamination-Free Medical Benchmark for LLMs with Automated Rubric Evaluation",
+     "url": "https://arxiv.org/abs/2602.10367",
+     "date": "2026-02-10"
+    },
+    {
+     "id": "2602.09159",
+     "title": "CoMMa: Contribution-Aware Medical Multi-Agents for Decentralized Oncology Decision Support",
+     "url": "https://arxiv.org/abs/2602.09159",
+     "date": "2026-02-09"
+    }
+   ]
+  },
+  {
+   "id": "zhengxi-lu",
+   "name": "Zhengxi Lu",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 15,
+     "count": 7
+    }
+   },
+   "with": [
+    "Yongliang Shen",
+    "Zhiyuan Yao",
+    "Jinyang Wu"
+   ],
+   "papers": [
+    {
+     "id": "2609.29444",
+     "title": "IterSynth: Rethinking Deep Search Agents via Role-Decoupled Iterative Synthesis",
+     "url": "https://arxiv.org/abs/2609.29444",
+     "date": "2026-09-24"
+    },
+    {
+     "id": "2609.20784",
+     "title": "RetireOPD: Self-Retiring On-Policy Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2609.20784",
+     "date": "2026-09-17"
+    },
+    {
+     "id": "2608.23318",
+     "title": "Agent-G^2: Gaussian Guidance for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.23318",
+     "date": "2026-08-24"
+    },
+    {
+     "id": "2608.06197",
+     "title": "EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.06197",
+     "date": "2026-08-06"
+    },
+    {
+     "id": "2608.05987",
+     "title": "AgentOPSD: Recursive Self-Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.05987",
+     "date": "2026-08-06"
+    },
+    {
+     "id": "2607.26784",
+     "title": "SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution",
+     "url": "https://arxiv.org/abs/2607.26784",
+     "date": "2026-07-29"
+    },
+    {
+     "id": "2607.14777",
+     "title": "SEED: Self-Evolving On-Policy Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2607.14777",
+     "date": "2026-07-16"
+    }
+   ]
+  },
+  {
+   "id": "mike-schaekermann",
+   "name": "Mike Schaekermann",
+   "count": 2,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 16,
+     "count": 2
+    }
+   },
+   "with": [
+    "Anil Palepu",
+    "Avinatan Hassidim",
+    "Dale R. Webster"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2608.09861",
+     "title": "Towards Expert-level Medical AI for Real-time Video Consultations",
+     "url": "https://arxiv.org/abs/2608.09861",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "id": "alan-yuille",
+   "name": "Alan Yuille",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 16,
+     "count": 2
+    }
+   },
+   "with": [
+    "Yixiong Chen",
+    "Xinyi Bai",
+    "Zongwei Zhou"
+   ],
+   "papers": [
+    {
+     "id": "2612.18501",
+     "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+     "url": "https://arxiv.org/abs/2612.18501",
+     "date": "2026-12-11"
+    },
+    {
+     "id": "2605.09679",
+     "title": "DeepTumorVQA: A Hierarchical 3D CT Benchmark for Stage-Wise Evaluation of Medical VLMs and Tool-Augmented Agents",
+     "url": "https://arxiv.org/abs/2605.09679",
+     "date": "2026-05-10"
+    },
+    {
+     "id": "2603.09018",
+     "title": "Meissa: Multi-modal Medical Agentic Intelligence",
+     "url": "https://arxiv.org/abs/2603.09018",
+     "date": "2026-03-09"
+    }
+   ]
+  },
+  {
+   "id": "yuanxing-zhang",
+   "name": "Yuanxing Zhang",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 16,
+     "count": 7
+    }
+   },
+   "with": [
+    "Yang Shi",
+    "Shujie Li",
+    "Pengfei Wan"
+   ],
+   "papers": [
+    {
+     "id": "2612.10888",
+     "title": "ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies",
+     "url": "https://arxiv.org/abs/2612.10888",
+     "date": "2026-12-21"
+    },
+    {
+     "id": "2612.03822",
+     "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
+     "url": "https://arxiv.org/abs/2612.03822",
+     "date": "2026-12-02"
+    },
+    {
+     "id": "2611.32462",
+     "title": "MAGPIE: Agentic Multi-Reference Image Generation via Executable Scene Construction",
+     "url": "https://arxiv.org/abs/2611.32462",
+     "date": "2026-11-24"
+    },
+    {
+     "id": "2611.26595",
+     "title": "Coda-DaVinci: Reimagining Video Generation with Code2Video",
+     "url": "https://arxiv.org/abs/2611.26595",
+     "date": "2026-11-19"
+    },
+    {
+     "id": "2611.04916",
+     "title": "Behind Video Generation: Observations and Insights on Multimodal Understanding from Kling",
+     "url": "https://arxiv.org/abs/2611.04916",
+     "date": "2026-11-03"
+    },
+    {
+     "id": "2611.03602",
+     "title": "Reviso: Not All Visual Evidence Deserves Equal Attention in Video Captioning",
+     "url": "https://arxiv.org/abs/2611.03602",
+     "date": "2026-11-02"
+    },
+    {
+     "id": "2607.28595",
+     "title": "Beacon: Knowing When and How to Perform Agentic Visual Reasoning",
+     "url": "https://arxiv.org/abs/2607.28595",
+     "date": "2026-07-30"
+    }
+   ]
+  },
+  {
+   "id": "pushmeet-kohli",
+   "name": "Pushmeet Kohli",
+   "count": 3,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 17,
+     "count": 2
+    }
+   },
+   "with": [
+    "Vivek Natarajan",
+    "Alan Karthikesalingam",
+    "Anil Palepu"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2605.09272",
+     "title": "Towards Conversational Medical AI with Eyes, Ears and a Voice",
+     "url": "https://arxiv.org/abs/2605.09272",
+     "date": "2026-05-10"
+    },
+    {
+     "id": "2604.14615",
+     "title": "An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data",
+     "url": "https://arxiv.org/abs/2604.14615",
+     "date": "2026-04-16"
+    }
+   ]
+  },
+  {
+   "id": "yixiong-chen",
+   "name": "Yixiong Chen",
+   "count": 3,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 17,
+     "count": 2
+    }
+   },
+   "with": [
+    "Alan Yuille",
+    "Xinyi Bai",
+    "Zongwei Zhou"
+   ],
+   "papers": [
+    {
+     "id": "2612.18501",
+     "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+     "url": "https://arxiv.org/abs/2612.18501",
+     "date": "2026-12-11"
+    },
+    {
+     "id": "2605.09679",
+     "title": "DeepTumorVQA: A Hierarchical 3D CT Benchmark for Stage-Wise Evaluation of Medical VLMs and Tool-Augmented Agents",
+     "url": "https://arxiv.org/abs/2605.09679",
+     "date": "2026-05-10"
+    },
+    {
+     "id": "2603.09018",
+     "title": "Meissa: Multi-modal Medical Agentic Intelligence",
+     "url": "https://arxiv.org/abs/2603.09018",
+     "date": "2026-03-09"
+    }
+   ]
+  },
+  {
+   "id": "xiaodong-gu",
+   "name": "Xiaodong Gu",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 17,
+     "count": 7
+    }
+   },
+   "with": [
+    "Yuling Shi",
+    "Silin Chen",
+    "Chengcheng Wan"
+   ],
+   "papers": [
+    {
+     "id": "2611.01484",
+     "title": "CrossSWE: Benchmarking Cross-Repository Joint Development for Coding Agents",
+     "url": "https://arxiv.org/abs/2611.01484",
+     "date": "2026-11-01"
+    },
+    {
+     "id": "2610.21359",
+     "title": "SWE-at-Scale: Scalable Issue Synthesis from Historical Bug Fixes",
+     "url": "https://arxiv.org/abs/2610.21359",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2609.02783",
+     "title": "EarlyEval: Cheaper Agent Evaluation via Early Outcome Prediction",
+     "url": "https://arxiv.org/abs/2609.02783",
+     "date": "2026-09-02"
+    },
+    {
+     "id": "2609.27891",
+     "title": "Schrödinger's Code Repository: Have LLMs Learned SWE-bench or Memorized It?",
+     "url": "https://arxiv.org/abs/2609.27891",
+     "date": "2026-08-21"
+    },
+    {
+     "id": "2608.09802",
+     "title": "SWE-Bench ProMax: Benchmarking Agents on Large-Scale Multilingual Code Refactoring",
+     "url": "https://arxiv.org/abs/2608.09802",
+     "date": "2026-08-10"
+    },
+    {
+     "id": "2607.18213",
+     "title": "SWE-Pruner Pro: The Coder LLM Already Knows What to Prune",
+     "url": "https://arxiv.org/abs/2607.18213",
+     "date": "2026-07-20"
+    },
+    {
+     "id": "2607.11111",
+     "title": "Know Before Fix: QA-Driven Repository Knowledge Acquisition for Software Issue Resolution",
+     "url": "https://arxiv.org/abs/2607.11111",
+     "date": "2026-07-13"
+    }
+   ]
+  },
+  {
+   "id": "yongliang-shen",
+   "name": "Yongliang Shen",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 18,
+     "count": 7
+    }
+   },
+   "with": [
+    "Zhengxi Lu",
+    "Hongxing Li",
+    "Jun Xiao"
+   ],
+   "papers": [
+    {
+     "id": "2611.08219",
+     "title": "Agent-R^2: Scaling Agents for Realistic Productivity Work via Real-Source Data Synthesis",
+     "url": "https://arxiv.org/abs/2611.08219",
+     "date": "2026-11-05"
+    },
+    {
+     "id": "2610.12403",
+     "title": "ViSkill: Reinforcing VLM Agents with Evolving Visual-Native Skills",
+     "url": "https://arxiv.org/abs/2610.12403",
+     "date": "2026-10-08"
+    },
+    {
+     "id": "2609.29444",
+     "title": "IterSynth: Rethinking Deep Search Agents via Role-Decoupled Iterative Synthesis",
+     "url": "https://arxiv.org/abs/2609.29444",
+     "date": "2026-09-24"
+    },
+    {
+     "id": "2609.20784",
+     "title": "RetireOPD: Self-Retiring On-Policy Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2609.20784",
+     "date": "2026-09-17"
+    },
+    {
+     "id": "2608.23318",
+     "title": "Agent-G^2: Gaussian Guidance for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.23318",
+     "date": "2026-08-24"
+    },
+    {
+     "id": "2608.05987",
+     "title": "AgentOPSD: Recursive Self-Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.05987",
+     "date": "2026-08-06"
+    },
+    {
+     "id": "2607.26784",
+     "title": "SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution",
+     "url": "https://arxiv.org/abs/2607.26784",
+     "date": "2026-07-29"
+    }
+   ]
+  },
+  {
+   "id": "weiwen-liu",
+   "name": "Weiwen Liu",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 19,
+     "count": 7
+    }
+   },
+   "with": [
+    "Weinan Zhang",
+    "Yong Yu",
+    "Zishan Xu"
+   ],
+   "papers": [
+    {
+     "id": "2612.04946",
+     "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
+     "url": "https://arxiv.org/abs/2612.04946",
+     "date": "2026-12-03"
+    },
+    {
+     "id": "2610.19425",
+     "title": "Evaluating Agentic Capabilities Before Post-Training: An End-to-End Approach",
+     "url": "https://arxiv.org/abs/2610.19425",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "2608.28695",
+     "title": "Weaving Visual Narratives: Agentic Image Bundle Composition Beyond Atomic Visual Matching",
+     "url": "https://arxiv.org/abs/2608.28695",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2608.27260",
+     "title": "What Makes Good Agentic Data? An ACE Lens on Data Generation for LLM Agents",
+     "url": "https://arxiv.org/abs/2608.27260",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2608.18852",
+     "title": "SkillGate: Training In-Policy Skill Selection in Long-Horizon Agents",
+     "url": "https://arxiv.org/abs/2608.18852",
+     "date": "2026-08-19"
+    },
+    {
+     "id": "2608.06197",
+     "title": "EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.06197",
+     "date": "2026-08-06"
+    },
+    {
+     "id": "2607.26784",
+     "title": "SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution",
+     "url": "https://arxiv.org/abs/2607.26784",
+     "date": "2026-07-29"
+    }
+   ]
+  },
+  {
+   "id": "hongyu-chen",
+   "name": "Hongyu Chen",
+   "count": 2,
+   "topics": {
+    "healthcare-ai": {
+     "rank": 20,
+     "count": 2
+    }
+   },
+   "with": [
+    "Mei Liu",
+    "Qi Xu",
+    "Zijian Xu"
+   ],
+   "papers": [
+    {
+     "id": "2612.27409",
+     "title": "Leveraging Similar Patient Context from Longitudinal EHRs to Enhance LLM Clinical Prediction",
+     "url": "https://arxiv.org/abs/2612.27409",
+     "date": "2026-12-16"
+    },
+    {
+     "id": "2612.27408",
+     "title": "Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents",
+     "url": "https://arxiv.org/abs/2612.27408",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "xin-liu",
+   "name": "Xin Liu",
+   "count": 6,
+   "topics": {
+    "healthcare-agents": {
+     "rank": 20,
+     "count": 2
+    }
+   },
+   "with": [
+    "Priyanka Nigam",
+    "Changlong Yu",
+    "Chao Zhang"
+   ],
+   "papers": [
+    {
+     "id": "2612.38225",
+     "title": "Capabilities of Gemini 4 in Medicine",
+     "url": "https://arxiv.org/abs/2612.38225",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "2610.22684",
+     "title": "AlphaBet: Reinforcement Learning for LLM Event Forecasting Agents",
+     "url": "https://arxiv.org/abs/2610.22684",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2610.22466",
+     "title": "Harness-Delta Attribution: Dissecting Gains From Harness Evolution",
+     "url": "https://arxiv.org/abs/2610.22466",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2610.18760",
+     "title": "Beyond the Verdict: Agentic Code Judging with Verifiable Feedback",
+     "url": "https://arxiv.org/abs/2610.18760",
+     "date": "2026-10-13"
+    },
+    {
+     "id": "2609.29421",
+     "title": "Rufus-Air: An Open LLM Post-Training Recipe",
+     "url": "https://arxiv.org/abs/2609.29421",
+     "date": "2026-09-24"
+    },
+    {
+     "id": "2604.14615",
+     "title": "An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data",
+     "url": "https://arxiv.org/abs/2604.14615",
+     "date": "2026-04-16"
+    }
+   ]
+  },
+  {
+   "id": "weinan-zhang",
+   "name": "Weinan Zhang",
+   "count": 7,
+   "topics": {
+    "agentic-ai": {
+     "rank": 20,
+     "count": 7
+    }
+   },
+   "with": [
+    "Weiwen Liu",
+    "Yong Yu",
+    "Jianghao Lin"
+   ],
+   "papers": [
+    {
+     "id": "2612.04946",
+     "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
+     "url": "https://arxiv.org/abs/2612.04946",
+     "date": "2026-12-03"
+    },
+    {
+     "id": "2611.36327",
+     "title": "EnRealWorld: 4D World Creation as Agentic Engineering",
+     "url": "https://arxiv.org/abs/2611.36327",
+     "date": "2026-11-26"
+    },
+    {
+     "id": "2610.19425",
+     "title": "Evaluating Agentic Capabilities Before Post-Training: An End-to-End Approach",
+     "url": "https://arxiv.org/abs/2610.19425",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "2608.28695",
+     "title": "Weaving Visual Narratives: Agentic Image Bundle Composition Beyond Atomic Visual Matching",
+     "url": "https://arxiv.org/abs/2608.28695",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2608.27260",
+     "title": "What Makes Good Agentic Data? An ACE Lens on Data Generation for LLM Agents",
+     "url": "https://arxiv.org/abs/2608.27260",
+     "date": "2026-08-27"
+    },
+    {
+     "id": "2608.18852",
+     "title": "SkillGate: Training In-Policy Skill Selection in Long-Horizon Agents",
+     "url": "https://arxiv.org/abs/2608.18852",
+     "date": "2026-08-19"
+    },
+    {
+     "id": "2608.06197",
+     "title": "EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.06197",
+     "date": "2026-08-06"
+    }
+   ]
+  }
+ ]
+}

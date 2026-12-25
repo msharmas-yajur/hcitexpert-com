@@ -1,0 +1,128 @@
+---
+layout: default
+title: "Researchers to follow in healthcare AI, agents and revenue cycle"
+permalink: /papers/researchers/
+description: "The people with the most recent arXiv papers on healthcare AI, healthcare agents, agentic AI and revenue cycle, counted every day by the Paper Tracker."
+---
+{%- assign data = site.data.researchers -%}
+{%- assign topics = site.data.paper_topics.topics -%}
+<!-- Data: _data/researchers.json, written daily by scripts/paper_tracker.py. -->
+<section class="about-hero dots list-hero pt-hero">
+  <div class="wrap list-hero-wrap">
+    <div>
+      <p class="kicker"><a href="{{ '/papers/' | relative_url }}">Paper Tracker</a></p>
+      <h1>Researchers to follow</h1>
+      <p class="lede">The people with the most recent papers on our four topics. Follow someone to see their new papers in one place.</p>
+      <p class="list-hero-meta">{{ data.people.size }} researchers &middot; updated {{ data.updated | date: "%-d %b %Y" }}</p>
+    </div>
+  </div>
+</section>
+
+<div class="pt-bar" id="pt-bar" hidden>
+  <div class="wrap">
+    <div class="pt-tabs" role="group" aria-label="Topic">
+      <button type="button" data-topic="all" aria-pressed="true">All</button>
+      {% for t in topics %}<button type="button" data-topic="{{ t.key }}" aria-pressed="false">{{ t.name }}</button>
+      {% endfor %}<button type="button" data-topic="following" aria-pressed="false">Following <span id="rs-n">0</span></button>
+    </div>
+    <div class="pt-tools"><input type="search" id="pt-q" placeholder="Search names" aria-label="Search names or paper titles"></div>
+  </div>
+</div>
+
+<section class="pt-body">
+  <div class="wrap">
+    <p class="pt-status" id="pt-status" aria-live="polite"></p>
+    <div class="rs-grid" id="rs-grid">
+      {% for x in data.people %}
+      <article class="rs-card" id="r-{{ x.id | escape }}" data-id="{{ x.id | escape }}" data-name="{{ x.name | escape }}" data-all="{{ forloop.index }}"{% for t in topics %}{% if x.topics[t.key] %} data-{{ t.key }}="{{ x.topics[t.key].rank }}"{% endif %}{% endfor %}>
+        <div class="rs-head">
+          <h2>{{ x.name | escape }}</h2>
+          <button type="button" class="rs-follow" aria-pressed="false" aria-label="Follow {{ x.name | escape }}">Follow</button>
+        </div>
+        <p class="rs-meta">{{ x.count }} papers in {% for t in topics %}{% if x.topics[t.key] %}<span>{{ t.name }}</span>{% endif %}{% endfor %}</p>
+        <ul class="pt-links">
+          {% for p in x.papers limit: 3 %}<li><a href="{{ p.url | escape }}" target="_blank" rel="noopener">{{ p.title | escape }}</a><span>{{ p.date | date: "%-d %b %Y" }}</span></li>
+          {% endfor %}
+        </ul>
+        {% if x.papers.size > 3 %}
+        <details><summary>{{ x.papers.size | minus: 3 }} more</summary>
+          <ul class="pt-links">
+            {% for p in x.papers offset: 3 %}<li><a href="{{ p.url | escape }}" target="_blank" rel="noopener">{{ p.title | escape }}</a><span>{{ p.date | date: "%-d %b %Y" }}</span></li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+        {% if x.with.size > 0 %}<p class="rs-with">Often writes with {{ x.with | join: ", " | escape }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <div class="pt-how rs-how">
+      <h2 class="side-title" id="how">How this list is made</h2>
+      <p>A script counts arXiv papers that match each topic. For agentic AI, a much larger field, it counts papers featured on Hugging Face. A person needs at least {{ data.min | default: 2 }} papers in a topic, and each topic lists up to 20 people. It looks back {% for t in topics %}{{ t.people_days | divided_by: 30 }} months for {{ t.name | downcase | replace: " ai", " AI" }}{% unless forloop.last %}, {% endunless %}{% endfor %}. The count shows recent activity, not quality or standing.</p>
+      <p>arXiv does not say which person a name belongs to. We count papers under one name together only when they share another author, but mistakes are possible. When a whole team shares the same papers, we list the first and last authors.</p>
+      <p>To correct or remove an entry, <a href="{{ '/contact-us/' | relative_url }}">contact us</a>. The people you follow are remembered only in this browser.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var KEY = 'hcit-followed-researchers';
+  var grid = document.getElementById('rs-grid'), bar = document.getElementById('pt-bar');
+  var q = document.getElementById('pt-q'), status = document.getElementById('pt-status');
+  var cards = [].slice.call(grid.children), topic = 'all', followed = {};
+  try { followed = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  bar.hidden = false;
+
+  function paint(card) {
+    var b = card.querySelector('.rs-follow'), on = card.dataset.id in followed;
+    b.setAttribute('aria-pressed', on);
+    b.textContent = on ? 'Following' : 'Follow';
+  }
+  function render() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var list = cards.filter(function (c) {
+      if (topic === 'following' ? !(c.dataset.id in followed) : topic !== 'all' && !c.hasAttribute('data-' + topic)) return false;
+      var text = c.textContent.toLowerCase();
+      return words.every(function (w) { return text.indexOf(w) > -1; });
+    });
+    var key = 'data-' + (topic === 'following' ? 'all' : topic);
+    list.sort(function (a, b) { return a.getAttribute(key) - b.getAttribute(key); });
+    cards.forEach(function (c) { c.hidden = true; });
+    list.forEach(function (c) { grid.appendChild(c); c.hidden = false; });
+    var n = list.length;
+    status.textContent = n ? n + (n === 1 ? ' researcher' : ' researchers')
+      : topic === 'following' && !words.length ? 'You are not following anyone on today\'s list. Press Follow on a researcher to add them.'
+      : 'No researchers match. Try another topic or fewer words.';
+    bar.querySelectorAll('[data-topic]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.topic === topic); });
+    document.getElementById('rs-n').textContent = cards.filter(function (c) { return c.dataset.id in followed; }).length;
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-topic]');
+    if (!b) return;
+    topic = b.dataset.topic;
+    history.replaceState(null, '', location.pathname + (topic === 'all' ? '' : '?topic=' + topic));
+    render();
+    var top = grid.getBoundingClientRect().top + scrollY - bar.offsetHeight - 120;
+    if (scrollY > top) scrollTo(0, top);
+  });
+  q.addEventListener('input', render);
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.rs-follow');
+    if (!b) return;
+    var card = b.closest('.rs-card'), id = card.dataset.id;
+    if (id in followed) delete followed[id]; else followed[id] = card.dataset.name;
+    try { localStorage.setItem(KEY, JSON.stringify(followed)); } catch (err) {}
+    paint(card);
+    render();
+  });
+  var t = new URLSearchParams(location.search).get('topic');
+  if (t && bar.querySelector('[data-topic="' + CSS.escape(t) + '"]')) topic = t;
+  cards.forEach(paint);
+  render();
+  var tabs = bar.querySelector('.pt-tabs'), on = tabs.querySelector('[aria-pressed="true"]');
+  tabs.scrollLeft = on.offsetLeft - tabs.offsetLeft - 16;
+  var target = /^#r-/.test(location.hash) && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) target.scrollIntoView();
+}());
+</script>

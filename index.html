@@ -84,6 +84,30 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
     </div>
   </div>
 </section>
+<!-- Paper Tracker: the top paper of each topic -->
+{% if site.data.paper_tracker.papers.size > 0 %}
+<section class="home-papers" aria-labelledby="home-papers-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="home-papers-title">Top papers right now</h2>
+      <a href="{{ '/papers/' | relative_url }}">Open the Paper Tracker &rarr;</a>
+    </div>
+    <ul>
+      {% assign shown_ids = "|" %}
+      {% for t in site.data.paper_topics.topics %}
+        {% for p in site.data.paper_tracker.papers %}
+          {% assign mark = "|" | append: p.id | append: "|" %}
+          {% if p.topics[t.key] %}{% unless shown_ids contains mark %}
+          {% assign shown_ids = shown_ids | append: p.id | append: "|" %}
+          <li><span>{{ t.name }}</span><a href="{{ '/papers/' | relative_url }}#p-{{ p.id | replace: '/', '-' | escape }}">{{ p.title | escape }}</a><span>{{ p.date | date: "%-d %b %Y" }}</span></li>
+          {% break %}
+          {% endunless %}{% endif %}
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 <!-- Friend of the blog: ProvenPath (owner request, 2026-12-23) -->
 <section class="friend-link" aria-labelledby="friend-link-title">
   <div class="wrap">

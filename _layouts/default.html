@@ -57,6 +57,7 @@
       </a>
       <nav class="header-nav" aria-label="Main">
         <a href="{{ '/#editions' | relative_url }}" class="nav-hide-sm">Editions</a>
+        <a href="{{ '/papers/' | relative_url }}" class="nav-hide-sm"{% if page.url == '/papers/' %} aria-current="page"{% endif %}>Papers</a>
         <a href="{{ '/series/building-the-caladrius-phr-with-agents/' | relative_url }}" class="nav-hide-sm">Series</a>
         <a href="{{ '/#archive' | relative_url }}" class="nav-hide-sm">Archive</a>
         <a href="{{ '/about-hcitexpert/' | relative_url }}"{% if page.url == '/about-hcitexpert/' %} aria-current="page"{% endif %}>About</a>
@@ -82,6 +83,7 @@
         <h4 class="footer-col-title">Read</h4>
         <a href="{{ '/clinical-frontier/' | relative_url }}">The Clinical Frontier</a>
         <a href="{{ '/research-radar/' | relative_url }}">The Research Radar</a>
+        <a href="{{ '/papers/' | relative_url }}">Paper Tracker</a>
         <a href="{{ '/series/building-the-caladrius-phr-with-agents/' | relative_url }}">Caladrius PHR series</a>
         <a href="{{ '/#archive' | relative_url }}">Archive</a>
         <a href="{{ '/resources/' | relative_url }}">Resources</a>
