@@ -7,6 +7,30 @@ for an Indian health-IT audience. It alternates with **The Clinical Frontier**
 gate, house style and publishing mechanics. Only the sourcing, article shape and
 claim checks differ, and they are set out here.
 
+## Unattended runs (owner's standing approval, 2026-12-25)
+
+The scheduled daily task runs this runbook from start to finish **by itself** on Radar
+days. The owner asked for this on 2026-12-25, after the 24 December run built its
+shortlists and then held because nobody was present. So:
+
+- **Do the whole job in the run:** three shortlists, every paper read, three apps
+  researched, the article, the checker loop, publish, verify. A Radar being long, or
+  nobody being there to confirm, is **not** a reason to hold.
+- **The gate does not change.** Only an APPROVED draft is published, with at most three
+  checker passes and one restart. For a Radar, the restart means: re-check the whole
+  draft yourself against the sources (the shortlist stays the same), then up to three new
+  checker passes. Say in the process section that the restart was used. Never extend this
+  limit unattended.
+- **Hold only for these reasons:** arXiv or Hugging Face still fails after the retry; the
+  checker limit is reached without APPROVED; or a git or deploy step fails. Record the
+  exact reason in `held`.
+- **A short track is not a reason to hold.** If Track 2 or Track 3 has fewer than three
+  papers in scope, show what exists and say so. If no app page can be read for one
+  market, leave that market out and say so in the article.
+- **Page blocked for curl?** Try the WebFetch tool before giving up (PIB and Dubai Health
+  pages load that way). If the page cannot be read by either, do not use it.
+- Save the three shortlist files outside the repository, and do not commit them.
+
 ## Step 0: which edition runs today?
 
 1. `git checkout main && git pull --rebase origin main`.
@@ -80,6 +104,7 @@ python3 scripts/research_radar.py --track phr --days 90 --top 3 --reserve 10 \
   keyword relevance for papers not featured there); expect all three to be
   fallback-ranked, and say so.
 - If fewer than three papers are in scope, show what exists and say so. Never pad.
+  (Issue 005 had two.)
 
 ### Track 3: biomedical research agents (papers)
 
@@ -321,7 +346,8 @@ In addition to the Frontier checks, the checker must:
    as the editor's reading.
 6. Every outbound link returns 200 (GET if HEAD fails) and points where the text
    says.
-7. **Apps:** confirm there is one app each from India, the Middle East and the US. For each PHR app, fetch the operator's or government's own page and
+7. **Apps:** confirm there is one app each from India, the Middle East and the US (or
+   that the article says which market is missing and why). For each PHR app, fetch the operator's or government's own page and
    confirm every capability, date, version number and figure against it. Mark
    UNSUPPORTED any feature not on the page, and flag anything planned that is
    written as shipped. Confirm no sentence calls the apps ranked, top, trending or
