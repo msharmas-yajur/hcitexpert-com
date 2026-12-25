@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/paper_tracker.py
       - name: Show the data it would save
-        run: cat _data/paper_tracker.json
+        run: cat _data/paper_tracker.json _data/researchers.json
 
   refresh:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _data/paper_tracker.json
+          git add _data/paper_tracker.json _data/researchers.json
           git commit -m "Paper Tracker: daily refresh"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && break

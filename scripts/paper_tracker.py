@@ -13,6 +13,9 @@ For each topic
      every list in "all_of" (arXiv's own matching is loose). "*" is a wildcard.
   3. Rank: Hugging Face upvotes, topic match and age combined (see `score`).
 
+It also writes `_data/researchers.json` for /papers/researchers/: the people with the most
+papers in each topic over PEOPLE_DAYS (see `researchers`).
+
 Paper text is never rewritten. The slides on the page are the authors' abstract,
 split into parts by sentence. Journal abstracts are kept only when the article is open
 access under a Creative Commons licence; otherwise the card has the title and link.
@@ -21,7 +24,7 @@ A source that fails keeps its papers or headlines from the previous run, so one 
 day does not empty the page. The script exits with an error only if every topic's
 arXiv search failed.
 
-Usage: python3 scripts/paper_tracker.py [--out FILE]
+Usage: python3 scripts/paper_tracker.py
 Standard library only.
 """
 import argparse
@@ -43,6 +46,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CONFIG = os.path.join(ROOT, "_data/paper_topics.json")
 OUT = os.path.join(ROOT, "_data/paper_tracker.json")
+PEOPLE_OUT = os.path.join(ROOT, "_data/researchers.json")
 
 UA = "Mozilla/5.0 (compatible; HCITExpertPaperTracker/1.0; +https://hcitexpert.com/papers/)"
 ARXIV = "https://export.arxiv.org/api/query"
@@ -52,6 +56,9 @@ EUROPEPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 PER_TOPIC = 30       # papers kept per topic
 NEWEST = 12          # of those, how many are guaranteed to be the newest matches
 SLIDE_CHARS = 430    # longest text on one slide
+PEOPLE_DAYS = 180    # how far back the researchers page counts papers
+PEOPLE_MIN = 2       # papers in one topic needed to be listed
+PEOPLE_PER_TOPIC = 20
 ARXIV_PAUSE = 3.2    # arXiv asks for at least 3 seconds between calls
 
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -180,7 +187,7 @@ def bare_id(aid):
     return re.sub(r"v\d+$", "", aid.strip())
 
 
-def arxiv_search(query, start, end, limit=200):
+def arxiv_search(query, start, end, limit=400):
     q = f"({query}) AND submittedDate:[{start:%Y%m%d}0000 TO {end:%Y%m%d}2359]"
     url = ARXIV + "?" + urllib.parse.urlencode({
         "search_query": q, "max_results": limit, "sortBy": "submittedDate", "sortOrder": "descending"})
@@ -295,9 +302,10 @@ def valid_date(p, start, end):
 
 
 def collect(config, previous, today):
-    longest_hf = max(t["days"] for t in config["topics"] if t["days"] <= 60)
-    hf = hf_daily(today - dt.timedelta(days=longest_hf), today)
+    people_start = today - dt.timedelta(days=PEOPLE_DAYS)
+    hf = hf_daily(people_start, today)
     papers, ranked, failures = {}, {}, 0
+    pool = {}  # every matching arXiv paper of the last PEOPLE_DAYS, for the researchers page
 
     for topic in config["topics"]:
         topic["_re"] = [[term_regex(t) for t in group] for group in topic["all_of"]]
@@ -306,7 +314,11 @@ def collect(config, previous, today):
         found = {}
         kept = [p for p in previous.get("papers", []) if topic["key"] in p.get("topics", {})]
         try:
-            found.update({p["id"]: p for p in arxiv_search(topic["arxiv"], start, today)})
+            # The broad topic has thousands of papers, so it stops at its own window; its
+            # researchers are counted from the Hugging Face daily papers instead.
+            since = start if topic.get("huggingface") else min(start, people_start)
+            found.update({p["id"]: p for p in arxiv_search(topic["arxiv"], since, today,
+                                                           200 if topic.get("huggingface") else 400)})
         except Exception as e:  # noqa: BLE001 - keep the previous run's papers
             warn(f"arXiv, {topic['key']}: {e}")
             failures += 1
@@ -322,8 +334,11 @@ def collect(config, previous, today):
                 found.update({p["id"]: restore(p) for p in kept if p["source"] != "arXiv"})
         matches = {}
         for pid, p in found.items():
-            m = topic_match(topic, p["title"], p["abstract"]) if valid_date(p, start, today) else 0
-            if m:
+            m = topic_match(topic, p["title"], p["abstract"])
+            if m and p["source"] == "arXiv" and valid_date(p, people_start, today) and (
+                    pid in hf or not topic.get("huggingface")):
+                pool.setdefault(pid, {**p, "in": set()})["in"].add(topic["key"])
+            if m and valid_date(p, start, today):
                 papers.setdefault(pid, {**p, **{k: hf[pid][k] for k in ("upvotes", "code", "stars", "org") if pid in hf}})
                 matches[pid] = m
         ranked[topic["key"]] = matches
@@ -343,7 +358,69 @@ def collect(config, previous, today):
         keep = set(newest) | set([i for i in best if i not in newest][:PER_TOPIC - len(newest)])
         for rank, pid in enumerate((i for i in best if i in keep), 1):
             chosen.setdefault(pid, {})[topic["key"]] = rank
-    return papers, chosen, failures
+    return papers, chosen, failures, pool
+
+
+def researchers(pool, topics):
+    """People with the most papers in each topic.
+
+    A name can belong to several people, so papers under one name count together only if they
+    are linked by another shared author; the largest linked set is used. When a whole team
+    shares exactly the same papers, only its first and last authors are listed."""
+    by_name = {}
+    for pid, p in pool.items():
+        for name in dict.fromkeys(p["authors"]):
+            if len(name.split()) > 1 and not re.search(r"\b(?:team|group|lab|consortium|collaboration)\b", name, re.I):
+                by_name.setdefault(name, []).append(pid)
+    people = []
+    for name, pids in by_name.items():
+        sets = []  # (papers, co-authors) of each linked set
+        for pid in pids:
+            ids, others = {pid}, set(pool[pid]["authors"]) - {name}
+            for old in [x for x in sets if x[1] & others]:
+                sets.remove(old)
+                ids, others = ids | old[0], others | old[1]
+            sets.append((ids, others))
+        ids = max((x[0] for x in sets), key=lambda x: (len(x), max(pool[i]["date"] for i in x)))
+        counts = {k: sum(1 for i in ids if k in pool[i]["in"]) for k in topics}
+        if max(counts.values()) >= PEOPLE_MIN:
+            people.append({"name": name, "ids": ids, "counts": counts})
+
+    teams = {}
+    for x in people:
+        teams.setdefault(frozenset(x["ids"]), []).append(x)
+    kept = []
+    for ids, members in teams.items():
+        order = pool[max(ids, key=lambda i: pool[i]["date"])]["authors"]
+        members.sort(key=lambda x: order.index(x["name"]))
+        kept += members if len(members) <= 2 else [members[0], members[-1]]
+
+    def rank(x, n):
+        return (-n, -sum(pool[i].get("upvotes") or 0 for i in x["ids"]),
+                -dt.date.fromisoformat(max(pool[i]["date"] for i in x["ids"])).toordinal(), x["name"])
+
+    listed = {}
+    for k in topics:
+        best = sorted((x for x in kept if x["counts"][k] >= PEOPLE_MIN), key=lambda x: rank(x, x["counts"][k]))
+        for place, x in enumerate(best[:PEOPLE_PER_TOPIC], 1):
+            slug = re.sub(r"[^\w]+", "-", x["name"].lower()).strip("-")
+            listed.setdefault(slug, {**x, "id": slug, "ranks": {}})["ranks"][k] = place
+    out = []
+    for x in sorted(listed.values(), key=lambda x: rank(x, len(x["ids"]))):
+        ids = sorted(x["ids"], key=lambda i: (pool[i]["date"], i), reverse=True)
+        partners = {}
+        for i in ids:
+            for a in pool[i]["authors"]:
+                if a != x["name"]:
+                    partners[a] = partners.get(a, 0) + 1
+        frequent = sorted((a for a in partners if partners[a] > 1), key=lambda a: (-partners[a], a))[:3]
+        out.append({
+            "id": x["id"], "name": x["name"], "count": len(ids),
+            "topics": {k: {"rank": x["ranks"][k], "count": x["counts"][k]} for k in x["ranks"]},
+            "with": frequent,
+            "papers": [{"id": i, "title": pool[i]["title"], "url": pool[i]["url"], "date": pool[i]["date"]} for i in ids],
+        })
+    return out
 
 
 def restore(p):
@@ -353,7 +430,7 @@ def restore(p):
             "authors": names, "author_count": p.get("author_count", len(names))}
 
 
-def record(p, topics):
+def record(p, topics, people):
     shown = p.get("show_abstract", True)
     return {
         "id": p["id"],
@@ -370,6 +447,7 @@ def record(p, topics):
         "upvotes": p.get("upvotes") or 0,
         "topics": topics,
         "best": min(topics.values()),
+        "people": people.get(p["id"], []),
         "slides": slides(p["abstract"]) if shown else [],
     }
 
@@ -432,8 +510,7 @@ def headlines(group, previous, today, days=60):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=OUT)
-    args = ap.parse_args()
+    ap.parse_args()
 
     with open(CONFIG, encoding="utf-8") as f:
         config = json.load(f)
@@ -443,12 +520,22 @@ def main():
             previous = json.load(f)
 
     now = dt.datetime.now(dt.timezone.utc)
-    papers, chosen, failures = collect(config, previous, now.date())
+    papers, chosen, failures, pool = collect(config, previous, now.date())
     if failures == len(config["topics"]):
         sys.exit("error: every arXiv search failed; keeping the previous data")
-    rows = [record(papers[pid], topics) for pid, topics in chosen.items()]
+    topic_keys = [t["key"] for t in config["topics"]]
+    if failures and os.path.exists(PEOPLE_OUT):  # counts would be too low: keep the last full list
+        with open(PEOPLE_OUT, encoding="utf-8") as f:
+            people = json.load(f)
+    else:
+        people = {"days": PEOPLE_DAYS, "updated": f"{now:%Y-%m-%d}", "people": researchers(pool, topic_keys)}
+    listed_on = {}  # paper -> the listed researchers who wrote it
+    for x in people["people"]:
+        for p in x["papers"]:
+            listed_on.setdefault(p["id"], []).append({"id": x["id"], "name": x["name"]})
+    rows = [record(papers[pid], topics, listed_on) for pid, topics in chosen.items()]
     # Default order: each topic's best paper, then each topic's second best, and so on.
-    order = [t["key"] for t in config["topics"]]
+    order = topic_keys
     rows.sort(key=lambda r: (r["best"], min(order.index(k) for k, v in r["topics"].items() if v == r["best"])))
     result = {
         "updated": f"{now:%Y-%m-%dT%H:%M:%SZ}",
@@ -456,10 +543,11 @@ def main():
         "papers": rows,
         "news": [headlines(g, previous, now.date()) for g in config["news"]],
     }
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=1)
-        f.write("\n")
-    print(f"{len(rows)} papers {result['counts']}; headlines "
+    for path, data in ((OUT, result), (PEOPLE_OUT, people)):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    print(f"{len(rows)} papers, {len(people['people'])} researchers {result['counts']}; headlines "
           + ", ".join(f"{g['key']} {len(g['items'])}" for g in result["news"]))
 
 
