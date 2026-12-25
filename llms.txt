@@ -13,6 +13,7 @@ Founder and editor: Manish Sharma. Publisher: Yajur Healthcare (https://yajur.ai
 
 ## Key pages
 
+- [Body Atlas](https://hcitexpert.com/body-atlas/): an interactive 3D body that explains a fictional sample lab report in plain English, with medical sources.
 - [About HCITExpert](https://hcitexpert.com/about-hcitexpert/)
 - [Archive and latest articles](https://hcitexpert.com/#archive)
 - [Write for us](https://hcitexpert.com/why-publish-on-hcitexpert-blog/)

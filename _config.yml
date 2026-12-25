@@ -105,3 +105,4 @@ exclude:
   - CLAUDE.md
   - DESIGN.md
   - AGENTS.md
+  - body-atlas/

@@ -1,0 +1,175 @@
+import { build, suggestion, STATUS, fmt, rangeText } from './model.js';
+import { SOURCES } from './library.js';
+import avatar from './avatar.svg';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const day = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const ICON = {
+  in: '<path d="M3.5 8.5l3 3 6-7"/>', out: '<path d="M8 3.5v6M8 12.2v.3"/>', none: '<path d="M4 8h8"/>',
+  play: '<path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/>', pause: '<path d="M5.5 3.5v9M10.5 3.5v9"/>', plus: '<path d="M8 3.5v9M3.5 8h9"/>', minus: '<path d="M3.5 8h9"/>',
+  reset: '<path d="M3.5 8a4.5 4.5 0 1 0 1.4-3.2M4.6 2.6v2.6h2.6"/>', left: '<path d="M10 3.5L5.5 8l4.5 4.5"/>', right: '<path d="M6 3.5L10.5 8 6 12.5"/>', close: '<path d="M4 4l8 8M12 4l-8 8"/>',
+  layers: '<path d="M8 2.5L14 6 8 9.5 2 6zM2.6 9.3L8 12.5l5.4-3.2"/>', focus: '<path d="M2.5 5.5v-3h3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3"/><circle cx="8" cy="8" r="2"/>', voice: '<path d="M2.5 6.2v3.6h2.4L8.5 13V3L4.9 6.2zM11 5.8a3 3 0 0 1 0 4.4M12.8 4a5.6 5.6 0 0 1 0 8"/>', motion: '<path d="M2 5.5h7M2 8h4M2 10.5h7"/><circle cx="12" cy="8" r="2"/>',
+};
+const ic = (n) => `<svg class="ba-i" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${ICON[n]}</svg>`;
+const pill = (r) => `<span class="ba-pill ${r.cls}">${ic(r.cls)}${STATUS[r.status].t}</span>`;
+const srcList = (keys) => `<ul class="ba-src">${[...new Set(keys)].map((k) => `<li><a href="${SOURCES[k][1]}" target="_blank" rel="noopener">${esc(SOURCES[k][0])}</a></li>`).join('')}</ul>`;
+const unit = (r) => r.unit ? ` <small>${esc(r.unit)}</small>` : '';
+
+// Value against the lab range. Previous readings are hollow marks.
+function gauge(r) {
+  const g = r.range; if (!g || g.is !== undefined || r.num === undefined) return '';
+  let lo = g.lo ?? g.gt ?? g.ge ?? 0, hi = g.hi ?? g.lt ?? null; const vals = [r.num, ...r.prev.map((p) => p.value)];
+  const open = hi === null; if (open) hi = Math.max(lo * 1.6, ...vals.map((v) => v * 1.05));
+  const span = hi - lo || 1; let a = g.lt !== undefined ? 0 : Math.min(lo - span * .45, ...vals.map((v) => v - span * .12)), b = open ? hi : Math.max(hi + span * .45, ...vals.map((v) => v + span * .12)); if (lo >= 0) a = Math.max(0, a);
+  const x = (v) => Math.max(1, Math.min(99, (v - a) / (b - a) * 100)).toFixed(2);
+  const ends = [g.lt === undefined && lo > a ? [lo, x(lo)] : null, !open ? [hi, x(hi)] : null].filter(Boolean);
+  return `<div class="ba-gauge" role="img" aria-label="Result ${esc(r.text)} against lab range ${esc(r.rangeText)}"><div class="ba-track"><i class="zone" style="left:${g.lt !== undefined ? 0 : x(lo)}%;right:${open ? 0 : 100 - x(hi)}%"></i>${r.prev.map((p) => `<i class="was" style="left:${x(p.value)}%"></i>`).join('')}<i class="now ${r.cls}" style="left:${x(r.num)}%"></i></div><div class="ba-ends">${ends.map(([v, p]) => `<span style="left:${p}%">${v}</span>`).join('')}</div></div>`;
+}
+function trend(r) {
+  if (!r.prev.length) return '';
+  const pts = [...r.prev, { date: r.date, value: r.num }]; const vs = pts.map((p) => p.value); const g = r.range || {}; const lim = [g.lo, g.hi, g.lt, g.gt, g.ge].filter((v) => v !== undefined);
+  const near = lim.filter((v) => Math.abs(v - vs[vs.length - 1]) < Math.abs(vs[vs.length - 1]) * .7); const all = [...vs, ...near]; let a = Math.min(...all), b = Math.max(...all); const pad = (b - a || 1) * .18; a -= pad; b += pad;
+  const W = 360, H = 118, L = 26, R = 26, T = 22, B = 24; const t = pts.map((p) => +new Date(p.date)); const x = (i) => L + (t[i] - t[0]) / (t[t.length - 1] - t[0]) * (W - L - R), y = (v) => T + (b - v) / (b - a) * (H - T - B);
+  const top = Math.max(T - 8, y(g.hi ?? g.lt ?? b)), bot = Math.min(H - B + 6, y(g.lo ?? g.gt ?? g.ge ?? a));
+  return `<h4>Trend</h4><svg class="ba-trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trend: ${pts.map((p) => day(p.date) + ', ' + fmt(p.value, r.id)).join('; ')}">${r.range && bot > top ? `<rect x="0" y="${top}" width="${W}" height="${bot - top}" rx="4" class="band"/>` : ''}<polyline points="${pts.map((p, i) => x(i) + ',' + y(p.value)).join(' ')}"/>${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.value)}" r="${i === pts.length - 1 ? 5 : 4}" class="${i === pts.length - 1 ? 'now ' + r.cls : ''}"/><text x="${x(i)}" y="${y(p.value) - 9}" text-anchor="middle" class="v">${fmt(p.value, r.id)}</text><text x="${x(i)}" y="${H - 5}" text-anchor="${i ? i === pts.length - 1 ? 'end' : 'middle' : 'start'}" dx="${i ? i === pts.length - 1 ? 24 : 0 : -24}">${day(p.date)}</text>`).join('')}</svg>${r.range ? '<p class="ba-note">The shaded band is the lab range.</p>' : ''}`;
+}
+
+export function mount(root, cfg) {
+  const M = build(cfg.report); M.results.forEach((r) => { r.date = cfg.report.date; });
+  const R = cfg.report, P = R.person, tour = [null, ...M.systems.map((s) => s.id), 'priorities'];
+  const reducedQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const S = { view: 'home', sys: null, test: null, touring: false, isolate: false, paused: false, reduced: reducedQ.matches, voice: false, q: '', f: 'all', fs: 'all' };
+  const portrait = P.portrait || avatar;
+  root.classList.add('ba'); root.innerHTML = `
+  <div class="ba-stage"><div class="ba-canvas"></div><svg class="ba-lines" aria-hidden="true"></svg><div class="ba-marks"></div>
+    <p class="ba-illus">Illustrative anatomy. ${R.sample ? 'Not a scan of anyone.' : 'It is not a scan of you.'}</p>
+    <div class="ba-load"><span></span><p>Preparing the lab</p></div></div>
+  <div class="ba-left"><button class="ba-case" data-a="case" aria-label="Open case file for ${esc(P.name)}"><img src="${esc(portrait)}" width="52" height="52" alt="${P.portrait ? 'Portrait of ' + esc(P.name) : 'Neutral avatar'}"><span><b>${esc(P.name)}</b><small>${R.sample ? 'Fictional case file' : 'Case file'}</small></span></button>
+    <nav class="ba-menu" aria-label="Body systems"><button data-a="home">Summary<em>${M.counts.all}</em></button>${M.systems.map((s) => `<button data-sys="${s.id}">${esc(s.name)}<em class="${s.out ? 'out' : ''}">${s.out ? s.out + ' of ' + s.results.length : s.results.length}</em></button>`).join('')}<button data-a="all" class="sep">All results</button><button data-a="priorities">Priorities and questions</button></nav></div>
+  <div class="ba-tools" role="toolbar" aria-label="Model controls">
+    <button data-a="isolate" aria-pressed="false" disabled>${ic('focus')}<span>Isolate organ</span></button>
+    <button data-a="in" aria-label="Zoom in" title="Zoom in">${ic('plus')}</button><button data-a="outz" aria-label="Zoom out" title="Zoom out">${ic('minus')}</button><button data-a="reset" aria-label="Reset view" title="Reset view">${ic('reset')}</button>
+    <span class="ba-pop"><button data-a="layers" aria-expanded="false" aria-label="Layers" title="Layers">${ic('layers')}</button><span class="ba-layers" hidden>${['skin', 'skeleton', 'vessels', 'organs'].map((l) => `<label><input type="checkbox" data-layer="${l}" checked> ${l[0].toUpperCase() + l.slice(1)}</label>`).join('')}</span></span>
+    <button data-a="pause" aria-pressed="false" aria-label="Pause animation" title="Pause animation">${ic('pause')}</button>
+    <button data-a="motion" aria-pressed="${S.reduced}" aria-label="Reduced motion" title="Reduced motion">${ic('motion')}</button><button data-a="voice" aria-pressed="false" aria-label="Narration" title="Narration, on this device">${ic('voice')}</button></div>
+  <section class="ba-panel" aria-label="Report"><div class="ba-body" tabindex="-1"></div><div class="ba-foot"><button data-a="back">${ic('left')}Back</button><span></span><button data-a="next" class="go">Next${ic('right')}</button></div></section>
+  <dialog class="ba-dialog"></dialog><p class="ba-live" role="status"></p>`;
+  const $ = (q) => root.querySelector(q), $$ = (q) => [...root.querySelectorAll(q)];
+  const stage = $('.ba-stage'), marks = $('.ba-marks'), lines = $('.ba-lines'), bodyEl = $('.ba-body'), dlg = $('.ba-dialog');
+  let scene = null, tags = [];
+  const phone = () => innerWidth <= 820;
+
+  // ---- report panel
+  const row = (r, where) => `<button class="ba-row" data-test="${r.id}"><span class="n">${esc(r.name)}${where ? `<small>${esc(M.systems.find((s) => s.id === r.sys).name)}</small>` : ''}</span><span class="v">${esc(r.text)}${unit(r)}</span><span class="d ${r.cls}" title="${STATUS[r.status].t}">${ic(r.cls)}<span class="sr">${STATUS[r.status].t}</span></span></button>`;
+  const views = {
+    home: () => `<h1>${R.sample ? 'A lab report, told as a tour of the body' : 'Your lab report, as a tour of your body'}</h1>
+      ${R.sample ? '<p class="ba-sample">This is a sample. The person, the lab and every value are invented, so you can see how Body Atlas works.</p>' : ''}
+      <p class="lead">${esc(R.headline)}</p>
+      <div class="ba-counts"><button data-filter="in"><b class="in">${M.counts.in}</b>inside lab range</button><button data-filter="out"><b class="out">${M.counts.out}</b>outside lab range</button><button data-filter="none"><b class="none">${M.counts.none}</b>unclassified</button></div>
+      <div class="ba-bar" aria-hidden="true"><i class="in" style="flex:${M.counts.in}"></i><i class="out" style="flex:${M.counts.out}"></i><i class="none" style="flex:${M.counts.none}"></i></div>
+      <div class="ba-cta"><button class="go" data-a="tour">Start guided tour</button><button data-a="explore">Explore freely</button></div>
+      <p class="ba-note">${M.counts.all} results dated ${day(R.date)}. Unclassified means the lab printed no range. A result outside a range is a reason to ask, not a diagnosis.</p>
+      ${cfg.story ? `<p class="ba-note"><a href="${esc(cfg.story)}">Read how Body Atlas was made, and copy the prompt</a></p>` : ''}`,
+    system: () => { const s = M.systems.find((x) => x.id === S.sys); const o = s.results.filter((r) => r.cls === 'out'), n = s.results.filter((r) => r.cls !== 'out');
+      return `<h2>${esc(s.name)}</h2><p class="lead">${esc(s.blurb)}</p>${o.length ? `<h3>Outside lab range</h3><div class="ba-list">${o.map((r) => row(r)).join('')}</div>` : ''}${n.length ? `<h3>${o.length ? 'The rest' : 'Results'}</h3><div class="ba-list">${n.map((r) => row(r)).join('')}</div>` : ''}
+      <h3>How it connects</h3><p>${esc(s.link)}</p><h3>Habits that help</h3><p>${esc(s.habits)}</p><h3>Supplements</h3><p>${esc(s.supp)}</p><p>${esc(s.risk)}</p><h3>When to speak to a clinician</h3><p>${esc(s.seek)}</p><h3>Sources</h3>${srcList(s.src)}`; },
+    test: () => { const r = M.byId[S.test], s = M.systems.find((x) => x.id === r.sys);
+      return `<button class="ba-crumb" data-sys="${s.id}">${ic('left')}${esc(s.name)}</button><h2>${esc(r.name)}</h2>
+      <div class="ba-value"><div><small>${R.sample ? 'Result' : 'Your result'}</small><b class="${r.cls}">${esc(r.text)}</b>${unit(r)}</div><div><small>Lab range</small><span>${esc(r.rangeText)}</span></div></div>${pill(r)}${gauge(r)}
+      <h4>What it measures</h4><p>${esc(r.t.m)}</p><h4>What this result suggests</h4><p>${esc(suggestion(r))}</p>${trend(r)}
+      <dl><dt>If higher</dt><dd>${esc(r.t.h)}</dd><dt>If lower</dt><dd>${esc(r.t.l)}</dd></dl>
+      <div class="ba-step"><h4>One practical step</h4><p>${esc(r.t.step)}</p></div>${r.t.goal ? `<h4>Lab range or personal goal?</h4><p>${esc(r.t.goal)}</p>` : ''}
+      <details><summary>Habits, supplements and when to get help</summary><p>${esc(s.habits)}</p><p>${esc(s.supp)} ${esc(s.risk)}</p><p>${esc(s.seek)}</p></details>
+      <h4>Sources</h4>${srcList([...r.t.src, ...s.src])}<p class="ba-note">Page ${r.page} of the report, ${day(R.date)}${r.flag ? `. Printed flag: ${esc(r.flag)}` : ''}.</p>`; },
+    all: () => `<h2>All results</h2><div class="ba-find"><input type="search" placeholder="Search ${M.counts.all} results" aria-label="Search results" value="${esc(S.q)}"><select aria-label="Filter by status">${[['all', 'Every status'], ['out', 'Outside range'], ['in', 'Inside range'], ['none', 'Unclassified'], ['trend', 'With a trend']].map(([v, t]) => `<option value="${v}"${S.f === v ? ' selected' : ''}>${t}</option>`).join('')}</select><select aria-label="Filter by body system"><option value="all">Whole report</option>${M.systems.map((s) => `<option value="${s.id}"${S.fs === s.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div><div class="ba-hits"></div>`,
+    priorities: () => `<h2>Priorities and questions</h2><p class="lead">A suggested order for a conversation with a doctor. It is not a diagnosis or a treatment plan.</p><ol class="ba-prio">${R.priorities.map((p) => `<li><h3>${esc(p.t)}</h3><p>${esc(p.why)}</p><p class="ba-chips">${p.ids.map((i) => `<button data-test="${i}">${esc(M.byId[i].name)} <b>${esc(M.byId[i].text)}</b></button>`).join('')}</p></li>`).join('')}</ol><h3>Questions for the doctor</h3><ul class="ba-q">${R.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul><div class="ba-cta"><button data-a="copyq">Copy questions</button></div><p class="ba-note">Get urgent help for chest pain, trouble breathing, weakness on one side, fainting, or black or bloody stools. Do not wait for an appointment.</p>`,
+  };
+  const hits = () => { const q = S.q.trim().toLowerCase(); const l = M.results.filter((r) => (S.f === 'all' || r.cls === S.f || (S.f === 'trend' && r.prev.length)) && (S.fs === 'all' || r.sys === S.fs) && (!q || (r.name + ' ' + r.id + ' ' + M.systems.find((s) => s.id === r.sys).name).toLowerCase().includes(q))); $('.ba-hits').innerHTML = `<p class="ba-note" role="status">${l.length} of ${M.counts.all} shown</p>` + (l.length ? `<div class="ba-list">${l.map((r) => row(r, true)).join('')}</div>` : '<p>No result matches. Try a shorter word or clear the filters.</p>'); };
+
+  // ---- navigation
+  const idx = () => S.view === 'priorities' ? tour.length - 1 : Math.max(0, tour.indexOf(S.view === 'home' ? null : S.sys));
+  function show(view, o = {}) {
+    const prevSys = S.sys; Object.assign(S, { view, test: null }, o);
+    if (view === 'test') S.sys = M.byId[S.test].sys; if (view === 'home' || view === 'priorities' || view === 'all') S.sys = null;
+    if (S.sys !== prevSys && S.isolate) { S.isolate = false; press('isolate', false); scene?.quietIsolate?.(); }
+    bodyEl.innerHTML = views[view](); bodyEl.scrollTop = 0; if (view === 'all') hits();
+    $$('.ba-menu button').forEach((b) => { const on = b.dataset.sys ? b.dataset.sys === S.sys : b.dataset.a === view; b.toggleAttribute('aria-current', on); if (on && phone()) { const n = b.parentElement; n.scrollTo({ left: b.offsetLeft - n.clientWidth / 2 + b.offsetWidth / 2, behavior: S.reduced ? 'auto' : 'smooth' }); } });
+    const i = idx(), last = i === tour.length - 1; $('.ba-foot span').textContent = view === 'all' ? '' : `${i + 1} of ${tour.length}`; $('[data-a=back]').disabled = i === 0 && view !== 'all'; $('[data-a=next]').disabled = last;
+    const focusable = !!(S.sys && S.sys !== 'whole'); $('[data-a=isolate]').disabled = !focusable;
+    if (scene && (S.sys !== prevSys || o.force)) scene.go(focusable ? S.sys : null); if (S.sys !== prevSys || o.force || !tags.length) buildMarks(); else markTags();
+    root.dataset.view = view; root.classList.toggle('focus', focusable);
+    if (!o.quiet) bodyEl.focus({ preventScroll: true }); speak();
+  }
+  const go = (d) => { const n = tour[Math.max(0, Math.min(tour.length - 1, (S.view === 'all' ? 0 : idx() + d)))]; if (n === null) show('home'); else if (n === 'priorities') show('priorities'); else show('system', { sys: n }); };
+  const press = (a, v) => $(`[data-a=${a}]`)?.setAttribute('aria-pressed', v);
+
+  // ---- labels and result tags drawn over the model
+  function buildMarks() {
+    if (!scene) return; const focus = S.sys && S.sys !== 'whole'; tags = [];
+    if (focus) { const s = M.systems.find((x) => x.id === S.sys); const order = [...s.results].sort((a, b) => (b.cls === 'out') - (a.cls === 'out')); const max = phone() ? 4 : 8; const pick = order.slice(0, max); const pts = scene.spots(S.sys, pick.length); tags = pick.map((r, i) => ({ p: pts[i], html: `<button class="ba-tag ${r.cls}" data-test="${r.id}">${esc(short(r))}<b>${esc(r.text)}</b></button>` })); }
+    else tags = M.systems.map((s) => ({ p: scene.anchor(s.id), html: `<button class="ba-label${s.out ? ' out' : ''}" data-sys="${s.id}">${esc(s.organ)}${s.out ? `<b>${s.out}</b><span class="sr"> outside range</span>` : ''}</button>` }));
+    marks.innerHTML = tags.map((t) => t.html).join(''); lines.innerHTML = tags.map(() => '<path/><circle r="2.5"/>').join('');
+    tags.forEach((t, i) => { t.el = marks.children[i]; t.path = lines.children[i * 2]; t.dot = lines.children[i * 2 + 1]; t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }); markTags(); layoutMarks();
+  }
+  const short = (r) => r.name.replace(/ \(.*\)$/, '').replace('Red cell distribution width', 'RDW').replace('Mean cell haemoglobin concentration', 'MCHC').replace('Mean cell haemoglobin', 'MCH').replace('Mean cell volume', 'MCV').replace('Total iron binding capacity', 'TIBC').replace(' cholesterol', '').replace('Urine albumin to creatinine ratio', 'Albumin ratio').replace('Transferrin saturation', 'Saturation').replace('Estimated average glucose', 'Avg glucose').replace('Total to HDL ratio', 'Total/HDL').replace('Red blood cell count', 'Red cells');
+  const markTags = () => tags.forEach((t) => t.el?.classList.toggle('on', t.el.dataset.test === S.test && !!S.test));
+  let inset = { l: 0, r: 0, t: 0, b: 0 }, W = 1, H = 1;
+  function layoutMarks() {
+    if (!tags.length) return; const x0 = inset.l + 10, x1 = W - inset.r - 10, y0 = inset.t + 8, y1 = H - inset.b - 8, cx = (x0 + x1) / 2; const L = [], Rr = [];
+    tags.forEach((t) => { t.s = scene.project(t.p); }); const sorted = [...tags].sort((a, b) => a.s.x - b.s.x);
+    if (S.sys && S.sys !== 'whole') sorted.forEach((t, i) => (i < sorted.length / 2 ? L : Rr).push(t)); else tags.forEach((t) => (t.s.x < cx - 2 || (Math.abs(t.s.x - cx) < 14 && L.length <= Rr.length) ? L : Rr).push(t));
+    const spread = Math.min((x1 - x0) / 2, S.sys ? 330 : 250);
+    for (const [col, side] of [[L, -1], [Rr, 1]]) { col.sort((a, b) => a.s.y - b.s.y); let y = y0; const gap = phone() ? 5 : 9; const tot = col.reduce((n, t) => n + t.h + gap, 0); col.forEach((t, i) => { const rest = col.slice(i).reduce((n, q) => n + q.h + gap, 0); t.y = Math.max(y, Math.min(t.s.y - t.h / 2, y1 - rest)); y = t.y + t.h + gap; }); if (tot > y1 - y0) col.forEach((t, i) => { t.y = y0 + i * (y1 - y0) / col.length; });
+      col.forEach((t) => { const edge = cx + side * spread, x = side < 0 ? edge : edge - t.w; t.el.style.transform = `translate(${x.toFixed(1)}px,${t.y.toFixed(1)}px)`; const ax = side < 0 ? x + t.w : x, ay = t.y + t.h / 2; t.path.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)}L${(ax - side * 14).toFixed(1)} ${ay.toFixed(1)}L${t.s.x.toFixed(1)} ${t.s.y.toFixed(1)}`); t.dot.setAttribute('cx', t.s.x.toFixed(1)); t.dot.setAttribute('cy', t.s.y.toFixed(1)); }); }
+  }
+  function size() {
+    W = stage.clientWidth; H = stage.clientHeight; const f = phone(); const lb = $('.ba-left').getBoundingClientRect(), pb = $('.ba-panel').getBoundingClientRect(), sb = stage.getBoundingClientRect();
+    inset = f ? { l: 0, r: 0, t: 88, b: 34 } : { l: lb.right - sb.left, r: sb.right - pb.left, t: 20, b: 70 }; root.style.setProperty('--cx', (inset.l - inset.r) / 2 + 'px'); lines.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    if (scene) { scene.resize(W, H, inset); buildMarks(); }
+  }
+
+  // ---- narration: voices installed on this device only
+  const localVoice = () => window.speechSynthesis?.getVoices().filter((v) => v.localService && v.lang.startsWith('en')).sort((a, b) => (b.lang === 'en-IN') - (a.lang === 'en-IN'))[0];
+  const live = (t) => { $('.ba-live').textContent = t; clearTimeout(live.t); live.t = setTimeout(() => { $('.ba-live').textContent = ''; }, 4500); };
+  function speak() { if (!window.speechSynthesis) return; speechSynthesis.cancel(); if (!S.voice) return; const v = localVoice(); if (!v) return; let t = '';
+    if (S.view === 'home') t = `${R.headline} ${M.counts.in} results are inside the lab ranges, ${M.counts.out} are outside, and ${M.counts.none} are unclassified.`; else if (S.view === 'system') { const s = M.systems.find((x) => x.id === S.sys); t = `${s.name}. ${s.blurb} ${s.out} of ${s.results.length} results are outside the lab range. ${s.link}`; } else if (S.view === 'test') { const r = M.byId[S.test]; t = `${r.name}. ${r.t.m} The result is ${r.text} ${r.unit}. Lab range: ${r.rangeText}. ${suggestion(r)} ${r.t.step}`; } else if (S.view === 'priorities') t = R.priorities.map((p, i) => `${i + 1}. ${p.t}.`).join(' ');
+    if (t) { const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .98; speechSynthesis.speak(u); } }
+
+  // ---- dialogs
+  const caseFile = () => { dlg.innerHTML = `<button class="x" data-a="closed" aria-label="Close">${ic('close')}</button><div class="ba-file"><img src="${esc(portrait)}" width="120" height="120" alt="${P.portrait ? 'Portrait of ' + esc(P.name) : 'Neutral avatar'}"><div><h2>${esc(P.name)}</h2><p>${esc(P.detail)}</p><p>${esc(R.lab)}, ${day(R.date)}</p></div></div>
+    <h3>Results on each page</h3><table><tr><th>Page</th><th>Printed</th><th>In this app</th></tr>${Object.keys(R.pages).map((p) => `<tr><td>${p}</td><td>${R.pages[p]}</td><td>${M.pages[p] || 0}</td></tr>`).join('')}<tr><th>Total</th><th>${Object.values(R.pages).reduce((a, b) => a + b, 0)}</th><th>${M.counts.all}</th></tr></table>
+    ${R.previousDates?.length ? `<p>Earlier reports used for trends: ${R.previousDates.map(day).join(' and ')}.</p>` : ''}<h3>About this app</h3><p>${R.sample ? 'Everything in this case file is invented.' : 'Your report stays inside this file. Nothing is sent anywhere.'} The explanations are general education, not medical advice. The anatomy is illustrative.</p>
+    <p class="ba-note">Anatomy: BodyParts3D © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> and by Body Atlas. The thyroid is drawn by Body Atlas. Built with Three.js and GSAP.</p>`; dlg.showModal(); };
+
+  const act = {
+    home: () => show('home'), all: () => show('all'), priorities: () => show('priorities'), tour: () => go(1), explore: () => { show('all', { q: '', f: 'all', fs: 'all' }); live('Choose any organ, label or result.'); }, next: () => go(1), back: () => go(-1), case: caseFile, closed: () => dlg.close(),
+    in: () => scene?.zoom(.8), outz: () => scene?.zoom(1.25), reset: () => scene?.reset(),
+    isolate: () => { S.isolate = !S.isolate; press('isolate', S.isolate); root.classList.toggle('isolated', S.isolate); scene?.isolate(S.isolate); },
+    pause: () => { S.paused = !S.paused; const b = $('[data-a=pause]'); press('pause', S.paused); b.innerHTML = ic(S.paused ? 'play' : 'pause'); b.title = S.paused ? 'Resume animation' : 'Pause animation'; b.setAttribute('aria-label', 'Pause animation'); scene?.pause(S.paused); },
+    motion: () => { S.reduced = !S.reduced; press('motion', S.reduced); root.classList.toggle('calm', S.reduced); scene?.reduce(S.reduced); live(S.reduced ? 'Reduced motion is on.' : 'Reduced motion is off.'); },
+    voice: () => { if (!S.voice && !localVoice()) { live('No English voice is installed on this device, so narration is unavailable.'); return; } S.voice = !S.voice; press('voice', S.voice); speak(); },
+    layers: () => { const l = $('.ba-layers'); l.hidden = !l.hidden; $('[data-a=layers]').setAttribute('aria-expanded', !l.hidden); },
+    copyq: async () => { const t = R.questions.map((q, i) => `${i + 1}. ${q}`).join('\n'); try { await navigator.clipboard.writeText(t); live('Questions copied.'); } catch { live('Copying is blocked here. Select the text instead.'); } },
+  };
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!e.target.closest('.ba-pop')) { const l = $('.ba-layers'); if (!l.hidden) act.layers(); } if (e.target === dlg) dlg.close(); if (!b || b.disabled) return;
+    if (b.dataset.test) show('test', { test: b.dataset.test }); else if (b.dataset.sys) show('system', { sys: b.dataset.sys }); else if (b.dataset.filter) show('all', { f: b.dataset.filter, q: '', fs: 'all' }); else act[b.dataset.a]?.(); });
+  root.addEventListener('input', (e) => { if (e.target.type === 'search') { S.q = e.target.value; hits(); } });
+  root.addEventListener('change', (e) => { const t = e.target; if (t.dataset.layer) scene?.layer(t.dataset.layer, t.checked); else if (t.tagName === 'SELECT') { if (t.getAttribute('aria-label').includes('status')) S.f = t.value; else S.fs = t.value; hits(); } });
+  root.addEventListener('keydown', (e) => { if (e.target.matches('input,select') || dlg.open) return; if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Escape') { if (S.isolate) act.isolate(); else if (S.view === 'test') show('system', { sys: S.sys }); } });
+  addEventListener('pagehide', () => window.speechSynthesis?.cancel());
+  let down = null; stage.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; }); stage.addEventListener('pointerup', (e) => { if (!down || !scene || e.target.tagName !== 'CANVAS' || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const b = stage.getBoundingClientRect(), id = scene.pick(e.clientX - b.left, e.clientY - b.top); if (id && id !== S.sys) show('system', { sys: id }); });
+  new ResizeObserver(size).observe(root);
+
+  show('home', { quiet: true }); size();
+  const flat = (why) => { root.classList.add('flat'); $('.ba-load').remove(); const pic = document.createElement('div'); pic.className = 'ba-still'; pic.innerHTML = `<img src="${cfg.still}" alt="Still picture of the illustrated body with its organs, skeleton and vessels" width="700" height="1000"><p>This device cannot show the 3D model, so here is a still picture. Every result and explanation still works.</p>`; stage.append(pic); root.dataset.ready = 'flat'; console.info('Body Atlas fallback:', why); };
+  const ready = (async () => {
+    const t = document.createElement('canvas'); if (cfg.forceFlat || !(t.getContext('webgl2'))) return flat('no WebGL 2');
+    try {
+      const [{ createScene }, buffer] = await Promise.all([import('./scene.js'), cfg.anatomy()]);
+      scene = await createScene($('.ba-canvas'), { buffer, reduced: S.reduced }); scene.onFrame = layoutMarks; scene.quietIsolate = () => { root.classList.remove('isolated'); scene.isolateOff(); };
+      size(); if (S.sys) scene.go(S.sys, true); buildMarks(); if (!cfg.manual) scene.start(); else scene.render(0); $('.ba-load').classList.add('done'); setTimeout(() => $('.ba-load')?.remove(), 700); root.dataset.ready = '3d';
+      scene.renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); scene.stop(); scene = null; marks.innerHTML = lines.innerHTML = ''; flat('context lost'); });
+    } catch (err) { console.error(err); scene = null; flat('3D failed to start'); }
+  })();
+  return { ready, get scene() { return scene; }, state: S, model: M, show };
+}
