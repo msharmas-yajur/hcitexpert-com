@@ -15,6 +15,31 @@ from urllib.parse import urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_legacy_redirects")
 
+# Old addresses Google still asks for (Search Console, Pages, "Not found") that no original_url covers.
+EXTRA = {
+    "/category-digital-health/": "_pages/category-digitalhealth.html",
+    "/category-healthcare-technology/": "_pages/category-healthcare-technology.html",
+    "/category-innovation/": "_pages/category-innovation.html",
+    "/category-others/": "_pages/category-others.html",
+    "/category-policy/": "_pages/category-policy.html",
+    "/category/topics/digitalhealth/": "_pages/category-digitalhealth.html",
+    "/category/topics/digitalhealth/page/5/": "_pages/category-digitalhealth.html",
+    "/category/topics/emr/": "_pages/category-emr-ehr-hims.html",
+    "/category/topics/entrepreneurship/": "_pages/category-startup-showcase.html",
+    "/category/topics/medtech/": "_pages/category-medtech.html",
+    "/2016/07/social-media-technographics.html/": "_pages/social-media-technographics.md",
+    "/list-of-digital-health-startups-and-companies-from-indiahealthcare-it-experts-blog/":
+        "_pages/list-of-digital-health-startups-and-companies-from-india-healthcare-it-experts-b.md",
+    "/2026/09/21/openai-gpt-live-1-anthropic-efs-ai-voice-triage-india/":
+        "_posts/2026-09-22-gpt-live-1-telephony-voice-triage-india-104-helpline.md",
+    "/2016/03/strategies-to-foray-into-digital-health.html/":
+        "_posts/2016-03-24-strategies-to-foray-into-digital-health-by-jppattanaik.md",
+    "/2016/10/what-2017-has-in-store-for-physicians.html/":
+        "_posts/2016-10-28-what-2017-has-in-store-for-physicians-by-aiden-spencer-aidenspencer15.md",
+    "/2018/10/pregbuddys-year-with-google-launchpad-by-sivareena-s-l.html/":
+        "_posts/2018-10-11-pregbuddys-year-with-google-launchpad-by-sivareena-s-l-sarikasivareena.md",
+}
+
 def front_matter(path):
     with open(path, encoding="utf-8") as f:
         text = f.read()
@@ -54,6 +79,7 @@ def main():
     for old in glob.glob(os.path.join(OUT, "*.html")):
         os.remove(old)
     made, seen = 0, set()
+    items += [(rel, "https://hcitexpert.com" + old) for old, rel in EXTRA.items()]
     for rel, orig in items:
         if not orig:
             continue
