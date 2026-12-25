@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:13:50Z",
+ "updated": "2026-12-25T08:17:57Z",
  "counts": {
   "healthcare-ai": 16,
   "healthcare-agents": 30,
@@ -147,19 +147,19 @@
    ]
   },
   {
-   "id": "MED-43143604",
-   "title": "Assessment of clinical coding accuracy and associated factors in Ministry of National Guard Health Affairs Hospitals, Saudi Arabia",
+   "id": "2612.40022",
+   "title": "Close Enough to Be Dangerous: Structural Shortcuts Behind Large Language Models' Knowledge of ICD Codes",
    "authors": [
-    "Alharbi A",
-    "Aljuraywi N",
-    "Almuqhim S"
+    "Kevin H. Guo",
+    "Chao Yan",
+    "Zhijun Yin"
    ],
-   "author_count": 5,
+   "author_count": 4,
    "org": null,
-   "date": "2026-11-01",
-   "source": "Annals of Saudi medicine",
-   "url": "https://doi.org/10.5144/0256-4947.2026.469",
-   "pdf": null,
+   "date": "2026-12-23",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.40022",
+   "pdf": "https://arxiv.org/pdf/2612.40022",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -169,32 +169,24 @@
    "best": 1,
    "slides": [
     {
-     "label": "Abstract",
-     "text": "Background Accurate clinical coding underpins reimbursement, epidemiological surveillance and resource allocation, but coding errors remain under-investigated in Saudi Arabia. Objectives To measure clinical coding accuracy across MNGHA hospitals, describe the recorded error types, and identify factors associated with correct coding. Design Cross-sectional medical-record audit."
+     "label": "Background",
+     "text": "Language models (LMs) are widely explored to assign and interpret the medical codes that underlie clinical documentation, billing, and research, but remain limited by inaccurate or imprecise coding."
     },
     {
-     "label": "Abstract",
-     "text": "Settings Five tertiary Ministry of National Guard Health Affairs hospitals in Riyadh, Jeddah, Dammam, Al-Ahsa and Madinah; August to December 2024. Materials and methods Coded inpatient records were sampled by stratified random selection, 75 per site, and re-coded independently by certified senior coders and auditors under ICD-10-AM and ACHI."
+     "label": "Approach",
+     "text": "We investigate these failures and show that LMs' apparent familiarity with coding reflects structural shortcuts drawn from broad disease categories rather than knowledge of the lower-level subdivisions where clinical details reside."
     },
     {
-     "label": "Abstract",
-     "text": "A record was correct only when the principal diagnosis, all secondary diagnoses and all procedure codes matched the audit. Associations with coder education, experience, specialty and documentation were tested by chi-square or Fisher exact test and logistic regression. Main outcome measures Proportion of records coded correctly; distribution of coding-error subtypes; adjusted odds of correct coding."
+     "label": "Approach",
+     "text": "Specifically, we pair real codes with look-alike variants that substitute fictitious characters across hierarchical subdivision, category, and chapter levels, finding that models accept codes with fictitious subdivisions almost as often as real codes. Through activation patching, we provide mechanistic evidence that models rely primarily on category-level representations rather than subdivisions."
     },
     {
-     "label": "Abstract",
-     "text": "Sample size 375 coded inpatient records (75 per hospital), against a calculated minimum of 384. Results 195 of 375 records were coded correctly (52.0%; 95% CI 46.8-57.2). Of 404 error events, most were omissions: a secondary diagnosis was missing in 85 records (22.7%), a procedure in 87 (23.2%); the principal diagnosis was incorrect in 45 (12.0%)."
+     "label": "Approach",
+     "text": "In addition, we demonstrate how open-ended generation and chain-of-thought reasoning can exacerbate shortcuts, while common safeguards, from uncertainty monitoring to activation steering, may fail to reliably detect or mitigate them. Lastly, we demonstrate how such shortcuts may drive biases toward certain country-specific code sets over others."
     },
     {
-     "label": "Abstract",
-     "text": "Accuracy did not differ by specialty ( P =.269) but differed by education ( P <.001): Saudi Commission for Health Specialties (SCFHS) 115/188 (61.2%), HIMAA 63/136 (46.3%), none recorded 17/51 (33.3%). Education and experience identified the same 188 records, so only education was modelled. Adjusted for specialty, SCFHS certification raised the odds of correct coding (AOR=3.19; 95% CI 1.66-6.13; P =.001)."
-    },
-    {
-     "label": "Abstract",
-     "text": "Documentation was complete in 372 records (99.2%), and unassociated with accuracy ( P =.110). Conclusions Just under half of audited records carried at least one coding discrepancy, usually an omission. SCFHS-certified staff coded more accurately, but education could not be separated from coder experience, so it may be one contributing factor rather than the determining one."
-    },
-    {
-     "label": "Abstract",
-     "text": "Limitations Education and experience fully overlapped; coder identifiers, case-mix variables, DRG impact and screening counts were not retained."
+     "label": "Approach",
+     "text": "As LMs witness rapid adoption in healthcare, our work highlights the risk of subtle, shortcut-driven errors that may propagate across patient records, claims, and care, underscoring the need for more rigorous evaluation and localized safeguards in clinical deployment."
     }
    ]
   },
@@ -341,26 +333,53 @@
    ]
   },
   {
-   "id": "MED-43048892",
-   "title": "The decision-making of a government-level medical coding committee: Infrastructuring a health classification",
+   "id": "2612.21618",
+   "title": "RSI-ICD: Recursive Self-Improvement of Multi-Agent Workflows for Clinical Coding",
    "authors": [
-    "Robinson K",
-    "Barraclough S"
+    "Aonan Su",
+    "Zhonghui Xie",
+    "Lizhang Yu"
    ],
-   "author_count": 2,
+   "author_count": 10,
    "org": null,
-   "date": "2026-11-18",
-   "source": "Health information management : journal of the Health Information Management Association of Australia",
-   "url": "https://doi.org/10.1177/18333583261502966",
-   "pdf": null,
+   "date": "2026-12-14",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.21618",
+   "pdf": "https://arxiv.org/pdf/2612.21618",
    "code": null,
    "stars": null,
    "upvotes": 0,
    "topics": {
+    "healthcare-agents": 16,
     "revenue-cycle": 2
    },
    "best": 2,
-   "slides": []
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Background and Objectives. Clinical coding workflows can repeatedly omit procedures or lose diagnostic evidence. RSI-ICD traces these errors and automatically revises the multi-agent program that assigns International Classification of Diseases (ICD) codes. Methods. A review agent checks disputed codes against the clinical record and ICD catalog. A teacher revises prompts and program logic."
+    },
+    {
+     "label": "Background",
+     "text": "A verifier compares each frozen revision with its parent on the same records and logs when to reuse an edit. Model weights remain fixed."
+    },
+    {
+     "label": "Approach",
+     "text": "We evaluated RSI-ICD on MIMIC-IV ICD-9 and ICD-10 cohorts and Chinese inpatient records. We tested input compaction and transfer across models and departments. Results."
+    },
+    {
+     "label": "Findings",
+     "text": "On 200 test records per MIMIC-IV cohort, RSI-ICD increased the mean of diagnosis and procedure micro-F1 over the initial workflow by 6.53 percentage points for ICD-9 and 9.90 points for ICD-10. Three independent ICD-10 optimization runs each improved mean F1 on the same test cohort. The selected ICD-10 program processed diagnosis and procedure evidence separately."
+    },
+    {
+     "label": "Findings",
+     "text": "With matched version selection and output recovery, its mean F1 was 1.55 points higher than that of the prompt-only workflow (95% CI -0.55 to 3.76). In 20 of 24 cases sampled by coding outcome, the workflows first diverged during evidence extraction or handling. Execution traces supported 21 of the 24 explanations. Conclusions. RSI-ICD improved diagnosis and procedure coding over the initial workflow in both ICD systems."
+    },
+    {
+     "label": "Findings",
+     "text": "Its revision history links recurring coding errors to program changes and their measured effects on subsequent executions."
+    }
+   ]
   },
   {
    "id": "2612.40391",
@@ -487,19 +506,19 @@
    ]
   },
   {
-   "id": "2612.40022",
-   "title": "Close Enough to Be Dangerous: Structural Shortcuts Behind Large Language Models' Knowledge of ICD Codes",
+   "id": "2611.09423",
+   "title": "Agentic AI for Healthcare Claim Denial Analysis: A Policy-Grounded Framework for Privacy Preservation",
    "authors": [
-    "Kevin H. Guo",
-    "Chao Yan",
-    "Zhijun Yin"
+    "Sofia Campos",
+    "Carlos Martins",
+    "Pedro Pires"
    ],
-   "author_count": 4,
+   "author_count": 6,
    "org": null,
-   "date": "2026-12-23",
+   "date": "2026-11-06",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.40022",
-   "pdf": "https://arxiv.org/pdf/2612.40022",
+   "url": "https://arxiv.org/abs/2611.09423",
+   "pdf": "https://arxiv.org/pdf/2611.09423",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -510,23 +529,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Language models (LMs) are widely explored to assign and interpret the medical codes that underlie clinical documentation, billing, and research, but remain limited by inaccurate or imprecise coding."
+     "text": "In the healthcare sector, claim denials impose significant financial and administrative burdens, emphasizing the need for automated and trustworthy decision-support systems."
     },
     {
      "label": "Approach",
-     "text": "We investigate these failures and show that LMs' apparent familiarity with coding reflects structural shortcuts drawn from broad disease categories rather than knowledge of the lower-level subdivisions where clinical details reside."
+     "text": "This paper proposes a modular Agentic Artificial Intelligence (AI) framework for healthcare claim denial analysis, integrating specialized agents for denial risk prediction, risk factor identification, diagnosis-procedure-medication code relationship analysis, and counterfactual analysis."
     },
     {
      "label": "Approach",
-     "text": "Specifically, we pair real codes with look-alike variants that substitute fictitious characters across hierarchical subdivision, category, and chapter levels, finding that models accept codes with fictitious subdivisions almost as often as real codes. Through activation patching, we provide mechanistic evidence that models rely primarily on category-level representations rather than subdivisions."
+     "text": "The framework integrates predictive analytics, graph-based learning, a Hybrid Contextual Retrieval-Augmented Generation (RAG) pipeline grounded in healthcare policy documents, and a dedicated HIPAA Compliance Agent to support privacy protection."
     },
     {
-     "label": "Approach",
-     "text": "In addition, we demonstrate how open-ended generation and chain-of-thought reasoning can exacerbate shortcuts, while common safeguards, from uncertainty monitoring to activation steering, may fail to reliably detect or mitigate them. Lastly, we demonstrate how such shortcuts may drive biases toward certain country-specific code sets over others."
-    },
-    {
-     "label": "Approach",
-     "text": "As LMs witness rapid adoption in healthcare, our work highlights the risk of subtle, shortcut-driven errors that may propagate across patient records, claims, and care, underscoring the need for more rigorous evaluation and localized safeguards in clinical deployment."
+     "label": "Findings",
+     "text": "Evaluated on a synthetic healthcare claims dataset, the framework achieved 98% traceability of reported numerical findings, validated 214 of 216 policy citations, and removed all 280 identified sensitive identifiers without modifying the underlying analysis. These findings pave the way for further research into Agentic AI as a framework for explainable, policy-aware, and privacy-preserving healthcare claim denial management."
     }
    ]
   },
@@ -830,51 +845,41 @@
    ]
   },
   {
-   "id": "2612.21618",
-   "title": "RSI-ICD: Recursive Self-Improvement of Multi-Agent Workflows for Clinical Coding",
+   "id": "2610.04263",
+   "title": "Multimodal Dual-Encoder Retrieval for Automated ICD Coding",
    "authors": [
-    "Aonan Su",
-    "Zhonghui Xie",
-    "Lizhang Yu"
+    "Abhinav Bohra",
+    "Anuj Bohra"
    ],
-   "author_count": 10,
+   "author_count": 2,
    "org": null,
-   "date": "2026-12-14",
+   "date": "2026-10-03",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.21618",
-   "pdf": "https://arxiv.org/pdf/2612.21618",
+   "url": "https://arxiv.org/abs/2610.04263",
+   "pdf": "https://arxiv.org/pdf/2610.04263",
    "code": null,
    "stars": null,
    "upvotes": 0,
    "topics": {
-    "healthcare-agents": 16,
     "revenue-cycle": 5
    },
    "best": 5,
    "slides": [
     {
-     "label": "Background",
-     "text": "Background and Objectives. Clinical coding workflows can repeatedly omit procedures or lose diagnostic evidence. RSI-ICD traces these errors and automatically revises the multi-agent program that assigns International Classification of Diseases (ICD) codes. Methods. A review agent checks disputed codes against the clinical record and ICD catalog. A teacher revises prompts and program logic."
+     "label": "Abstract",
+     "text": "Accurate International Classification of Diseases (ICD) coding is crucial for large-scale clinical research, documentation, and billing. There are three primary problems with current ICD prediction methods: (1) They are unable to comprehend multimodal patient data because they rely on either structured EHR data or unstructured clinical notes."
     },
     {
-     "label": "Background",
-     "text": "A verifier compares each frozen revision with its parent on the same records and logs when to reuse an edit. Model weights remain fixed."
+     "label": "Abstract",
+     "text": "(2) They also struggle with scalability to a larger amount of ICD codes (9K+ codes in ICD-9), as traditional classifiers need dense output layers and often do not generalize well to long tail rare diseases. (3) They lack transparency for clinical use."
     },
     {
-     "label": "Approach",
-     "text": "We evaluated RSI-ICD on MIMIC-IV ICD-9 and ICD-10 cohorts and Chinese inpatient records. We tested input compaction and transfer across models and departments. Results."
+     "label": "Abstract",
+     "text": "To address these challenges, this research proposes a two-stage framework that first retrieves ICD codes using a multimodal dual-encoder retrieval model, where structured and unstructured patient data are integrated through gated fusion. The second stage refines the top-k retrieved candidates with an LLM-based re-ranker that provides ranked codes with clinically relevant explanations."
     },
     {
-     "label": "Findings",
-     "text": "On 200 test records per MIMIC-IV cohort, RSI-ICD increased the mean of diagnosis and procedure micro-F1 over the initial workflow by 6.53 percentage points for ICD-9 and 9.90 points for ICD-10. Three independent ICD-10 optimization runs each improved mean F1 on the same test cohort. The selected ICD-10 program processed diagnosis and procedure evidence separately."
-    },
-    {
-     "label": "Findings",
-     "text": "With matched version selection and output recovery, its mean F1 was 1.55 points higher than that of the prompt-only workflow (95% CI -0.55 to 3.76). In 20 of 24 cases sampled by coding outcome, the workflows first diverged during evidence extraction or handling. Execution traces supported 21 of the 24 explanations. Conclusions. RSI-ICD improved diagnosis and procedure coding over the initial workflow in both ICD systems."
-    },
-    {
-     "label": "Findings",
-     "text": "Its revision history links recurring coding errors to program changes and their measured effects on subsequent executions."
+     "label": "Abstract",
+     "text": "Our experiments show that the proposed approach improves Micro-F1 and Precision over a multimodal dual-fusion classifier baseline. These improvements demonstrate that combining a gated multimodal retrieval system with LLM-based re-ranking is a practical alternative to dense multi-label classification for automated ICD coding."
     }
    ]
   },
@@ -967,19 +972,18 @@
    ]
   },
   {
-   "id": "MED-43186761",
-   "title": "Implementation and outcomes of a pharmacist-led medication prior authorization service in an academic medical center outpatient pharmacy",
+   "id": "2610.27684",
+   "title": "Pattern Intelligence: Unsupervised, LLM-Interpreted Discovery of Systematic Underpayment and Denial Patterns in Healthcare Revenue Cycle Management",
    "authors": [
-    "Rains L",
-    "Jones L",
-    "Cox S"
+    "Harshil Lodhiya",
+    "Alex McManus"
    ],
-   "author_count": 4,
+   "author_count": 2,
    "org": null,
-   "date": "2026-12-14",
-   "source": "Journal of the American Pharmacists Association : JAPhA",
-   "url": "https://doi.org/10.1016/j.japh.2026.103625",
-   "pdf": null,
+   "date": "2026-10-20",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2610.27684",
+   "pdf": "https://arxiv.org/pdf/2610.27684",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -987,7 +991,32 @@
     "revenue-cycle": 6
    },
    "best": 6,
-   "slides": []
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Healthcare providers lose substantial revenue to systematic payer underpayments and claim denials, yet identifying the recurring, correctable patterns behind them remains largely manual and does not scale to hospital claim volumes."
+    },
+    {
+     "label": "Approach",
+     "text": "We present Pattern Intelligence, a deployed system that discovers such patterns without supervision by clustering claims on their adjudication behaviour rather than their identity. Each claim is embedded in a 130-dimensional vector combining per-line expected-versus-actual payment ratios, claim adjustment reason (CARC) codes, denial and payment signals, and service composition."
+    },
+    {
+     "label": "Findings",
+     "text": "Payer and contract identity are deliberately excluded from the distance metric - we show they dominate the geometry and collapse clusters into trivial per-payer groups - and are reintroduced only as a post-hoc segmentation (by contract and visit type) that keeps every surfaced pattern coherent and actionable."
+    },
+    {
+     "label": "Findings",
+     "text": "We cluster with HDBSCAN, recover structure from the noise set via second-pass sub-clustering, and gate low-confidence memberships. A large language model translates each centroid into an analyst-ready description of dominant procedures, adjustment reasons, and failure mode."
+    },
+    {
+     "label": "Findings",
+     "text": "We report a recurring finding: roughly one-third to one-half of high-dollar denials, depending on tenant and segmentation, form an irreducible long tail that no density-clustering configuration or representation we tried groups - a domain property, we argue, rather than a modeling deficiency."
+    },
+    {
+     "label": "Findings",
+     "text": "We evaluate validity through cluster-coherence analysis and quantify impact with a recoverable-opportunity ($) metric on two production tenants (approx. 10K and 157K claims) within a six-tenant deployment. Rather than a new algorithm, the contribution is a problem formulation, a representation-design insight, and empirical findings from production."
+    }
+   ]
   },
   {
    "id": "2612.12392",
@@ -1126,17 +1155,19 @@
    ]
   },
   {
-   "id": "MED-43128234",
-   "title": "Private Insurance as Informal Governance: Prior Authorization Rules and Care Delivery in the United States and Mixed Health Systems",
+   "id": "2608.30234",
+   "title": "CoLa-ICD: A Knowledge-Enhanced Framework for Long-Tail Automated Medical Coding",
    "authors": [
-    "Dutta S"
+    "Yihang Cheng",
+    "Veronica Liesaputra",
+    "Andrew Trotman"
    ],
-   "author_count": 1,
+   "author_count": 3,
    "org": null,
-   "date": "2026-12-03",
-   "source": "Journal of health politics, policy and law",
-   "url": "https://doi.org/10.1215/03616878-12921204",
-   "pdf": null,
+   "date": "2026-08-31",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2608.30234",
+   "pdf": "https://arxiv.org/pdf/2608.30234",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1144,7 +1175,20 @@
     "revenue-cycle": 7
    },
    "best": 7,
-   "slides": []
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Automatic medical coding assigns ICD codes to clinical notes, but it remains challenging due to long documents, imbalanced label distributions, and diverse terms. These challenges are especially severe for rare codes, which have limited training instances and are easily confused with semantically similar labels."
+    },
+    {
+     "label": "Approach",
+     "text": "We introduce CoLa-ICD, a knowledge-enhanced framework for long-tail prediction. CoLa-ICD enriches ICD labels with external terms, models dependencies among related codes, and learns stronger alignment between label semantics and clinical evidence for long-tail prediction."
+    },
+    {
+     "label": "Findings",
+     "text": "Experiments show that CoLa-ICD improves long-tail prediction with larger gains in larger and sparser label spaces and achieves state-of-the-art performance in AUC, F1, and P@k. Our code is available at https://github.com/youwillbethebest/Cola-ICD."
+    }
+   ]
   },
   {
    "id": "2612.23439",
@@ -1299,19 +1343,19 @@
    ]
   },
   {
-   "id": "2610.19301",
-   "title": "Beyond ICD Codes: Semantic IDs for Generative Medical Coding",
+   "id": "MED-43186761",
+   "title": "Implementation and outcomes of a pharmacist-led medication prior authorization service in an academic medical center outpatient pharmacy",
    "authors": [
-    "Yihang Cheng",
-    "Qian Zhang",
-    "Yonghui"
+    "Rains L",
+    "Jones L",
+    "Cox S"
    ],
-   "author_count": 6,
+   "author_count": 4,
    "org": null,
-   "date": "2026-10-13",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2610.19301",
-   "pdf": "https://arxiv.org/pdf/2610.19301",
+   "date": "2026-12-14",
+   "source": "Journal of the American Pharmacists Association",
+   "url": "https://doi.org/10.1016/j.japh.2026.103625",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1319,24 +1363,7 @@
     "revenue-cycle": 8
    },
    "best": 8,
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Generative approaches to automatic International Classification of Diseases (ICD) coding use large language models (LLMs) to predict ICD codes from clinical documents. However, original ICD code strings are not ideal generation targets because the ICD hierarchy does not always reflect clinical relationships, and LLMs struggle to interpret and generate these codes."
-    },
-    {
-     "label": "Approach",
-     "text": "We introduce SemICD, a framework that trains LLMs to generate Semantic IDs (SIDs) instead. SemICD constructs SIDs by hierarchically clustering embeddings of textual code profiles, allowing semantically related codes to share prefixes while each complete SID uniquely identifies one ICD code."
-    },
-    {
-     "label": "Approach",
-     "text": "To align the SID tokens with clinical semantics, we employ two auxiliary tasks for bidirectional generation between textual code profiles and SIDs."
-    },
-    {
-     "label": "Findings",
-     "text": "Experiments on MIMIC-III and MIMIC-IV with four LLMs show that SemICD outperforms direct code generation, improving Micro-F1 by 1.34-8.00 points. Our code is available at https://github.com/youwillbethebest/SemICD."
-    }
-   ]
+   "slides": []
   },
   {
    "id": "2612.36356",
@@ -1471,19 +1498,19 @@
    ]
   },
   {
-   "id": "MED-42753238",
-   "title": "Factors Affecting the Accuracy of Clinical Coding in the Casemix System in a Teaching Hospital: Cross-Sectional Study",
+   "id": "2608.20887",
+   "title": "KREL: Automatic Medical Coding via Knowledge-Guided Reasoning over Clinical Evidence with LLMs",
    "authors": [
-    "Azzeri A",
-    "Wan Musaludin WM",
-    "Jaafar H"
+    "Xubin Chen",
+    "Yipeng Zhou",
+    "Wen Sun"
    ],
-   "author_count": 5,
+   "author_count": 6,
    "org": null,
-   "date": "2026-09-17",
-   "source": "Interactive journal of medical research",
-   "url": "https://doi.org/10.2196/93769",
-   "pdf": null,
+   "date": "2026-08-21",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2608.20887",
+   "pdf": "https://arxiv.org/pdf/2608.20887",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1494,23 +1521,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Background Accurate clinical coding is critical in the casemix system to ensure proper resource allocation, health care policy planning, and data reliability. Inaccurate coding can result in significant financial losses to the hospital. To date, the implications of inaccurate coding in casemix implementations in Malaysia have rarely been explored."
+     "text": "Automatic Medical Coding (AMC), which assigns standardized International Classification of Diseases (ICD) codes to clinical notes, is essential for medical reimbursement, quality reporting, and clinical research."
+    },
+    {
+     "label": "Background",
+     "text": "Existing pre-trained language model (PLM)-based methods typically formulate AMC as an extreme multi-label classification problem over a predefined code set, while recent large language model (LLM)-based approaches instead frame it as generation or multi-step reasoning."
+    },
+    {
+     "label": "Background",
+     "text": "However, key challenges remain, including the extreme length of clinical notes that hinders effective interpretation, the vast ICD label space, and complex coding rules that are not explicitly captured by LLMs."
     },
     {
      "label": "Approach",
-     "text": "Objective This study aimed to evaluate the accuracy of clinical coding and identify factors associated with accurate coding practices in a major teaching hospital in Malaysia. Methods A cross-sectional study was conducted using 445 inpatient discharge records from Hospital Canselor Tuanku Muhriz from January 2023 to December 2023. Stratified random sampling was applied across 4 departments."
-    },
-    {
-     "label": "Approach",
-     "text": "Coding accuracy was determined by comparing electronic medical record entries to a gold-standard set by trained coders and specialists. Descriptive and bivariate analyses were performed accordingly."
+     "text": "In this work, we propose Knowledge-Guided Reasoning over Clinical Evidence with LLMs (KREL), a framework that leverages LLMs for clinical text understanding and reasoning while integrating external ICD coding guidelines as structured knowledge. This design enables tight coupling between domain knowledge and LLM reasoning, reducing hallucinations and improving compliance with coding standards."
     },
     {
      "label": "Findings",
-     "text": "Results This study found that the overall clinical coding accuracy was 76.4% (340/445). Documentation completeness ( P <.001) and coding turnaround time ( P =.02) were significantly associated with coding accuracy. Other variables such as patients' sex, patient age, department, and coder experience were not significantly associated. Clinical coding accuracy in this setting was suboptimal."
-    },
-    {
-     "label": "Findings",
-     "text": "Conclusions Continuous training and regular audits are recommended to improve coding quality and ensure reliable casemix data for policy and funding decisions."
+     "text": "Experiments on benchmark datasets show that KREL consistently outperforms strong PLM-based and state-of-the-art LLM-based baselines."
     }
    ]
   },
@@ -1599,19 +1626,19 @@
    ]
   },
   {
-   "id": "MED-43050655",
-   "title": "The Economic and Health Care Utilization Burden of Prior Authorization in Plastic and Reconstructive Surgery: A Scoping Review",
+   "id": "2609.13806",
+   "title": "Understanding the Limits of Agentic ICD Coding",
    "authors": [
-    "Jacobson R",
-    "Yoon M",
-    "Jereis F"
+    "Chong Yock Eng",
+    "Yushi Cao",
+    "Yiming Chen"
    ],
    "author_count": 5,
    "org": null,
-   "date": "2026-11-18",
-   "source": "Annals of plastic surgery",
-   "url": "https://doi.org/10.1097/sap.0000000000004934",
-   "pdf": null,
+   "date": "2026-09-12",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2609.13806",
+   "pdf": "https://arxiv.org/pdf/2609.13806",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1619,7 +1646,20 @@
     "revenue-cycle": 10
    },
    "best": 10,
-   "slides": []
+   "slides": [
+    {
+     "label": "Background",
+     "text": "ICD-10-CM codes are alphanumeric codes used in the US to classify diagnoses and injuries for medical billing and epidemiological reporting. Standard ICD-10-CM benchmarks report aggregate metrics that obscure performance on complex coding scenarios."
+    },
+    {
+     "label": "Approach",
+     "text": "We evaluate neural, workflow, and agentic systems on a rarity-stratified set of MIMIC-IV discharge summaries and identify two orthogonal failure modes. Neural classifiers exhibit a 0.43 micro-F1 gap between rare and common codes. Workflow systems handle rare codes well but score near zero on injury and external cause codes that require multi-step guideline following."
+    },
+    {
+     "label": "Approach",
+     "text": "A tool-augmented agentic configuration with structured access to official ICD-10-CM reference materials recovers up to 0.34 micro-F1 on this subset. No single system dominates across all conditions."
+    }
+   ]
   },
   {
    "id": "2612.27409",
@@ -1762,18 +1802,18 @@
    ]
   },
   {
-   "id": "MED-42779588",
-   "title": "Development and Psychometric Validation of a Multidimensional Clinical Coding Quality Assessment Instrument in Casemix Systems",
+   "id": "MED-42953166",
+   "title": "A machine learning framework for predicting healthcare insurance claim denials",
    "authors": [
-    "Puspita Ningsih K",
-    "Hartono H",
-    "Hafidha Hikmayani N"
+    "Jadoon MM",
+    "Miakhil O",
+    "Chakari NR"
    ],
-   "author_count": 3,
+   "author_count": 7,
    "org": null,
-   "date": "2026-09-30",
-   "source": "F1000Research",
-   "url": "https://doi.org/10.12688/f1000research.183114.3",
+   "date": "2026-10-14",
+   "source": "Frontiers in health services",
+   "url": "https://doi.org/10.3389/frhs.2026.1927175",
    "pdf": null,
    "code": null,
    "stars": null,
@@ -1785,31 +1825,31 @@
    "slides": [
     {
      "label": "Abstract",
-     "text": "Introduction In casemix-based payment systems, clinical coding quality plays a critical role in determining data validity, reimbursement accuracy, and overall performance. Financial inefficiencies, skewed morbidity data, and claim denials might result from incorrect coding. However, the majority of studies pay little attention to thorough and context-specific evaluation, instead concentrating mostly on coding accuracy."
+     "text": "Introduction The denial of healthcare insurance claims imposes a significant burden on providers, leading to decreased revenue and inefficient operations. This research presents a predictive model to assist providers in managing claim submissions. Methods The framework uses a rule-based claim scrubber that authenticates submissions before sending them, matching them against known denial patterns."
     },
     {
      "label": "Abstract",
-     "text": "Objective The purpose of this study was to use the Indonesian Case-Based Groups (INA-CBG) as the empirical backdrop for the development and psychometric validation of a multidimensional instrument for evaluating clinical coding quality in casemix systems."
+     "text": "It also employs a two-stage supervised pipeline. The study analyses 678,881 professional claim service lines submitted to a single U.S. payer between 2017 and 2024, of which 31.9% were denied. Stage 1 classifies a submitted line as accepted or denied using a Random Forest over 26 features."
     },
     {
      "label": "Abstract",
-     "text": "Methods An instrument development strategy based on ICD-10, ICD-9-CM, WHO coding guidelines, national casemix requirements, and results from coding audits was used to conduct a methodological investigation. The Content Validity Ratio (CVR) and Content Validity Index (I-CVI, S-CVI) were used to evaluate the content validity."
+     "text": "Results On a temporally ordered, claim-grouped held-out partition of 139,615 lines that retains the natural denial prevalence, it attains a precisionrecall AUC of 0.777 (95% CI 0.770-0.784) against a no-skill baseline of 0.330, ROC-AUC 0.865, accuracy 0.794, balanced accuracy 0.784, recall 0.756 and Matthews correlation 0.552."
     },
     {
      "label": "Abstract",
-     "text": "Cohen's Kappa was used to assess inter-rater reliability, while Cronbach's alpha with 95% confidence intervals was used to quantify internal consistency. JASP was used for data analysis."
+     "text": "Stage 2 assigns a reason code over a 67-class label space covering 98.8% of denials, reaching 0.269 Top-1 and 0.498 Top-3 accuracy; the same model reaches 0.918 Top-3 when candidates are restricted to the five most frequent codes, and we report both because reason-code accuracy depends heavily on the label space."
     },
     {
      "label": "Abstract",
-     "text": "Results The Clinical Coding Quality Assessment Instrument for Casemix (CCQAI-CM) comprises seven conceptual domains operationalized through 11 assessment items: diagnosis documentation, procedure documentation, documentation support, coding compliance, coding accuracy, diagnosis reselection, and procedure reselection."
+     "text": "Because Stage 2 scores only lines Stage 1 has flagged, end-to-end performance is the product of the two stages: the correct code appears among the first three candidates for 38.8% of all denied lines."
     },
     {
      "label": "Abstract",
-     "text": "The instrument demonstrated high content validity (S-CVI = 0.972), varying item-level inter-rater agreement, and very high overall internal consistency (Cronbach's α = 0.982). Conclusion The findings provide initial evidence of the content validity and reliability of the CCQAI-CM as a multidimensional framework for assessing clinical coding quality in casemix systems."
+     "text": "Class imbalance was addressed with the Synthetic Minority Over-Sampling Technique applied within training folds only; an ablation shows no measurable benefit at this prevalence (difference in average precision -0.0002, 95% CI -0.0009 to +0.0006) and worse calibration, which we report rather than omit. Tuned XGBoost and LightGBM baselines on the identical partition are statistically indistinguishable from the Random Forest."
     },
     {
      "label": "Abstract",
-     "text": "Further validation across healthcare settings and against relevant casemix outcomes is warranted."
+     "text": "Discussion The solution provides providers with a claim validation and denial-forecasting tool that reduces the denial rate and simplifies the revenue cycle."
     }
    ]
   },
@@ -1948,19 +1988,19 @@
    ]
   },
   {
-   "id": "MED-43114790",
-   "title": "Expert consensus on best practice for prior authorization in pulmonary arterial hypertension using a modified Delphi method",
+   "id": "2610.19301",
+   "title": "Beyond ICD Codes: Semantic IDs for Generative Medical Coding",
    "authors": [
-    "Muralidhar A",
-    "Zeiger T",
-    "Alvadzhyan V"
+    "Yihang Cheng",
+    "Qian Zhang",
+    "Yonghui"
    ],
-   "author_count": 14,
+   "author_count": 6,
    "org": null,
-   "date": "2026-12-01",
-   "source": "Journal of managed care & specialty pharmacy",
-   "url": "https://doi.org/10.18553/jmcp.2026.32.12.1529",
-   "pdf": null,
+   "date": "2026-10-13",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2610.19301",
+   "pdf": "https://arxiv.org/pdf/2610.19301",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1968,7 +2008,24 @@
     "revenue-cycle": 12
    },
    "best": 12,
-   "slides": []
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Generative approaches to automatic International Classification of Diseases (ICD) coding use large language models (LLMs) to predict ICD codes from clinical documents. However, original ICD code strings are not ideal generation targets because the ICD hierarchy does not always reflect clinical relationships, and LLMs struggle to interpret and generate these codes."
+    },
+    {
+     "label": "Approach",
+     "text": "We introduce SemICD, a framework that trains LLMs to generate Semantic IDs (SIDs) instead. SemICD constructs SIDs by hierarchically clustering embeddings of textual code profiles, allowing semantically related codes to share prefixes while each complete SID uniquely identifies one ICD code."
+    },
+    {
+     "label": "Approach",
+     "text": "To align the SID tokens with clinical semantics, we employ two auxiliary tasks for bidirectional generation between textual code profiles and SIDs."
+    },
+    {
+     "label": "Findings",
+     "text": "Experiments on MIMIC-III and MIMIC-IV with four LLMs show that SemICD outperforms direct code generation, improving Micro-F1 by 1.34-8.00 points. Our code is available at https://github.com/youwillbethebest/SemICD."
+    }
+   ]
   },
   {
    "id": "2611.39723",
@@ -2107,19 +2164,19 @@
    ]
   },
   {
-   "id": "2611.09423",
-   "title": "Agentic AI for Healthcare Claim Denial Analysis: A Policy-Grounded Framework for Privacy Preservation",
+   "id": "MED-42614779",
+   "title": "Artificial intelligence-assisted medical coding and DRG management: current applications, challenges, and future perspectives",
    "authors": [
-    "Sofia Campos",
-    "Carlos Martins",
-    "Pedro Pires"
+    "Ji D",
+    "Huang M",
+    "Wang L"
    ],
-   "author_count": 6,
+   "author_count": 3,
    "org": null,
-   "date": "2026-11-06",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.09423",
-   "pdf": "https://arxiv.org/pdf/2611.09423",
+   "date": "2026-08-04",
+   "source": "Frontiers in medicine",
+   "url": "https://doi.org/10.3389/fmed.2026.1913896",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2129,20 +2186,24 @@
    "best": 13,
    "slides": [
     {
-     "label": "Background",
-     "text": "In the healthcare sector, claim denials impose significant financial and administrative burdens, emphasizing the need for automated and trustworthy decision-support systems."
+     "label": "Abstract",
+     "text": "Artificial intelligence (AI) is reshaping the way medical information is processed and has shown considerable potential in medical record coding and diagnosis-related group (DRG) management."
     },
     {
-     "label": "Approach",
-     "text": "This paper proposes a modular Agentic Artificial Intelligence (AI) framework for healthcare claim denial analysis, integrating specialized agents for denial risk prediction, risk factor identification, diagnosis-procedure-medication code relationship analysis, and counterfactual analysis."
+     "label": "Abstract",
+     "text": "Traditional medical record management mainly relies on manual coding and rule-based matching, which is often limited by low efficiency, heavy workload, and insufficient consistency, making it difficult to meet the demands of large-scale healthcare data processing."
     },
     {
-     "label": "Approach",
-     "text": "The framework integrates predictive analytics, graph-based learning, a Hybrid Contextual Retrieval-Augmented Generation (RAG) pipeline grounded in healthcare policy documents, and a dedicated HIPAA Compliance Agent to support privacy protection."
+     "label": "Abstract",
+     "text": "In recent years, machine learning, deep learning, and natural language processing (NLP) have been increasingly applied to automated coding, clinical information extraction, and medical record quality control, and have gradually expanded to DRG grouping prediction, risk control, and hospital operation management."
     },
     {
-     "label": "Findings",
-     "text": "Evaluated on a synthetic healthcare claims dataset, the framework achieved 98% traceability of reported numerical findings, validated 214 of 216 policy citations, and removed all 280 identified sensitive identifiers without modifying the underlying analysis. These findings pave the way for further research into Agentic AI as a framework for explainable, policy-aware, and privacy-preserving healthcare claim denial management."
+     "label": "Abstract",
+     "text": "Large language models (LLMs) offer new opportunities for complex medical text understanding and candidate decision support; however, their application in medical record coding and DRG management remains at an early stage of validation and exploration."
+    },
+    {
+     "label": "Abstract",
+     "text": "At present, this field still faces several challenges, including data heterogeneity, limited model interpretability, privacy and security concerns, and insufficient cross-institutional generalizability. Future efforts should focus on standardized validation, multimodal data integration, and human-AI collaboration mechanisms to promote the robust development of intelligent medical record management systems."
     }
    ]
   },
@@ -2287,19 +2348,19 @@
    ]
   },
   {
-   "id": "2612.23415",
-   "title": "Mind the Gap: A Diagnostic Study of Hybrid ICD Coding",
+   "id": "2609.19721",
+   "title": "LearnActCoder: Role-Aware Error Memory for Adaptive Clinical Coding Agents",
    "authors": [
-    "Zhisheng Sa",
-    "Leibo Liu",
-    "Sanja Lujic"
+    "Meysam Ghaffari",
+    "Bhaskar Sen",
+    "Nasim Sabetpour"
    ],
-   "author_count": 5,
+   "author_count": 6,
    "org": null,
-   "date": "2026-12-14",
+   "date": "2026-09-17",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.23415",
-   "pdf": "https://arxiv.org/pdf/2612.23415",
+   "url": "https://arxiv.org/abs/2609.19721",
+   "pdf": "https://arxiv.org/pdf/2609.19721",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2310,23 +2371,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Automated International Classification of Diseases (ICD) coding balances precision on common codes with coverage of rare and unseen codes. Supervised discriminative classifiers perform well on frequent codes but cannot predict codes outside their training set, whereas large language model (LLM) pipelines can retrieve from a broader codebook but are more expensive and less precise on common codes."
+     "text": "Clinical coding agents repeatedly encounter the same failure modes, including unsupported codes, missed documented conditions, specificity errors, and procedure-coding convention mismatches."
     },
     {
      "label": "Approach",
-     "text": "We investigate whether a hybrid system resolves this trade-off. We build a two-stage hybrid and use it as a diagnostic instrument to find where the pipeline fails, and why. Oracle ablations on MIMIC-III and MIMIC-IV identify the LLM band verifier as the main bottleneck."
+     "text": "We introduce Learn-Then-Act, an inference-time adaptation framework that converts errors from a small labeled LEARN batch into a structured Mistake Knowledge Database (MistakeKDB). False-negative lessons are routed to a recall-oriented Coder, while false-positive lessons are routed to a precision-oriented Judge."
     },
     {
      "label": "Approach",
-     "text": "Across prompts, the precision of accepted band codes stays at 0.22 to -.25 on MIMIC-III, near the 0.19 base rate: prompts shift the trade-off between false accepts and false rejects without improving separation. Ten prompt variants and a six-fold larger verifier do not fix it in our tests, and retrieval upgrades address a different failure mode."
+     "text": "We instantiate the framework in LearnActCoder, a Coder-Judge clinical coding pipeline with lookup-table grounding where available."
     },
     {
-     "label": "Approach",
-     "text": "The hybrid trades micro-F1 for long-tail recovery at a cost of about five erroneous codes per correct recovery. Codes outside the classifier's training set become reachable through retrieval, but not accurate: out-of-distribution F1 stays far below deployment grade (0.085 and 0.049 micro-F1 on MIMIC-III and MIMIC-IV respectively)."
+     "label": "Findings",
+     "text": "On 150 matched MIMIC-III notes, structured MistakeKDB improves CPT F1 by 5.9 percentage points, while raw-example and reflection-style memories remain near the no-memory baseline; the ICD-9 improvement is not significant. On a matched MIMIC-IV cohort, memory shifts ICD-10 coding toward higher precision at a recall cost, leaving F1 statistically unchanged."
     },
     {
-     "label": "Approach",
-     "text": "Overall, the results support a discriminative-first deployment strategy: use per-class thresholds for common codes, apply targeted fixes to tail-specific components, and retain a human coder in the loop."
+     "label": "Findings",
+     "text": "Applying the same memory to 1,000 held-out MIMIC-III notes maintains a stable ICD operating point, providing scale/stability evidence. Overall, the results are consistent with structured, feedback-derived error memory being useful for adapting clinical coding behavior across cases without weight updates or changes to the underlying workflow."
+    },
+    {
+     "label": "Findings",
+     "text": "Absolute CPT/HCPCS performance remains low, and the system is evaluated retrospectively rather than in clinical deployment."
     }
    ]
   },
@@ -2466,18 +2531,19 @@
    ]
   },
   {
-   "id": "2610.04263",
-   "title": "Multimodal Dual-Encoder Retrieval for Automated ICD Coding",
+   "id": "MED-43123759",
+   "title": "Artificial Intelligence on Both Sides of Prior Authorization in Interventional Pain Management",
    "authors": [
-    "Abhinav Bohra",
-    "Anuj Bohra"
+    "Castro H",
+    "Pampati V",
+    "Soin A"
    ],
-   "author_count": 2,
+   "author_count": 4,
    "org": null,
-   "date": "2026-10-03",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2610.04263",
-   "pdf": "https://arxiv.org/pdf/2610.04263",
+   "date": "2026-11-01",
+   "source": "Pain physician",
+   "url": "https://europepmc.org/article/MED/43123759",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2485,24 +2551,7 @@
     "revenue-cycle": 15
    },
    "best": 15,
-   "slides": [
-    {
-     "label": "Abstract",
-     "text": "Accurate International Classification of Diseases (ICD) coding is crucial for large-scale clinical research, documentation, and billing. There are three primary problems with current ICD prediction methods: (1) They are unable to comprehend multimodal patient data because they rely on either structured EHR data or unstructured clinical notes."
-    },
-    {
-     "label": "Abstract",
-     "text": "(2) They also struggle with scalability to a larger amount of ICD codes (9K+ codes in ICD-9), as traditional classifiers need dense output layers and often do not generalize well to long tail rare diseases. (3) They lack transparency for clinical use."
-    },
-    {
-     "label": "Abstract",
-     "text": "To address these challenges, this research proposes a two-stage framework that first retrieves ICD codes using a multimodal dual-encoder retrieval model, where structured and unstructured patient data are integrated through gated fusion. The second stage refines the top-k retrieved candidates with an LLM-based re-ranker that provides ranked codes with clinically relevant explanations."
-    },
-    {
-     "label": "Abstract",
-     "text": "Our experiments show that the proposed approach improves Micro-F1 and Precision over a multimodal dual-fusion classifier baseline. These improvements demonstrate that combining a gated multimodal retrieval system with LLM-based re-ranking is a practical alternative to dense multi-label classification for automated ICD coding."
-    }
-   ]
+   "slides": []
   },
   {
    "id": "2611.13652",
@@ -2588,18 +2637,19 @@
    ]
   },
   {
-   "id": "2610.27684",
-   "title": "Pattern Intelligence: Unsupervised, LLM-Interpreted Discovery of Systematic Underpayment and Denial Patterns in Healthcare Revenue Cycle Management",
+   "id": "MED-43143604",
+   "title": "Assessment of clinical coding accuracy and associated factors in Ministry of National Guard Health Affairs Hospitals, Saudi Arabia",
    "authors": [
-    "Harshil Lodhiya",
-    "Alex McManus"
+    "Alharbi A",
+    "Aljuraywi N",
+    "Almuqhim S"
    ],
-   "author_count": 2,
+   "author_count": 5,
    "org": null,
-   "date": "2026-10-20",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2610.27684",
-   "pdf": "https://arxiv.org/pdf/2610.27684",
+   "date": "2026-11-01",
+   "source": "Annals of Saudi medicine",
+   "url": "https://doi.org/10.5144/0256-4947.2026.469",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2609,28 +2659,32 @@
    "best": 16,
    "slides": [
     {
-     "label": "Background",
-     "text": "Healthcare providers lose substantial revenue to systematic payer underpayments and claim denials, yet identifying the recurring, correctable patterns behind them remains largely manual and does not scale to hospital claim volumes."
+     "label": "Abstract",
+     "text": "Background Accurate clinical coding underpins reimbursement, epidemiological surveillance and resource allocation, but coding errors remain under-investigated in Saudi Arabia. Objectives To measure clinical coding accuracy across MNGHA hospitals, describe the recorded error types, and identify factors associated with correct coding. Design Cross-sectional medical-record audit."
     },
     {
-     "label": "Approach",
-     "text": "We present Pattern Intelligence, a deployed system that discovers such patterns without supervision by clustering claims on their adjudication behaviour rather than their identity. Each claim is embedded in a 130-dimensional vector combining per-line expected-versus-actual payment ratios, claim adjustment reason (CARC) codes, denial and payment signals, and service composition."
+     "label": "Abstract",
+     "text": "Settings Five tertiary Ministry of National Guard Health Affairs hospitals in Riyadh, Jeddah, Dammam, Al-Ahsa and Madinah; August to December 2024. Materials and methods Coded inpatient records were sampled by stratified random selection, 75 per site, and re-coded independently by certified senior coders and auditors under ICD-10-AM and ACHI."
     },
     {
-     "label": "Findings",
-     "text": "Payer and contract identity are deliberately excluded from the distance metric - we show they dominate the geometry and collapse clusters into trivial per-payer groups - and are reintroduced only as a post-hoc segmentation (by contract and visit type) that keeps every surfaced pattern coherent and actionable."
+     "label": "Abstract",
+     "text": "A record was correct only when the principal diagnosis, all secondary diagnoses and all procedure codes matched the audit. Associations with coder education, experience, specialty and documentation were tested by chi-square or Fisher exact test and logistic regression. Main outcome measures Proportion of records coded correctly; distribution of coding-error subtypes; adjusted odds of correct coding."
     },
     {
-     "label": "Findings",
-     "text": "We cluster with HDBSCAN, recover structure from the noise set via second-pass sub-clustering, and gate low-confidence memberships. A large language model translates each centroid into an analyst-ready description of dominant procedures, adjustment reasons, and failure mode."
+     "label": "Abstract",
+     "text": "Sample size 375 coded inpatient records (75 per hospital), against a calculated minimum of 384. Results 195 of 375 records were coded correctly (52.0%; 95% CI 46.8-57.2). Of 404 error events, most were omissions: a secondary diagnosis was missing in 85 records (22.7%), a procedure in 87 (23.2%); the principal diagnosis was incorrect in 45 (12.0%)."
     },
     {
-     "label": "Findings",
-     "text": "We report a recurring finding: roughly one-third to one-half of high-dollar denials, depending on tenant and segmentation, form an irreducible long tail that no density-clustering configuration or representation we tried groups - a domain property, we argue, rather than a modeling deficiency."
+     "label": "Abstract",
+     "text": "Accuracy did not differ by specialty ( P =.269) but differed by education ( P <.001): Saudi Commission for Health Specialties (SCFHS) 115/188 (61.2%), HIMAA 63/136 (46.3%), none recorded 17/51 (33.3%). Education and experience identified the same 188 records, so only education was modelled. Adjusted for specialty, SCFHS certification raised the odds of correct coding (AOR=3.19; 95% CI 1.66-6.13; P =.001)."
     },
     {
-     "label": "Findings",
-     "text": "We evaluate validity through cluster-coherence analysis and quantify impact with a recoverable-opportunity ($) metric on two production tenants (approx. 10K and 157K claims) within a six-tenant deployment. Rather than a new algorithm, the contribution is a problem formulation, a representation-design insight, and empirical findings from production."
+     "label": "Abstract",
+     "text": "Documentation was complete in 372 records (99.2%), and unassociated with accuracy ( P =.110). Conclusions Just under half of audited records carried at least one coding discrepancy, usually an omission. SCFHS-certified staff coded more accurately, but education could not be separated from coder experience, so it may be one contributing factor rather than the determining one."
+    },
+    {
+     "label": "Abstract",
+     "text": "Limitations Education and experience fully overlapped; coder identifiers, case-mix variables, DRG impact and screening counts were not retained."
     }
    ]
   },
@@ -2727,17 +2781,19 @@
    ]
   },
   {
-   "id": "MED-43139192",
-   "title": "Prior Authorization to Reduce Health Care Costs: Repeal or Reform?",
+   "id": "2609.09824",
+   "title": "In Medical Claims Data, Enhancing Predictive Performance for Major Adverse Cardiovascular Events Using Cross Attention",
    "authors": [
-    "Hoffer EP"
+    "Yuhei Fujioka",
+    "Daitaro Misawa",
+    "Tatsuyoshi Ikenoue"
    ],
-   "author_count": 1,
+   "author_count": 4,
    "org": null,
-   "date": "2026-12-04",
-   "source": "The American journal of medicine",
-   "url": "https://doi.org/10.1016/j.amjmed.2026.11.050",
-   "pdf": null,
+   "date": "2026-09-09",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2609.09824",
+   "pdf": "https://arxiv.org/pdf/2609.09824",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2745,7 +2801,28 @@
     "revenue-cycle": 17
    },
    "best": 17,
-   "slides": []
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Medical claims data comprise the financial details, including the expenses and billing information, as well as the clinical information, such as the diagnoses and treatments, of patients visiting medical facilities. Recently, it has been acknowledged that large databases can be constructed from medical claims data for medical research purposes."
+    },
+    {
+     "label": "Background",
+     "text": "However, the clinical information within these datasets is often medically unstructured, limiting its application in comprehensive analyses. This study enhances predictive model performance for major adverse cardiovascular events (MACE), a leading cause of death worldwide. Models that predict MACE are crucial to clinical practice guidelines."
+    },
+    {
+     "label": "Approach",
+     "text": "We utilize a cross-attention mechanism to develop a method that effectively weights the relationships between diagnoses and treatments. Effectively repre- senting the clinical information contained in medical claims data, this approach generates more representative features for predicting MACE."
+    },
+    {
+     "label": "Approach",
+     "text": "The ROC-AUC score of our proposed cross-attention-based model was 0.7720, higher than other benchmark models including the conventional atherosclerotic cardiovascular disease model, the light gradient boosting machine, and a self-attention-based model."
+    },
+    {
+     "label": "Findings",
+     "text": "These results indicate that integrating the clinical structure of medical claims data using a cross-attention mechanism significantly enhances the performance of predictive models."
+    }
+   ]
   },
   {
    "id": "2612.20113",
@@ -2832,19 +2909,19 @@
    ]
   },
   {
-   "id": "MED-43128266",
-   "title": "The Making of Modern Prior Authorization: Expansion, Resistance, and Recalibration",
+   "id": "2609.24877",
+   "title": "Decomposing Error and Style in Automated Clinical Coding",
    "authors": [
-    "Gong S",
-    "Adams AS",
-    "Mello MM"
+    "Han-Chin Shing",
+    "Jack Moriarty",
+    "Ryan Ware"
    ],
-   "author_count": 3,
+   "author_count": 9,
    "org": null,
-   "date": "2026-12-03",
-   "source": "Journal of health politics, policy and law",
-   "url": "https://doi.org/10.1215/03616878-12921244",
-   "pdf": null,
+   "date": "2026-09-21",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2609.24877",
+   "pdf": "https://arxiv.org/pdf/2609.24877",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2852,7 +2929,24 @@
     "revenue-cycle": 18
    },
    "best": 18,
-   "slides": []
+   "slides": [
+    {
+     "label": "Abstract",
+     "text": "In automated clinical coding, where the label space spans tens of thousands of diagnosis and procedure codes, models are currently evaluated against a single gold annotation, treating any deviation as error."
+    },
+    {
+     "label": "Abstract",
+     "text": "But we find when two teams code the same 110 ACI-Bench encounters, they agree on only 73% of codes (Jaccard similarity) for the same note; even after an independent clinical audit removes erroneous codes, agreement rises only to 77%. Is that gap error or something systematic?"
+    },
+    {
+     "label": "Abstract",
+     "text": "We model the systematic component as coding style ψ, a coder- or site-specific policy over what to code and how much to document, and recast coding as p(code | note,ψ), estimating ψ with a 10-dimension rubric. If style were noise, conditioning on it would do nothing. Instead, across five datasets a model conditioned with a data-matching style raises ICD F1 by up to 26 points and an extreme mismatched one lowers it by up to 21."
+    },
+    {
+     "label": "Abstract",
+     "text": "Four prompt based coding methods spanning 39-49 F1 converge to 52-56 once style is supplied (All p<0.05). Much of what single-gold evaluation charges to model error is recoverable, unmodeled style."
+    }
+   ]
   },
   {
    "id": "2611.33897",
@@ -2951,14 +3045,17 @@
    ]
   },
   {
-   "id": "PMC-PMC13829060",
-   "title": "P-1233. Prior Authorization Policies and Delays in Infectious Disease Treatment: A Systematic Review of Healthcare Reform Implications",
-   "authors": [],
-   "author_count": 0,
+   "id": "MED-43048892",
+   "title": "The decision-making of a government-level medical coding committee: Infrastructuring a health classification",
+   "authors": [
+    "Robinson K",
+    "Barraclough S"
+   ],
+   "author_count": 2,
    "org": null,
-   "date": "2026-12-01",
-   "source": "Open forum infectious diseases",
-   "url": "https://europepmc.org/article/PMC/PMC13829060",
+   "date": "2026-11-18",
+   "source": "Health information management",
+   "url": "https://doi.org/10.1177/18333583261502966",
    "pdf": null,
    "code": null,
    "stars": null,
@@ -3064,19 +3161,19 @@
    ]
   },
   {
-   "id": "2608.30234",
-   "title": "CoLa-ICD: A Knowledge-Enhanced Framework for Long-Tail Automated Medical Coding",
+   "id": "MED-43050655",
+   "title": "The Economic and Health Care Utilization Burden of Prior Authorization in Plastic and Reconstructive Surgery: A Scoping Review",
    "authors": [
-    "Yihang Cheng",
-    "Veronica Liesaputra",
-    "Andrew Trotman"
+    "Jacobson R",
+    "Yoon M",
+    "Jereis F"
    ],
-   "author_count": 3,
+   "author_count": 5,
    "org": null,
-   "date": "2026-08-31",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2608.30234",
-   "pdf": "https://arxiv.org/pdf/2608.30234",
+   "date": "2026-11-18",
+   "source": "Annals of plastic surgery",
+   "url": "https://doi.org/10.1097/sap.0000000000004934",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3084,20 +3181,7 @@
     "revenue-cycle": 20
    },
    "best": 20,
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Automatic medical coding assigns ICD codes to clinical notes, but it remains challenging due to long documents, imbalanced label distributions, and diverse terms. These challenges are especially severe for rare codes, which have limited training instances and are easily confused with semantically similar labels."
-    },
-    {
-     "label": "Approach",
-     "text": "We introduce CoLa-ICD, a knowledge-enhanced framework for long-tail prediction. CoLa-ICD enriches ICD labels with external terms, models dependencies among related codes, and learns stronger alignment between label semantics and clinical evidence for long-tail prediction."
-    },
-    {
-     "label": "Findings",
-     "text": "Experiments show that CoLa-ICD improves long-tail prediction with larger gains in larger and sparser label spaces and achieves state-of-the-art performance in AUC, F1, and P@k. Our code is available at https://github.com/youwillbethebest/Cola-ICD."
-    }
-   ]
+   "slides": []
   },
   {
    "id": "2611.41288",
@@ -3183,19 +3267,19 @@
    ]
   },
   {
-   "id": "MED-42988324",
-   "title": "The Impact of Removing Prior Authorization for Guideline-Concordant Maintenance Inhaled Medications for COPD: A Population-Based Cohort Study",
+   "id": "2609.13005",
+   "title": "Tasks over Application Manuals: Revealing Gaps in Long-Horizon Procedural Reasoning for Language Models",
    "authors": [
-    "Johnson KM",
-    "Cheng L",
-    "Duan KI"
+    "Utkarsh Soni",
+    "Syed Shariyar Murtaza",
+    "Yifan Nie"
    ],
-   "author_count": 4,
+   "author_count": 5,
    "org": null,
-   "date": "2026-11-05",
-   "source": "Chest",
-   "url": "https://doi.org/10.1016/j.chest.2026.10.035",
-   "pdf": null,
+   "date": "2026-09-11",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2609.13005",
+   "pdf": "https://arxiv.org/pdf/2609.13005",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3203,7 +3287,32 @@
     "revenue-cycle": 21
    },
    "best": 21,
-   "slides": []
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Large language models (LLMs) have achieved strong performance on a wide range of natural language tasks, and recent benchmarks suggest that they are increasingly adept at multi-hop reasoning."
+    },
+    {
+     "label": "Background",
+     "text": "However, these benchmarks are typically short-horizon, requiring only a small number of retrieval or inference steps, and provide limited evidence of reliability on real-world tasks that involve following manuals spanning hundreds of pages with complex, interdependent guidelines."
+    },
+    {
+     "label": "Approach",
+     "text": "In this paper, we introduce Tasks over Application Manuals (TAM), a benchmark for evaluating long-horizon procedural reasoning. We construct TAM by curating real-world tasks from two domains: ICD-10-CM clinical coding (mapping medical conditions to diagnostic codes) and U.S. federal sentencing (computing crime sentencing guideline outcomes, specifically offense levels), with human-validated labels."
+    },
+    {
+     "label": "Approach",
+     "text": "Each task requires following an authoritative manual with tens of thousands of rules and executing a sequence of interdependent steps across different sections to produce an exact answer."
+    },
+    {
+     "label": "Findings",
+     "text": "We evaluate general-purpose prompting approaches, including retrieval-augmented generation, ReAct-style prompting, and an agent-harness baseline on GPT-5, and find that the best exact-match performance remains extremely low: 1% on ICD-10-CM coding and 15.5% on sentencing tasks."
+    },
+    {
+     "label": "Findings",
+     "text": "These results show that current benchmarks may overestimate LLM reasoning ability and miss a key challenge: reliably following long, rule-based procedures. The complete TAM data and code are publicly available."
+    }
+   ]
   },
   {
    "id": "2612.26279",
@@ -3297,18 +3406,18 @@
    ]
   },
   {
-   "id": "MED-42614779",
-   "title": "Artificial intelligence-assisted medical coding and DRG management: current applications, challenges, and future perspectives",
+   "id": "MED-42461368",
+   "title": "Recent Advances in AI for Automated ICD Coding: A Systematic Literature Review",
    "authors": [
-    "Ji D",
-    "Huang M",
-    "Wang L"
+    "Khalid AR",
+    "Ali H",
+    "Fathima K"
    ],
-   "author_count": 3,
+   "author_count": 5,
    "org": null,
-   "date": "2026-08-04",
-   "source": "Frontiers in medicine",
-   "url": "https://doi.org/10.3389/fmed.2026.1913896",
+   "date": "2026-07-16",
+   "source": "Journal of medical systems",
+   "url": "https://doi.org/10.1007/s10916-026-02429-7",
    "pdf": null,
    "code": null,
    "stars": null,
@@ -3319,24 +3428,32 @@
    "best": 22,
    "slides": [
     {
-     "label": "Abstract",
-     "text": "Artificial intelligence (AI) is reshaping the way medical information is processed and has shown considerable potential in medical record coding and diagnosis-related group (DRG) management."
+     "label": "Background",
+     "text": "International Classification of Diseases (ICD) codes enable correct billing, insurance reimbursement, and healthcare analytics. However, manual coding is time-consuming, expensive, and error-prone, creating bottlenecks in clinical workflow and limiting scalability. Artificial intelligence (AI) has emerged as a promising solution for automated ICD code assignment from unstructured clinical text."
     },
     {
-     "label": "Abstract",
-     "text": "Traditional medical record management mainly relies on manual coding and rule-based matching, which is often limited by low efficiency, heavy workload, and insufficient consistency, making it difficult to meet the demands of large-scale healthcare data processing."
+     "label": "Background",
+     "text": "This systematic review explores the current state of automated ICD coding research, examining models applied to diverse clinical documents including discharge summaries, electronic health records, nursing notes, and pathology reports. Following PRISMA guidelines, we searched six databases for studies published between 2019 and 2024, selecting 54 relevant studies from 4,280 initial citations."
     },
     {
-     "label": "Abstract",
-     "text": "In recent years, machine learning, deep learning, and natural language processing (NLP) have been increasingly applied to automated coding, clinical information extraction, and medical record quality control, and have gradually expanded to DRG grouping prediction, risk control, and hospital operation management."
+     "label": "Background",
+     "text": "Our analysis reveals the use of diverse datasets, preprocessing techniques, and feature extraction methods, alongside a clear evolution from traditional machine learning to deep learning approaches, with substantial architectural diversity across convolutional, recurrent, transformer, and hybrid models."
     },
     {
-     "label": "Abstract",
-     "text": "Large language models (LLMs) offer new opportunities for complex medical text understanding and candidate decision support; however, their application in medical record coding and DRG management remains at an early stage of validation and exploration."
+     "label": "Background",
+     "text": "Performance varies considerably across dataset configurations, with models achieving higher accuracy on frequent code subsets compared to full label spaces."
     },
     {
-     "label": "Abstract",
-     "text": "At present, this field still faces several challenges, including data heterogeneity, limited model interpretability, privacy and security concerns, and insufficient cross-institutional generalizability. Future efforts should focus on standardized validation, multimodal data integration, and human-AI collaboration mechanisms to promote the robust development of intelligent medical record management systems."
+     "label": "Background",
+     "text": "However, critical gaps persist: overreliance on single-language, single-institution datasets limits generalizability; difficulties in predicting rare codes remain unresolved; lack of model interpretability undermines clinical trust; and inconsistent evaluation protocols hinder meaningful comparison."
+    },
+    {
+     "label": "Approach",
+     "text": "To address these challenges, we propose a 5P evidence-grounded research agenda: Population Diversity, Performance Robustness, Prediction of Rare Codes, Provenance Transparency, and Practical Integration."
+    },
+    {
+     "label": "Findings",
+     "text": "These findings underscore AI's potential to transform ICD coding while highlighting the need for standardized benchmarks, rigorous external validation, multilingual datasets, and explainable architectures to enable equitable and effective deployment in real-world healthcare systems."
     }
    ]
   },
@@ -3433,19 +3550,19 @@
    ]
   },
   {
-   "id": "MED-42854882",
-   "title": "Rounding error dressed as reform: Implications of a large private health insurance company's prior authorization concession for patients undergoing electrophysiology procedures",
+   "id": "2612.23415",
+   "title": "Mind the Gap: A Diagnostic Study of Hybrid ICD Coding",
    "authors": [
-    "Lakkireddy D",
-    "Garg J",
-    "Yang CX"
+    "Zhisheng Sa",
+    "Leibo Liu",
+    "Sanja Lujic"
    ],
-   "author_count": 15,
+   "author_count": 5,
    "org": null,
-   "date": "2026-10-10",
-   "source": "Heart rhythm",
-   "url": "https://doi.org/10.1016/j.hrthm.2026.10.006",
-   "pdf": null,
+   "date": "2026-12-14",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.23415",
+   "pdf": "https://arxiv.org/pdf/2612.23415",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3453,7 +3570,28 @@
     "revenue-cycle": 23
    },
    "best": 23,
-   "slides": []
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Automated International Classification of Diseases (ICD) coding balances precision on common codes with coverage of rare and unseen codes. Supervised discriminative classifiers perform well on frequent codes but cannot predict codes outside their training set, whereas large language model (LLM) pipelines can retrieve from a broader codebook but are more expensive and less precise on common codes."
+    },
+    {
+     "label": "Approach",
+     "text": "We investigate whether a hybrid system resolves this trade-off. We build a two-stage hybrid and use it as a diagnostic instrument to find where the pipeline fails, and why. Oracle ablations on MIMIC-III and MIMIC-IV identify the LLM band verifier as the main bottleneck."
+    },
+    {
+     "label": "Approach",
+     "text": "Across prompts, the precision of accepted band codes stays at 0.22 to -.25 on MIMIC-III, near the 0.19 base rate: prompts shift the trade-off between false accepts and false rejects without improving separation. Ten prompt variants and a six-fold larger verifier do not fix it in our tests, and retrieval upgrades address a different failure mode."
+    },
+    {
+     "label": "Approach",
+     "text": "The hybrid trades micro-F1 for long-tail recovery at a cost of about five erroneous codes per correct recovery. Codes outside the classifier's training set become reachable through retrieval, but not accurate: out-of-distribution F1 stays far below deployment grade (0.085 and 0.049 micro-F1 on MIMIC-III and MIMIC-IV respectively)."
+    },
+    {
+     "label": "Approach",
+     "text": "Overall, the results support a discriminative-first deployment strategy: use per-class thresholds for common codes, apply targeted fixes to tail-specific components, and retain a human coder in the loop."
+    }
+   ]
   },
   {
    "id": "2612.33757",
@@ -3554,19 +3692,19 @@
    ]
   },
   {
-   "id": "MED-43070829",
-   "title": "Improving Postpartum Hemorrhage Outcomes Through Accurate Clinical Coding",
+   "id": "2609.12156",
+   "title": "A decision-basis contract for auditable LLM-assisted medical billing verification: deterministic rules, verbatim evidence, and fail-closed abstention",
    "authors": [
-    "Freedman AF",
-    "Hines N",
-    "Strickland B"
+    "Jan Hölter",
+    "Kevin Geis",
+    "Benjamin Raab"
    ],
-   "author_count": 6,
+   "author_count": 4,
    "org": null,
-   "date": "2026-11-23",
-   "source": "Clinical nurse specialist CNS",
-   "url": "https://doi.org/10.1097/nur.0000000000001005",
-   "pdf": null,
+   "date": "2026-09-10",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2609.12156",
+   "pdf": "https://arxiv.org/pdf/2609.12156",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3574,7 +3712,28 @@
     "revenue-cycle": 24
    },
    "best": 24,
-   "slides": []
+   "slides": [
+    {
+     "label": "Approach",
+     "text": "This work presents a proof of concept for auditable LLM-assisted medical billing verification based on a decision-basis contract. The contract separates deterministic checks of versioned fee-catalog rules from LLM-based assessment of free-text documentation. The deterministic layer resolves the applicable catalog release and checks code availability, quantity limits, and exclusions."
+    },
+    {
+     "label": "Approach",
+     "text": "The semantic layer classifies each claimed item as supported, contradicted, or missing required information. Support and contradiction require a verbatim evidence span; unavailable rule context, unsuccessful assessment, or missing required evidence prevents support through fail-closed abstention."
+    },
+    {
+     "label": "Approach",
+     "text": "We evaluated four locally run open-weight models on a synthetic catalog and 36 curated cases under the contract, an ablation without explicit documentation requirements, and an end-to-end baseline. Outcome agreement varied across models and showed no consistent advantage over the baseline."
+    },
+    {
+     "label": "Findings",
+     "text": "Explicit documentation requirements improved identification of missing information for all four models. The evidence gate also exposed cases in which correct raw judgments lacked valid evidence and were converted to incomplete decision-basis entries. The results show how explicit decision records can make rule findings, documentation judgments, and abstention reasons inspectable."
+    },
+    {
+     "label": "Findings",
+     "text": "Evaluation on real catalogs, independently annotated documentation, and with human reviewers is required to assess practical value."
+    }
+   ]
   },
   {
    "id": "2611.37906",
@@ -3669,18 +3828,16 @@
    ]
   },
   {
-   "id": "MED-42850941",
-   "title": "The professional knowledge, skills and specialist functions of certified clinical coding auditors",
+   "id": "MED-43128234",
+   "title": "Private Insurance as Informal Governance: Prior Authorization Rules and Care Delivery in the United States and Mixed Health Systems",
    "authors": [
-    "Robinson K",
-    "Gjorgioski S",
-    "Tassos M"
+    "Dutta S"
    ],
-   "author_count": 5,
+   "author_count": 1,
    "org": null,
-   "date": "2026-10-08",
-   "source": "Health information management : journal of the Health Information Management Association of Australia",
-   "url": "https://doi.org/10.1177/18333583261487269",
+   "date": "2026-12-03",
+   "source": "Journal of health politics, policy and law",
+   "url": "https://doi.org/10.1215/03616878-12921204",
    "pdf": null,
    "code": null,
    "stars": null,
@@ -3779,19 +3936,19 @@
    ]
   },
   {
-   "id": "2608.20887",
-   "title": "KREL: Automatic Medical Coding via Knowledge-Guided Reasoning over Clinical Evidence with LLMs",
+   "id": "MED-43114790",
+   "title": "Expert consensus on best practice for prior authorization in pulmonary arterial hypertension using a modified Delphi method",
    "authors": [
-    "Xubin Chen",
-    "Yipeng Zhou",
-    "Wen Sun"
+    "Muralidhar A",
+    "Zeiger T",
+    "Alvadzhyan V"
    ],
-   "author_count": 6,
+   "author_count": 14,
    "org": null,
-   "date": "2026-08-21",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2608.20887",
-   "pdf": "https://arxiv.org/pdf/2608.20887",
+   "date": "2026-12-01",
+   "source": "Journal of managed care & specialty pharmacy",
+   "url": "https://doi.org/10.18553/jmcp.2026.32.12.1529",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3799,28 +3956,7 @@
     "revenue-cycle": 26
    },
    "best": 26,
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Automatic Medical Coding (AMC), which assigns standardized International Classification of Diseases (ICD) codes to clinical notes, is essential for medical reimbursement, quality reporting, and clinical research."
-    },
-    {
-     "label": "Background",
-     "text": "Existing pre-trained language model (PLM)-based methods typically formulate AMC as an extreme multi-label classification problem over a predefined code set, while recent large language model (LLM)-based approaches instead frame it as generation or multi-step reasoning."
-    },
-    {
-     "label": "Background",
-     "text": "However, key challenges remain, including the extreme length of clinical notes that hinders effective interpretation, the vast ICD label space, and complex coding rules that are not explicitly captured by LLMs."
-    },
-    {
-     "label": "Approach",
-     "text": "In this work, we propose Knowledge-Guided Reasoning over Clinical Evidence with LLMs (KREL), a framework that leverages LLMs for clinical text understanding and reasoning while integrating external ICD coding guidelines as structured knowledge. This design enables tight coupling between domain knowledge and LLM reasoning, reducing hallucinations and improving compliance with coding standards."
-    },
-    {
-     "label": "Findings",
-     "text": "Experiments on benchmark datasets show that KREL consistently outperforms strong PLM-based and state-of-the-art LLM-based baselines."
-    }
-   ]
+   "slides": []
   },
   {
    "id": "2611.25898",
@@ -3907,19 +4043,17 @@
    ]
   },
   {
-   "id": "2609.13806",
-   "title": "Understanding the Limits of Agentic ICD Coding",
+   "id": "MED-43139192",
+   "title": "Prior Authorization to Reduce Health Care Costs: Repeal or Reform?",
    "authors": [
-    "Chong Yock Eng",
-    "Yushi Cao",
-    "Yiming Chen"
+    "Hoffer EP"
    ],
-   "author_count": 5,
+   "author_count": 1,
    "org": null,
-   "date": "2026-09-12",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2609.13806",
-   "pdf": "https://arxiv.org/pdf/2609.13806",
+   "date": "2026-12-04",
+   "source": "The American journal of medicine",
+   "url": "https://doi.org/10.1016/j.amjmed.2026.11.050",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3927,20 +4061,7 @@
     "revenue-cycle": 27
    },
    "best": 27,
-   "slides": [
-    {
-     "label": "Background",
-     "text": "ICD-10-CM codes are alphanumeric codes used in the US to classify diagnoses and injuries for medical billing and epidemiological reporting. Standard ICD-10-CM benchmarks report aggregate metrics that obscure performance on complex coding scenarios."
-    },
-    {
-     "label": "Approach",
-     "text": "We evaluate neural, workflow, and agentic systems on a rarity-stratified set of MIMIC-IV discharge summaries and identify two orthogonal failure modes. Neural classifiers exhibit a 0.43 micro-F1 gap between rare and common codes. Workflow systems handle rare codes well but score near zero on injury and external cause codes that require multi-step guideline following."
-    },
-    {
-     "label": "Approach",
-     "text": "A tool-augmented agentic configuration with structured access to official ICD-10-CM reference materials recovers up to 0.34 micro-F1 on this subset. No single system dominates across all conditions."
-    }
-   ]
+   "slides": []
   },
   {
    "id": "2612.04775",
@@ -4041,18 +4162,18 @@
    ]
   },
   {
-   "id": "MED-43000638",
-   "title": "Prior Authorization Outcomes for Advanced Dermatologic Therapies in a Centralized Coordination Model: A Postimplementation Descriptive Analysis",
+   "id": "MED-43128266",
+   "title": "The Making of Modern Prior Authorization: Expansion, Resistance, and Recalibration",
    "authors": [
-    "Chau CA",
-    "Klepser N",
-    "Yang C"
+    "Gong S",
+    "Adams AS",
+    "Mello MM"
    ],
-   "author_count": 6,
+   "author_count": 3,
    "org": null,
-   "date": "2026-11-10",
-   "source": "American journal of medical quality : the official journal of the American College of Medical Quality",
-   "url": "https://doi.org/10.1097/jmq.0000000000000364",
+   "date": "2026-12-03",
+   "source": "Journal of health politics, policy and law",
+   "url": "https://doi.org/10.1215/03616878-12921244",
    "pdf": null,
    "code": null,
    "stars": null,
@@ -4148,18 +4269,14 @@
    ]
   },
   {
-   "id": "MED-42953166",
-   "title": "A machine learning framework for predicting healthcare insurance claim denials",
-   "authors": [
-    "Jadoon MM",
-    "Miakhil O",
-    "Chakari NR"
-   ],
-   "author_count": 7,
+   "id": "PMC-PMC13829060",
+   "title": "P-1233. Prior Authorization Policies and Delays in Infectious Disease Treatment: A Systematic Review of Healthcare Reform Implications",
+   "authors": [],
+   "author_count": 0,
    "org": null,
-   "date": "2026-10-14",
-   "source": "Frontiers in health services",
-   "url": "https://doi.org/10.3389/frhs.2026.1927175",
+   "date": "2026-12-01",
+   "source": "Open forum infectious diseases",
+   "url": "https://europepmc.org/article/PMC/PMC13829060",
    "pdf": null,
    "code": null,
    "stars": null,
@@ -4168,36 +4285,7 @@
     "revenue-cycle": 29
    },
    "best": 29,
-   "slides": [
-    {
-     "label": "Abstract",
-     "text": "Introduction The denial of healthcare insurance claims imposes a significant burden on providers, leading to decreased revenue and inefficient operations. This research presents a predictive model to assist providers in managing claim submissions. Methods The framework uses a rule-based claim scrubber that authenticates submissions before sending them, matching them against known denial patterns."
-    },
-    {
-     "label": "Abstract",
-     "text": "It also employs a two-stage supervised pipeline. The study analyses 678,881 professional claim service lines submitted to a single U.S. payer between 2017 and 2024, of which 31.9% were denied. Stage 1 classifies a submitted line as accepted or denied using a Random Forest over 26 features."
-    },
-    {
-     "label": "Abstract",
-     "text": "Results On a temporally ordered, claim-grouped held-out partition of 139,615 lines that retains the natural denial prevalence, it attains a precisionrecall AUC of 0.777 (95% CI 0.770-0.784) against a no-skill baseline of 0.330, ROC-AUC 0.865, accuracy 0.794, balanced accuracy 0.784, recall 0.756 and Matthews correlation 0.552."
-    },
-    {
-     "label": "Abstract",
-     "text": "Stage 2 assigns a reason code over a 67-class label space covering 98.8% of denials, reaching 0.269 Top-1 and 0.498 Top-3 accuracy; the same model reaches 0.918 Top-3 when candidates are restricted to the five most frequent codes, and we report both because reason-code accuracy depends heavily on the label space."
-    },
-    {
-     "label": "Abstract",
-     "text": "Because Stage 2 scores only lines Stage 1 has flagged, end-to-end performance is the product of the two stages: the correct code appears among the first three candidates for 38.8% of all denied lines."
-    },
-    {
-     "label": "Abstract",
-     "text": "Class imbalance was addressed with the Synthetic Minority Over-Sampling Technique applied within training folds only; an ablation shows no measurable benefit at this prevalence (difference in average precision -0.0002, 95% CI -0.0009 to +0.0006) and worse calibration, which we report rather than omit. Tuned XGBoost and LightGBM baselines on the identical partition are statistically indistinguishable from the Random Forest."
-    },
-    {
-     "label": "Abstract",
-     "text": "Discussion The solution provides providers with a claim validation and denial-forecasting tool that reduces the denial rate and simplifies the revenue cycle."
-    }
-   ]
+   "slides": []
   },
   {
    "id": "2612.21091",
@@ -4290,19 +4378,19 @@
    ]
   },
   {
-   "id": "2609.19721",
-   "title": "LearnActCoder: Role-Aware Error Memory for Adaptive Clinical Coding Agents",
+   "id": "MED-43070829",
+   "title": "Improving Postpartum Hemorrhage Outcomes Through Accurate Clinical Coding",
    "authors": [
-    "Meysam Ghaffari",
-    "Bhaskar Sen",
-    "Nasim Sabetpour"
+    "Freedman AF",
+    "Hines N",
+    "Strickland B"
    ],
    "author_count": 6,
    "org": null,
-   "date": "2026-09-17",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2609.19721",
-   "pdf": "https://arxiv.org/pdf/2609.19721",
+   "date": "2026-11-23",
+   "source": "Clinical nurse specialist CNS",
+   "url": "https://doi.org/10.1097/nur.0000000000001005",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4310,32 +4398,7 @@
     "revenue-cycle": 30
    },
    "best": 30,
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Clinical coding agents repeatedly encounter the same failure modes, including unsupported codes, missed documented conditions, specificity errors, and procedure-coding convention mismatches."
-    },
-    {
-     "label": "Approach",
-     "text": "We introduce Learn-Then-Act, an inference-time adaptation framework that converts errors from a small labeled LEARN batch into a structured Mistake Knowledge Database (MistakeKDB). False-negative lessons are routed to a recall-oriented Coder, while false-positive lessons are routed to a precision-oriented Judge."
-    },
-    {
-     "label": "Approach",
-     "text": "We instantiate the framework in LearnActCoder, a Coder-Judge clinical coding pipeline with lookup-table grounding where available."
-    },
-    {
-     "label": "Findings",
-     "text": "On 150 matched MIMIC-III notes, structured MistakeKDB improves CPT F1 by 5.9 percentage points, while raw-example and reflection-style memories remain near the no-memory baseline; the ICD-9 improvement is not significant. On a matched MIMIC-IV cohort, memory shifts ICD-10 coding toward higher precision at a recall cost, leaving F1 statistically unchanged."
-    },
-    {
-     "label": "Findings",
-     "text": "Applying the same memory to 1,000 held-out MIMIC-III notes maintains a stable ICD operating point, providing scale/stability evidence. Overall, the results are consistent with structured, feedback-derived error memory being useful for adapting clinical coding behavior across cases without weight updates or changes to the underlying workflow."
-    },
-    {
-     "label": "Findings",
-     "text": "Absolute CPT/HCPCS performance remains low, and the system is evaluated retrospectively rather than in clinical deployment."
-    }
-   ]
+   "slides": []
   }
  ],
  "news": [
@@ -4408,6 +4471,42 @@
      "url": "https://www.hfma.org/payment-reimbursement-and-managed-care/aca-marketplace-enrollment-2027/",
      "date": "2026-12-18",
      "source": "HFMA"
+    },
+    {
+     "title": "Consent for AI, Hospital Bed Shortages, DRG Validation Audits, and a New Name for Cotiviti",
+     "url": "https://medlearn.com/icd10monitor/consent-for-ai-hospital-bed-shortages-drg-validation-audits-and-a-new-name-for-cotiviti/",
+     "date": "2026-12-17",
+     "source": "ICD10monitor"
+    },
+    {
+     "title": "Whose Time Counts? Medicare Changes Advance Care Planning Billing for 2027",
+     "url": "https://medlearn.com/icd10monitor/whose-time-counts-medicare-changes-advance-care-planning-billing-for-2027/",
+     "date": "2026-12-17",
+     "source": "ICD10monitor"
+    },
+    {
+     "title": "CERT2026: Measured Payment Accuracy Slipped, and Documentation is the Culprit",
+     "url": "https://medlearn.com/icd10monitor/cert2026-measured-payment-accuracy-slipped-and-documentation-is-the-culprit/",
+     "date": "2026-12-17",
+     "source": "ICD10monitor"
+    },
+    {
+     "title": "11 things to know about health system financials",
+     "url": "https://www.hfma.org/fast-finance/11-things-to-know-about-health-system-financials/",
+     "date": "2026-12-15",
+     "source": "HFMA"
+    },
+    {
+     "title": "Worksheet S-12 reporting raises the stakes for hospital price transparency",
+     "url": "https://www.hfma.org/payment-reimbursement-and-managed-care/worksheet-s-12-reporting/",
+     "date": "2026-12-11",
+     "source": "HFMA"
+    },
+    {
+     "title": "Mastering Vascular Intervention Coding for Maximum Catheterization, Stenting, and Imaging Accuracy",
+     "url": "https://medlearn.com/icd10monitor/mastering-vascular-intervention-coding-for-maximum-catheterization-stenting-and-imaging-accuracy/",
+     "date": "2026-12-11",
+     "source": "ICD10monitor"
     }
    ]
   }
