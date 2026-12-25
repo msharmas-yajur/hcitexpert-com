@@ -15,7 +15,7 @@ tags:
   - Patient Education
   - Health Literacy
   - Claude
-last_modified_at: 2026-12-25 17:20:54 +0530
+last_modified_at: 2026-12-25 18:00:07 +0530
 mentions:
   - name: "Digital twin"
     description: "A virtual representation of a natural or engineered system that is updated with data from its physical counterpart"
@@ -35,7 +35,7 @@ faq:
   - q: "Does Body Atlas use real patient data?"
     a: "No. Both people, the lab and every value are invented. Nobody's health data is on the site, and the page does not ask for a report."
   - q: "Is Body Atlas a digital twin?"
-    a: "It is a showcase of the visible part of the idea. By the US National Academies definition, a digital twin is dynamically updated with data from its physical twin and has a predictive capability. Body Atlas is not updated by a real person's data, and it predicts nothing."
+    a: "It is a showcase of the visible part of the idea. By the US National Academies definition, a digital twin is dynamically updated with data from its physical twin and has a predictive capability. Body Atlas is not updated by a real person's data, and it predicts nothing. Its Twin mode shows how updating works, using thirteen invented months of blood tests and watch signals."
   - q: "Does a result outside the lab range mean something is wrong?"
     a: "Not by itself. A flag means a number is outside the range that one lab prints. It does not say that something is wrong, or that the number needs fixing. A clinician can say what it means for you."
   - q: "Can I make a Body Atlas from my own lab report?"
@@ -67,7 +67,7 @@ The US National Academies of Sciences, Engineering, and Medicine published a [re
 
 > A digital twin is a set of virtual information constructs that mimics the structure, context, and behavior of a natural, engineered, or social system (or system-of-systems), is dynamically updated with data from its physical twin, has a predictive capability, and informs decisions that realize value. The bidirectional interaction between the virtual and the physical is central to the digital twin.
 
-By that definition, Body Atlas shows only the visible part of the idea. It puts results on a body, but it is not updated by a real person's data, and it predicts nothing. The same report says many researchers hold that digital twins "are not yet in practical use for decision-making in the biomedical space", while extensive work on them continues.
+By that definition, Body Atlas shows only the visible part of the idea. It puts results on a body, but it is not updated by a real person's data, and it predicts nothing. Its [Twin mode](/body-atlas/?twin) shows how updating works, with thirteen invented months of blood tests and watch signals. The same report says many researchers hold that digital twins "are not yet in practical use for decision-making in the biomedical space", while extensive work on them continues.
 
 <aside class="resource-box" aria-label="Digital twin resources" markdown="1">
 
@@ -95,6 +95,7 @@ By that definition, Body Atlas shows only the visible part of the idea. It puts 
 - **Open any result.** Each one shows the value, the lab range, what the test measures, what higher or lower can mean, one practical step, and links to medical sources.
 - **See the links between results.** In the male sample, low iron could be making HbA1c read higher than it should, so the blood results change how the sugar result is read.
 - **Listen to it.** Turn on narration for a spoken explanation at each stop, with a different voice for each body.
+- **Try Twin mode.** [Open it](/body-atlas/?twin) and drag through thirteen invented months. An invented watch sends a resting heart rate, sleep and steps on most days, and five blood tests update the body. Organs glow amber when a repeated test is outside the lab range, and the heart beats at the rate shown.
 - **Search and filter.** All results are in one list, with trends where there are earlier readings.
 - **Leave with questions.** The last stop is a list of priorities and questions for a doctor.
 
@@ -167,7 +168,7 @@ No. Both people, the lab and every value are invented. Nobody's health data is o
 
 ### Is Body Atlas a digital twin?
 
-It is a showcase of the visible part of the idea. By the US National Academies definition, a digital twin is dynamically updated with data from its physical twin and has a predictive capability. Body Atlas is not updated by a real person's data, and it predicts nothing.
+It is a showcase of the visible part of the idea. By the US National Academies definition, a digital twin is dynamically updated with data from its physical twin and has a predictive capability. Body Atlas is not updated by a real person's data, and it predicts nothing. Its Twin mode shows how updating works, using thirteen invented months of blood tests and watch signals.
 
 ### Does a result outside the lab range mean something is wrong?
 

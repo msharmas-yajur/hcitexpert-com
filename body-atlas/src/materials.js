@@ -51,12 +51,12 @@ export const shared = { uTime: { value: 0 }, uScan: { value: 1 }, uScanOn: { val
 
 export function organMaterial(color, pattern, { relief = 1, coat = .35 } = {}) {
   const m = new THREE.MeshPhysicalMaterial({ color, roughness: .4, clearcoat: coat, clearcoatRoughness: .28, transparent: true, opacity: 1, side: THREE.FrontSide });
-  m.userData.glow = { value: 0 };
+  m.userData.glow = { value: 0 }; m.userData.warn = { value: 0 };
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, shared, { uGlow: m.userData.glow, uRelief: { value: relief } });
+    Object.assign(s.uniforms, shared, { uGlow: m.userData.glow, uWarn: m.userData.warn, uRelief: { value: relief } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position*100.;');
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vP; vec3 vFlatN; uniform float uGlow; uniform float uRelief;' + NOISE)
+      .replace('#include <common>', '#include <common>\nvarying vec3 vP; vec3 vFlatN; uniform float uGlow; uniform float uWarn; uniform float uRelief;' + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>\nfloat hgt=0.; float rough=.4; {vec3 p=vP; vec3 base=diffuseColor.rgb; ${PATTERNS[pattern]} diffuseColor.rgb=base;}`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=rough;')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
@@ -64,7 +64,7 @@ export function organMaterial(color, pattern, { relief = 1, coat = .35 } = {}) {
           float px=length(fwidth(vP)); float k=.0011*uRelief*(1.-smoothstep(.03,.16,px)); vec3 smoothN=normal; float hx=clamp(dFdx(hgt),-.35,.35)*k, hy=clamp(dFdy(hgt),-.35,.35)*k;
           normal=normalize(abs(det)*normal-sign(det)*(hx*r1+hy*r2)); float edge=abs(dot(normalize(vViewPosition),smoothN)); normal=normalize(mix(smoothN,normal,smoothstep(.05,.45,edge))); vFlatN=smoothN; }`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        { float fr=pow(1.-clamp(abs(dot(normalize(vViewPosition),vFlatN)),0.,1.),3.); totalEmissiveRadiance+=vec3(.16,.62,.78)*fr*(.22+.5*uGlow); }`);
+        { float fr=pow(1.-clamp(abs(dot(normalize(vViewPosition),vFlatN)),0.,1.),3.); totalEmissiveRadiance+=vec3(.16,.62,.78)*fr*(.22+.5*uGlow)*(1.-min(1.,uWarn))+vec3(1.,.42,.06)*uWarn*(.30+1.5*fr); }`);
   };
   m.customProgramCacheKey = () => 'organ-' + pattern;
   return m;

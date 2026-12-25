@@ -36,6 +36,8 @@ const STOPS = {
   thyroid: { on: ['thyroid'], dir: V(.28, .06, 1), fit: 2.5, near: ['trachea', 'larynx'] },
 };
 
+const WARN = { heart: ['heart', 'coronary_arteries'], blood: ['marrow'], immune: ['spleen'], pancreas: ['pancreas'], liver: ['liver'], kidneys: ['kidney_l', 'kidney_r'], bones: ['bones'], thyroid: ['thyroid'] };
+
 export async function createScene(host, { buffer, reduced }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
@@ -118,7 +120,7 @@ export async function createScene(host, { buffer, reduced }) {
 
   // ---- state
   const layers = { skin: true, skeleton: true, vessels: true, organs: true };
-  const st = { stop: null, roam: false, isolate: false, paused: false, reduced, inset: { l: 0, r: 0, t: 0, b: 0 }, w: 1, h: 1, scanOn: 1 };
+  const st = { stop: null, roam: false, twin: false, bpm: 63, isolate: false, paused: false, reduced, inset: { l: 0, r: 0, t: 0, b: 0 }, w: 1, h: 1, scanOn: 1 };
   // Rotation runs by itself on the whole body. spinOff remembers that the visitor stopped it; organs only turn when asked.
   let tween = null, autoSpin = false, spinOff = false, dirty = true;
   const spin = (v) => { if (v !== autoSpin) { autoSpin = v; api.onSpin?.(v); } dirty = true; }, spinHere = () => !st.stop && !spinOff && !st.paused && !st.reduced;
@@ -135,7 +137,7 @@ export async function createScene(host, { buffer, reduced }) {
     const p = parts[name]; const s = st.stop && STOPS[st.stop];
     if (!layers[p.layer] && p.layer !== 'extra' && !(s && s.on.includes(name))) return 0;
     if (!s || (st.roam && !st.isolate)) { // whole body
-      return { skin: 1, ghost: .62, bones: .30, marrow: 0, arteries: .95, veins: .75, great_veins: .75, lung_l: .5, lung_r: .5, small_intestine: .8, colon: .8, stomach: .9 }[name] ?? 1;
+      return { skin: 1, ghost: .62, bones: .30, marrow: st.twin ? .9 : 0, arteries: .95, veins: .75, great_veins: .75, lung_l: .5, lung_r: .5, small_intestine: .8, colon: .8, stomach: .9 }[name] ?? 1;
     }
     if (s.on.includes(name)) return 1;
     if (st.isolate) return 0;
@@ -179,6 +181,8 @@ export async function createScene(host, { buffer, reduced }) {
     return { d: dist, t: sp.center, p: sp.center.clone().addScaledVector(s.dir.clone().normalize(), dist + (id ? sp.radius * .3 : 0)) };
   };
   const applyInset = () => { back.material.uniforms.uMid.value.set((st.inset.l + (st.w - st.inset.l - st.inset.r) / 2) / st.w, .53); const x = (st.inset.r - st.inset.l) / 2, y = (st.inset.b - st.inset.t) / 2; camera.setViewOffset(st.w, st.h, x, y, st.w, st.h); };
+  // the skeleton and marrow are drawn faintly on the whole body, so they need a stronger glow
+  const twinGlow = (levels) => { for (const id in STOPS) for (const n of WARN[id] || []) { const u = parts[n].mat.userData.warn, v = (levels[id] || 0) * (id === 'bones' ? 2.6 : id === 'blood' ? 2 : 1); if (st.reduced) u.value = v; else gsap.to(u, { value: v, duration: .6, overwrite: true, onUpdate: () => { dirty = true; } }); } dirty = true; };
   const setRoam = (v) => { if (v === st.roam) return; st.roam = v; refresh(.7); api.onRoam?.(v); };
   const fly = (id, dur = 2.2, done) => {
     const to = viewFor(id); tween?.kill(); settle(); setRoam(false); spin(spinHere());
@@ -196,7 +200,7 @@ export async function createScene(host, { buffer, reduced }) {
   };
 
   // ---- frame
-  let simT = 0, tick = false, pace = 16, last = performance.now(), slow = 0, frames = 0; const tmp = V(), beatAt = (t) => { const x = (t * 1.05) % 1; const g = (c, w) => Math.exp(-Math.pow((x - c) / w, 2)); return g(.12, .055) + .55 * g(.32, .07); };
+  let simT = 0, tick = false, pace = 16, last = performance.now(), slow = 0, frames = 0; let beats = 0; const tmp = V(), beatAt = (t) => { const x = t % 1; const g = (c, w) => Math.exp(-Math.pow((x - c) / w, 2)); return g(.12, .055) + .55 * g(.32, .07); };
   const gone = new AbortController(), pointer = { x: 0, y: 0 }; host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); pointer.x = (e.clientX - r.left) / r.width * 2 - 1; pointer.y = (e.clientY - r.top) / r.height * 2 - 1; dirty = true; }, { passive: true, signal: gone.signal });
   const held = new Map(), up = (e) => held.delete(e.pointerId);
   host.addEventListener('pointerdown', (e) => { if (e.target === renderer.domElement) held.set(e.pointerId, [e.clientY, e.button === 0 && !e.shiftKey && !e.ctrlKey && !e.metaKey]); }, { capture: true, signal: gone.signal });
@@ -204,9 +208,9 @@ export async function createScene(host, { buffer, reduced }) {
   for (const n of ['pointerup', 'pointercancel']) window.addEventListener(n, up, { signal: gone.signal });
   host.addEventListener('wheel', (e) => { e.preventDefault(); e.stopPropagation(); api.zoom(Math.exp(Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode ? 30 : 1))) * (e.ctrlKey ? .008 : .0022))); }, { capture: true, passive: false, signal: gone.signal });
   const step = (dt) => {
-    const moving = !st.paused && !st.reduced; if (moving) simT += dt;
+    const moving = !st.paused && !st.reduced; if (moving) { simT += dt; beats += dt * st.bpm / 60; }
     shared.uTime.value = simT;
-    const beat = moving ? beatAt(simT) : 0, br = .5 - .5 * Math.cos(simT * 1.45);
+    const beat = moving ? beatAt(beats) : 0, br = .5 - .5 * Math.cos(simT * 1.45);
     for (const n of ['heart', 'coronary_arteries']) parts[n].mesh.scale.set(1 - beat * .045, 1 - beat * .03, 1 - beat * .045);
     for (const n of ['lung_l', 'lung_r']) parts[n].mesh.scale.set(1 + br * .022, 1 + br * .03, 1 + br * .04);
     for (const n of ['liver', 'stomach', 'spleen', 'gallbladder']) parts[n].mesh.position.y = parts[n].home.y - br * .004;
@@ -250,6 +254,8 @@ export async function createScene(host, { buffer, reduced }) {
     resize(w, h, inset) { const first = st.w === 1; const changed = w !== st.w || h !== st.h; Object.assign(st, { w, h, inset }); camera.aspect = w / h; applyInset(); renderer.setSize(w, h, false); dirty = true; if (first || (changed && !tween)) fly(st.stop, 0); },
     go(id, instant) { const s = id && STOPS[id] ? id : null; st.isolate = s ? st.isolate : false; st.stop = s; refresh(instant ? 0 : 1.2); fly(s, instant ? 0 : 2.2); },
     isolate(v) { st.isolate = v && !!st.stop; refresh(.8); fly(st.stop, 1.1); return st.isolate; },
+    // Twin mode: which organs glow amber (0 to 1 each), and how fast the heart beats. null returns to the normal view.
+    twin(levels) { const on = !!levels; if (on !== st.twin) { st.twin = on; refresh(.8); } if (!on) st.bpm = 63; twinGlow(levels || {}); }, pulse(bpm) { st.bpm = bpm; }, get bpm() { return st.bpm; }, get beats() { return beats; },
     isolateOff() { st.isolate = false; },
     layer(n, v) { layers[n] = v; refresh(.5); }, pause(v) { st.paused = v; spin(spinHere()); },
     spin(v) { spinOff = !v; spin(v); }, get spinning() { return autoSpin; }, get stopped() { return spinOff; },
@@ -259,7 +265,7 @@ export async function createScene(host, { buffer, reduced }) {
     turn(a) { spin(false); const o = camera.position.clone().sub(controls.target).applyAxisAngle(V(0, 1, 0), a); camera.position.copy(controls.target).add(o); dirty = true; },
     dispose() {
       gone.abort(); tween?.kill(); gsap.killTweensOf(st); renderer.setAnimationLoop(null); controls.dispose();
-      for (const n in parts) { parts[n].tw?.kill(); if (parts[n].mat.userData.glow) gsap.killTweensOf(parts[n].mat.userData.glow); }
+      for (const n in parts) { parts[n].tw?.kill(); for (const k of ['glow', 'warn']) if (parts[n].mat.userData[k]) gsap.killTweensOf(parts[n].mat.userData[k]); }
       scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); scene.environment.dispose(); key.shadow.map?.dispose(); renderer.dispose(); renderer.domElement.remove(); renderer.forceContextLoss();
     },
     project(v) { tmp.copy(v).project(camera); return { x: (tmp.x + 1) / 2 * st.w, y: (1 - tmp.y) / 2 * st.h }; },

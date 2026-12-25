@@ -3,6 +3,8 @@
 // step: one practical step, goal: lab range versus personal goal, src: keys in SOURCES.
 const ML = 'https://medlineplus.gov/lab-tests/';
 export const SOURCES = {
+  rate: ['American Heart Association: All about heart rate', 'https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse'],
+  sleep: ['US CDC: About sleep', 'https://www.cdc.gov/sleep/about/index.html'],
   cbc: ['MedlinePlus: Complete blood count', ML + 'complete-blood-count-cbc/'],
   hb: ['MedlinePlus: Hemoglobin test', ML + 'hemoglobin-test/'],
   hct: ['MedlinePlus: Hematocrit test', ML + 'hematocrit-test/'],
