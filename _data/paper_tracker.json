@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:09:41Z",
+ "updated": "2026-12-25T10:17:51Z",
  "counts": {
   "healthcare-ai": 16,
   "healthcare-agents": 30,
@@ -124,7 +124,7 @@
    "url": "https://arxiv.org/abs/2612.39766",
    "pdf": "https://arxiv.org/pdf/2612.39766",
    "code": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-   "stars": 1202,
+   "stars": 1216,
    "upvotes": 215,
    "topics": {
     "agentic-ai": 1
@@ -631,16 +631,36 @@
    "best": 4,
    "people": [
     {
-     "id": "xin-liu",
-     "name": "Xin Liu"
-    },
-    {
      "id": "avinatan-hassidim",
      "name": "Avinatan Hassidim"
     },
     {
      "id": "yossi-matias",
      "name": "Yossi Matias"
+    },
+    {
+     "id": "david-racz",
+     "name": "David Racz"
+    },
+    {
+     "id": "dale-r-webster",
+     "name": "Dale R. Webster"
+    },
+    {
+     "id": "samuel-schmidgall",
+     "name": "Samuel Schmidgall"
+    },
+    {
+     "id": "jihyeon-lee",
+     "name": "Jihyeon Lee"
+    },
+    {
+     "id": "tao-tu",
+     "name": "Tao Tu"
+    },
+    {
+     "id": "meet-shah",
+     "name": "Meet Shah"
     },
     {
      "id": "tim-strother",
@@ -653,34 +673,6 @@
     {
      "id": "vivek-natarajan",
      "name": "Vivek Natarajan"
-    },
-    {
-     "id": "dale-r-webster",
-     "name": "Dale R. Webster"
-    },
-    {
-     "id": "david-racz",
-     "name": "David Racz"
-    },
-    {
-     "id": "jihyeon-lee",
-     "name": "Jihyeon Lee"
-    },
-    {
-     "id": "meet-shah",
-     "name": "Meet Shah"
-    },
-    {
-     "id": "pushmeet-kohli",
-     "name": "Pushmeet Kohli"
-    },
-    {
-     "id": "samuel-schmidgall",
-     "name": "Samuel Schmidgall"
-    },
-    {
-     "id": "tao-tu",
-     "name": "Tao Tu"
     },
     {
      "id": "yun-liu",
@@ -701,6 +693,14 @@
     {
      "id": "mike-schaekermann",
      "name": "Mike Schaekermann"
+    },
+    {
+     "id": "pushmeet-kohli",
+     "name": "Pushmeet Kohli"
+    },
+    {
+     "id": "xin-liu",
+     "name": "Xin Liu"
     }
    ],
    "slides": [
