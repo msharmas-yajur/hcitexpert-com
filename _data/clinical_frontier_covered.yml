@@ -410,4 +410,6 @@ covered:
     sources:
       - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
 
-held: []
+held:
+  - date: 2026-12-25
+    reason: "held: could not meet the research standard. blog.google, research.google, blogs.nvidia.com and openai.com do not resolve in this session, and who.int, pubmed, arxiv, pib.gov.in, gov.uk, fda.gov and cdc.gov are refused by the network policy, so no source from outside the lab announcement could be fetched. Only anthropic.com loads, and its December items are already covered (Opus 5.6 and Sonnet 5.6 in Issue 040, Claude Conjectures in Issue 039; the Model Hardware Standard post of 2026-12-16 has no healthcare claim). Angle considered: lab-information-systems-qc (unused). Owner action: allow those hosts in the environment network policy."
