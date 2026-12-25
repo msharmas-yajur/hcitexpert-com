@@ -21,5 +21,6 @@ Founder and editor: Manish Sharma. Publisher: Yajur Healthcare (https://yajur.ai
 - [Archive and latest articles](https://hcitexpert.com/#archive)
 - [Write for us](https://hcitexpert.com/why-publish-on-hcitexpert-blog/)
 - [Contact](https://hcitexpert.com/contact-us/)
+- [Privacy and cookies](https://hcitexpert.com/privacy/)
 - [RSS feed](https://hcitexpert.com/feed.xml)
 - [Sitemap](https://hcitexpert.com/sitemap.xml)

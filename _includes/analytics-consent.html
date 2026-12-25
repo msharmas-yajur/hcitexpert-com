@@ -1,0 +1,84 @@
+{%- comment -%}
+  Google Analytics and the cookie notice, live builds only (ID in _config.yml).
+  Europe (by the device's time zone) and browsers sending Global Privacy Control: nothing loads until "Allow".
+  Everywhere else: Analytics loads, and "No thanks" stops it and deletes its cookies.
+  Any element with data-cookie-settings reopens the notice. Keep _pages/privacy.html in step with this file.
+{%- endcomment -%}
+{% if site.google_analytics and jekyll.environment == 'production' %}
+<section class="cookie-note" id="cookie-note" aria-label="Cookie choice" tabindex="-1" data-nosnippet hidden>
+  <p>We use Google Analytics cookies to count visits and see which articles are read. No advertising. <a href="{{ '/privacy/' | relative_url }}">Privacy and cookies</a></p>
+  <div class="cookie-note-actions">
+    <button type="button" data-choice="no">No thanks</button>
+    <button type="button" data-choice="yes">Allow</button>
+  </div>
+</section>
+<script>
+(function () {
+  var ID = {{ site.google_analytics | jsonify }}, KEY = 'hcit-analytics-choice', YEAR = 31536e6;
+  var EUROPE = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','CH','GB'];
+  var note = document.getElementById('cookie-note'), loaded = false;
+
+  function saved() {
+    try { var c = JSON.parse(localStorage.getItem(KEY)); return c && Date.now() - c.at < YEAR ? c.choice : null; } catch (e) { return null; }
+  }
+  function askFirst() {
+    if (navigator.globalPrivacyControl) return true;
+    var zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return !zone || /^(Europe|Arctic)\/|^Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)$|^Asia\/(Nicosia|Famagusta)$|^Africa\/Ceuta$|^Indian\/(Reunion|Mayotte)$|^America\/(Cayenne|Guadeloupe|Martinique)$/.test(zone);
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+
+  function start(allowed) {
+    window['ga-disable-' + ID] = false;
+    if (loaded) { if (allowed) gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
+    loaded = true;
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    // Google also checks the visitor's country, which catches Europeans whose device clock is set elsewhere.
+    if (!allowed) gtag('consent', 'default', { analytics_storage: 'denied', region: EUROPE });
+    gtag('js', new Date());
+    gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  function stop() {
+    window['ga-disable-' + ID] = true;
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (!/^_ga(_|$)/.test(name)) return;
+      ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+
+  note.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-choice]');
+    if (!b) return;
+    try { localStorage.setItem(KEY, JSON.stringify({ choice: b.dataset.choice, at: Date.now() })); } catch (err) {}
+    if (b.dataset.choice === 'yes') start(true); else stop();
+    note.hidden = true;
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-cookie-settings]')) return;
+    e.preventDefault(); note.hidden = false; note.focus();
+  });
+
+  // Goals (marked as key events in Analytics): following the blog and emailing us. The address itself is not sent.
+  var CHANNELS = [[/linkedin\.com\/company\/hcitexpert/i, 'linkedin'], [/telegram\.me\/HCITExpert/i, 'telegram'], [/\/feed\.xml$/, 'rss']];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a || !loaded) return;
+    if (/^mailto:/i.test(a.href)) { gtag('event', 'contact_email_click'); return; }
+    CHANNELS.forEach(function (c) { if (c[0].test(a.href)) gtag('event', 'follow_click', { channel: c[1] }); });
+  });
+
+  var choice = saved();
+  if (choice === 'yes') start(true);
+  else if (choice !== 'no') { if (!askFirst()) start(false); note.hidden = false; }
+})();
+</script>
+{% endif %}
