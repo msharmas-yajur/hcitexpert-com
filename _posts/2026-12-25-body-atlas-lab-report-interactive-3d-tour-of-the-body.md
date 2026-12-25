@@ -3,8 +3,8 @@ title: "Body Atlas: A Lab Report as an Interactive 3D Tour of the Body"
 date: 2026-12-25 11:11:02 +0530
 author: Manish Sharma
 description: "Body Atlas turns a lab report into a guided 3D tour of the body. Try it with a fictional sample report, see what it explains and what it does not, and copy the prompt to build a private version from your own report."
-keywords: "Body Atlas, lab report explained, blood test 3D, interactive anatomy, patient education, health literacy, Three.js, Claude prompt, personal health records"
-image: /assets/body-atlas/share.jpg
+keywords: "Body Atlas, digital twin, digital twins in healthcare, lab report explained, blood test 3D, interactive anatomy, patient education, health literacy, Three.js, Claude prompt, personal health records"
+image: /assets/body-atlas/share-vitruvian.jpg
 categories:
   - Healthcare Technology
   - AI/ML/DL
@@ -27,9 +27,33 @@ Body Atlas is an attempt at a different first page. It places each result on the
   <a class="btn btn-yellow" href="/body-atlas/">Open the 3D tour</a>
 </aside>
 
-<a href="/body-atlas/"><img src="/assets/body-atlas/share.jpg" width="1200" height="630" alt="The Body Atlas heart close-up, with muscle fibres and the large vessels, inside a translucent body"></a>
+<a href="/body-atlas/"><img src="/assets/body-atlas/share-vitruvian.jpg" width="1200" height="630" alt="The Body Atlas opening view: a translucent body with its organs and vessels, posed like the Vitruvian Man inside a circle and a square"></a>
 
 **This is a digital twin showcase, and all of its data is synthetic.** Both people, the lab and every value are invented. Nobody's health data is on this site.
+
+The opening view borrows its pose from Leonardo da Vinci's Vitruvian Man: arms and legs drawn twice, inside a circle and a square.
+
+## What is a digital twin?
+
+The US National Academies of Sciences, Engineering, and Medicine published a [report on digital twins](https://doi.org/10.17226/26894) in 2024. It uses this definition:
+
+> A digital twin is a set of virtual information constructs that mimics the structure, context, and behavior of a natural, engineered, or social system (or system-of-systems), is dynamically updated with data from its physical twin, has a predictive capability, and informs decisions that realize value. The bidirectional interaction between the virtual and the physical is central to the digital twin.
+
+By that definition, Body Atlas shows only the visible part of the idea. It puts results on a body, but it is not updated by a real person's data, and it predicts nothing. The same report says many researchers hold that digital twins "are not yet in practical use for decision-making in the biomedical space", while extensive work on them continues.
+
+**Read and watch more**
+
+- [Building digital twins and hearts](https://www.nhlbi.nih.gov/news/2025/building-digital-twins-and-hearts), US National Heart, Lung, and Blood Institute, January 2025. It describes how Johns Hopkins researchers build a computer simulation of a patient's heart to plan treatment for atrial fibrillation. The article also includes [this video](https://youtu.be/EjY4DMva6wk).
+- [Building Digital Twins for Cardiovascular Health: From Principles to Clinical Impact](https://www.ahajournals.org/doi/full/10.1161/JAHA.123.031981), Journal of the American Heart Association, 2024. It covers models of the heart and circulation, and how to check that such models can be trusted.
+- [Foundational Research Gaps and Future Directions for Digital Twins](https://www.nationalacademies.org/projects/DEPS-BMSA-21-03), National Academies, 2024. This is the project page for the report quoted above.
+
+**Projects to follow**
+
+- [Virtual Human Twins Initiative](https://digital-strategy.ec.europa.eu/en/policies/virtual-human-twins), European Commission. It calls a virtual human twin "a digital representation of a human health or disease state", and supports the development and use of such twins in health and care.
+- [Duke Digital Twin Initiative](https://comphealth.duke.edu/digital-twin-initiative/), Duke University, US. Its first pilot is a heart failure twin, with the long-term aim of spotting a decline before symptoms or a hospital stay.
+- [Neurotwin](https://www.neurotwin.eu/), funded by the European Union. It builds personal brain models to plan non-invasive brain stimulation, with a focus on Alzheimer's disease.
+- [Human Digital Twin Platform](https://techport.nasa.gov/projects/154412), NASA, completed in 2024. It paired a 3D avatar with wearable sensors to track vital signs, sleep and readiness, with long space missions in mind.
+- [Twin Health India](https://ind.twinhealth.com/), a company. It says its AI digital twin uses daily data to model a member's metabolism and guide a care plan for conditions such as type 2 diabetes. We have not checked the results it reports, and this link is not a recommendation.
 
 ## What you can do in it
 

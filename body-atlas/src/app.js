@@ -127,7 +127,7 @@ export function mount(root, cfg) {
     // a label only changes side once its point is clearly across, so labels do not flicker as the body turns
     const seen = tags.filter((t) => !t.off).sort((a, b) => a.s.x - b.s.x), focus = organ(), mid = focus ? seen.reduce((n, t) => n + t.s.x, 0) / (seen.length || 1) : cx;
     seen.forEach((t, i) => { if (!t.side) t.side = focus ? (i < seen.length / 2 ? -1 : 1) : Math.abs(t.s.x - cx) < 14 ? (L.length <= Rr.length ? -1 : 1) : t.s.x < cx ? -1 : 1; else if ((t.s.x - mid) * t.side < -26) t.side = -t.side; (t.side < 0 ? L : Rr).push(t); });
-    const spread = Math.min((x1 - x0) / 2, focus ? 330 : 250);
+    const spread = Math.min((x1 - x0) / 2, focus ? 330 : 365);
     for (const [col, side] of [[L, -1], [Rr, 1]]) { col.sort((a, b) => a.s.y - b.s.y); let y = y0; const gap = phone() ? 5 : 9; const tot = col.reduce((n, t) => n + t.h + gap, 0); col.forEach((t, i) => { const rest = col.slice(i).reduce((n, q) => n + q.h + gap, 0); t.y = Math.max(y, Math.min(t.s.y - t.h / 2, y1 - rest)); y = t.y + t.h + gap; }); if (tot > y1 - y0) col.forEach((t, i) => { t.y = y0 + i * (y1 - y0) / col.length; });
       col.forEach((t) => { const edge = cx + side * spread, gx = side < 0 ? edge : edge - t.w, k = t.x === null || S.reduced ? 1 : .16, x = t.x = k === 1 ? gx : t.x + (gx - t.x) * k; t.y = t.py = k === 1 ? t.y : t.py + (t.y - t.py) * k; t.el.style.transform = `translate(${x.toFixed(1)}px,${t.y.toFixed(1)}px)`; const ax = side < 0 ? x + t.w : x, ay = t.y + t.h / 2; t.path.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)}L${(ax - side * 14).toFixed(1)} ${ay.toFixed(1)}L${t.s.x.toFixed(1)} ${t.s.y.toFixed(1)}`); t.dot.setAttribute('cx', t.s.x.toFixed(1)); t.dot.setAttribute('cy', t.s.y.toFixed(1)); }); }
   }
@@ -157,7 +157,7 @@ export function mount(root, cfg) {
     <p class="ba-note">Anatomy: BodyParts3D © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, ${now.credit ? now.credit + ' All ' : ''}modified by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a> and by Body Atlas. The thyroid is drawn by Body Atlas. ${cfg.recording ? 'The narration is computer generated with Kokoro, an open speech model. ' : ''}Built with Three.js and GSAP.</p>`; dlg.showModal(); };
 
   const act = {
-    home: () => show('home'), all: () => show('all'), priorities: () => show('priorities'), tour: () => go(1), explore: () => { show('all', { q: '', f: 'all', fs: 'all' }); live('Choose any organ, label or result.'); }, next: () => go(1), back: () => go(-1), case: caseFile, closed: () => dlg.close(),
+    home: () => show('home', { force: true }), all: () => show('all'), priorities: () => show('priorities'), tour: () => go(1), explore: () => { show('all', { q: '', f: 'all', fs: 'all' }); live('Choose any organ, label or result.'); }, next: () => go(1), back: () => go(-1), case: caseFile, closed: () => dlg.close(),
     in: () => scene?.zoom(.8), outz: () => scene?.zoom(1.25), reset: () => scene?.reset(), up: () => scene?.move(1), down: () => scene?.move(-1),
     isolate: () => { S.isolate = !S.isolate; press('isolate', S.isolate); root.classList.toggle('isolated', S.isolate); scene?.isolate(S.isolate); },
     spin: () => scene?.spin(!scene.spinning),
