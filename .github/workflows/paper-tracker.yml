@@ -26,10 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/paper_tracker.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: paper-tracker
-          path: _data/paper_tracker.json
+      - name: Show the data it would save
+        run: cat _data/paper_tracker.json
 
   refresh:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

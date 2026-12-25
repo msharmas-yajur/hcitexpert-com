@@ -68,9 +68,10 @@
       "items": 8,
       "per_feed": 5,
       "feeds": [
-        {"source": "TechTarget RevCycle", "url": "https://www.techtarget.com/revcyclemanagement/googleNews.xml"},
         {"source": "HFMA", "url": "https://www.hfma.org/topic/revenue-cycle/feed/"},
-        {"source": "Healthcare Finance News", "url": "https://www.healthcarefinancenews.com/rss.xml", "match": ["revenue cycle", "claim*", "denial*", "prior auth*", "billing", "coding", "reimburse*", "payer*", "payment*"]},
+        {"source": "Fierce Healthcare", "url": "https://www.fiercehealthcare.com/rss/xml", "match": ["revenue cycle", "claim*", "denial*", "prior auth*", "billing", "coding", "reimburse*"]},
+        {"source": "KFF Health News", "url": "https://kffhealthnews.org/feed/", "match": ["claim*", "denial*", "prior auth*", "billing", "medical bill*", "reimburse*"]},
+        {"source": "ICD10monitor", "url": "https://icd10monitor.medlearn.com/feed/"},
         {"source": "Healthcare Dive", "url": "https://www.healthcaredive.com/feeds/news/", "match": ["revenue cycle", "claim*", "denial*", "prior auth*", "billing", "coding", "reimburse*"]}
       ]
     }

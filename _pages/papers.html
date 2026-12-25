@@ -7,12 +7,12 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
 {%- assign data = site.data.paper_tracker -%}
 {%- assign topics = site.data.paper_topics.topics -%}
 <!-- Data: _data/paper_tracker.json, written daily by scripts/paper_tracker.py. Topics: _data/paper_topics.json. -->
-<section class="about-hero dots list-hero">
+<section class="about-hero dots list-hero pt-hero">
   <div class="wrap list-hero-wrap">
     <div>
       <p class="kicker">Updated every day &middot; HCITExpert</p>
       <h1>Paper Tracker</h1>
-      <p class="lede">The newest and best-rated papers on healthcare AI, agents and the revenue cycle. Swipe a card to read the authors' abstract in short slides.</p>
+      <p class="lede">The newest and most upvoted papers on healthcare AI, agents and the revenue cycle. Swipe a card to read the authors' abstract in short slides.</p>
       <p class="list-hero-meta">{{ data.papers.size }} papers &middot; updated {{ data.updated | date: "%-d %b %Y" }}</p>
     </div>
   </div>
