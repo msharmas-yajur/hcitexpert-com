@@ -14,7 +14,7 @@
       <div class="pt-slide pt-cover">
         <p class="pt-label">{{ p.source | escape }}</p>
         <h2 class="pt-title"><a href="{{ p.url | escape }}" target="_blank" rel="noopener">{{ p.title | escape }}</a></h2>
-        <p class="pt-authors">{{ p.authors | join: ", " | escape }}{% if p.author_count > 3 %} and {{ p.author_count | minus: 3 }} more{% endif %}{% if p.org %} &middot; {{ p.org | escape }}{% endif %}</p>
+        <p class="pt-authors">{{ p.authors | join: ", " | escape }}{% if p.author_count > 3 %} and {{ p.author_count | minus: 3 }} more{% endif %}{% if p.org %} &middot; {{ p.org | escape }}{% endif %}{% if p.slides.size == 0 %}<br>The abstract is on the journal's site.{% endif %}</p>
       </div>
       {% for s in p.slides %}
       <div class="pt-slide">
