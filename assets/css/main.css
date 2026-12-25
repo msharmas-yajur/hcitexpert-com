@@ -544,10 +544,10 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .pt-cols { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 340px); justify-content: space-between; gap: 3rem; align-items: start; }
 .pt-status { font-size: .925rem; color: var(--muted); margin-bottom: 1rem; }
 .pt-feed { display: grid; gap: 1.75rem; }
-.pt-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; scroll-margin-top: 150px; --tone: var(--blue); --on: #fff; }
+.pt-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; scroll-margin-top: 150px; --tone: var(--blue); }
 .pt-card.is-healthcare-agents { --tone: var(--leaf-d); }
 .pt-card.is-agentic-ai { --tone: var(--blue-d); }
-.pt-card.is-revenue-cycle { --tone: var(--yellow); --on: var(--blue-d); }
+.pt-card.is-revenue-cycle { --tone: #A4441F; }
 .pt-meta { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1.25rem; font-size: .875rem; color: var(--muted); }
 .pt-topics { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-weight: 600; color: var(--text); }
 .pt-date { white-space: nowrap; }
@@ -555,7 +555,7 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .pt-track::-webkit-scrollbar, .pt-tabs::-webkit-scrollbar { display: none; }
 .pt-track:focus-visible { outline: 3px solid var(--leaf); outline-offset: -3px; }
 .pt-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; min-height: 300px; padding: 1.75rem 1.75rem 1.5rem; background: var(--faint); display: flex; flex-direction: column; }
-.pt-cover { background: var(--tone); color: var(--on); }
+.pt-cover { background: var(--tone); color: #fff; }
 .pt-label { font-size: .925rem; font-weight: 600; margin-bottom: .85rem; }
 .pt-slide:not(.pt-cover) .pt-label { color: var(--blue); }
 .pt-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 3.2vw, 1.95rem); line-height: 1.2; letter-spacing: -.01em; overflow-wrap: anywhere; }
