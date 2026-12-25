@@ -4,7 +4,7 @@
 {%- assign lead_topic = nil -%}
 {%- for t in site.data.paper_topics.topics -%}{%- if p.topics[t.key] == p.best and lead_topic == nil -%}{%- assign lead_topic = t -%}{%- endif -%}{%- endfor -%}
 {%- assign n_slides = p.slides.size | plus: 1 -%}
-<article class="pt-card is-{{ lead_topic.key }}" id="p-{{ p.id | replace: '/', '-' | escape }}" data-id="{{ p.id | escape }}" data-date="{{ p.date }}" data-best="{{ forloop.index }}"{% for t in site.data.paper_topics.topics %}{% if p.topics[t.key] %} data-{{ t.key }}="{{ p.topics[t.key] }}"{% endif %}{% endfor %}>
+<article class="pt-card is-{{ lead_topic.key }}" id="p-{{ p.id | replace: '/', '-' | escape }}" data-id="{{ p.id | escape }}" data-date="{{ p.date }}" data-best="{{ forloop.index }}" data-people="{% for x in p.people %}{{ x.id | escape }} {% endfor %}"{% for t in site.data.paper_topics.topics %}{% if p.topics[t.key] %} data-{{ t.key }}="{{ p.topics[t.key] }}"{% endif %}{% endfor %}>
   <div class="pt-meta">
     <span class="pt-topics">{% for t in site.data.paper_topics.topics %}{% if p.topics[t.key] %}<span>{{ t.name }}</span>{% endif %}{% endfor %}</span>
     <span class="pt-date">{{ p.date | date: "%-d %b %Y" }}</span>
@@ -31,6 +31,9 @@
     </div>
     {% endif %}
   </div>
+  {% if p.people.size > 0 %}
+  <p class="pt-people">Researchers to follow: {% for x in p.people limit: 4 %}<a href="{{ '/papers/researchers/' | relative_url }}#r-{{ x.id | escape }}">{{ x.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+  {% endif %}
   <div class="pt-actions">
     <a href="{{ p.url | escape }}" target="_blank" rel="noopener">{% if p.source == "arXiv" %}Read on arXiv{% else %}Read the article{% endif %}</a>
     {% if p.pdf %}<a href="{{ p.pdf | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}

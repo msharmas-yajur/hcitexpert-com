@@ -14,6 +14,7 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
       <h1>Paper Tracker</h1>
       <p class="lede">The newest and most upvoted papers on healthcare AI, agents and the revenue cycle. Swipe a card to read the authors' abstract in short slides.</p>
       <p class="list-hero-meta">{{ data.papers.size }} papers &middot; updated {{ data.updated | date: "%-d %b %Y" }}</p>
+      {% if site.data.researchers.people.size > 0 %}<p class="pt-hero-link"><a href="{{ '/papers/researchers/' | relative_url }}">Researchers to follow &rarr;</a></p>{% endif %}
     </div>
   </div>
 </section>
@@ -23,7 +24,7 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
     <div class="pt-tabs" role="group" aria-label="Topic">
       <button type="button" data-topic="all" aria-pressed="true">All</button>
       {% for t in topics %}<button type="button" data-topic="{{ t.key }}" aria-pressed="false">{{ t.name }} <span>{{ data.counts[t.key] }}</span></button>
-      {% endfor %}<button type="button" data-topic="saved" aria-pressed="false">Saved <span id="pt-saved-n">0</span></button>
+      {% endfor %}<button type="button" data-topic="following" aria-pressed="false" hidden>Following <span id="pt-follow-n">0</span></button><button type="button" data-topic="saved" aria-pressed="false">Saved <span id="pt-saved-n">0</span></button>
     </div>
     <div class="pt-tools">
       <div class="pt-sort" role="group" aria-label="Order">
@@ -95,9 +96,18 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
   }
   function countSaved() { document.getElementById('pt-saved-n').textContent = Object.keys(saved).length; }
 
+  // ── Researchers followed on /papers/researchers/ ──
+  var followed = {};
+  try { followed = JSON.parse(localStorage.getItem('hcit-followed-researchers')) || {}; } catch (e) {}
+  function byFollowed(card) {
+    return card.dataset.people.split(' ').some(function (id) { return id && id in followed; });
+  }
+  document.getElementById('pt-follow-n').textContent = cards.filter(byFollowed).length;
+  bar.querySelector('[data-topic=following]').hidden = !Object.keys(followed).length;
+
   // ── Filter, order and page the feed ──
   function matches(card, words) {
-    if (state.topic === 'saved' ? !(card.dataset.id in saved) : state.topic !== 'all' && !card.hasAttribute('data-' + state.topic)) return false;
+    if (state.topic === 'following' ? !byFollowed(card) : state.topic === 'saved' ? !(card.dataset.id in saved) : state.topic !== 'all' && !card.hasAttribute('data-' + state.topic)) return false;
     if (!words.length) return true;
     var text = card._text || (card._text = card.textContent.toLowerCase());
     return words.every(function (w) { return text.indexOf(w) > -1; });
@@ -134,6 +144,7 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
     var n = list.length + old.children.length;
     status.textContent = n ? n + (n === 1 ? ' paper' : ' papers')
       : state.topic === 'saved' && !words.length ? 'Nothing saved yet. Press Save on a paper to keep it here, in this browser.'
+      : state.topic === 'following' && !words.length ? 'No papers here today from the researchers you follow. Their recent papers are on the researchers page.'
       : 'No papers match. Try another topic or fewer words.';
     [['topic', state.topic], ['sort', state.sort]].forEach(function (g) {
       bar.querySelectorAll('[data-' + g[0] + ']').forEach(function (b) {

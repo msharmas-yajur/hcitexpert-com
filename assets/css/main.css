@@ -590,6 +590,32 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
   .pt-slide { padding: 1.35rem 1.25rem; }
 }
 
+.pt-hero-link { margin-top: 1.1rem; font-weight: 600; }
+.pt-hero-link a, .pt-hero .kicker a { text-decoration: underline; text-underline-offset: .2em; }
+.pt-bar button[hidden] { display: none; }
+.pt-people { padding: .75rem 1.25rem; border-top: 1px solid var(--border); font-size: .925rem; line-height: 1.5; color: var(--muted); }
+.pt-people a { font-weight: 600; color: var(--blue); }
+.pt-people a:hover { text-decoration: underline; }
+
+/* Researchers (/papers/researchers/) */
+.rs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; align-items: start; }
+.rs-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem 1.5rem; scroll-margin-top: 160px; }
+.rs-card[hidden] { display: none; }
+.rs-card:target { border-color: var(--blue); }
+.rs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.rs-head h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; min-width: 0; }
+.rs-follow { flex: none; font: 600 .925rem 'Inter', sans-serif; min-height: 40px; padding: 0 1.1rem; color: var(--blue); background: #fff; border: 1px solid var(--blue); border-radius: 999px; cursor: pointer; }
+.rs-follow:hover { background: var(--faint); }
+.rs-follow[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.rs-meta { margin-top: .4rem; font-size: .925rem; line-height: 1.5; color: var(--muted); }
+.rs-meta span { font-weight: 600; color: var(--text); }
+.rs-meta span + span::before { content: ", "; font-weight: 400; }
+.rs-card .pt-links { margin-top: .5rem; }
+.rs-card .pt-links a { font-size: .975rem; }
+.rs-card summary { padding-top: .8rem; font-size: .925rem; font-weight: 600; color: var(--blue); cursor: pointer; }
+.rs-with { margin-top: .9rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.rs-how { max-width: 68ch; margin-top: 3.5rem; }
+
 /* Home: today's papers */
 .home-papers { padding: 2.5rem 0 0; }
 .home-papers ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem 2rem; }

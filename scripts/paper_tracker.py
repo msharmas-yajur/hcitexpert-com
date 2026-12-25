@@ -218,8 +218,8 @@ def hf_daily(start, end):
             warn(f"Hugging Face {d}: {e}")
             return []
     days = [start + dt.timedelta(days=i) for i in range((end - start).days + 1)]
-    with ThreadPoolExecutor(4) as pool:
-        feeds = list(pool.map(day, days))
+    with ThreadPoolExecutor(4) as threads:
+        feeds = list(threads.map(day, days))
     out = {}
     for item in (i for feed in feeds for i in feed):
         p = item.get("paper") or {}
@@ -347,8 +347,8 @@ def collect(config, previous, today):
     broad = {t["key"] for t in config["topics"] if t.get("huggingface")}
     need = {pid for key, m in ranked.items() if key not in broad for pid in m
             if "upvotes" not in papers[pid] and papers[pid]["source"] == "arXiv"}
-    with ThreadPoolExecutor(4) as pool:
-        list(pool.map(hf_lookup, (papers[pid] for pid in need)))
+    with ThreadPoolExecutor(4) as threads:
+        list(threads.map(hf_lookup, (papers[pid] for pid in need)))
 
     chosen = {}
     for topic in config["topics"]:
@@ -501,8 +501,8 @@ def headlines(group, previous, today, days=60):
             rows = [i for i in old if i["source"] == feed["source"]]
         return sorted(rows, key=lambda i: i["date"], reverse=True)[:group["per_feed"]]
 
-    with ThreadPoolExecutor(4) as pool:
-        rows = [i for feed in pool.map(one, group["feeds"]) for i in feed]
+    with ThreadPoolExecutor(4) as threads:
+        rows = [i for feed in threads.map(one, group["feeds"]) for i in feed]
     rows = list({i["url"]: i for i in rows}.values())
     rows.sort(key=lambda i: i["date"], reverse=True)
     return {"key": group["key"], "name": group["name"], "items": rows[:group["items"]]}
@@ -528,7 +528,7 @@ def main():
         with open(PEOPLE_OUT, encoding="utf-8") as f:
             people = json.load(f)
     else:
-        people = {"days": PEOPLE_DAYS, "updated": f"{now:%Y-%m-%d}", "people": researchers(pool, topic_keys)}
+        people = {"days": PEOPLE_DAYS, "min": PEOPLE_MIN, "updated": f"{now:%Y-%m-%d}", "people": researchers(pool, topic_keys)}
     listed_on = {}  # paper -> the listed researchers who wrote it
     for x in people["people"]:
         for p in x["papers"]:
