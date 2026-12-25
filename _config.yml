@@ -42,6 +42,10 @@ social:
 #   bing: "CODE"        # Bing Webmaster Tools
 # ahrefs_site_verification: "CODE"   # Ahrefs Webmaster Tools
 
+# Google Analytics 4 measurement ID (Analytics: Admin, Data streams, the website).
+# default.html prints the tag on every page of the live build. Uncomment once the ID is known.
+# google_analytics: "G-XXXXXXXXXX"
+
 # Open Graph image fallback (used when post has no featured_image)
 logo: /assets/images/logo.png
 
