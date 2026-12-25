@@ -145,6 +145,10 @@ Focus on the **last 7 days**. Prefer items not already cited in `covered.sources
 2. **Gather updates.** For each primary lab, pull recent notable items (title,
    URL, date, 1-2 line description). Use the WebSearch fallback where a fetch is
    blocked or empty.
+   Also skim `_data/paper_tracker.json` (the site's Paper Tracker, refreshed every
+   morning): `news` has recent AI lab and revenue cycle headlines, `papers` has the
+   ranked papers per topic. Use both as leads only, and open the primary source
+   before writing about anything found there.
 3. **Pick the day's angle.** Read `_data/clinical_frontier_covered.yml`. Choose
    a healthcare scenario (`angle`) that is NOT already in `covered`; start from
    the "Fresh angles" list in that file and extend it freely with new kebab-case
