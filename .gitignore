@@ -7,3 +7,7 @@ vendor/
 Gemfile.lock
 *.py~
 __pycache__/
+
+# Made by scripts/share_images.py on every deploy
+/assets/share/
+/_data/share_images.yml
