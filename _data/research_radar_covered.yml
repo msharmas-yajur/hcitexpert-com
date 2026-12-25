@@ -202,6 +202,48 @@ covered:
       - {url: "https://arxiv.org/abs/2612.34082", track: agents, reason: "RealQ-Bench tests agents on quantum laboratory workflows, not biomedical science. Shortlist rank 1, 15 upvotes at as_of."}
       - {url: "https://arxiv.org/abs/2612.35038", track: agents, reason: "LabAtlas simulates experiments across eight disciplines including mechanics, optics, chemistry and biology; general laboratory science. Shortlist rank 2, 8 upvotes at as_of."}
 
+  - date: 2026-12-24
+    slug: 2026-12-24-the-research-radar-issue-005-ten-digital-health-preprints-december-2026
+    issue: 005
+    window: {start: 2026-12-10, end: 2026-12-24}
+    as_of: "2026-12-25T06:04Z"
+    pool_size: 969
+    in_scope: 221
+    ranked_by_hf_upvotes: 2
+    papers:
+      - {rank: 1, url: "https://arxiv.org/abs/2612.35112", title: "med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement", rank_basis: hf_upvotes, hf_upvotes: 61}
+      - {rank: 2, url: "https://arxiv.org/abs/2612.36561", title: "MedTrace: Step-Verifiable Data and Reinforcement Learning for Medical Image Reasoning", rank_basis: hf_upvotes, hf_upvotes: 2}
+      - {rank: 3, url: "https://arxiv.org/abs/2612.41423", title: "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 4, url: "https://arxiv.org/abs/2612.38225", title: "Capabilities of Gemini 4 in Medicine", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 5, url: "https://arxiv.org/abs/2612.40628", title: "Scalable Benchmarking of Large Language Model Errors of Omission in Longitudinal Electronic Health Records", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 6, url: "https://arxiv.org/abs/2612.20196", title: "Multi-Resolution Generation of Electronic Health Records", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 7, url: "https://arxiv.org/abs/2612.41316", title: "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 8, url: "https://arxiv.org/abs/2612.40970", title: "ReTBiLa: A Novel Resting-to-Task EEG Signals Prediction Framework with Bidirectional Decoupling and Latent Guiding for Early Detection of Subclinical Depression", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 9, url: "https://arxiv.org/abs/2612.38557", title: "An EEG foundation model trained on 250,000 hours of clinical recordings from a single epilepsy center", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 10, url: "https://arxiv.org/abs/2612.38134", title: "Trust Me, I'm the Chief: Rank Overrides Relevant Expertise in VLMs on Brain MRI", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    version: 3
+    phr_window: {start: 2026-09-25, end: 2026-12-24}
+    phr_as_of: "2026-12-25T06:05Z"
+    phr_pool_size: 2850
+    phr_in_scope: 2
+    phr_papers:
+      - {rank: 1, url: "https://arxiv.org/abs/2610.24692", title: "Native Probability Outputs for Clinical Triage: An Evaluation of Calibration and Decision Accuracy", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 2, url: "https://arxiv.org/abs/2609.31255", title: "PIA: A Personal Intelligence Agent Turning Health Conversations into Records and Records into Understanding", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    phr_apps:
+      - {name: "U-WIN", market: India, context: "national immunization portal; vaccination records only", sources: ["https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244518"]}
+      - {name: "Dubai Health app", market: "Middle East (UAE, Dubai)", context: "public health system app for inpatients and emergency patients", sources: ["https://dubaihealth.ae/w/for-the-second-consecutive-year-dubai-health-earns-the-highest-rating-in-the-international-epic-gold-stars-program-for-leveraging-digital-technologies-to-elevate-the-patient-experience"]}
+      - {name: "Oracle Health patient portal", market: US, context: "EHR vendor patient portal with AI", sources: ["https://www.oracle.com/news/announcement/oracle-health-ai-powered-patient-portal-generally-available-2026-08-12/"]}
+    agents_window: {start: 2026-12-10, end: 2026-12-24}
+    agents_as_of: "2026-12-25T06:06Z"
+    agents_pool_size: 437
+    agents_in_scope: 28
+    agents_papers:
+      - {rank: 2, url: "https://arxiv.org/abs/2612.40388", title: "DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 3, url: "https://arxiv.org/abs/2612.39806", title: "CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 4, url: "https://arxiv.org/abs/2612.39780", title: "What Language Model Agents Can Infer from the Weights of DNA and Protein Models", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    skipped:
+      - {url: "https://arxiv.org/abs/2612.37602", track: agents, reason: "AlienLab tests agents on altered scientific laws in simulated physics, chemistry, biology and earth science laboratories; general science. Shortlist rank 1, 29 upvotes at as_of."}
+
 held:
   - date: 2026-11-21
     reason: "arXiv API unreachable after two attempts (DNS resolution failed: Name or service not known). Do not substitute a hand-picked list."
@@ -249,5 +291,3 @@ held:
     reason: "arXiv API unreachable (HTTP 403: export.arxiv.org blocked by network policy). Twenty-second consecutive Radar hold. No article published since 2026-11-18 (30 days). Alternation prevents Frontier from running while Radar is blocked. Owner action required: enable export.arxiv.org in environment network policy, or explicitly authorize Frontier to run on Radar days when arXiv is unavailable."
   - date: 2026-12-19
     reason: "arXiv API unreachable (HTTP 403: export.arxiv.org blocked by network policy). Twenty-third consecutive Radar hold. No article published since 2026-11-18 (31 days). Alternation prevents Frontier from running while Radar is blocked. Owner action required: enable export.arxiv.org in environment network policy, or explicitly authorize Frontier to run on Radar days when arXiv is unavailable."
-  - date: 2026-12-24
-    reason: "Radar slot (last entry was Frontier 2026-12-23). arXiv and Hugging Face now reachable (shortlists built: pool 962, 220 in scope; PHR track only 2 in scope; agents track 24 in scope), but the scheduled prompt was the Frontier routine and a full Radar (15 papers read in full, three PHR apps from primary sources, up to three checker passes) was not run unattended. Not published: no unverified content. Owner: say whether Frontier may run on Radar days, or run the Radar interactively."
