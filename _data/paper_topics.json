@@ -1,0 +1,78 @@
+{
+  "topics": [
+    {
+      "key": "healthcare-ai",
+      "name": "Healthcare AI",
+      "blurb": "Health informatics and medical AI that uses agents, skills, foundation models or large language models.",
+      "days": 45,
+      "arxiv": "(all:\"health informatics\" OR all:\"healthcare informatics\" OR all:\"clinical informatics\" OR all:\"medical AI\") AND (all:agentic OR all:\"autonomous agent\" OR all:\"multi-agent\" OR all:\"agent workflow\" OR all:\"tool use\" OR all:skill OR all:\"foundation model\" OR all:\"large language model\") AND (cat:cs.AI OR cat:cs.LG OR cat:cs.MA OR cat:cs.CL OR cat:cs.HC)",
+      "all_of": [
+        ["health informatics", "healthcare informatics", "clinical informatics", "medical ai", "medical artificial intelligence", "healthcare ai", "clinical ai", "health ai", "clinical", "medical", "healthcare"],
+        ["agentic", "autonomous agent*", "multi-agent", "agent*", "tool use", "skill*", "foundation model*", "language model*", "llm*", "vision-language"]
+      ]
+    },
+    {
+      "key": "healthcare-agents",
+      "name": "Healthcare agents",
+      "blurb": "Agentic workflows, tool use, function calling and agent skills in clinical and healthcare settings.",
+      "days": 45,
+      "arxiv": "(all:\"health informatics\" OR all:clinical OR all:healthcare) AND (all:\"agentic workflow\" OR all:\"autonomous agent\" OR all:\"multi-agent\" OR all:\"tool use\" OR all:\"function calling\" OR all:\"agent skill\" OR all:\"reasoning agent\")",
+      "all_of": [
+        ["health informatics", "clinical", "clinician*", "healthcare", "health care", "medical", "hospital*", "patient*"],
+        ["agentic", "autonomous agent*", "multi-agent", "tool use", "tool-use", "function calling", "agent skill*", "reasoning agent*", "ai agent*", "llm agent*"]
+      ]
+    },
+    {
+      "key": "agentic-ai",
+      "name": "Agentic AI",
+      "blurb": "The wider field: agent workflows, multi-agent systems, tool-augmented models and skill learning.",
+      "days": 21,
+      "huggingface": true,
+      "arxiv": "(all:agentic OR all:\"agent workflow\" OR all:\"multi-agent system\" OR all:\"autonomous agent\" OR all:\"tool-augmented\" OR all:\"skill learning\") AND (cat:cs.AI OR cat:cs.MA OR cat:cs.CL)",
+      "all_of": [
+        ["agentic", "agent workflow*", "multi-agent", "autonomous agent*", "tool-augmented", "skill learning", "ai agent*", "llm agent*", "coding agent*", "agent skill*"]
+      ]
+    },
+    {
+      "key": "revenue-cycle",
+      "name": "Revenue cycle",
+      "blurb": "Medical coding, prior authorization, claims, denials, billing and payment integrity. A small field on arXiv, so this topic looks back further and adds journal articles.",
+      "days": 180,
+      "first_min": 2,
+      "arxiv": "all:\"revenue cycle\" OR all:\"medical coding\" OR all:\"clinical coding\" OR all:\"ICD coding\" OR all:\"prior authorization\" OR all:\"claim denial\" OR all:\"claims denial\" OR all:\"healthcare claims\" OR all:\"medical claims\" OR all:\"medical billing\" OR all:\"healthcare billing\" OR all:\"healthcare fraud\" OR all:\"clinical documentation improvement\" OR all:\"claims adjudication\"",
+      "europepmc": "(TITLE:\"revenue cycle\" OR TITLE:\"prior authorization\" OR TITLE:\"claim denial\" OR TITLE:\"claim denials\" OR TITLE:\"claims denials\" OR TITLE:\"medical billing\" OR TITLE:\"medical coding\" OR TITLE:\"clinical coding\" OR TITLE:\"ICD coding\" OR TITLE:\"clinical documentation improvement\")",
+      "all_of": [
+        ["revenue cycle", "medical coding", "clinical coding", "icd coding", "icd-10*", "icd code*", "prior authorization*", "prior authorisation*", "claim* denial*", "denied claim*", "healthcare claim*", "health insurance claim*", "medical claim*", "medical billing", "healthcare billing", "billing code*", "healthcare fraud", "clinical documentation improvement", "claim* adjudication", "drg", "payment integrity"],
+        ["health*", "clinical", "medical", "hospital*", "patient*", "icd*"]
+      ]
+    }
+  ],
+  "news": [
+    {
+      "key": "ai-labs",
+      "name": "From the AI labs",
+      "items": 8,
+      "per_feed": 3,
+      "feeds": [
+        {"source": "OpenAI", "url": "https://openai.com/news/rss.xml"},
+        {"source": "Google AI", "url": "https://blog.google/technology/ai/rss/"},
+        {"source": "Google Research", "url": "https://research.google/blog/rss/"},
+        {"source": "NVIDIA", "url": "https://blogs.nvidia.com/feed/"},
+        {"source": "Microsoft Research", "url": "https://www.microsoft.com/en-us/research/feed/"},
+        {"source": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml"}
+      ]
+    },
+    {
+      "key": "revenue-cycle",
+      "name": "Revenue cycle news",
+      "items": 8,
+      "per_feed": 5,
+      "feeds": [
+        {"source": "TechTarget RevCycle", "url": "https://www.techtarget.com/revcyclemanagement/googleNews.xml"},
+        {"source": "HFMA", "url": "https://www.hfma.org/topic/revenue-cycle/feed/"},
+        {"source": "Healthcare Finance News", "url": "https://www.healthcarefinancenews.com/rss.xml", "match": ["revenue cycle", "claim*", "denial*", "prior auth*", "billing", "coding", "reimburse*", "payer*", "payment*"]},
+        {"source": "Healthcare Dive", "url": "https://www.healthcaredive.com/feeds/news/", "match": ["revenue cycle", "claim*", "denial*", "prior auth*", "billing", "coding", "reimburse*"]}
+      ]
+    }
+  ]
+}

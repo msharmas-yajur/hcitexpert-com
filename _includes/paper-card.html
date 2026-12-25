@@ -1,0 +1,42 @@
+{%- comment -%} One paper on /papers/. Include with paper=<item of site.data.paper_tracker.papers>.
+  The slides hold the authors' own abstract, split by scripts/paper_tracker.py. {%- endcomment -%}
+{%- assign p = include.paper -%}
+{%- assign lead_topic = nil -%}
+{%- for t in site.data.paper_topics.topics -%}{%- if p.topics[t.key] == p.best and lead_topic == nil -%}{%- assign lead_topic = t -%}{%- endif -%}{%- endfor -%}
+{%- assign n_slides = p.slides.size | plus: 1 -%}
+<article class="pt-card is-{{ lead_topic.key }}" id="p-{{ p.id | replace: '/', '-' | escape }}" data-id="{{ p.id | escape }}" data-date="{{ p.date }}" data-best="{{ forloop.index }}"{% for t in site.data.paper_topics.topics %}{% if p.topics[t.key] %} data-{{ t.key }}="{{ p.topics[t.key] }}"{% endif %}{% endfor %}>
+  <div class="pt-meta">
+    <span class="pt-topics">{% for t in site.data.paper_topics.topics %}{% if p.topics[t.key] %}<span>{{ t.name }}</span>{% endif %}{% endfor %}</span>
+    <span class="pt-date">{{ p.date | date: "%-d %b %Y" }}</span>
+  </div>
+  <div class="pt-deck">
+    <div class="pt-track" tabindex="0" role="group" aria-label="Abstract in {{ n_slides }} slides">
+      <div class="pt-slide pt-cover">
+        <p class="pt-label">{{ p.source | escape }}</p>
+        <h2 class="pt-title"><a href="{{ p.url | escape }}" target="_blank" rel="noopener">{{ p.title | escape }}</a></h2>
+        <p class="pt-authors">{{ p.authors | join: ", " | escape }}{% if p.author_count > 3 %} and {{ p.author_count | minus: 3 }} more{% endif %}{% if p.org %} &middot; {{ p.org | escape }}{% endif %}</p>
+      </div>
+      {% for s in p.slides %}
+      <div class="pt-slide">
+        <p class="pt-label">{{ s.label }}</p>
+        <p class="pt-text">{{ s.text | escape }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% if n_slides > 1 %}
+    <div class="pt-nav">
+      <button type="button" class="pt-prev" aria-label="Previous slide" disabled>&larr;</button>
+      <span class="pt-count" aria-live="polite">1 of {{ n_slides }}</span>
+      <button type="button" class="pt-next" aria-label="Next slide">&rarr;</button>
+    </div>
+    {% endif %}
+  </div>
+  <div class="pt-actions">
+    <a href="{{ p.url | escape }}" target="_blank" rel="noopener">{% if p.source == "arXiv" %}Read on arXiv{% else %}Read the article{% endif %}</a>
+    {% if p.pdf %}<a href="{{ p.pdf | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+    {% if p.code %}<a href="{{ p.code | escape }}" target="_blank" rel="noopener">Code{% if p.stars and p.stars > 0 %} ({{ p.stars }} stars){% endif %}</a>{% endif %}
+    {% if p.upvotes > 0 %}<span class="pt-votes">{{ p.upvotes }} upvote{% if p.upvotes != 1 %}s{% endif %}</span>{% endif %}
+    <button type="button" class="pt-share">Copy link</button>
+    <button type="button" class="pt-save" aria-pressed="false">Save</button>
+  </div>
+</article>

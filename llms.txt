@@ -13,6 +13,7 @@ Founder and editor: Manish Sharma. Publisher: Yajur Healthcare (https://yajur.ai
 
 ## Key pages
 
+- [Paper Tracker](https://hcitexpert.com/papers/): new papers on healthcare AI, healthcare agents, agentic AI and revenue cycle intelligence, refreshed daily from arXiv and Europe PMC.
 - [Body Atlas](https://hcitexpert.com/body-atlas/): an interactive 3D body that explains fictional sample lab reports, for a male and a female body, in plain English, with medical sources.
 - [About HCITExpert](https://hcitexpert.com/about-hcitexpert/)
 - [Archive and latest articles](https://hcitexpert.com/#archive)
