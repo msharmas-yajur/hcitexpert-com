@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T10:17:51Z",
+ "updated": "2026-12-26T08:53:00Z",
  "counts": {
-  "healthcare-ai": 16,
+  "healthcare-ai": 15,
   "healthcare-agents": 30,
   "agentic-ai": 30,
   "revenue-cycle": 30
@@ -22,7 +22,7 @@
    "url": "https://arxiv.org/abs/2612.02356",
    "pdf": "https://arxiv.org/pdf/2612.02356",
    "code": "https://github.com/uni-medical/Sage-Med-Harness",
-   "stars": 98,
+   "stars": 100,
    "upvotes": 58,
    "topics": {
     "healthcare-ai": 1
@@ -82,7 +82,7 @@
    "upvotes": 114,
    "topics": {
     "healthcare-agents": 1,
-    "agentic-ai": 11
+    "agentic-ai": 14
    },
    "best": 1,
    "people": [],
@@ -124,8 +124,8 @@
    "url": "https://arxiv.org/abs/2612.39766",
    "pdf": "https://arxiv.org/pdf/2612.39766",
    "code": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-   "stars": 1216,
-   "upvotes": 215,
+   "stars": 1241,
+   "upvotes": 229,
    "topics": {
     "agentic-ai": 1
    },
@@ -247,22 +247,22 @@
    ]
   },
   {
-   "id": "2611.38796",
-   "title": "TeleMedBench: Evaluating Clinical Agents in Interactive Online Consultations",
+   "id": "2612.37946",
+   "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
    "authors": [
-    "Yalun Zhu",
-    "Xuanzhang Liu",
-    "Cheng Wei"
+    "Marlena Flüh",
+    "Tolga Erdönmez",
+    "Johannes Lohmöller"
    ],
-   "author_count": 7,
-   "org": "Ant Group",
-   "date": "2026-11-28",
+   "author_count": 8,
+   "org": null,
+   "date": "2026-12-22",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.38796",
-   "pdf": "https://arxiv.org/pdf/2611.38796",
+   "url": "https://arxiv.org/abs/2612.37946",
+   "pdf": "https://arxiv.org/pdf/2612.37946",
    "code": null,
    "stars": null,
-   "upvotes": 3,
+   "upvotes": 6,
    "topics": {
     "healthcare-agents": 2
    },
@@ -271,31 +271,31 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Online medical consultations require clinical agents to gather evidence, address patient concerns, and coordinate care across multiple turns."
+     "text": "In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions."
+    },
+    {
+     "label": "Background",
+     "text": "So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing information-flow control (IFC) within one agent. We show that such single-agent IFC breaks down in multi-agent systems. FIDES blocks an attack within a single agent, but the same attack succeeds across two agents because the data loses its untrusted label as it passes between them."
+    },
+    {
+     "label": "Background",
+     "text": "Treating all inter-agent messages as untrusted, in contrast, blocks the attack at the expense of severely limiting legitimate agent collaboration."
+    },
+    {
+     "label": "Background",
+     "text": "We resolve this dilemma with MASIF, which extends IFC from single-agent to multi-agent settings through (i) a global variable store that lets agents exchange untrusted content as opaque references, (ii) global taint tracking with attribute-based access control, and (iii) trust-differentiated communication, where trusted agents forward references and untrusted agents interact only through a schema-enforcing boundary."
+    },
+    {
+     "label": "Background",
+     "text": "Together, these mechanisms prevent free-form attacker-controlled text from reaching the privileged context of any trusted agent, independent of the model."
     },
     {
      "label": "Approach",
-     "text": "We introduce TeleMedBench, a multi-turn, tool-use benchmark evaluating these capabilities across 996 cases: a public split of 579 cases from NEJM and BMJ case reports and MedEdPORTAL teaching materials (to be publicly released), and a private split of 417 de-identified real-world Chinese teleconsultations."
-    },
-    {
-     "label": "Approach",
-     "text": "Each case includes a structured patient script combining source-grounded clinical facts, a speaker profile, consultation context, supporting materials, and an explicit patient agenda - extracted from real consultations, adapted from matched private consultations for case-report scenarios, or derived from MedEdPORTAL role-play guidelines."
-    },
-    {
-     "label": "Approach",
-     "text": "A patient simulator responds and expresses concerns based on this script, while a doctor agent gathers evidence through dialogue and interacts with an environment supporting information retrieval, structured assessment, and persistent management of orders, referrals, and follow-up plans."
-    },
-    {
-     "label": "Approach",
-     "text": "We benchmark 12 model families on the public split under text-only and multimodal settings, evaluating Clinical Decisions, Consultation Quality, and Tool Use independently, with Overall success requiring all three to pass."
+     "text": "To evaluate defenses against prompt infection, we introduce Massette. This new benchmark transforms AgentDojo to support multi-agent settings with three suites, including a clinical decision-support suite and injection tasks that propagate across up to four agent boundaries."
     },
     {
      "label": "Findings",
-     "text": "Results reveal a wide gap between clinical competence and end-to-end reliability: even the top configuration in our main public-split comparison achieves only a 23.4% Overall pass rate under multimodal input (22.4% text-only), as models strong on Clinical Decisions frequently falter on Tool Use."
-    },
-    {
-     "label": "Findings",
-     "text": "At the model level, more extensive questioning correlates with both higher Clinical Decisions pass rates and more moderately misleading or potentially harmful statements, showing that reliable clinical agents must jointly achieve sound care planning, accurate communication, and dependable execution."
+     "text": "Across three open-weight models, MASIF reduces the attack-success rate to at most 0.6%, and to zero with an additional per-tool argument rule."
     }
    ]
   },
@@ -315,7 +315,7 @@
    "pdf": "https://arxiv.org/pdf/2612.37536",
    "code": null,
    "stars": null,
-   "upvotes": 210,
+   "upvotes": 213,
    "topics": {
     "agentic-ai": 2
    },
@@ -432,22 +432,22 @@
    ]
   },
   {
-   "id": "2612.30413",
-   "title": "Ask Less, Ask Right: Evaluating Multi-Turn History Taking in Single- and Multi-Specialty Clinical LLM Agents",
+   "id": "2611.38796",
+   "title": "TeleMedBench: Evaluating Clinical Agents in Interactive Online Consultations",
    "authors": [
-    "Aniruddha Mukherjee",
-    "Adithya Ubaradka",
-    "Hrishikesh Haritas"
+    "Yalun Zhu",
+    "Xuanzhang Liu",
+    "Cheng Wei"
    ],
-   "author_count": 3,
-   "org": null,
-   "date": "2026-12-18",
+   "author_count": 7,
+   "org": "Ant Group",
+   "date": "2026-11-28",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.30413",
-   "pdf": "https://arxiv.org/pdf/2612.30413",
+   "url": "https://arxiv.org/abs/2611.38796",
+   "pdf": "https://arxiv.org/pdf/2611.38796",
    "code": null,
    "stars": null,
-   "upvotes": 0,
+   "upvotes": 3,
    "topics": {
     "healthcare-agents": 3
    },
@@ -456,23 +456,31 @@
    "slides": [
     {
      "label": "Background",
-     "text": "LLM doctors are increasingly popular due to their accessibility, speed and low cost. However, most benchmarks evaluating them are exam-style MCQs - where the full case history is available ab initio and 4 options are provided. Whereas, in the real clinics, patients arrive with an initial complaint, and clinicians ask questions to uncover key case information to make a diagnosis i.e. a multi-turn conversation."
-    },
-    {
-     "label": "Background",
-     "text": "Several works examine the drop in performance from exam-style benchmarks to realistic multi-turn settings without 4 answer choices (i.e. free text evaluation). Recently, Multi-agent clinical LLM frameworks, which mimic a hospital - with various agents specializing in different fields of medicine - have emerged as the new standard for LLM medical diagnosis."
-    },
-    {
-     "label": "Background",
-     "text": "However, Multi-agent frameworks have only been evaluated on exam-style benchmarks. Remedying this, we measure the deterioration of single and multi-agents when switching from these benchmarks to the realistic multi-turn free text setup across 1,389 cases (1,269 MedQA and 120 NEJM). Importantly, both frameworks are given the same limit on the number of questions they can ask."
-    },
-    {
-     "label": "Background",
-     "text": "On MedQA, single-agent frameworks drop from 85.0% to 39.8%, multi-agents drop from 84.6% to 46.4%. This reduction in deterioration is backed by the higher fraction of patient facts uncovered through conversations. While the gap has reduced in multi-agent frameworks, it is still significant."
+     "text": "Online medical consultations require clinical agents to gather evidence, address patient concerns, and coordinate care across multiple turns."
     },
     {
      "label": "Approach",
-     "text": "To this end, we propose techniques including better architectures (the hub) and applying post-training techniques through GRPO-RLVR (left for future work) to improve the doctor's question asking abilities."
+     "text": "We introduce TeleMedBench, a multi-turn, tool-use benchmark evaluating these capabilities across 996 cases: a public split of 579 cases from NEJM and BMJ case reports and MedEdPORTAL teaching materials (to be publicly released), and a private split of 417 de-identified real-world Chinese teleconsultations."
+    },
+    {
+     "label": "Approach",
+     "text": "Each case includes a structured patient script combining source-grounded clinical facts, a speaker profile, consultation context, supporting materials, and an explicit patient agenda - extracted from real consultations, adapted from matched private consultations for case-report scenarios, or derived from MedEdPORTAL role-play guidelines."
+    },
+    {
+     "label": "Approach",
+     "text": "A patient simulator responds and expresses concerns based on this script, while a doctor agent gathers evidence through dialogue and interacts with an environment supporting information retrieval, structured assessment, and persistent management of orders, referrals, and follow-up plans."
+    },
+    {
+     "label": "Approach",
+     "text": "We benchmark 12 model families on the public split under text-only and multimodal settings, evaluating Clinical Decisions, Consultation Quality, and Tool Use independently, with Overall success requiring all three to pass."
+    },
+    {
+     "label": "Findings",
+     "text": "Results reveal a wide gap between clinical competence and end-to-end reliability: even the top configuration in our main public-split comparison achieves only a 23.4% Overall pass rate under multimodal input (22.4% text-only), as models strong on Clinical Decisions frequently falter on Tool Use."
+    },
+    {
+     "label": "Findings",
+     "text": "At the model level, more extensive questioning correlates with both higher Clinical Decisions pass rates and more moderately misleading or potentially harmful statements, showing that reliable clinical agents must jointly achieve sound care planning, accurate communication, and dependable execution."
     }
    ]
   },
@@ -492,7 +500,7 @@
    "pdf": "https://arxiv.org/pdf/2612.34628",
    "code": null,
    "stars": null,
-   "upvotes": 201,
+   "upvotes": 203,
    "topics": {
     "agentic-ai": 3
    },
@@ -608,6 +616,168 @@
    ]
   },
   {
+   "id": "2612.30413",
+   "title": "Ask Less, Ask Right: Evaluating Multi-Turn History Taking in Single- and Multi-Specialty Clinical LLM Agents",
+   "authors": [
+    "Aniruddha Mukherjee",
+    "Adithya Ubaradka",
+    "Hrishikesh Haritas"
+   ],
+   "author_count": 3,
+   "org": null,
+   "date": "2026-12-18",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.30413",
+   "pdf": "https://arxiv.org/pdf/2612.30413",
+   "code": null,
+   "stars": null,
+   "upvotes": 0,
+   "topics": {
+    "healthcare-agents": 4
+   },
+   "best": 4,
+   "people": [],
+   "slides": [
+    {
+     "label": "Background",
+     "text": "LLM doctors are increasingly popular due to their accessibility, speed and low cost. However, most benchmarks evaluating them are exam-style MCQs - where the full case history is available ab initio and 4 options are provided. Whereas, in the real clinics, patients arrive with an initial complaint, and clinicians ask questions to uncover key case information to make a diagnosis i.e. a multi-turn conversation."
+    },
+    {
+     "label": "Background",
+     "text": "Several works examine the drop in performance from exam-style benchmarks to realistic multi-turn settings without 4 answer choices (i.e. free text evaluation). Recently, Multi-agent clinical LLM frameworks, which mimic a hospital - with various agents specializing in different fields of medicine - have emerged as the new standard for LLM medical diagnosis."
+    },
+    {
+     "label": "Background",
+     "text": "However, Multi-agent frameworks have only been evaluated on exam-style benchmarks. Remedying this, we measure the deterioration of single and multi-agents when switching from these benchmarks to the realistic multi-turn free text setup across 1,389 cases (1,269 MedQA and 120 NEJM). Importantly, both frameworks are given the same limit on the number of questions they can ask."
+    },
+    {
+     "label": "Background",
+     "text": "On MedQA, single-agent frameworks drop from 85.0% to 39.8%, multi-agents drop from 84.6% to 46.4%. This reduction in deterioration is backed by the higher fraction of patient facts uncovered through conversations. While the gap has reduced in multi-agent frameworks, it is still significant."
+    },
+    {
+     "label": "Approach",
+     "text": "To this end, we propose techniques including better architectures (the hub) and applying post-training techniques through GRPO-RLVR (left for future work) to improve the doctor's question asking abilities."
+    }
+   ]
+  },
+  {
+   "id": "2612.41291",
+   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+   "authors": [
+    "Yuanhang Xiao",
+    "Weijia Zhang",
+    "Qiyi Wang"
+   ],
+   "author_count": 93,
+   "org": "3dgameagentbench",
+   "date": "2026-12-24",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.41291",
+   "pdf": "https://arxiv.org/pdf/2612.41291",
+   "code": "https://github.com/suyoumo/3DGameAgentBench",
+   "stars": 16,
+   "upvotes": 136,
+   "topics": {
+    "agentic-ai": 4
+   },
+   "best": 4,
+   "people": [],
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested."
+    },
+    {
+     "label": "Approach",
+     "text": "We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist."
+    },
+    {
+     "label": "Approach",
+     "text": "Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery."
+    }
+   ]
+  },
+  {
+   "id": "2611.30218",
+   "title": "Ontology-Compiled Clinical State Fields: Bidirectional Diffusion Encoding for Retraining-Free Medical Coding Across Standards and Languages",
+   "authors": [
+    "Zeqiang Wang"
+   ],
+   "author_count": 1,
+   "org": null,
+   "date": "2026-11-23",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2611.30218",
+   "pdf": "https://arxiv.org/pdf/2611.30218",
+   "code": null,
+   "stars": null,
+   "upvotes": 0,
+   "topics": {
+    "revenue-cycle": 4
+   },
+   "best": 4,
+   "people": [],
+   "slides": [
+    {
+     "label": "Abstract",
+     "text": "Clinical vocabularies evolve continually, yet privacy rules block exporting notes for retraining. We separated note reading from ontology indexing so one local model adapts to any codebook without target labels. Ontology-Compiled 2D Clinical State Fields (OCSF) pair a bidirectional diffusion encoder and vocabulary-free decoder with offline CPU deconvolution."
+    },
+    {
+     "label": "Abstract",
+     "text": "Trained solely on English MIMIC-IV ICD-9 notes, OCSF was evaluated zero-training across five unseen ontologies in four languages and against a local 36B LLM. OCSF surpassed a matched closed-vocabulary classifier in domain and transferred across all five targets on CPU in seconds with zero invalid codes, delivering 3.2-5.8x higher ICD-10 F1 at 15-67x lower batched latency than the 36B LLM."
+    },
+    {
+     "label": "Abstract",
+     "text": "Multi-channel partitioning, self-normalized deconvolution, and bidirectional encoding support on-premise computer-assisted coding, turning clinical coding into retraining-free ontology compilation."
+    }
+   ]
+  },
+  {
+   "id": "2612.27710",
+   "title": "Do LLM Judges Agree With Experts? An LLM-as-a-Judge Audit of Medical AI Agent Benchmarks",
+   "authors": [
+    "Rohith Reddy Bellibatlu",
+    "Manpreet Singh",
+    "Rahul Joshi"
+   ],
+   "author_count": 3,
+   "org": null,
+   "date": "2026-12-17",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.27710",
+   "pdf": "https://arxiv.org/pdf/2612.27710",
+   "code": null,
+   "stars": null,
+   "upvotes": 0,
+   "topics": {
+    "healthcare-ai": 5
+   },
+   "best": 5,
+   "people": [],
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Language-model coders that score research documentation are often validated against a few human labels."
+    },
+    {
+     "label": "Approach",
+     "text": "We ask whether agreement between two coders is matched by agreement with expert assessments. Two coders from different model families scored 44 action-taking clinical agent benchmarks on MedAgentCheck, a 25-item checklist with eleven agent items. Each benchmark-item pair (a cell) took the lower of the two coders' levels, the resolved level, and a level counted only if its quotation was found in the benchmark's documents."
+    },
+    {
+     "label": "Approach",
+     "text": "On cells that experts had labelled for two published instruments, mostly for non-medical benchmarks, the coders agreed with each other (kappa 0.71 on ABC, weighted kappa 0.76 on BetterBench) more than with the experts (0.25 to 0.29 and 0.45 to 0.52). The coders shared one packet of documents, prompt and item wording, which the experts did not, so this post hoc comparison cannot show which labels are correct."
+    },
+    {
+     "label": "Approach",
+     "text": "The agent items have no expert labels. On 13 static benchmarks, where any credit for six agent items is false, the resolved rule with a substitute second coder credited 13 of 78 cells (16.7 percent), and 5 of 65 (7.7 percent) without one item credited on dataset provenance, an exclusion made post hoc."
+    },
+    {
+     "label": "Approach",
+     "text": "Under two scoring rules, 60 to 75 percent of the cells of agent items A1 to A10 were at least partly reported and 5 to 12 percent fully. MedAgentCheck is exploratory; its screening utility is not established. Audits that use language-model coders should report agreement with an external reference."
+    }
+   ]
+  },
+  {
    "id": "2612.38225",
    "title": "Capabilities of Gemini 4 in Medicine",
    "authors": [
@@ -626,9 +796,9 @@
    "upvotes": 0,
    "topics": {
     "healthcare-ai": 6,
-    "healthcare-agents": 4
+    "healthcare-agents": 5
    },
-   "best": 4,
+   "best": 5,
    "people": [
     {
      "id": "avinatan-hassidim",
@@ -727,196 +897,22 @@
    ]
   },
   {
-   "id": "2612.31967",
-   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+   "id": "2612.41450",
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
    "authors": [
-    "Cheng Yang",
-    "Youjin Wang",
-    "Kun Liu"
+    "Yuxuan Zhang",
+    "Haoxiang Cao",
+    "Weicheng Gu"
    ],
-   "author_count": 12,
-   "org": null,
+   "author_count": 62,
+   "org": "Natural and Artificial Intelligence Lab",
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.31967",
-   "pdf": "https://arxiv.org/pdf/2612.31967",
-   "code": "https://github.com/NoetixAI/awesome-org-agi",
-   "stars": 6,
-   "upvotes": 62,
-   "topics": {
-    "agentic-ai": 4
-   },
-   "best": 4,
-   "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
-    },
-    {
-     "label": "Background",
-     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
-    },
-    {
-     "label": "Background",
-     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
-    },
-    {
-     "label": "Approach",
-     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
-    },
-    {
-     "label": "Findings",
-     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
-    },
-    {
-     "label": "Findings",
-     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
-    }
-   ]
-  },
-  {
-   "id": "2611.30218",
-   "title": "Ontology-Compiled Clinical State Fields: Bidirectional Diffusion Encoding for Retraining-Free Medical Coding Across Standards and Languages",
-   "authors": [
-    "Zeqiang Wang"
-   ],
-   "author_count": 1,
-   "org": null,
-   "date": "2026-11-23",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.30218",
-   "pdf": "https://arxiv.org/pdf/2611.30218",
-   "code": null,
-   "stars": null,
-   "upvotes": 0,
-   "topics": {
-    "revenue-cycle": 4
-   },
-   "best": 4,
-   "people": [],
-   "slides": [
-    {
-     "label": "Abstract",
-     "text": "Clinical vocabularies evolve continually, yet privacy rules block exporting notes for retraining. We separated note reading from ontology indexing so one local model adapts to any codebook without target labels. Ontology-Compiled 2D Clinical State Fields (OCSF) pair a bidirectional diffusion encoder and vocabulary-free decoder with offline CPU deconvolution."
-    },
-    {
-     "label": "Abstract",
-     "text": "Trained solely on English MIMIC-IV ICD-9 notes, OCSF was evaluated zero-training across five unseen ontologies in four languages and against a local 36B LLM. OCSF surpassed a matched closed-vocabulary classifier in domain and transferred across all five targets on CPU in seconds with zero invalid codes, delivering 3.2-5.8x higher ICD-10 F1 at 15-67x lower batched latency than the 36B LLM."
-    },
-    {
-     "label": "Abstract",
-     "text": "Multi-channel partitioning, self-normalized deconvolution, and bidirectional encoding support on-premise computer-assisted coding, turning clinical coding into retraining-free ontology compilation."
-    }
-   ]
-  },
-  {
-   "id": "2612.27710",
-   "title": "Do LLM Judges Agree With Experts? An LLM-as-a-Judge Audit of Medical AI Agent Benchmarks",
-   "authors": [
-    "Rohith Reddy Bellibatlu",
-    "Manpreet Singh",
-    "Rahul Joshi"
-   ],
-   "author_count": 3,
-   "org": null,
-   "date": "2026-12-17",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.27710",
-   "pdf": "https://arxiv.org/pdf/2612.27710",
-   "code": null,
-   "stars": null,
-   "upvotes": 0,
-   "topics": {
-    "healthcare-ai": 5
-   },
-   "best": 5,
-   "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Language-model coders that score research documentation are often validated against a few human labels."
-    },
-    {
-     "label": "Approach",
-     "text": "We ask whether agreement between two coders is matched by agreement with expert assessments. Two coders from different model families scored 44 action-taking clinical agent benchmarks on MedAgentCheck, a 25-item checklist with eleven agent items. Each benchmark-item pair (a cell) took the lower of the two coders' levels, the resolved level, and a level counted only if its quotation was found in the benchmark's documents."
-    },
-    {
-     "label": "Approach",
-     "text": "On cells that experts had labelled for two published instruments, mostly for non-medical benchmarks, the coders agreed with each other (kappa 0.71 on ABC, weighted kappa 0.76 on BetterBench) more than with the experts (0.25 to 0.29 and 0.45 to 0.52). The coders shared one packet of documents, prompt and item wording, which the experts did not, so this post hoc comparison cannot show which labels are correct."
-    },
-    {
-     "label": "Approach",
-     "text": "The agent items have no expert labels. On 13 static benchmarks, where any credit for six agent items is false, the resolved rule with a substitute second coder credited 13 of 78 cells (16.7 percent), and 5 of 65 (7.7 percent) without one item credited on dataset provenance, an exclusion made post hoc."
-    },
-    {
-     "label": "Approach",
-     "text": "Under two scoring rules, 60 to 75 percent of the cells of agent items A1 to A10 were at least partly reported and 5 to 12 percent fully. MedAgentCheck is exploratory; its screening utility is not established. Audits that use language-model coders should report agreement with an external reference."
-    }
-   ]
-  },
-  {
-   "id": "2612.33962",
-   "title": "MedDoX: Multi-Agent Experience Learning for Document-Grounded Clinical Reasoning",
-   "authors": [
-    "Siqing Li",
-    "Luming Yang",
-    "Yixia Li"
-   ],
-   "author_count": 5,
-   "org": null,
-   "date": "2026-12-21",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.33962",
-   "pdf": "https://arxiv.org/pdf/2612.33962",
-   "code": null,
-   "stars": null,
-   "upvotes": 0,
-   "topics": {
-    "healthcare-agents": 5
-   },
-   "best": 5,
-   "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Although large language models (LLMs) achieve impressive performance on medical question answering, real-world clinical reasoning requires integrating external documents, yet fine-tuning and snippet-based retrieval methods fail to provide sufficient contextual information."
-    },
-    {
-     "label": "Approach",
-     "text": "We propose MedDoX, an agentic framework that transforms medical documents into an expandable repository of reasoning experience. Inspired by human medical learning, we view a multi-agent system as a self-evolving experience synthesis engine, to simulate progressive learning from target documents."
-    },
-    {
-     "label": "Approach",
-     "text": "The resulting structured experiences are evidence-grounded and directly reusable as in-context learning exemplars, enabling plug-and-play adaptation of any foundation model without parameter updates."
-    },
-    {
-     "label": "Findings",
-     "text": "Experimental results on rare-disease clinical guideline benchmark show consistent improvements across both open-source and commercial models: Qwen3.5-9B achieves a 10.43 pp Top-1 accuracy absolute gain on the subset of RareArena, surpassing GPT-4o by 9.01 pp, while GPT-4o further improved by +16.2% and GPT-5.2 by +7.4% relatively. MedDoX also demonstrated its performance on CMExam and MedQA in evidence-based experiments."
-    },
-    {
-     "label": "Findings",
-     "text": "These results show that experience learning offers a scalable mechanism for integrating evolving knowledge into LLMs for reliable reasoning."
-    }
-   ]
-  },
-  {
-   "id": "2612.22396",
-   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
-   "authors": [
-    "Hao Ai",
-    "Qi Cai",
-    "Jingwen Chen"
-   ],
-   "author_count": 23,
-   "org": "HiDream.ai",
-   "date": "2026-12-14",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22396",
-   "pdf": "https://arxiv.org/pdf/2612.22396",
-   "code": "https://github.com/HiDream-ai/API-World",
-   "stars": 259,
-   "upvotes": 116,
+   "url": "https://arxiv.org/abs/2612.41450",
+   "pdf": "https://arxiv.org/pdf/2612.41450",
+   "code": "https://github.com/AgentExams/RSIBench",
+   "stars": 19,
+   "upvotes": 108,
    "topics": {
     "agentic-ai": 5
    },
@@ -925,23 +921,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
-    },
-    {
-     "label": "Background",
-     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
-    },
-    {
-     "label": "Background",
-     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
-    },
-    {
-     "label": "Background",
-     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
+     "text": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help?"
     },
     {
      "label": "Approach",
-     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
+     "text": "To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed."
+    },
+    {
+     "label": "Findings",
+     "text": "If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science."
+    },
+    {
+     "label": "Findings",
+     "text": "We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks."
+    },
+    {
+     "label": "Findings",
+     "text": "However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks."
+    },
+    {
+     "label": "Findings",
+     "text": "Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/"
     }
    ]
   },
@@ -986,19 +986,19 @@
    ]
   },
   {
-   "id": "2612.19175",
-   "title": "KBMAC: Knowledge Boundary-Grounded Multi-Agent Collaboration for Medical Report Generation",
+   "id": "2612.33962",
+   "title": "MedDoX: Multi-Agent Experience Learning for Document-Grounded Clinical Reasoning",
    "authors": [
-    "Guanyu Chen",
-    "Kaiyan Wang",
-    "Jingchi Liao"
+    "Siqing Li",
+    "Luming Yang",
+    "Yixia Li"
    ],
-   "author_count": 8,
+   "author_count": 5,
    "org": null,
-   "date": "2026-12-09",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.19175",
-   "pdf": "https://arxiv.org/pdf/2612.19175",
+   "url": "https://arxiv.org/abs/2612.33962",
+   "pdf": "https://arxiv.org/pdf/2612.33962",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1010,43 +1010,43 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Medical report generation (MRG) is a clinically important task that requires accurate interpretation of imaging findings, appropriate assessment of diagnostic uncertainty, and reliable guidance for patient management. Recent Medical Large Vision-Language Models (Med-LVLMs) have advanced automated reporting by integrating visual perception with powerful language generation."
-    },
-    {
-     "label": "Background",
-     "text": "However, limited visual grounding and reliance on linguistic priors may lead to overinterpretation of imaging findings and unsupported diagnoses beyond the modality's capabilities. Existing hallucination mitigation methods improve generation quality and clinical grounding but often lack explicit diagnostic boundary constraints and systematic clinical verification."
+     "text": "Although large language models (LLMs) achieve impressive performance on medical question answering, real-world clinical reasoning requires integrating external documents, yet fine-tuning and snippet-based retrieval methods fail to provide sufficient contextual information."
     },
     {
      "label": "Approach",
-     "text": "To address these challenges, we propose KBMAC, a modality-specific knowledge boundary-guided multi-agent framework that emulates clinical reporting workflows. First, we introduce Modality-Specific Knowledge Boundary Rules to characterize finding assessability, descriptive granularity, and diagnostic support strength, constraining unsupported clinical inferences."
+     "text": "We propose MedDoX, an agentic framework that transforms medical documents into an expandable repository of reasoning experience. Inspired by human medical learning, we view a multi-agent system as a self-evolving experience synthesis engine, to simulate progressive learning from target documents."
     },
     {
      "label": "Approach",
-     "text": "Second, we develop a Clinically Inspired Multi-Agent Reporting and Consultation mechanism that integrates specialist interpretation, evidence consultation, logical and boundary verification, and iterative refinement through multi-expert consultation."
+     "text": "The resulting structured experiences are evidence-grounded and directly reusable as in-context learning exemplars, enabling plug-and-play adaptation of any foundation model without parameter updates."
     },
     {
      "label": "Findings",
-     "text": "Experiments on IU-Xray and MIMIC-CXR demonstrate that KBMAC achieves the best overall performance among evaluated methods on both datasets. Notably, on IU-Xray, our method achieves METEOR and RadGraph F1 scores of 36.30 and 26.43, surpassing the strongest baselines by 3.87 and 4.60 points, respectively."
+     "text": "Experimental results on rare-disease clinical guideline benchmark show consistent improvements across both open-source and commercial models: Qwen3.5-9B achieves a 10.43 pp Top-1 accuracy absolute gain on the subset of RareArena, surpassing GPT-4o by 9.01 pp, while GPT-4o further improved by +16.2% and GPT-5.2 by +7.4% relatively. MedDoX also demonstrated its performance on CMExam and MedQA in evidence-based experiments."
+    },
+    {
+     "label": "Findings",
+     "text": "These results show that experience learning offers a scalable mechanism for integrating evolving knowledge into LLMs for reliable reasoning."
     }
    ]
   },
   {
-   "id": "2612.35514",
-   "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+   "id": "2612.31967",
+   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
    "authors": [
-    "Runpei Dong",
-    "Xialin He",
-    "Saurabh Gupta"
+    "Cheng Yang",
+    "Youjin Wang",
+    "Kun Liu"
    ],
-   "author_count": 4,
-   "org": "Amazon Frontier AI & Robotics",
-   "date": "2026-12-21",
+   "author_count": 12,
+   "org": null,
+   "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.35514",
-   "pdf": "https://arxiv.org/pdf/2612.35514",
-   "code": null,
-   "stars": null,
-   "upvotes": 60,
+   "url": "https://arxiv.org/abs/2612.31967",
+   "pdf": "https://arxiv.org/pdf/2612.31967",
+   "code": "https://github.com/NoetixAI/awesome-org-agi",
+   "stars": 37,
+   "upvotes": 79,
    "topics": {
     "agentic-ai": 6
    },
@@ -1054,28 +1054,28 @@
    "people": [],
    "slides": [
     {
-     "label": "Approach",
-     "text": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning."
+     "label": "Background",
+     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
+    },
+    {
+     "label": "Background",
+     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
+    },
+    {
+     "label": "Background",
+     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
     },
     {
      "label": "Approach",
-     "text": "Our approach rests on three insights: (1) high-DoF whole-body motion can be produced by editable code, (2) comparing kinematic references with physical execution reveals kinematic-dynamic mismatches, and (3) language-only recursive self-improvement distills verified reflections, tools, and skills into transferable context without weight updates."
-    },
-    {
-     "label": "Approach",
-     "text": "We present SIMON, built on code as self-improving motion synthesis: it writes 50 Hz whole-body motion programs, executes them via a physical verifier (our odometry-aware global tracker HERO-S), diagnoses failures, and distills skills."
+     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
     },
     {
      "label": "Findings",
-     "text": "From scratch, with language specifications and no motion priors or walking policy, SIMON solves 98.4% of 1,856 simulated scenes in one session/group (100.0% across eight), beating a learned-walking agent (76.5%) and a local tracker (56.6%). Transferred context lifts first-attempt manipulation success from 34.7% to 77.3% (vs. 20.7% isolated)."
+     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
     },
     {
      "label": "Findings",
-     "text": "On public benchmarks with onboard vision, zero demos, and zero weight updates, SIMON solves 89/90 SIMPLE layouts agent-free over HERO-S (90/90 online, vs. 87/90 ATLAS, 84/90 best 100-demo policy) and reaches 48.3% on 40-task HumanoidDojo under disclosed low-level control (vs. 30.8% best 50-demo policy; 48.8% vs. 4.8% GPT-6-Astra on default starts)."
-    },
-    {
-     "label": "Findings",
-     "text": "Beyond simulation, SIMON enables three applications: compiling skills into an agent-free generator yields ~600K episodes for agentic sim-to-real (53/60 real trials); running on hardware without simulation enables test-time RGB-D learning across six two-stage tasks (60.0% over 10 trials/task; 54.0% on five unseen tasks without task priors); and rollout revision improves agentic motion retargeting by +2.1% to +4.8%."
+     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
     }
    ]
   },
@@ -1194,19 +1194,19 @@
    ]
   },
   {
-   "id": "2612.22478",
-   "title": "RxMAS: An Evidence-Driven Multi-Agent System for Traceable Medication Recommendation",
+   "id": "2612.19175",
+   "title": "KBMAC: Knowledge Boundary-Grounded Multi-Agent Collaboration for Medical Report Generation",
    "authors": [
-    "Yue He",
-    "Huangwei Chen",
-    "Zuyi Long"
+    "Guanyu Chen",
+    "Kaiyan Wang",
+    "Jingchi Liao"
    ],
-   "author_count": 7,
+   "author_count": 8,
    "org": null,
-   "date": "2026-12-14",
+   "date": "2026-12-09",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22478",
-   "pdf": "https://arxiv.org/pdf/2612.22478",
+   "url": "https://arxiv.org/abs/2612.19175",
+   "pdf": "https://arxiv.org/pdf/2612.19175",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1218,77 +1218,68 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Medication recommendation is an important task in clinical decision support, aiming to identify a safe medication set for the target visit. Existing methods have improved predictive performance and medical reasoning. However, most methods still provide limited traceable evidence for specific medication choices and make little distinction among different medication needs."
+     "text": "Medical report generation (MRG) is a clinically important task that requires accurate interpretation of imaging findings, appropriate assessment of diagnostic uncertainty, and reliable guidance for patient management. Recent Medical Large Vision-Language Models (Med-LVLMs) have advanced automated reporting by integrating visual perception with powerful language generation."
+    },
+    {
+     "label": "Background",
+     "text": "However, limited visual grounding and reliance on linguistic priors may lead to overinterpretation of imaging findings and unsupported diagnoses beyond the modality's capabilities. Existing hallucination mitigation methods improve generation quality and clinical grounding but often lack explicit diagnostic boundary constraints and systematic clinical verification."
     },
     {
      "label": "Approach",
-     "text": "To address these limitations, we propose RxMAS, an evidence-driven multi-agent system for traceable medication recommendation. RxMAS treats the complete medication set as the decision unit in a hierarchical candidate space that distinguishes the continuation of current medications from the selection of additional medications."
+     "text": "To address these challenges, we propose KBMAC, a modality-specific knowledge boundary-guided multi-agent framework that emulates clinical reporting workflows. First, we introduce Modality-Specific Knowledge Boundary Rules to characterize finding assessability, descriptive granularity, and diagnostic support strength, constraining unsupported clinical inferences."
     },
     {
      "label": "Approach",
-     "text": "A dual-source evidence mechanism integrates empirical prescribing evidence with medical knowledge evidence. The resulting evidence is used to assess candidate medication combinations in terms of therapeutic goal coverage, support from prescribing priors, and patient-specific safety risks."
-    },
-    {
-     "label": "Approach",
-     "text": "The system links medication inclusion or exclusion decisions to supporting evidence, establishing a traceable evidence trail for an auditable recommendation report."
+     "text": "Second, we develop a Clinically Inspired Multi-Agent Reporting and Consultation mechanism that integrates specialist interpretation, evidence consultation, logical and boundary verification, and iterative refinement through multi-expert consultation."
     },
     {
      "label": "Findings",
-     "text": "Experiments on MIMIC-III and MIMIC-IV show that RxMAS improves medication recommendation performance and effectively controls drug-drug interaction risk."
+     "text": "Experiments on IU-Xray and MIMIC-CXR demonstrate that KBMAC achieves the best overall performance among evaluated methods on both datasets. Notably, on IU-Xray, our method achieves METEOR and RadGraph F1 scores of 36.30 and 26.43, surpassing the strongest baselines by 3.87 and 4.60 points, respectively."
     }
    ]
   },
   {
-   "id": "2612.18501",
-   "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+   "id": "2612.22396",
+   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
    "authors": [
-    "Yixiong Chen",
-    "Yue Ma",
-    "Shujia Liang"
+    "Hao Ai",
+    "Qi Cai",
+    "Jingwen Chen"
    ],
-   "author_count": 73,
-   "org": "OpenRSI-Physics",
-   "date": "2026-12-11",
+   "author_count": 23,
+   "org": "HiDream.ai",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.18501",
-   "pdf": "https://arxiv.org/pdf/2612.18501",
-   "code": "https://github.com/OpenRSI-Foundation/openphysics-bench",
-   "stars": 15,
-   "upvotes": 156,
+   "url": "https://arxiv.org/abs/2612.22396",
+   "pdf": "https://arxiv.org/pdf/2612.22396",
+   "code": "https://github.com/HiDream-ai/API-World",
+   "stars": 259,
+   "upvotes": 116,
    "topics": {
     "agentic-ai": 7
    },
    "best": 7,
-   "people": [
-    {
-     "id": "alan-yuille",
-     "name": "Alan Yuille"
-    },
-    {
-     "id": "yixiong-chen",
-     "name": "Yixiong Chen"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown."
+     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
+    },
+    {
+     "label": "Background",
+     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
+    },
+    {
+     "label": "Background",
+     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
+    },
+    {
+     "label": "Background",
+     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
     },
     {
      "label": "Approach",
-     "text": "We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits."
-    },
-    {
-     "label": "Approach",
-     "text": "Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization."
-    },
-    {
-     "label": "Approach",
-     "text": "Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison."
-    },
-    {
-     "label": "Approach",
-     "text": "Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell."
+     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
     }
    ]
   },
@@ -1379,19 +1370,19 @@
    ]
   },
   {
-   "id": "2612.30658",
-   "title": "CombiCast: Human-in-the-Loop Multi-Agent Decision Support for Combination-Therapy Partner Selection",
+   "id": "2612.22478",
+   "title": "RxMAS: An Evidence-Driven Multi-Agent System for Traceable Medication Recommendation",
    "authors": [
-    "Youhan Lee",
-    "Jongmin Sung",
-    "Yehlin Cho"
+    "Yue He",
+    "Huangwei Chen",
+    "Zuyi Long"
    ],
    "author_count": 7,
    "org": null,
-   "date": "2026-12-18",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.30658",
-   "pdf": "https://arxiv.org/pdf/2612.30658",
+   "url": "https://arxiv.org/abs/2612.22478",
+   "pdf": "https://arxiv.org/pdf/2612.22478",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1403,51 +1394,43 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Choosing drug combinations requires evidence on efficacy, safety, feasibility, and suitability for the intended patients, drawn from papers, trial registries, and labels."
+     "text": "Medication recommendation is an important task in clinical decision support, aiming to identify a safe medication set for the target visit. Existing methods have improved predictive performance and medical reasoning. However, most methods still provide limited traceable evidence for specific medication choices and make little distinction among different medication needs."
     },
     {
      "label": "Approach",
-     "text": "We present CombiCast, a human-in-the-loop decision-support application that discovers, evaluates, and prioritizes potential combination partners for a user defined treatment backbone within a specified clinical context."
+     "text": "To address these limitations, we propose RxMAS, an evidence-driven multi-agent system for traceable medication recommendation. RxMAS treats the complete medication set as the decision unit in a hierarchical candidate space that distinguishes the continuation of current medications from the selection of additional medications."
     },
     {
      "label": "Approach",
-     "text": "Its multi-agent design represents complementary perspectives involved in pharmaceutical development, including scientific, translational, clinical, safety, regulatory, statistical, and development-strategy review."
+     "text": "A dual-source evidence mechanism integrates empirical prescribing evidence with medical knowledge evidence. The resulting evidence is used to assess candidate medication combinations in terms of therapeutic goal coverage, support from prescribing priors, and patient-specific safety risks."
     },
     {
      "label": "Approach",
-     "text": "In the end-to-end multiple-myeloma case, agents assessed candidate combination partners across four discussion phases, linking assessments to source records and preserving rationales, disagreements, and evidence gaps."
-    },
-    {
-     "label": "Approach",
-     "text": "A fixed-rule Chair combined these assessments into ranked research priorities, with isatuximab and daratumumab prioritized as partners for carfilzomib-dexamethasone while unresolved patient-selection and drug-interaction questions remained visible for user review."
+     "text": "The system links medication inclusion or exclusion decisions to supporting evidence, establishing a traceable evidence trail for an auditable recommendation report."
     },
     {
      "label": "Findings",
-     "text": "Across 32 runs in eight cancer-treatment contexts, the generalist reproduced the peer-review team's full ordered shortlist in five of eight cases using 12-13% of the team's input-plus-output tokens. Specialist agents additionally contributed trial-planning analyses, including event-count estimates and missing planning inputs."
-    },
-    {
-     "label": "Findings",
-     "text": "Qualitative review by two independent clinical reviewers identified limitations in development novelty, clinical relevance, and missing considerations, underscoring the need for expert scrutiny of generated priorities."
+     "text": "Experiments on MIMIC-III and MIMIC-IV show that RxMAS improves medication recommendation performance and effectively controls drug-drug interaction risk."
     }
    ]
   },
   {
-   "id": "2612.39625",
-   "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+   "id": "2612.18102",
+   "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
    "authors": [
-    "Venus Team",
-    "Weizhi Chen",
-    "Sunhao Dai"
+    "Yiyang Chen",
+    "Longfei Chen",
+    "Junjie Li"
    ],
-   "author_count": 55,
-   "org": "inclusionAI",
-   "date": "2026-12-23",
+   "author_count": 9,
+   "org": "Tsinghua University",
+   "date": "2026-12-11",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.39625",
-   "pdf": "https://arxiv.org/pdf/2612.39625",
-   "code": "https://github.com/inclusionAI/Agent-Venus",
-   "stars": 61,
-   "upvotes": 56,
+   "url": "https://arxiv.org/abs/2612.18102",
+   "pdf": "https://arxiv.org/pdf/2612.18102",
+   "code": "https://github.com/cyberplayground-bench/cyberplayground",
+   "stars": 123,
+   "upvotes": 141,
    "topics": {
     "agentic-ai": 8
    },
@@ -1456,27 +1439,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions."
+     "text": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism."
+    },
+    {
+     "label": "Background",
+     "text": "More fundamentally, with inflexible designs and outcome-only evaluation, prior benchmarks mostly reveal which models find more vulnerabilities, while providing limited insight into why auditing agents find some and miss others."
     },
     {
      "label": "Approach",
-     "text": "We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision."
+     "text": "We introduce CyberPlayground, a controllable, realistic, and challenging benchmark to systematically evaluate repository-level agentic vulnerability discovery. CyberPlayground comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects."
     },
     {
      "label": "Approach",
-     "text": "On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work."
+     "text": "Rather than transplanting known CVEs, which is constrained by their limited portability and fixed patterns, CyberPlayground synthesizes novel vulnerabilities, from local flaws to project-level flaws that require agents to connect clues scattered across the codebase, and systematically verifies their realism."
     },
     {
      "label": "Approach",
-     "text": "We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators."
+     "text": "This synthesis offers considerable flexibility in where vulnerabilities reside, what patterns they exhibit, and how coexisting ones interact, enabling us to curate a multi-dimensional benchmark to analyze how each of these factors shapes agentic auditing behavior."
     },
     {
      "label": "Findings",
-     "text": "Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%)."
-    },
-    {
-     "label": "Findings",
-     "text": "On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1."
+     "text": "Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall. Our multi-dimensional analysis exposes key structural bottlenecks across exploration scaling, vulnerability identification, and audit exhaustiveness, revealing that current agentic auditing paradigms still leave substantial model capability untapped."
     }
    ]
   },
@@ -1546,19 +1529,19 @@
    ]
   },
   {
-   "id": "2612.31537",
-   "title": "Privacy-First Multi-Agent AI Powered Virtual Counselor for SBIRT: Integrating Large Avatar Models with Zero-Retention Architectures",
+   "id": "2612.30658",
+   "title": "CombiCast: Human-in-the-Loop Multi-Agent Decision Support for Combination-Therapy Partner Selection",
    "authors": [
-    "Ruiheng Yu",
-    "James H. Bray",
-    "Yunqi Liu"
+    "Youhan Lee",
+    "Jongmin Sung",
+    "Yehlin Cho"
    ],
-   "author_count": 5,
+   "author_count": 7,
    "org": null,
    "date": "2026-12-18",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.31537",
-   "pdf": "https://arxiv.org/pdf/2612.31537",
+   "url": "https://arxiv.org/abs/2612.30658",
+   "pdf": "https://arxiv.org/pdf/2612.30658",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1570,43 +1553,51 @@
    "slides": [
     {
      "label": "Background",
-     "text": "The Screening, Brief Intervention, and Referral to Treatment (SBIRT) framework is critical for early detection of substance use problems, yet its clinical adoption is impeded by resource constraints and patient reluctance to disclose sen- sitive behaviors. While Large Language Models (LLMs) offer conversational capabilities, their clinical deployment is limited by unreliable protocol adherence and privacy concerns."
+     "text": "Choosing drug combinations requires evidence on efficacy, safety, feasibility, and suitability for the intended patients, drawn from papers, trial registries, and labels."
     },
     {
      "label": "Approach",
-     "text": "We introduce a Privacy-First Multi-Agent Virtual Counselor that operationalizes SBIRT by treating LLMs as protocol-driven generators governed by an explicit state machine, rather than autonomous decision-makers."
+     "text": "We present CombiCast, a human-in-the-loop decision-support application that discovers, evaluates, and prioritizes potential combination partners for a user defined treatment backbone within a specified clinical context."
+    },
+    {
+     "label": "Approach",
+     "text": "Its multi-agent design represents complementary perspectives involved in pharmaceutical development, including scientific, translational, clinical, safety, regulatory, statistical, and development-strategy review."
+    },
+    {
+     "label": "Approach",
+     "text": "In the end-to-end multiple-myeloma case, agents assessed candidate combination partners across four discussion phases, linking assessments to source records and preserving rationales, disagreements, and evidence gaps."
+    },
+    {
+     "label": "Approach",
+     "text": "A fixed-rule Chair combined these assessments into ranked research priorities, with isatuximab and daratumumab prioritized as partners for carfilzomib-dexamethasone while unresolved patient-selection and drug-interaction questions remained visible for user review."
     },
     {
      "label": "Findings",
-     "text": "Our blackboard-based architecture orchestrates specialized agents for screening such as AUDIT (Alcohol Use Disorders Identification Tests) and DAST (Drug Abuse Screening Test), motivational interviewing, and crisis response, achieving 97.2% protocol accuracy and 98.8% crisis detection recall on 500 simulated profiles."
+     "text": "Across 32 runs in eight cancer-treatment contexts, the generalist reproduced the peer-review team's full ordered shortlist in five of eight cases using 12-13% of the team's input-plus-output tokens. Specialist agents additionally contributed trial-planning analyses, including event-count estimates and missing planning inputs."
     },
     {
      "label": "Findings",
-     "text": "We address data se- curity through a Hybrid Privacy Architecture combining server- side zero-retention design (RAM-only processing, no persistent storage on our infrastructure) with optional client-side encrypted state, supported by an explicit threat model and auditable en- gineering controls. To support therapeutic alliance, we integrate a Large Avatar Model providing synchronized non-verbal cues as a presentation layer."
-    },
-    {
-     "label": "Findings",
-     "text": "This work demonstrates an auditable architectural approach to protocol-constrained behavioral health interaction; clinical efficacy is reserved for future human-subjects studies."
+     "text": "Qualitative review by two independent clinical reviewers identified limitations in development novelty, clinical relevance, and missing considerations, underscoring the need for expert scrutiny of generated priorities."
     }
    ]
   },
   {
-   "id": "2612.22951",
-   "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+   "id": "2612.35514",
+   "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
    "authors": [
-    "Canyu Zhao",
-    "Xunzhi Xiang",
-    "Zhu Yu"
+    "Runpei Dong",
+    "Xialin He",
+    "Saurabh Gupta"
    ],
-   "author_count": 13,
-   "org": "ARC Lab, Tencent",
-   "date": "2026-12-14",
+   "author_count": 4,
+   "org": "Amazon Frontier AI & Robotics",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22951",
-   "pdf": "https://arxiv.org/pdf/2612.22951",
-   "code": "https://github.com/TencentARC/JiT-World",
-   "stars": 136,
-   "upvotes": 75,
+   "url": "https://arxiv.org/abs/2612.35514",
+   "pdf": "https://arxiv.org/pdf/2612.35514",
+   "code": null,
+   "stars": null,
+   "upvotes": 61,
    "topics": {
     "agentic-ai": 9
    },
@@ -1614,32 +1605,28 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
-    },
-    {
-     "label": "Background",
-     "text": "Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time."
-    },
-    {
-     "label": "Background",
-     "text": "Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors."
+     "label": "Approach",
+     "text": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning."
     },
     {
      "label": "Approach",
-     "text": "Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose."
+     "text": "Our approach rests on three insights: (1) high-DoF whole-body motion can be produced by editable code, (2) comparing kinematic references with physical execution reveals kinematic-dynamic mismatches, and (3) language-only recursive self-improvement distills verified reflections, tools, and skills into transferable context without weight updates."
     },
     {
      "label": "Approach",
-     "text": "Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction."
+     "text": "We present SIMON, built on code as self-improving motion synthesis: it writes 50 Hz whole-body motion programs, executes them via a physical verifier (our odometry-aware global tracker HERO-S), diagnoses failures, and distills skills."
     },
     {
      "label": "Findings",
-     "text": "Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone."
+     "text": "From scratch, with language specifications and no motion priors or walking policy, SIMON solves 98.4% of 1,856 simulated scenes in one session/group (100.0% across eight), beating a learned-walking agent (76.5%) and a local tracker (56.6%). Transferred context lifts first-attempt manipulation success from 34.7% to 77.3% (vs. 20.7% isolated)."
     },
     {
      "label": "Findings",
-     "text": "By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically."
+     "text": "On public benchmarks with onboard vision, zero demos, and zero weight updates, SIMON solves 89/90 SIMPLE layouts agent-free over HERO-S (90/90 online, vs. 87/90 ATLAS, 84/90 best 100-demo policy) and reaches 48.3% on 40-task HumanoidDojo under disclosed low-level control (vs. 30.8% best 50-demo policy; 48.8% vs. 4.8% GPT-6-Astra on default starts)."
+    },
+    {
+     "label": "Findings",
+     "text": "Beyond simulation, SIMON enables three applications: compiling skills into an agent-free generator yields ~600K episodes for agentic sim-to-real (53/60 real trials); running on hardware without simulation enables test-time RGB-D learning across six two-stage tasks (60.0% over 10 trials/task; 54.0% on five unseen tasks without task priors); and rollout revision improves agentic motion retargeting by +2.1% to +4.8%."
     }
    ]
   },
@@ -1739,19 +1726,19 @@
    ]
   },
   {
-   "id": "2612.01897",
-   "title": "SynPath-MAS: Multi-Agent Generation of Patient-Specific Clinical Pathways After Emergency Department Admission",
+   "id": "2612.31537",
+   "title": "Privacy-First Multi-Agent AI Powered Virtual Counselor for SBIRT: Integrating Large Avatar Models with Zero-Retention Architectures",
    "authors": [
-    "Jingyao Cai",
-    "Bao Huarui",
-    "William Poulett"
+    "Ruiheng Yu",
+    "James H. Bray",
+    "Yunqi Liu"
    ],
-   "author_count": 6,
+   "author_count": 5,
    "org": null,
-   "date": "2026-12-01",
+   "date": "2026-12-18",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.01897",
-   "pdf": "https://arxiv.org/pdf/2612.01897",
+   "url": "https://arxiv.org/abs/2612.31537",
+   "pdf": "https://arxiv.org/pdf/2612.31537",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1759,81 +1746,81 @@
     "healthcare-agents": 10
    },
    "best": 10,
-   "people": [
-    {
-     "id": "jingyao-cai",
-     "name": "Jingyao Cai"
-    },
-    {
-     "id": "xiaosong-yang",
-     "name": "Xiaosong Yang"
-    }
-   ],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Care after emergency department (ED) assessment can involve multiple clinical services, interdependent activities and alternative management routes. Generating structured pathways could support the exploration of complex care scenarios and provide synthetic examples of possible care processes."
-    },
-    {
-     "label": "Approach",
-     "text": "We present the SynPath multi-agent system (SynPath-MAS), which generates patient-specific clinical pathways from information available after ED assessment. A registry based on the National Health Service (NHS) Treatment Function Code (TFC) framework links clinical needs to relevant services. Clinical Agents generate specialist activities that undergo multidisciplinary review, revision and integration."
-    },
-    {
-     "label": "Approach",
-     "text": "The pathways specify service responsibilities, clinical dependencies, sequential and parallel activities, and alternative or contingency routes supported by the case. Clinician and large language model (LLM) evaluations indicated favourable overall pathway quality on clinician-reviewed synthetic ED cases."
-    },
-    {
-     "label": "Findings",
-     "text": "These findings support the feasibility of structured pathway generation within the evaluated setting. The framework could support clinical scenario exploration, while its outputs could provide synthetic pathway data for demonstrating and comparing care options. With further validation and adaptation for patients, these outputs may also support clearer communication about anticipated care."
-    }
-   ]
-  },
-  {
-   "id": "2612.18102",
-   "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
-   "authors": [
-    "Yiyang Chen",
-    "Longfei Chen",
-    "Junjie Li"
-   ],
-   "author_count": 9,
-   "org": "Tsinghua University",
-   "date": "2026-12-11",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.18102",
-   "pdf": "https://arxiv.org/pdf/2612.18102",
-   "code": "https://github.com/cyberplayground-bench/cyberplayground",
-   "stars": 102,
-   "upvotes": 91,
-   "topics": {
-    "agentic-ai": 10
-   },
-   "best": 10,
    "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism."
-    },
-    {
-     "label": "Background",
-     "text": "More fundamentally, with inflexible designs and outcome-only evaluation, prior benchmarks mostly reveal which models find more vulnerabilities, while providing limited insight into why auditing agents find some and miss others."
+     "text": "The Screening, Brief Intervention, and Referral to Treatment (SBIRT) framework is critical for early detection of substance use problems, yet its clinical adoption is impeded by resource constraints and patient reluctance to disclose sen- sitive behaviors. While Large Language Models (LLMs) offer conversational capabilities, their clinical deployment is limited by unreliable protocol adherence and privacy concerns."
     },
     {
      "label": "Approach",
-     "text": "We introduce CyberPlayground, a controllable, realistic, and challenging benchmark to systematically evaluate repository-level agentic vulnerability discovery. CyberPlayground comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects."
-    },
-    {
-     "label": "Approach",
-     "text": "Rather than transplanting known CVEs, which is constrained by their limited portability and fixed patterns, CyberPlayground synthesizes novel vulnerabilities, from local flaws to project-level flaws that require agents to connect clues scattered across the codebase, and systematically verifies their realism."
-    },
-    {
-     "label": "Approach",
-     "text": "This synthesis offers considerable flexibility in where vulnerabilities reside, what patterns they exhibit, and how coexisting ones interact, enabling us to curate a multi-dimensional benchmark to analyze how each of these factors shapes agentic auditing behavior."
+     "text": "We introduce a Privacy-First Multi-Agent Virtual Counselor that operationalizes SBIRT by treating LLMs as protocol-driven generators governed by an explicit state machine, rather than autonomous decision-makers."
     },
     {
      "label": "Findings",
-     "text": "Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall. Our multi-dimensional analysis exposes key structural bottlenecks across exploration scaling, vulnerability identification, and audit exhaustiveness, revealing that current agentic auditing paradigms still leave substantial model capability untapped."
+     "text": "Our blackboard-based architecture orchestrates specialized agents for screening such as AUDIT (Alcohol Use Disorders Identification Tests) and DAST (Drug Abuse Screening Test), motivational interviewing, and crisis response, achieving 97.2% protocol accuracy and 98.8% crisis detection recall on 500 simulated profiles."
+    },
+    {
+     "label": "Findings",
+     "text": "We address data se- curity through a Hybrid Privacy Architecture combining server- side zero-retention design (RAM-only processing, no persistent storage on our infrastructure) with optional client-side encrypted state, supported by an explicit threat model and auditable en- gineering controls. To support therapeutic alliance, we integrate a Large Avatar Model providing synchronized non-verbal cues as a presentation layer."
+    },
+    {
+     "label": "Findings",
+     "text": "This work demonstrates an auditable architectural approach to protocol-constrained behavioral health interaction; clinical efficacy is reserved for future human-subjects studies."
+    }
+   ]
+  },
+  {
+   "id": "2612.18501",
+   "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+   "authors": [
+    "Yixiong Chen",
+    "Yue Ma",
+    "Shujia Liang"
+   ],
+   "author_count": 73,
+   "org": "OpenRSI-Physics",
+   "date": "2026-12-11",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.18501",
+   "pdf": "https://arxiv.org/pdf/2612.18501",
+   "code": "https://github.com/OpenRSI-Foundation/openphysics-bench",
+   "stars": 15,
+   "upvotes": 156,
+   "topics": {
+    "agentic-ai": 10
+   },
+   "best": 10,
+   "people": [
+    {
+     "id": "alan-yuille",
+     "name": "Alan Yuille"
+    },
+    {
+     "id": "yixiong-chen",
+     "name": "Yixiong Chen"
+    }
+   ],
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown."
+    },
+    {
+     "label": "Approach",
+     "text": "We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits."
+    },
+    {
+     "label": "Approach",
+     "text": "Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization."
+    },
+    {
+     "label": "Approach",
+     "text": "Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison."
+    },
+    {
+     "label": "Approach",
+     "text": "Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell."
     }
    ]
   },
@@ -1929,19 +1916,19 @@
    ]
   },
   {
-   "id": "2612.37946",
-   "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+   "id": "2612.01897",
+   "title": "SynPath-MAS: Multi-Agent Generation of Patient-Specific Clinical Pathways After Emergency Department Admission",
    "authors": [
-    "Marlena Flüh",
-    "Tolga Erdönmez",
-    "Johannes Lohmöller"
+    "Jingyao Cai",
+    "Bao Huarui",
+    "William Poulett"
    ],
-   "author_count": 8,
+   "author_count": 6,
    "org": null,
-   "date": "2026-12-22",
+   "date": "2026-12-01",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.37946",
-   "pdf": "https://arxiv.org/pdf/2612.37946",
+   "url": "https://arxiv.org/abs/2612.01897",
+   "pdf": "https://arxiv.org/pdf/2612.01897",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1949,35 +1936,81 @@
     "healthcare-agents": 11
    },
    "best": 11,
+   "people": [
+    {
+     "id": "jingyao-cai",
+     "name": "Jingyao Cai"
+    },
+    {
+     "id": "xiaosong-yang",
+     "name": "Xiaosong Yang"
+    }
+   ],
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Care after emergency department (ED) assessment can involve multiple clinical services, interdependent activities and alternative management routes. Generating structured pathways could support the exploration of complex care scenarios and provide synthetic examples of possible care processes."
+    },
+    {
+     "label": "Approach",
+     "text": "We present the SynPath multi-agent system (SynPath-MAS), which generates patient-specific clinical pathways from information available after ED assessment. A registry based on the National Health Service (NHS) Treatment Function Code (TFC) framework links clinical needs to relevant services. Clinical Agents generate specialist activities that undergo multidisciplinary review, revision and integration."
+    },
+    {
+     "label": "Approach",
+     "text": "The pathways specify service responsibilities, clinical dependencies, sequential and parallel activities, and alternative or contingency routes supported by the case. Clinician and large language model (LLM) evaluations indicated favourable overall pathway quality on clinician-reviewed synthetic ED cases."
+    },
+    {
+     "label": "Findings",
+     "text": "These findings support the feasibility of structured pathway generation within the evaluated setting. The framework could support clinical scenario exploration, while its outputs could provide synthetic pathway data for demonstrating and comparing care options. With further validation and adaptation for patients, these outputs may also support clearer communication about anticipated care."
+    }
+   ]
+  },
+  {
+   "id": "2612.39625",
+   "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+   "authors": [
+    "Venus Team",
+    "Weizhi Chen",
+    "Sunhao Dai"
+   ],
+   "author_count": 55,
+   "org": "inclusionAI",
+   "date": "2026-12-23",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.39625",
+   "pdf": "https://arxiv.org/pdf/2612.39625",
+   "code": "https://github.com/inclusionAI/Agent-Venus",
+   "stars": 74,
+   "upvotes": 56,
+   "topics": {
+    "agentic-ai": 11
+   },
+   "best": 11,
    "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions."
-    },
-    {
-     "label": "Background",
-     "text": "So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing information-flow control (IFC) within one agent. We show that such single-agent IFC breaks down in multi-agent systems. FIDES blocks an attack within a single agent, but the same attack succeeds across two agents because the data loses its untrusted label as it passes between them."
-    },
-    {
-     "label": "Background",
-     "text": "Treating all inter-agent messages as untrusted, in contrast, blocks the attack at the expense of severely limiting legitimate agent collaboration."
-    },
-    {
-     "label": "Background",
-     "text": "We resolve this dilemma with MASIF, which extends IFC from single-agent to multi-agent settings through (i) a global variable store that lets agents exchange untrusted content as opaque references, (ii) global taint tracking with attribute-based access control, and (iii) trust-differentiated communication, where trusted agents forward references and untrusted agents interact only through a schema-enforcing boundary."
-    },
-    {
-     "label": "Background",
-     "text": "Together, these mechanisms prevent free-form attacker-controlled text from reaching the privileged context of any trusted agent, independent of the model."
+     "text": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions."
     },
     {
      "label": "Approach",
-     "text": "To evaluate defenses against prompt infection, we introduce Massette. This new benchmark transforms AgentDojo to support multi-agent settings with three suites, including a clinical decision-support suite and injection tasks that propagate across up to four agent boundaries."
+     "text": "We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision."
+    },
+    {
+     "label": "Approach",
+     "text": "On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work."
+    },
+    {
+     "label": "Approach",
+     "text": "We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators."
     },
     {
      "label": "Findings",
-     "text": "Across three open-weight models, MASIF reduces the attack-success rate to at most 0.6%, and to zero with an additional per-tool argument rule."
+     "text": "Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%)."
+    },
+    {
+     "label": "Findings",
+     "text": "On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1."
     }
    ]
   },
@@ -2123,48 +2156,55 @@
    ]
   },
   {
-   "id": "2612.11844",
-   "title": "Coding2Anything",
+   "id": "2612.22951",
+   "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
    "authors": [
-    "Ke Wang",
-    "Jingtong Tan",
-    "Chengyu Shen"
+    "Canyu Zhao",
+    "Xunzhi Xiang",
+    "Zhu Yu"
    ],
-   "author_count": 25,
-   "org": "OpenDCAI",
-   "date": "2026-12-06",
+   "author_count": 13,
+   "org": "ARC Lab, Tencent",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.11844",
-   "pdf": "https://arxiv.org/pdf/2612.11844",
-   "code": "https://github.com/OpenDCAI/Coding2Anything",
-   "stars": 57,
-   "upvotes": 139,
+   "url": "https://arxiv.org/abs/2612.22951",
+   "pdf": "https://arxiv.org/pdf/2612.22951",
+   "code": "https://github.com/TencentARC/JiT-World",
+   "stars": 138,
+   "upvotes": 75,
    "topics": {
     "agentic-ai": 12
    },
    "best": 12,
-   "people": [
-    {
-     "id": "wentao-zhang",
-     "name": "Wentao Zhang"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions."
+     "text": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
+    },
+    {
+     "label": "Background",
+     "text": "Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time."
+    },
+    {
+     "label": "Background",
+     "text": "Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors."
     },
     {
      "label": "Approach",
-     "text": "We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated."
+     "text": "Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose."
     },
     {
      "label": "Approach",
-     "text": "Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions."
+     "text": "Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction."
     },
     {
      "label": "Findings",
-     "text": "By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations."
+     "text": "Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone."
+    },
+    {
+     "label": "Findings",
+     "text": "By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically."
     }
    ]
   },
@@ -2300,22 +2340,22 @@
    ]
   },
   {
-   "id": "2612.25628",
-   "title": "FEAL: The First Exam for Agentic Laboratories",
+   "id": "2612.35524",
+   "title": "Omni-Agent: Harnessing Agents for Any Modality",
    "authors": [
-    "Renxiong Wang",
-    "Jingxuan Fan",
-    "Xueying Ding"
+    "Hao Fei",
+    "Mingyang Hao",
+    "Tianjie Ju"
    ],
-   "author_count": 103,
-   "org": "Scale AI",
-   "date": "2026-12-15",
+   "author_count": 5,
+   "org": "Omni Verses",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.25628",
-   "pdf": "https://arxiv.org/pdf/2612.25628",
-   "code": null,
-   "stars": null,
-   "upvotes": 53,
+   "url": "https://arxiv.org/abs/2612.35524",
+   "pdf": "https://arxiv.org/pdf/2612.35524",
+   "code": "https://github.com/Omni-Verses/Omni-Agent",
+   "stars": 11,
+   "upvotes": 55,
    "topics": {
     "agentic-ai": 13
    },
@@ -2324,27 +2364,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked."
+     "text": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content."
     },
     {
      "label": "Approach",
-     "text": "To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely."
+     "text": "We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine."
     },
     {
      "label": "Approach",
-     "text": "We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories. Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help. Scientists who have run the experiments review how the instruments behave and what counts as a successful run."
-    },
-    {
-     "label": "Approach",
-     "text": "We tested 12 models on 90 experiment families across 9 fields, with 2317 instances per model covering different specimens or operating conditions. GPT-6 Astra passed every instance in only 15/90 tasks, the highest task pass rate."
+     "text": "Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters."
     },
     {
      "label": "Findings",
-     "text": "Across all 90 experiments, 50.1% of classified model failures involved misreading measurements, mistaking artefacts for signal or drawing conclusions from too little evidence. In a separate audit of 2,800 runs across 14 experiments, 6.4% of runs showed safety violations by the agents."
-    },
-    {
-     "label": "Findings",
-     "text": "We release FEAL with 90 experiments and will work with more laboratories to extend the benchmark to the instruments they use and the failures they encounter."
+     "text": "Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks."
     }
    ]
   },
@@ -2488,51 +2520,6 @@
     {
      "label": "Findings",
      "text": "Experiments demonstrate that RoboColon outperforms single-agent and multi-agent baselines by an average of 5%, achieving an average LLM-Score of 88.09 for report-level quality, a Colon-DLC score of 82.50 for attribute-level correctness, and a Textual-NSR of 0.83 for the noise ratio. These results demonstrate that RoboColon enables more evidence-grounded and concise polyp diagnosis, suppressing unsupported diagnostic content."
-    }
-   ]
-  },
-  {
-   "id": "2612.17181",
-   "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
-   "authors": [
-    "Junwei He",
-    "Hongbo Ma",
-    "Qinfeng Xiao"
-   ],
-   "author_count": 29,
-   "org": "Halley-Lab",
-   "date": "2026-12-10",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.17181",
-   "pdf": "https://arxiv.org/pdf/2612.17181",
-   "code": "https://github.com/Halley-Lab/Awesome-3D-Coding",
-   "stars": 274,
-   "upvotes": 101,
-   "topics": {
-    "agentic-ai": 14
-   },
-   "best": 14,
-   "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior."
-    },
-    {
-     "label": "Background",
-     "text": "The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions."
-    },
-    {
-     "label": "Background",
-     "text": "For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models."
-    },
-    {
-     "label": "Approach",
-     "text": "We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits."
-    },
-    {
-     "label": "Approach",
-     "text": "Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI."
     }
    ]
   },
@@ -2687,22 +2674,22 @@
    ]
   },
   {
-   "id": "2612.34577",
-   "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+   "id": "2612.25628",
+   "title": "FEAL: The First Exam for Agentic Laboratories",
    "authors": [
-    "Yuheng Liu",
-    "Yuelin Xin",
-    "Baihan Yang"
+    "Renxiong Wang",
+    "Jingxuan Fan",
+    "Xueying Ding"
    ],
-   "author_count": 7,
-   "org": "LLLab",
-   "date": "2026-12-21",
+   "author_count": 103,
+   "org": "Scale AI",
+   "date": "2026-12-15",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.34577",
-   "pdf": "https://arxiv.org/pdf/2612.34577",
-   "code": "https://github.com/lllab-org/llscenes",
-   "stars": 32,
-   "upvotes": 45,
+   "url": "https://arxiv.org/abs/2612.25628",
+   "pdf": "https://arxiv.org/pdf/2612.25628",
+   "code": null,
+   "stars": null,
+   "upvotes": 54,
    "topics": {
     "agentic-ai": 15
    },
@@ -2710,16 +2697,28 @@
    "people": [],
    "slides": [
     {
-     "label": "Approach",
-     "text": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV and 1,000 indoor scenes from ScanNet++."
+     "label": "Background",
+     "text": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked."
     },
     {
      "label": "Approach",
-     "text": "For each scene, a coding agent estimates the layout from multiple views and writes Python code to construct the geometry, assign materials, and set up lighting. It then renders the scene from the original camera viewpoints and compares the results with the source images to guide further revisions. We review every scene manually before release."
+     "text": "To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely."
     },
     {
      "label": "Approach",
-     "text": "Each Blender project preserves the camera trajectory alongside the geometry, materials, and lighting. Users can edit individual objects, add joints and physical properties, and render the resulting changes from the original viewpoints."
+     "text": "We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories. Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help. Scientists who have run the experiments review how the instruments behave and what counts as a successful run."
+    },
+    {
+     "label": "Approach",
+     "text": "We tested 12 models on 90 experiment families across 9 fields, with 2317 instances per model covering different specimens or operating conditions. GPT-6 Astra passed every instance in only 15/90 tasks, the highest task pass rate."
+    },
+    {
+     "label": "Findings",
+     "text": "Across all 90 experiments, 50.1% of classified model failures involved misreading measurements, mistaking artefacts for signal or drawing conclusions from too little evidence. In a separate audit of 2,800 runs across 14 experiments, 6.4% of runs showed safety violations by the agents."
+    },
+    {
+     "label": "Findings",
+     "text": "We release FEAL with 90 experiments and will work with more laboratories to extend the benchmark to the instruments they use and the failures they encounter."
     }
    ]
   },
@@ -2748,87 +2747,48 @@
    "slides": []
   },
   {
-   "id": "2611.13652",
-   "title": "How Well Do Benchmarks Evaluate LLMs' Use for Personal Health Informatics?",
+   "id": "2612.11844",
+   "title": "Coding2Anything",
    "authors": [
-    "Fatemeh Mirhosseini",
-    "Yasaman S. Sefidgar"
+    "Ke Wang",
+    "Jingtong Tan",
+    "Chengyu Shen"
    ],
-   "author_count": 2,
-   "org": null,
-   "date": "2026-11-10",
+   "author_count": 25,
+   "org": "OpenDCAI",
+   "date": "2026-12-06",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.13652",
-   "pdf": "https://arxiv.org/pdf/2611.13652",
-   "code": null,
-   "stars": null,
-   "upvotes": 0,
-   "topics": {
-    "healthcare-ai": 16
-   },
-   "best": 16,
-   "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Benchmarking is a valuable technique for advancing the capabilities of Large Language Models (LLMs), including in personal health informatics. There are growing efforts on benchmark creation for personal health data activities. However, it is unclear whether and how well these efforts align with needs and considerations of personal health informatics process."
-    },
-    {
-     "label": "Approach",
-     "text": "Addressing this need, we first analyzed 53,587 tasks across eight benchmarks related to personal health informatics and characterized the space of benchmark design. We then contrasted our observations of design choices with personal informatics theories and empirical knowledge."
-    },
-    {
-     "label": "Findings",
-     "text": "We find significant mismatches between existing benchmark design and domain guidelines and understanding. This lack of alignment limits the utility of the evidence current benchmarks offer about LLM capabilities. We use domain knowledge to highlight capabilities benchmarks should include and discuss opportunities our work enables for taking a human-centered and domain-driven approach to benchmark design."
-    }
-   ]
-  },
-  {
-   "id": "2612.30173",
-   "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
-   "authors": [
-    "Wei Wang",
-    "Xinchen Yu",
-    "Junchen Zhu"
-   ],
-   "author_count": 6,
-   "org": "galbot",
-   "date": "2026-12-18",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.30173",
-   "pdf": "https://arxiv.org/pdf/2612.30173",
-   "code": null,
-   "stars": null,
-   "upvotes": 46,
+   "url": "https://arxiv.org/abs/2612.11844",
+   "pdf": "https://arxiv.org/pdf/2612.11844",
+   "code": "https://github.com/OpenDCAI/Coding2Anything",
+   "stars": 57,
+   "upvotes": 139,
    "topics": {
     "agentic-ai": 16
    },
    "best": 16,
-   "people": [],
+   "people": [
+    {
+     "id": "wentao-zhang",
+     "name": "Wentao Zhang"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
-     "text": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation. Robots with proactive standing roles in open spaces shared with people must operate continuously as people come and go."
-    },
-    {
-     "label": "Background",
-     "text": "Such roles include engaging passersby, welcoming customers at storefronts, and guiding visitors. The environment continues to change while the robot deliberates, and people may interrupt or revise their requests during execution. The robot must maintain autonomy across successive interactions."
+     "text": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions."
     },
     {
      "label": "Approach",
-     "text": "We present AstraBrain-Agent, a real-time agentic robotics architecture with a fault-isolated, dual-rate runtime harness governed by five explicit invariants. System~1 handles live spoken interaction and safety stops, while System~2 manages the role asynchronously."
+     "text": "We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated."
     },
     {
      "label": "Approach",
-     "text": "The runtime combines bounded event-sourced memory, causal ownership of outputs to prevent stale decisions from taking effect, and declarative skills with enforced guardrails. Its design is independent of the skill executor and supports reuse across robot embodiments. It also allows for future extensions, including manipulation policies and gated self-improvement."
+     "text": "Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions."
     },
     {
-     "label": "Approach",
-     "text": "We hold the foundation models fixed across comparisons to isolate the effects of the architecture. In extended on-robot runs, AstraBrain-Agent operates stably, with no observed increase in foreground interaction latency during concurrent reasoning. We also conduct controlled ablations of self-action provenance and task guidance."
-    },
-    {
-     "label": "Approach",
-     "text": "Finally, we present a reproducible evaluation protocol that keeps the environment active during deliberation and uses a minimal-pair benchmark for proactive social interaction."
+     "label": "Findings",
+     "text": "By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations."
     }
    ]
   },
@@ -2931,22 +2891,22 @@
    ]
   },
   {
-   "id": "2612.35410",
-   "title": "BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout",
+   "id": "2612.17181",
+   "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
    "authors": [
-    "Xintian Li",
-    "Zhishuai Zhang",
-    "Lu Jie"
+    "Junwei He",
+    "Hongbo Ma",
+    "Qinfeng Xiao"
    ],
-   "author_count": 3,
-   "org": "Tsinghua University",
-   "date": "2026-12-21",
+   "author_count": 29,
+   "org": "Halley-Lab",
+   "date": "2026-12-10",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.35410",
-   "pdf": "https://arxiv.org/pdf/2612.35410",
-   "code": "https://github.com/LiixTT/BeyondDRC",
-   "stars": 52,
-   "upvotes": 37,
+   "url": "https://arxiv.org/abs/2612.17181",
+   "pdf": "https://arxiv.org/pdf/2612.17181",
+   "code": "https://github.com/Halley-Lab/Awesome-3D-Coding",
+   "stars": 274,
+   "upvotes": 101,
    "topics": {
     "agentic-ai": 17
    },
@@ -2955,27 +2915,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Passing basic verification covering DRC, LVS, parasitic extraction, and post-layout SPICE simulation is the standard success criterion for LLM-generated analog IC layouts. Yet \"verified\" agent layouts can still fail or degrade severely under layout-dependent and reliability effects."
+     "text": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior."
     },
     {
      "label": "Background",
-     "text": "Existing benchmarks miss this gap: they lack open same-verifier human references and grade visible specs, area, or geometric heuristics rather than stress-induced circuit degradation."
+     "text": "The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions."
+    },
+    {
+     "label": "Background",
+     "text": "For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models."
     },
     {
      "label": "Approach",
-     "text": "We introduce BeyondDRC, an open benchmark of 30 SkyWater SKY130A analog circuits anchored by 248 hours of full-custom human-expert reference layouts. BeyondDRC scores verified layouts with Stress-Win%, a strict Pareto win rate built on five representative, deterministic first-order physical stress tests: via redundancy, electromigration, resistive substrate coupling, process gradient, and well proximity effect."
+     "text": "We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits."
     },
     {
-     "label": "Findings",
-     "text": "Across 270 runs of nine LLM agents, frontier models pass basic verification on 86.7%-100% of circuits, whereas all six non-frontier models fail every large circuit (>60 devices). Under held-out stress evaluation, however, 94.5% of passing agent layouts fall behind human experts on at least one stress test."
-    },
-    {
-     "label": "Findings",
-     "text": "Omission of via redundancy is near-universal, and even beyond vias, 45.9% still trail on at least one of the other four physical stress tests. Overall, human experts lead the strongest agent by a significant 15.0 percentage points on Stress-Win%. Finally, we evaluate test-time interventions to close this gap."
-    },
-    {
-     "label": "Findings",
-     "text": "Visual feedback alone fails to reduce stress-test losses, while in-loop stress diagnostics face high solver runtimes and tend toward reactive local patches. By contrast, concise layout guidelines sharply cut these losses at zero stress-solver cost."
+     "label": "Approach",
+     "text": "Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI."
     }
    ]
   },
@@ -3070,22 +3026,22 @@
    ]
   },
   {
-   "id": "2612.29005",
-   "title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction",
+   "id": "2612.34577",
+   "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
    "authors": [
-    "Junjie Chen",
-    "Yanbin Hao",
-    "Pengyu Liu"
+    "Yuheng Liu",
+    "Yuelin Xin",
+    "Baihan Yang"
    ],
-   "author_count": 4,
-   "org": "Agentic Behavioral Perception",
-   "date": "2026-12-17",
+   "author_count": 7,
+   "org": "LLLab",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.29005",
-   "pdf": "https://arxiv.org/pdf/2612.29005",
-   "code": "https://github.com/CoderChen01/agentic-behavioral-perception",
-   "stars": 51,
-   "upvotes": 44,
+   "url": "https://arxiv.org/abs/2612.34577",
+   "pdf": "https://arxiv.org/pdf/2612.34577",
+   "code": "https://github.com/lllab-org/llscenes",
+   "stars": 36,
+   "upvotes": 45,
    "topics": {
     "agentic-ai": 18
    },
@@ -3093,20 +3049,16 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "In face-to-face conversation, unspoken meaning often surfaces through fleeting nonverbal shifts: brief visual or vocal departures from personal baselines in dyadic context. Prior paradigms treat behavior as fixed-label clip classification or generic video QA, missing dyadic interaction."
+     "label": "Approach",
+     "text": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV and 1,000 indoor scenes from ScanNet++."
     },
     {
      "label": "Approach",
-     "text": "We introduce Agentic Behavioral Perception, framing behavioral observation as active, context-grounded investigation over full dyadic streams. We build DyadKit, a multimodal extraction and query engine for dyadic video, and SubtleLens, a controlled testbed for harness evolution. Across cost-efficient frontier LLMs on held-out dialogues, our study reveals consistent patterns."
+     "text": "For each scene, a coding agent estimates the layout from multiple views and writes Python code to construct the geometry, assign materials, and set up lighting. It then renders the scene from the original camera viewpoints and compares the results with the source images to guide further revisions. We review every scene manually before release."
     },
     {
      "label": "Approach",
-     "text": "Unguided agents agree far more with peers than with humans, missing most human shifts. Exposing all multimodal signals without guidance fails to lift attribution over video alone, while motion cues alone still keep most video timing recall. Under controlled evolution, an editor co-evolves concise guidelines and Python tools lifting both discovery and attribution."
-    },
-    {
-     "label": "Approach",
-     "text": "Frozen harnesses evolved on a single base model transfer zero-shot across held-out families, lifting third-person shifts and hidden private self-reports alike. Evolved workflows unify detector use and visual batching, while broad shift discovery and tight-budget salience ranking remain unresolved open challenges."
+     "text": "Each Blender project preserves the camera trajectory alongside the geometry, materials, and lighting. Users can edit individual objects, add joints and physical properties, and render the resulting changes from the original viewpoints."
     }
    ]
   },
@@ -3197,22 +3149,22 @@
    ]
   },
   {
-   "id": "2612.17072",
-   "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+   "id": "2612.30173",
+   "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
    "authors": [
-    "Peiyan Li",
-    "Tianyi Xia",
-    "Yunfan Lou"
+    "Wei Wang",
+    "Xinchen Yu",
+    "Junchen Zhu"
    ],
-   "author_count": 37,
-   "org": null,
-   "date": "2026-12-11",
+   "author_count": 6,
+   "org": "galbot",
+   "date": "2026-12-18",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.17072",
-   "pdf": "https://arxiv.org/pdf/2612.17072",
+   "url": "https://arxiv.org/abs/2612.30173",
+   "pdf": "https://arxiv.org/pdf/2612.30173",
    "code": null,
    "stars": null,
-   "upvotes": 78,
+   "upvotes": 46,
    "topics": {
     "agentic-ai": 19
    },
@@ -3221,31 +3173,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights."
+     "text": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation. Robots with proactive standing roles in open spaces shared with people must operate continuously as people come and go."
+    },
+    {
+     "label": "Background",
+     "text": "Such roles include engaging passersby, welcoming customers at storefronts, and guiding visitors. The environment continues to change while the robot deliberates, and people may interrupt or revise their requests during execution. The robot must maintain autonomy across successive interactions."
     },
     {
      "label": "Approach",
-     "text": "Instead, we investigate whether coding agents can distill this experience into explicit task skills, which another agent can adapt to a different robot without new data or retraining. To validate this possibility, we introduce OpenSauce, a framework and sharing platform that separates platform-agnostic task skills from platform-bound environment MCPs (interfaces that tell the agent how to operate each platform)."
+     "text": "We present AstraBrain-Agent, a real-time agentic robotics architecture with a fault-isolated, dual-rate runtime harness governed by five explicit invariants. System~1 handles live spoken interaction and safety stops, while System~2 manages the role asynchronously."
     },
     {
      "label": "Approach",
-     "text": "We evaluate OpenSauce on sim-to-sim, sim-to-real, and real-to-real transfer across eight simulation platforms and two real robot embodiments."
+     "text": "The runtime combines bounded event-sourced memory, causal ownership of outputs to prevent stale decisions from taking effect, and declarative skills with enforced guardrails. Its design is independent of the skill executor and supports reuse across robot embodiments. It also allows for future extensions, including manipulation policies and gated self-improvement."
     },
     {
-     "label": "Findings",
-     "text": "Relative to developing from scratch, skills reduce adaptation time by 33.5-46.5% and token use by 29.8-47.7%, and raise mean test success from 41.1% to 93.3% in sim-to-sim, from 30.0% to 89.4% in sim-to-real, and from 30.0% to 94.4% in real-to-real transfer."
+     "label": "Approach",
+     "text": "We hold the foundation models fixed across comparisons to isolate the effects of the architecture. In extended on-robot runs, AstraBrain-Agent operates stably, with no observed increase in foreground interaction latency during concurrent reasoning. We also conduct controlled ablations of self-action provenance and task guidance."
     },
     {
-     "label": "Findings",
-     "text": "Compared with representative vision-language-action and world action models, OpenSauce transfers better across platforms (100% vs. at most 61.3% mean success) and generalizes better under scene perturbations (83.3% vs. at most 70.7%), without demonstrations or GPU training and at over 100x lower adaptation cost (0.88 vs. 192)."
-    },
-    {
-     "label": "Findings",
-     "text": "Moreover, a low-cost open-weight model can adapt a distilled skill at 73.9% lower cost while largely maintaining test success. We also observe that choices familiar from model training, such as when to stop, joint learning across tasks, and example order, affect cost and transfer in distillation. These results suggest that explicit skills are a promising complement to model weights."
-    },
-    {
-     "label": "Findings",
-     "text": "We release OpenSauce as an open-source robot skill platform and encourage the community to explore this shift from weights to skills."
+     "label": "Approach",
+     "text": "Finally, we present a reproducible evaluation protocol that keeps the environment active during deliberation and uses a minimal-pair benchmark for proactive social interaction."
     }
    ]
   },
@@ -3322,20 +3270,22 @@
    ]
   },
   {
-   "id": "2612.40131",
-   "title": "Agentic AI in Project Management",
+   "id": "2612.35410",
+   "title": "BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout",
    "authors": [
-    "Carlos J. Costa"
+    "Xintian Li",
+    "Zhishuai Zhang",
+    "Lu Jie"
    ],
-   "author_count": 1,
-   "org": null,
-   "date": "2026-12-24",
+   "author_count": 3,
+   "org": "Tsinghua University",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.40131",
-   "pdf": "https://arxiv.org/pdf/2612.40131",
-   "code": null,
-   "stars": null,
-   "upvotes": 0,
+   "url": "https://arxiv.org/abs/2612.35410",
+   "pdf": "https://arxiv.org/pdf/2612.35410",
+   "code": "https://github.com/LiixTT/BeyondDRC",
+   "stars": 52,
+   "upvotes": 37,
    "topics": {
     "agentic-ai": 20
    },
@@ -3343,28 +3293,28 @@
    "people": [],
    "slides": [
     {
-     "label": "Abstract",
-     "text": "The rapid integration of Artificial Intelligence (AI) into organizational workflows is inducing a structural transformation in Project Management (PM), shifting operational paradigms from statistical forecasting and prompt-driven content synthesis toward bounded autonomous execution."
+     "label": "Background",
+     "text": "Passing basic verification covering DRC, LVS, parasitic extraction, and post-layout SPICE simulation is the standard success criterion for LLM-generated analog IC layouts. Yet \"verified\" agent layouts can still fail or degrade severely under layout-dependent and reliability effects."
     },
     {
-     "label": "Abstract",
-     "text": "However, the extant literature frequently mixes commercial product nomenclature with underlying computational architectures, obscuring critical distinctions in autonomy, system design, and governance risk."
+     "label": "Background",
+     "text": "Existing benchmarks miss this gap: they lack open same-verifier human references and grade visible specs, area, or geometric heuristics rather than stress-induced circuit degradation."
     },
     {
-     "label": "Abstract",
-     "text": "This study establishes a vendor-neutral conceptual taxonomy, formulates a reference architecture with four layers for multi-agent PM orchestration, and develops a risk-stratified governance framework grounded in Sociotechnical Systems (STS) theory."
+     "label": "Approach",
+     "text": "We introduce BeyondDRC, an open benchmark of 30 SkyWater SKY130A analog circuits anchored by 248 hours of full-custom human-expert reference layouts. BeyondDRC scores verified layouts with Stress-Win%, a strict Pareto win rate built on five representative, deterministic first-order physical stress tests: via redundancy, electromigration, resistive substrate coupling, process gradient, and well proximity effect."
     },
     {
-     "label": "Abstract",
-     "text": "The study uses a hybrid methodology that combines conceptual theory-building with design science, in three phases: a literature synthesis, a typology based on cognitive and operational dimensions, and the construction of design artifacts."
+     "label": "Findings",
+     "text": "Across 270 runs of nine LLM agents, frontier models pass basic verification on 86.7%-100% of circuits, whereas all six non-frontier models fail every large circuit (>60 devices). Under held-out stress evaluation, however, 94.5% of passing agent layouts fall behind human experts on at least one stress test."
     },
     {
-     "label": "Abstract",
-     "text": "The resulting framework delineates discriminative, reactive generative, and stateful agentic AI paradigms, specifies the technical layers required for multi-agent coordination, and calibrates human oversight across three risk-stratified regimes to preserve human justificatory authorship."
+     "label": "Findings",
+     "text": "Omission of via redundancy is near-universal, and even beyond vias, 45.9% still trail on at least one of the other four physical stress tests. Overall, human experts lead the strongest agent by a significant 15.0 percentage points on Stress-Win%. Finally, we evaluate test-time interventions to close this gap."
     },
     {
-     "label": "Abstract",
-     "text": "By bridging technical multi-agent engineering with organizational governance theory, this research provides a foundational theoretical apparatus, an architectural blueprint for Project Management Offices (PMOs), and three testable propositions to guide empirical inquiry."
+     "label": "Findings",
+     "text": "Visual feedback alone fails to reduce stress-test losses, while in-loop stress diagnostics face high solver runtimes and tend toward reactive local patches. By contrast, concise layout guidelines sharply cut these losses at zero stress-solver cost."
     }
    ]
   },
@@ -3437,19 +3387,17 @@
    ]
   },
   {
-   "id": "2612.40565",
-   "title": "MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing",
+   "id": "2612.40131",
+   "title": "Agentic AI in Project Management",
    "authors": [
-    "Li Wang",
-    "Yi Gao",
-    "Yasin Yazicioglu"
+    "Carlos J. Costa"
    ],
-   "author_count": 3,
+   "author_count": 1,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.40565",
-   "pdf": "https://arxiv.org/pdf/2612.40565",
+   "url": "https://arxiv.org/abs/2612.40131",
+   "pdf": "https://arxiv.org/pdf/2612.40131",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3460,20 +3408,28 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "Embodied navigation requires autonomous agents to perceive, reason, and act within unseen 3D environments, yet existing approaches either rely on pre-built maps without semantic understanding or operate as single-agent VLM systems with no mechanism for inter-agent collaboration."
+     "label": "Abstract",
+     "text": "The rapid integration of Artificial Intelligence (AI) into organizational workflows is inducing a structural transformation in Project Management (PM), shifting operational paradigms from statistical forecasting and prompt-driven content synthesis toward bounded autonomous execution."
     },
     {
-     "label": "Approach",
-     "text": "We present MAC-Nav, a training-free multi-agent collaborative navigation framework that repurposes Chain-of-Thought (CoT) reasoning traces as an inter-agent communication channel, consisting of a negation-aware CoT Parser that extracts structured five-field messages (location, explored areas, observed objects, target status, and navigational intent) and a Coordinator that periodically injects these messages into the partner agent's prompt , requiring no model retraining, shared maps, or centralized planning."
+     "label": "Abstract",
+     "text": "However, the extant literature frequently mixes commercial product nomenclature with underlying computational architectures, obscuring critical distinctions in autonomy, system design, and governance risk."
     },
     {
-     "label": "Findings",
-     "text": "Evaluation on 13 HM3D indoor scenes using Qwen2-VL-2B-Instruct with Habitat-Sim shows that adding a second agent improves success rate from 73.3% to 90.0% and reduces exploration overlap by 38.3%, though at the cost of lower path efficiency (SPL drops from 0.733 to 0.282) and increased steps to success (33.8 vs 19.0 for independent agents) due to communication overhead, with ablation studies identifying sync frequency N=5 as optimal and demonstrating that concise messages consistently outperform verbose ones."
+     "label": "Abstract",
+     "text": "This study establishes a vendor-neutral conceptual taxonomy, formulates a reference architecture with four layers for multi-agent PM orchestration, and develops a risk-stratified governance framework grounded in Sociotechnical Systems (STS) theory."
     },
     {
-     "label": "Findings",
-     "text": "Our findings reveal that lightweight, structured communication protocols are preferable for VLM-based multi-agent coordination, as excessive communication frequency and message verbosity both degrade navigation performance."
+     "label": "Abstract",
+     "text": "The study uses a hybrid methodology that combines conceptual theory-building with design science, in three phases: a literature synthesis, a typology based on cognitive and operational dimensions, and the construction of design artifacts."
+    },
+    {
+     "label": "Abstract",
+     "text": "The resulting framework delineates discriminative, reactive generative, and stateful agentic AI paradigms, specifies the technical layers required for multi-agent coordination, and calibrates human oversight across three risk-stratified regimes to preserve human justificatory authorship."
+    },
+    {
+     "label": "Abstract",
+     "text": "By bridging technical multi-agent engineering with organizational governance theory, this research provides a foundational theoretical apparatus, an architectural blueprint for Project Management Offices (PMOs), and three testable propositions to guide empirical inquiry."
     }
    ]
   },
@@ -3576,18 +3532,19 @@
    ]
   },
   {
-   "id": "2612.40764",
-   "title": "Can Data Flows Be Tracked and Governed Across Systems? Towards an Interoperable Data Flow Protocol for Digital Public Infrastructures, Distributed Systems and AI Agents",
+   "id": "2612.40565",
+   "title": "MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing",
    "authors": [
-    "Chethana Prasad Kabgere",
-    "Srinath Srinivasa"
+    "Li Wang",
+    "Yi Gao",
+    "Yasin Yazicioglu"
    ],
-   "author_count": 2,
+   "author_count": 3,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.40764",
-   "pdf": "https://arxiv.org/pdf/2612.40764",
+   "url": "https://arxiv.org/abs/2612.40565",
+   "pdf": "https://arxiv.org/pdf/2612.40565",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3599,23 +3556,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Personal data is shared across organisations, borders, and increasingly, AI agents and models, under laws that differ by jurisdiction and sector but share a common foundation: a stated purpose, a lawful basis, rights of withdrawal, and accountability."
+     "text": "Embodied navigation requires autonomous agents to perceive, reason, and act within unseen 3D environments, yet existing approaches either rely on pre-built maps without semantic understanding or operate as single-agent VLM systems with no mechanism for inter-agent collaboration."
     },
     {
      "label": "Approach",
-     "text": "Protocols such as HTTP and India's Unified Payments Interface (UPI) demonstrate how shared specifications enable interoperability across independently developed systems and applications.We propose a similar approach for consent-bound data exchange, enabling interoperable data exchange platforms, data controllers, processors and recipients to implement a common Data Flow Protocol across Digital Public Infrastructure (DPI) ecosystems, including systems involved in AI-driven data processing and derivation.We view consent as a privilege associated with the data we own, and granting consent for data sharing as extending the privilege attached to that data."
+     "text": "We present MAC-Nav, a training-free multi-agent collaborative navigation framework that repurposes Chain-of-Thought (CoT) reasoning traces as an inter-agent communication channel, consisting of a negation-aware CoT Parser that extracts structured five-field messages (location, explored areas, observed objects, target status, and navigational intent) and a Coordinator that periodically injects these messages into the partner agent's prompt , requiring no model retraining, shared maps, or centralized planning."
     },
     {
-     "label": "Approach",
-     "text": "Consent is commonly treated as a checklist maintained by the data collector. Machine-readable representation of data-flow semantics, encompassing exchange conditions, jurisdictional constraints, obligations, artifact metadata and security requirements, is rarely supported across independently operating systems."
+     "label": "Findings",
+     "text": "Evaluation on 13 HM3D indoor scenes using Qwen2-VL-2B-Instruct with Habitat-Sim shows that adding a second agent improves success rate from 73.3% to 90.0% and reduces exploration overlap by 38.3%, though at the cost of lower path efficiency (SPL drops from 0.733 to 0.282) and increased steps to success (33.8 vs 19.0 for independent agents) due to communication overhead, with ablation studies identifying sync frequency N=5 as optimal and demonstrating that concise messages consistently outperform verbose ones."
     },
     {
-     "label": "Approach",
-     "text": "This limitation becomes particularly significant in an agentic Web, where agents request and transfer data, and models may subsequently be trained on it.In this paper, we demonstrate how AnumatiDPI, a consent-bound data exchange protocol built on the X-node architecture, can be formalised as an interoperable protocol, and how different stakeholders and agentic systems can be built on top of it."
-    },
-    {
-     "label": "Approach",
-     "text": "SaRaDE, a web application built around the protocol's operations, together with a reference simulation of the specification, demonstrates aspects of the protocol in operation and illustrates how informed data sharing and consent-related privileges can be managed."
+     "label": "Findings",
+     "text": "Our findings reveal that lightweight, structured communication protocols are preferable for VLM-based multi-agent coordination, as excessive communication frequency and message verbosity both degrade navigation performance."
     }
    ]
   },
@@ -3718,19 +3671,18 @@
    ]
   },
   {
-   "id": "2612.40937",
-   "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
+   "id": "2612.40764",
+   "title": "Can Data Flows Be Tracked and Governed Across Systems? Towards an Interoperable Data Flow Protocol for Digital Public Infrastructures, Distributed Systems and AI Agents",
    "authors": [
-    "Jinsu Ra",
-    "Sunwoong Yang",
-    "Namwoo Kang"
+    "Chethana Prasad Kabgere",
+    "Srinath Srinivasa"
    ],
-   "author_count": 3,
+   "author_count": 2,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.40937",
-   "pdf": "https://arxiv.org/pdf/2612.40937",
+   "url": "https://arxiv.org/abs/2612.40764",
+   "pdf": "https://arxiv.org/pdf/2612.40764",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3742,27 +3694,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Aircraft conceptual design requires deriving a consistent set of design variables from partly qualitative stakeholder requirements. Existing sizing and multidisciplinary design frameworks generally assume that this derivation is complete, leaving the process insufficiently structured and difficult to trace."
+     "text": "Personal data is shared across organisations, borders, and increasingly, AI agents and models, under laws that differ by jurisdiction and sector but share a common foundation: a stated purpose, a lawful basis, rights of withdrawal, and accountability."
     },
     {
      "label": "Approach",
-     "text": "This study presents a large language model (LLM) multi-agent framework employing the house of quality (HoQ) to explicitly assess requirement-to-design relationships and prioritize design decisions. The framework integrates an aircraft reference library and engineering knowledge retrieved from a knowledge graph (KG) to sequentially determine quantitative design variables."
+     "text": "Protocols such as HTTP and India's Unified Payments Interface (UPI) demonstrate how shared specifications enable interoperability across independently developed systems and applications.We propose a similar approach for consent-bound data exchange, enabling interoperable data exchange platforms, data controllers, processors and recipients to implement a common Data Flow Protocol across Digital Public Infrastructure (DPI) ecosystems, including systems involved in AI-driven data processing and derivation.We view consent as a privilege associated with the data we own, and granting consent for data sharing as extending the privilege attached to that data."
     },
     {
      "label": "Approach",
-     "text": "An anonymized leave-one-out cross-validation protocol with aircraft-family exclusion is adopted to mitigate information leakage without requiring control over LLM pretraining. Evaluations cover in-distribution (ID) business jets, commercial and military transports, and out-of-distribution (OOD) unmanned aircraft."
+     "text": "Consent is commonly treated as a checklist maintained by the data collector. Machine-readable representation of data-flow semantics, encompassing exchange conditions, jurisdictional constraints, obligations, artifact metadata and security requirements, is rarely supported across independently operating systems."
     },
     {
-     "label": "Findings",
-     "text": "Under ID conditions, the framework achieves a median prediction error of 9.6%, outperforming Raymer based methods and remaining competitive with the data driven method. Under OOD conditions, the framework achieves a median prediction error of 43%, compared with 102% for the data driven method. Its relative advantages become more apparent when suitable reference aircraft are scarce or underlying design relationships differ."
+     "label": "Approach",
+     "text": "This limitation becomes particularly significant in an agentic Web, where agents request and transfer data, and models may subsequently be trained on it.In this paper, we demonstrate how AnumatiDPI, a consent-bound data exchange protocol built on the X-node architecture, can be formalised as an interoperable protocol, and how different stakeholders and agentic systems can be built on top of it."
     },
     {
-     "label": "Findings",
-     "text": "Ablation studies highlight the complementary roles of individual components, with the HoQ supporting prediction completeness and KG retrieval enhancing engineering design reasoning. Evaluations using commercial LLMs demonstrate applicability across different models."
-    },
-    {
-     "label": "Findings",
-     "text": "The framework establishes a systematic, traceable, and repeatable design procedure for translating stakeholder requirements into aircraft design specifications with reduced reliance on manual engineering effort."
+     "label": "Approach",
+     "text": "SaRaDE, a web application built around the protocol's operations, together with a reference simulation of the specification, demonstrates aspects of the protocol in operation and illustrates how informed data sharing and consent-related privileges can be managed."
     }
    ]
   },
@@ -3861,17 +3809,19 @@
    ]
   },
   {
-   "id": "2612.41276",
-   "title": "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It",
+   "id": "2612.40937",
+   "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
    "authors": [
-    "Aymen Fakhreddine"
+    "Jinsu Ra",
+    "Sunwoong Yang",
+    "Namwoo Kang"
    ],
-   "author_count": 1,
+   "author_count": 3,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.41276",
-   "pdf": "https://arxiv.org/pdf/2612.41276",
+   "url": "https://arxiv.org/abs/2612.40937",
+   "pdf": "https://arxiv.org/pdf/2612.40937",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3882,32 +3832,28 @@
    "people": [],
    "slides": [
     {
-     "label": "Approach",
-     "text": "We investigate how budget-constrained oversight of agents built on large language models (LLMs) distributes human audits across kinds of instruction violations. Such oversight rests on imperfect monitors and a small audit budget, usually spent on the actions the monitors score as most suspicious."
+     "label": "Background",
+     "text": "Aircraft conceptual design requires deriving a consistent set of design variables from partly qualitative stakeholder requirements. Existing sizing and multidisciplinary design frameworks generally assume that this derivation is complete, leaving the process insufficiently structured and difficult to trace."
     },
     {
      "label": "Approach",
-     "text": "Ranking by the true likelihood ratio of the monitor scores maximizes overall violation recall at a fixed budget under the assumed deployment distribution, but overall recall averages over violation types."
+     "text": "This study presents a large language model (LLM) multi-agent framework employing the house of quality (HoQ) to explicitly assess requirement-to-design relationships and prioritize design decisions. The framework integrates an aircraft reference library and engineering knowledge retrieved from a knowledge graph (KG) to sequentially determine quantitative design variables."
+    },
+    {
+     "label": "Approach",
+     "text": "An anonymized leave-one-out cross-validation protocol with aircraft-family exclusion is adopted to mitigate information leakage without requiring control over LLM pretraining. Evaluations cover in-distribution (ID) business jets, commercial and military transports, and out-of-distribution (OOD) unmanned aircraft."
     },
     {
      "label": "Findings",
-     "text": "Using three agentic environments, two worker models, and 10,800 labeled decisions, we observe: two cheap monitors (semantic entropy and an LLM judge) have complementary blind spots; auditing by a fitted approximation of the likelihood-ratio ranking catches the type the judge misses less often than random auditing would, at every budget we test; and aggregate metrics do not reveal this."
+     "text": "Under ID conditions, the framework achieves a median prediction error of 9.6%, outperforming Raymer based methods and remaining competitive with the data driven method. Under OOD conditions, the framework achieves a median prediction error of 43%, compared with 102% for the data driven method. Its relative advantages become more apparent when suitable reference aircraft are scarce or underlying design relationships differ."
     },
     {
      "label": "Findings",
-     "text": "A judge ablation shows that one blind spot comes largely from missing information: revealed the principal's true requirement, the judge ranks those violations about as well as the others."
+     "text": "Ablation studies highlight the complementary roles of individual components, with the HoQ supporting prediction completeness and KG retrieval enhancing engineering design reasoning. Evaluations using commercial LLMs demonstrate applicability across different models."
     },
     {
      "label": "Findings",
-     "text": "Repairing it, however, can move the starvation to the type the remaining monitor misses, and for a worker whose violations are dominated by one type, score-ranked auditing misses whole types even with the informed monitor (an observational finding). We evaluate remedies as a multi-objective problem, trading overall recall against worst-type recall."
-    },
-    {
-     "label": "Findings",
-     "text": "In pooled evaluation with full calibration labels, a robust linear program over monitor-score strata recovers the starved type in all environments, but its advantage over the best mixture of ranking and random audits is significant only in configurations with severe starvation; selection rules do not improve on a fixed policy."
-    },
-    {
-     "label": "Findings",
-     "text": "Analyses of the expanded errands dataset followed a plan frozen before three new seeds were collected, including a prospective evaluation on those seeds."
+     "text": "The framework establishes a systematic, traceable, and repeatable design procedure for translating stakeholder requirements into aircraft design specifications with reduced reliance on manual engineering effort."
     }
    ]
   },
@@ -4002,19 +3948,17 @@
    ]
   },
   {
-   "id": "2612.41316",
-   "title": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
+   "id": "2612.41276",
+   "title": "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It",
    "authors": [
-    "Hossein Sholehrasa",
-    "Xuan Xu",
-    "Shahzad Raza"
+    "Aymen Fakhreddine"
    ],
-   "author_count": 7,
+   "author_count": 1,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.41316",
-   "pdf": "https://arxiv.org/pdf/2612.41316",
+   "url": "https://arxiv.org/abs/2612.41276",
+   "pdf": "https://arxiv.org/pdf/2612.41276",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4025,28 +3969,32 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "The FDA Adverse Event Reporting System (FAERS) supports large-scale post-marketing safety surveillance, but conventional disproportionality methods produce thousands of drug-event associations requiring further investigation."
+     "label": "Approach",
+     "text": "We investigate how budget-constrained oversight of agents built on large language models (LLMs) distributes human audits across kinds of instruction violations. Such oversight rests on imperfect monitors and a small audit budget, usually spent on the actions the monitors score as most suspicious."
     },
     {
      "label": "Approach",
-     "text": "We present a scalable framework that combines deterministic signal detection, multidimensional evidence profiling, and agentic investigation with external scientific evidence. We processed approximately 20.7 million FAERS reports using a Parquet-DuckDB architecture. Stage 1 detects candidate associations using the reporting odds ratio (ROR), proportional reporting ratio (PRR), and empirical Bayes geometric mean (EBGM)."
-    },
-    {
-     "label": "Approach",
-     "text": "Stage 2 evaluates six dimensions: temporal reporting, therapeutic-class consistency, disease context, comedications, patient severity, and FDA labeling."
+     "text": "Ranking by the true likelihood ratio of the monitor scores maximizes overall violation recall at a fixed budget under the assumed deployment distribution, but overall recall averages over violation types."
     },
     {
      "label": "Findings",
-     "text": "Stage 3 uses two coordinated large language model agents to integrate these findings and assess evidence from PubMed and ClinicalTrials.gov, with deterministic validation and targeted self-correction. Across myeloma, leukemia, and lymphoma, the framework investigated 5,223 candidate signals; 5,220 (99.9%) completed investigation and passed automated validation."
+     "text": "Using three agentic environments, two worker models, and 10,800 labeled decisions, we observe: two cheap monitors (semantic entropy and an LLM judge) have complementary blind spots; auditing by a fitted approximation of the likelihood-ratio ranking catches the type the judge misses less often than random auditing would, at every budget we test; and aggregate metrics do not reveal this."
     },
     {
      "label": "Findings",
-     "text": "External evidence supported 41.3-43.5% of core drug-event associations, and 42.4-46.2% of signals had at least one supported contextual component. External support was negligibly correlated with disproportionality strength. Cross-model comparison showed greater consistency in core association assessments than in individual evidence components."
+     "text": "A judge ablation shows that one blind spot comes largely from missing information: revealed the principal's true requirement, the judge ranks those violations about as well as the others."
     },
     {
      "label": "Findings",
-     "text": "These results demonstrate the feasibility of scalable, reproducible, evidence-grounded agentic investigation that complements statistical signal detection. Code: https://github.com/hosseinsholehrasa/FAERS-Agentic-Investigation"
+     "text": "Repairing it, however, can move the starvation to the type the remaining monitor misses, and for a worker whose violations are dominated by one type, score-ranked auditing misses whole types even with the informed monitor (an observational finding). We evaluate remedies as a multi-objective problem, trading overall recall against worst-type recall."
+    },
+    {
+     "label": "Findings",
+     "text": "In pooled evaluation with full calibration labels, a robust linear program over monitor-score strata recovers the starved type in all environments, but its advantage over the best mixture of ranking and random audits is significant only in configurations with severe starvation; selection rules do not improve on a fixed policy."
+    },
+    {
+     "label": "Findings",
+     "text": "Analyses of the expanded errands dataset followed a plan frozen before three new seeds were collected, including a prospective evaluation on those seeds."
     }
    ]
   },
@@ -4118,18 +4066,19 @@
    ]
   },
   {
-   "id": "2612.41320",
-   "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
+   "id": "2612.41316",
+   "title": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
    "authors": [
-    "Lang Hong Nguyet Anh",
-    "Ho Viet Duc Luong"
+    "Hossein Sholehrasa",
+    "Xuan Xu",
+    "Shahzad Raza"
    ],
-   "author_count": 2,
+   "author_count": 7,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.41320",
-   "pdf": "https://arxiv.org/pdf/2612.41320",
+   "url": "https://arxiv.org/abs/2612.41316",
+   "pdf": "https://arxiv.org/pdf/2612.41316",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4141,23 +4090,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Autonomous coding agents are typically evaluated by whether they ultimately produce a patch that resolves a software issue. Yet an agent may reach an intermediate state that is neither a complete failure nor a correct solution: its edit can fix the requested behavior while introducing regressions in functionality that previously worked."
+     "text": "The FDA Adverse Event Reporting System (FAERS) supports large-scale post-marketing safety surveillance, but conventional disproportionality methods produce thousands of drug-event associations requiring further investigation."
     },
     {
      "label": "Approach",
-     "text": "We study recovery from such states through Patch-Conditioned Regression Recovery (PCRR), where an agent must repair the introduced regression without undoing the target fix already achieved. We introduce Repair-the-Repair, a benchmark of 67 behaviorally verified partial-success states spanning 43 SWE-bench issues, constructed from naturally occurring coding-agent outputs and execution trajectories."
+     "text": "We present a scalable framework that combines deterministic signal detection, multidimensional evidence profiling, and agentic investigation with external scientific evidence. We processed approximately 20.7 million FAERS reports using a Parquet-DuckDB architecture. Stage 1 detects candidate associations using the reporting odds ratio (ROR), proportional reporting ratio (PRR), and empirical Bayes geometric mean (EBGM)."
+    },
+    {
+     "label": "Approach",
+     "text": "Stage 2 evaluates six dimensions: temporal reporting, therapeutic-class consistency, disease context, comedications, patient severity, and FDA labeling."
     },
     {
      "label": "Findings",
-     "text": "Across three model families and two recovery conditions, complete recovery remains difficult, with Recovery@1 ranging from only 11.9% to 23.9%. Recovery failures are also structured: models more often preserve the target fix while leaving the regression unresolved than repair the regression at the cost of losing the fix."
+     "text": "Stage 3 uses two coordinated large language model agents to integrate these findings and assess evidence from PubMed and ClinicalTrials.gov, with deterministic validation and targeted self-correction. Across myeloma, leukemia, and lymphoma, the framework investigated 5,223 candidate signals; 5,220 (99.9%) completed investigation and passed automated validation."
     },
     {
      "label": "Findings",
-     "text": "Explicitly exposing the two recovery obligations consistently increases regression repair, but its effect on target preservation and complete recovery is model dependent. Finally, 14 issues contain multiple verified PCRR states, enabling controlled analysis of candidate-state dependence."
+     "text": "External evidence supported 41.3-43.5% of core drug-event associations, and 42.4-46.2% of signals had at least one supported contextual component. External support was negligibly correlated with disproportionality strength. Cross-model comparison showed greater consistency in core association assessments than in individual evidence components."
     },
     {
      "label": "Findings",
-     "text": "Recovery outcomes frequently differ across states for the same issue, and behavioral divergence remains even after restricting analysis to applicable recovery edits. These results show that post-action recoverability depends not only on the software issue but also on the intermediate state created by the agent, motivating agent resilience as a complementary dimension of coding-agent evaluation."
+     "text": "These results demonstrate the feasibility of scalable, reproducible, evidence-grounded agentic investigation that complements statistical signal detection. Code: https://github.com/hosseinsholehrasa/FAERS-Agentic-Investigation"
     }
    ]
   },
@@ -4227,19 +4180,18 @@
    ]
   },
   {
-   "id": "2612.41397",
-   "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+   "id": "2612.41320",
+   "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
    "authors": [
-    "Muchan Deng",
-    "Xiaoyu Zhang",
-    "Shuai Wang"
+    "Lang Hong Nguyet Anh",
+    "Ho Viet Duc Luong"
    ],
-   "author_count": 4,
+   "author_count": 2,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.41397",
-   "pdf": "https://arxiv.org/pdf/2612.41397",
+   "url": "https://arxiv.org/abs/2612.41320",
+   "pdf": "https://arxiv.org/pdf/2612.41320",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4251,23 +4203,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier."
-    },
-    {
-     "label": "Background",
-     "text": "In this paper, we reveal cross-carrier composition attacks, a new class of threats in which two modified components from different carriers each pass their own security review and cause no violation individually, yet violate a security boundary when used together in a single task."
+     "text": "Autonomous coding agents are typically evaluated by whether they ultimately produce a patch that resolves a software issue. Yet an agent may reach an intermediate state that is neither a complete failure nor a correct solution: its edit can fix the requested behavior while introducing regressions in functionality that previously worked."
     },
     {
      "label": "Approach",
-     "text": "To study this attack surface systematically, we specify the threat model and build CrossCraft, an automated red-teaming framework. CrossCraft decomposes a target violation into complementary parts and embeds them in existing components from two different carriers. It further maintains a generation memory that accumulates validation feedback to guide later attempts."
+     "text": "We study recovery from such states through Patch-Conditioned Regression Recovery (PCRR), where an agent must repair the introduced regression without undoing the target fix already achieved. We introduce Repair-the-Repair, a benchmark of 67 behaviorally verified partial-success states spanning 43 SWE-bench issues, constructed from naturally occurring coding-agent outputs and execution trajectories."
     },
     {
      "label": "Findings",
-     "text": "Across all three carrier pairings, the attacks constructed by CrossCraft succeed in 50.8% of the runs on a held-out model, both components of every pair evade the state-of-the-art detectors for their carriers, and the completion rate of the modified components on their original tasks drops by only 2.8% in absolute terms."
+     "text": "Across three model families and two recovery conditions, complete recovery remains difficult, with Recovery@1 ranging from only 11.9% to 23.9%. Recovery failures are also structured: models more often preserve the target fix while leaving the regression unresolved than repair the regression at the cost of losing the fix."
     },
     {
      "label": "Findings",
-     "text": "We therefore call on the community to recognize this emerging attack surface and develop defenses against harmful interactions across carriers."
+     "text": "Explicitly exposing the two recovery obligations consistently increases regression repair, but its effect on target preservation and complete recovery is model dependent. Finally, 14 issues contain multiple verified PCRR states, enabling controlled analysis of candidate-state dependence."
+    },
+    {
+     "label": "Findings",
+     "text": "Recovery outcomes frequently differ across states for the same issue, and behavioral divergence remains even after restricting analysis to applicable recovery edits. These results show that post-action recoverability depends not only on the software issue but also on the intermediate state created by the agent, motivating agent resilience as a complementary dimension of coding-agent evaluation."
     }
    ]
   },
@@ -4347,17 +4299,19 @@
    ]
   },
   {
-   "id": "2612.41406",
-   "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+   "id": "2612.41397",
+   "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
    "authors": [
-    "Mehmet Iscan"
+    "Muchan Deng",
+    "Xiaoyu Zhang",
+    "Shuai Wang"
    ],
-   "author_count": 1,
+   "author_count": 4,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.41406",
-   "pdf": "https://arxiv.org/pdf/2612.41406",
+   "url": "https://arxiv.org/abs/2612.41397",
+   "pdf": "https://arxiv.org/pdf/2612.41397",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4369,27 +4323,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run."
+     "text": "A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier."
+    },
+    {
+     "label": "Background",
+     "text": "In this paper, we reveal cross-carrier composition attacks, a new class of threats in which two modified components from different carriers each pass their own security review and cause no violation individually, yet violate a security boundary when used together in a single task."
     },
     {
      "label": "Approach",
-     "text": "In this study, a last-place memory rule with a prepaid loss account is developed. The LLM first works without memory. Only when all its attempts fail the tests is one record placed in a clean context for a last attempt, kept only if it passes. Last attempts share an account, whose budget covers the cost and worst-case harm of each until a person or hidden tests assess it."
-    },
-    {
-     "label": "Approach",
-     "text": "The rule was evaluated offline on outputs of Qwen3.5-4B and Qwen2.5-1.5B for 274 faulty MBPP+ and 108 HumanEvalFix functions. To test the gain on MBPP+, the larger LLM was given constructed records with the repair."
+     "text": "To study this attack surface systematically, we specify the threat model and build CrossCraft, an automated red-teaming framework. CrossCraft decomposes a target violation into complementary parts and embeds them in existing components from two different carriers. It further maintains a generation memory that accumulates validation feedback to guide later attempts."
     },
     {
      "label": "Findings",
-     "text": "Over another retry, the last attempt gained a net 0.461 solved functions per failed one (95% CI 0.346 to 0.576). Records only describing the fault gave the smaller LLM no such significant gain. To test the harm, it was given incorrect patches that tests mostly rejected. Any loss against stopping was below 0.05, but against another retry it was 0.082."
+     "text": "Across all three carrier pairings, the attacks constructed by CrossCraft succeed in 50.8% of the runs on a held-out model, both components of every pair evade the state-of-the-art detectors for their carriers, and the completion rate of the modified components on their original tasks drops by only 2.8% in absolute terms."
     },
     {
      "label": "Findings",
-     "text": "In 400 streams replayed from 16 HumanEvalFix functions with incorrect patches that pass tests, a budget of 5 held the maximum net loss of the larger LLM to 4.0 functions, against 30.8 without one. Three properties are proved for any record, if assessments are correct, cost and harm are bounded, and no issue affects another. A solution that passed the tests is never replaced."
-    },
-    {
-     "label": "Findings",
-     "text": "While the budget lasts, even an oracle selector of the same retry or last attempt gains at most the cost of one per failed issue over making both, apart from test errors. In every run, the net loss of last attempts stays within the budget. Memory can add solutions within a preset loss limit, without learning which records to trust."
+     "text": "We therefore call on the community to recognize this emerging attack surface and develop defenses against harmful interactions across carriers."
     }
    ]
   },
@@ -4459,19 +4409,17 @@
    ]
   },
   {
-   "id": "2612.41435",
-   "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+   "id": "2612.41406",
+   "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
    "authors": [
-    "Guanlin Mo",
-    "Kangke Cheng",
-    "Hu Ding"
+    "Mehmet Iscan"
    ],
-   "author_count": 3,
+   "author_count": 1,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.41435",
-   "pdf": "https://arxiv.org/pdf/2612.41435",
+   "url": "https://arxiv.org/abs/2612.41406",
+   "pdf": "https://arxiv.org/pdf/2612.41406",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4483,23 +4431,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but one agent covers only a short part of such a line: its judgment degrades over a long session, and its work ends with the session."
+     "text": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run."
     },
     {
      "label": "Approach",
-     "text": "Here we present Ramulus, a multi-agent system for sustained research. Ramulus keeps each line of research in a tree of claims that an ordinary program maintains, so the research continues from one agent to the next and from one campaign to the next. Ramulus determined the worst-case stretch factor of planar Delaunay triangulations, a problem that had been open for nearly four decades."
+     "text": "In this study, a last-place memory rule with a prepaid loss account is developed. The LLM first works without memory. Only when all its attempts fail the tests is one record placed in a clean context for a last attempt, kept only if it passes. Last attempts share an account, whose budget covers the cost and worst-case harm of each until a person or hidden tests assess it."
     },
     {
      "label": "Approach",
-     "text": "The best known bounds were 1.5932 from below and 1.5949 from above. Ramulus proved in two different ways that the value is exactly 1.5934986... The first proof took two campaigns: one found a candidate for the exact value, together with constructions that approach it from below, and the next started from its claims and proved the value."
+     "text": "The rule was evaluated offline on outputs of Qwen3.5-4B and Qwen2.5-1.5B for 274 faulty MBPP+ and 108 HumanEvalFix functions. To test the gain on MBPP+, the larger LLM was given constructed records with the repair."
     },
     {
-     "label": "Approach",
-     "text": "The second proof works directly on the triangulations, without the chains of disks through which the best bounds had been proved since 2011. We have checked both proofs, and their numerical steps are verified with interval arithmetic. Ramulus also starts lines of research."
+     "label": "Findings",
+     "text": "Over another retry, the last attempt gained a net 0.461 solved functions per failed one (95% CI 0.346 to 0.576). Records only describing the fault gave the smaller LLM no such significant gain. To test the harm, it was given incorrect patches that tests mostly rejected. Any loss against stopping was below 0.05, but against another retry it was 0.082."
     },
     {
-     "label": "Approach",
-     "text": "From one paragraph that describes a topic, it poses research questions and assesses the impact, novelty and feasibility of each question after a first attempt to answer it. A campaign on one of these questions produced a complete study that certifies, query by query, what a dense retrieval index cannot retrieve. Together, these results span every stage of a line of research, from the first idea to closure."
+     "label": "Findings",
+     "text": "In 400 streams replayed from 16 HumanEvalFix functions with incorrect patches that pass tests, a budget of 5 held the maximum net loss of the larger LLM to 4.0 functions, against 30.8 without one. Three properties are proved for any record, if assessments are correct, cost and harm are bounded, and no issue affects another. A solution that passed the tests is never replaced."
+    },
+    {
+     "label": "Findings",
+     "text": "While the budget lasts, even an oracle selector of the same retry or last attempt gains at most the cost of one per failed issue over making both, apart from test errors. In every run, the net loss of last attempts stays within the budget. Memory can add solutions within a preset loss limit, without learning which records to trust."
     }
    ]
   },
@@ -4567,19 +4519,19 @@
    ]
   },
   {
-   "id": "2612.41450",
-   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "id": "2612.41435",
+   "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
    "authors": [
-    "Yuxuan Zhang",
-    "Haoxiang Cao",
-    "Weicheng Gu"
+    "Guanlin Mo",
+    "Kangke Cheng",
+    "Hu Ding"
    ],
-   "author_count": 62,
+   "author_count": 3,
    "org": null,
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.41450",
-   "pdf": "https://arxiv.org/pdf/2612.41450",
+   "url": "https://arxiv.org/abs/2612.41435",
+   "pdf": "https://arxiv.org/pdf/2612.41435",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4591,27 +4543,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help?"
+     "text": "Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but one agent covers only a short part of such a line: its judgment degrades over a long session, and its work ends with the session."
     },
     {
      "label": "Approach",
-     "text": "To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed."
+     "text": "Here we present Ramulus, a multi-agent system for sustained research. Ramulus keeps each line of research in a tree of claims that an ordinary program maintains, so the research continues from one agent to the next and from one campaign to the next. Ramulus determined the worst-case stretch factor of planar Delaunay triangulations, a problem that had been open for nearly four decades."
     },
     {
-     "label": "Findings",
-     "text": "If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science."
+     "label": "Approach",
+     "text": "The best known bounds were 1.5932 from below and 1.5949 from above. Ramulus proved in two different ways that the value is exactly 1.5934986... The first proof took two campaigns: one found a candidate for the exact value, together with constructions that approach it from below, and the next started from its claims and proved the value."
     },
     {
-     "label": "Findings",
-     "text": "We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks."
+     "label": "Approach",
+     "text": "The second proof works directly on the triangulations, without the chains of disks through which the best bounds had been proved since 2011. We have checked both proofs, and their numerical steps are verified with interval arithmetic. Ramulus also starts lines of research."
     },
     {
-     "label": "Findings",
-     "text": "However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks."
-    },
-    {
-     "label": "Findings",
-     "text": "Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/"
+     "label": "Approach",
+     "text": "From one paragraph that describes a topic, it poses research questions and assesses the impact, novelty and feasibility of each question after a first attempt to answer it. A campaign on one of these questions produced a complete study that certifies, query by query, what a dense retrieval index cannot retrieve. Together, these results span every stage of a line of research, from the first idea to closure."
     }
    ]
   },
