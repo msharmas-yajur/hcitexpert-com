@@ -69,7 +69,7 @@ A hospital, clinic or lab decides why patient data is used, so it is the Data Fi
 
 ## Healthcare IT companies
 
-A Data Processor is anyone who processes personal data on behalf of a Data Fiduciary ([section 2(k)][act]). A company is a Data Fiduciary where it decides, alone or with others, the purpose and means ([section 2(i)][act]). **Our reading:** a company that hosts or handles patient data for a customer is a Processor. One that only sells software and never touches the data is neither.
+A Data Processor is anyone who processes personal data on behalf of a Data Fiduciary ([section 2(k)][act]). A company is a Data Fiduciary where it decides, alone or with others, the purpose and means ([section 2(i)][act]). **Our reading:** a company that hosts or handles patient data for a customer is a Processor. One that only sells software and never touches the data is neither. Our [guide for healthcare IT companies](/dpdp/healthcare-it-vendors/) goes through the work step by step.
 
 **Our reading:** the points where a Processor becomes a Fiduciary are product analytics, benchmarks across customers, training AI on customer data, selling de-identified data and patient accounts under the vendor's own terms. A vendor is always the Fiduciary for its own staff and sales contacts.
 
@@ -116,7 +116,7 @@ A Data Processor is anyone who processes personal data on behalf of a Data Fiduc
 
 ## Healthtech teams
 
-A telemedicine, health record, wellness or e-pharmacy app that signs up its own users is their Data Fiduciary. If it also runs a branded app on a hospital's instructions, it is a Processor there. Many teams are both, so keep the two sets of data apart (our reading).
+A telemedicine, health record, wellness or e-pharmacy app that signs up its own users is their Data Fiduciary. If it also runs a branded app on a hospital's instructions, it is a Processor there. Many teams are both, so keep the two sets of data apart (our reading). Our [guide for health apps](/dpdp/health-apps/) has a sample notice.
 
 ### What the law asks
 
@@ -155,6 +155,8 @@ An insurer decides what it collects and why, so it is a Data Fiduciary (our read
 - **TPAs and claims platforms** are usually Processors for the insurer, and Fiduciaries for anything they do for themselves.
 - **Employers** are Fiduciaries for the staff data they send in for group cover.
 
+Our [guide for health insurers](/dpdp/health-insurance/) has a sample notice for each insured adult.
+
 ### What the law asks
 
 - **No signing away rights.** The Act's own example is an insurer whose app asks a buyer to give up her right to complain to the Board. That part of the consent is invalid ([section 6(2)][act], illustration).
@@ -173,8 +175,8 @@ The insurance regulator (IRDAI) fixes how long and where records are kept. These
 | --- | --- | --- |
 | Policies issued and claims made in India | Electronic form, in data centres in India only | [9(i) and 9(iii)][irdai] |
 | Records of brokers, TPAs and other intermediaries | At the principal place of business in India. Other offices, or data centres in India, only where that is not practicable | [13][irdai] |
-| Settled claim documents, counted from settlement | Under ₹1 lakh: 3 years. ₹1 lakh to under ₹10 lakh: 5. ₹10 lakh to under ₹20 lakh: 7. ₹20 lakh or more: 12 | [Schedule I, paragraph 8][irdai] |
-| Most other records | At least 10 years from the last transaction or policy expiry, or longer if another law says so | [16][irdai] |
+| Settled claim documents, by the amount of the claim made, counted from settlement | Under ₹1 lakh: 3 years. ₹1 lakh to under ₹10 lakh: 5. ₹10 lakh to under ₹20 lakh: 7. ₹20 lakh or more: 12 | [Schedule I, paragraph 8][irdai] |
+| All other records | At least 10 years from the last transaction or policy expiry, or longer if another law says so | [16][irdai] |
 
 </div>
 

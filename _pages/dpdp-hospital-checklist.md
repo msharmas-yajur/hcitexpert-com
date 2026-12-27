@@ -5,7 +5,7 @@ permalink: /dpdp/hospital-checklist/
 description: "A month by month checklist to get a hospital, clinic or lab ready for India's DPDP Act before 13 May 2027, with a suggested owner and the legal source for each step."
 hero:
   kicker: "DPDP guide &middot; HCITExpert"
-  meta: "Guide 3 of 3 &middot; main duties start 13 May 2027"
+  meta: "Guide 3 of 6 &middot; main duties start 13 May 2027"
 ---
 
 Hospitals have until 13 May 2027 to get ready for the DPDP Act's main duties. This plan spreads the work from January to May, starting with the steps that everything else depends on.
