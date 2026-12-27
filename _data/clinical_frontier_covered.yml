@@ -410,6 +410,21 @@ covered:
     sources:
       - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
 
+  - date: 2026-12-27
+    slug: 2026-12-27-openai-gpt-live-1-2-post-discharge-voice-video-agents-hospitals-india
+    angle: voice-ai-patient-calls
+    regions: [India, US, Middle East]
+    models: ["OpenAI GPT-Live-1.2"]
+    sources:
+      - https://openai.com/index/introducing-gpt-live-1-2
+      - https://esc365.escardio.org/journal/80956
+      - https://www.moh.gov.sa/en/Ministry/MediaCenter/News/Pages/news-2026-08-09-001.aspx
+      - https://alriyadhdaily.com/article/acce870335b6432b8f2956f4a23c8410
+      - https://arxiv.org/abs/2512.18999
+      - https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf
+      - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+      - https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151
+
 held:
   - date: 2026-12-25
     reason: "held: could not meet the research standard. blog.google, research.google, blogs.nvidia.com and openai.com do not resolve in this session, and who.int, pubmed, arxiv, pib.gov.in, gov.uk, fda.gov and cdc.gov are refused by the network policy, so no source from outside the lab announcement could be fetched. Only anthropic.com loads, and its December items are already covered (Opus 5.6 and Sonnet 5.6 in Issue 040, Claude Conjectures in Issue 039; the Model Hardware Standard post of 2026-12-16 has no healthcare claim). Angle considered: lab-information-systems-qc (unused). Owner action: allow those hosts in the environment network policy."
