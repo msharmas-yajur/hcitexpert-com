@@ -3,6 +3,9 @@ layout: page
 title: "DPDP for healthcare in India"
 permalink: /dpdp/
 description: "What India's Digital Personal Data Protection Act and Rules mean for hospitals, clinics, labs and health IT teams, with the dates that matter and a source for every legal statement."
+hero:
+  kicker: "Guide &middot; HCITExpert"
+  meta: "3 guides &middot; main duties start 13 May 2027"
 faq:
   - q: "When does the DPDP Act start to apply to hospitals?"
     a: "The main duties start on 13 May 2027, the date the Ministry of Electronics and IT gave in its release of 14 November 2026. They include notice, consent, security safeguards, breach reporting and patients' rights."
