@@ -5,7 +5,7 @@ permalink: /dpdp/patient-consent-abdm/
 description: "When a hospital needs a patient's consent under India's DPDP Act, what the notice must say, a sample notice to adapt, and how DPDP consent differs from ABDM consent and consent to treatment."
 hero:
   kicker: "DPDP guide &middot; HCITExpert"
-  meta: "Guide 2 of 3 &middot; main duties start 13 May 2027"
+  meta: "Guide 2 of 6 &middot; main duties start 13 May 2027"
 faq:
   - q: "Is ABDM consent enough for the DPDP Act?"
     a: "Not by itself. ABDM consent covers sharing health records on the ABDM network. The DPDP Act covers all the digital personal data a hospital processes, including registration, billing, messaging and vendors."
