@@ -311,7 +311,7 @@ tags:
 <div class="intro-style">Founder HCITExpert.com, Digital Health Entrepreneur
 
 Connect with me via any of my Social Media Channels
-<div style="margin: 0;"><a href="mailto:manish.sharma@hcitecxpert.com" target="_blank" rel="nofollow noopener noreferrer">email | manish.sharma@hcitexpert.com</a></div>
+<div style="margin: 0;"><a href="mailto:manish.sharma@hcitexpert.com" target="_blank" rel="nofollow noopener noreferrer">email | manish.sharma@hcitexpert.com</a></div>
 <div style="margin: 0;"><a href="tel:+919880568628" target="_blank" rel="nofollow noopener noreferrer">mobile | +919880568628</a></div>
 </div>
 </div>
