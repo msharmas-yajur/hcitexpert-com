@@ -6,6 +6,16 @@ description: "What India's Digital Personal Data Protection Act and Rules mean f
 hero:
   kicker: "Guide &middot; HCITExpert"
   meta: "3 guides &middot; main duties start 13 May 2027"
+guides:
+  - url: /dpdp/hospital-duties/
+    label: "Guide 1 of 3"
+    text: "The duties, in the order a hospital meets them, from legal grounds and notice to security, breach reporting and patients' rights."
+  - url: /dpdp/patient-consent-abdm/
+    label: "Guide 2 of 3"
+    text: "When you need consent, what the notice says, and a sample to adapt. It also explains how consent under the Act differs from ABDM consent."
+  - url: /dpdp/hospital-checklist/
+    label: "Guide 3 of 3"
+    text: "What to do between now and May 2027, month by month, and who should own it."
 articles:
   now:
     - url: /2026/11/11/claude-fable-52-gemini-4-carbon-patient-consent-dpdp-india/
@@ -53,9 +63,7 @@ India's Digital Personal Data Protection (DPDP) Act covers the digital records a
 
 ## Start here
 
-- **[What the DPDP Act asks of a hospital](/dpdp/hospital-duties/):** the duties, in the order a hospital meets them.
-- **[Patient consent, and where ABDM fits](/dpdp/patient-consent-abdm/):** when you need consent, what the notice says, and a sample to adapt.
-- **[Hospital readiness checklist](/dpdp/hospital-checklist/):** what to do between now and May 2027, and who should own it.
+{% include article-cards.html items=page.guides %}
 
 You can also go straight to [our articles on patient data and privacy](#articles).
 

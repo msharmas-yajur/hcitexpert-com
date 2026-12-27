@@ -1,19 +1,31 @@
 {%- comment -%}
-  A hand-picked list of articles in the edition pages' card style, for use
-  inside a page's text. Input: include.items, a front matter list of:
-    url: the post's address on this site (required; date and reading time come from the post)
-    text: one or two sentences on what the article says (required)
-    title: shorter title to show (default: the post's own title)
-    label: line above the title (default: the post's edition or category)
+  A hand-picked list of articles or pages in the edition pages' card style,
+  for use inside a page's text. Input: include.items, a front matter list of:
+    url: the post's or page's address on this site (required)
+    text: one or two sentences on what it says (required)
+    title: shorter title to show (default: its own title)
+    label: line above the title (default for a post: its edition or category)
+  A post shows its publish date. A page shows the date from its own
+  "Last checked: 27 December 2026." line, so that date is kept in one place.
   Output has no blank lines or indents, so kramdown leaves it alone.
 {%- endcomment -%}
 <div class="article-cards">
 {%- for item in include.items -%}
-{%- assign post = site.posts | where: "url", item.url | first -%}
-{%- if post -%}
-{%- include edition.html post=post -%}
-{%- assign words = post.content | strip_html | number_of_words -%}
-<div class="post-card"><div class="card-date">{{ post.date | date: "%-d %b" }}<br>{{ post.date | date: "%Y" }}</div><div class="card-body"><span class="card-ed is-{{ ed_kind }}">{{ item.label | default: ed_label | escape }}</span><h3 class="card-title"><a href="{{ post.url | relative_url }}" class="card-title-link">{{ item.title | default: post.title | escape }}</a></h3><div class="card-excerpt">{{ item.text | escape }}</div><span class="card-rt">{{ words | divided_by: 200 | plus: 1 }} min read</span></div></div>
+{%- assign entry = site.posts | where: "url", item.url | first -%}
+{%- assign checked = "" -%}
+{%- if entry -%}
+{%- include edition.html post=entry -%}
+{%- assign words = entry.content | strip_html | number_of_words -%}
+{%- else -%}
+{%- assign entry = site.pages | where: "url", item.url | first -%}
+{%- assign ed_kind = "guide" -%}
+{%- assign ed_label = "Guide" -%}
+{%- assign plain = entry.content | markdownify | strip_html -%}
+{%- assign words = plain | number_of_words -%}
+{%- if plain contains "Last checked: " -%}{%- assign checked = plain | split: "Last checked: " | last | split: "." | first -%}{%- endif -%}
+{%- endif -%}
+{%- if entry -%}
+<div class="post-card"><div class="card-date">{% if checked != "" %}Checked<br>{{ checked | date: "%-d %b" }}<br>{{ checked | date: "%Y" }}{% elsif entry.date %}{{ entry.date | date: "%-d %b" }}<br>{{ entry.date | date: "%Y" }}{% endif %}</div><div class="card-body"><span class="card-ed is-{{ ed_kind }}">{{ item.label | default: ed_label | escape }}</span><h3 class="card-title"><a href="{{ entry.url | relative_url }}" class="card-title-link">{{ item.title | default: entry.title | escape }}</a></h3><div class="card-excerpt">{{ item.text | escape }}</div><span class="card-rt">{{ words | divided_by: 200 | plus: 1 }} min read</span></div></div>
 {%- endif -%}
 {%- endfor -%}
 </div>
