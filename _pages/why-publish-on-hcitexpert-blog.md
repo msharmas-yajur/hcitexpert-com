@@ -33,7 +33,7 @@ Articles on policy, hospital management or clinical practice are welcome when th
 
 ## Why we started
 
-We started the HCITExpert Blog in 2013 to share the work happening in India around Digital Health. India has quite a few unique opportunities in accessibility, affordability, scale and reach. These lead to solutions that are innovative in their design and implementation, and we can share them with the world. Our [list of digital health companies in India](/50-digitalhealth-companies-in-india/) is one example.
+We started the HCITExpert Blog in 2013 to share the work happening in India around Digital Health. India has quite a few unique opportunities in accessibility, affordability, scale and reach. These lead to solutions that are innovative in their design and implementation, and we can share them with the world.
 
 We can also learn from solutions across the world and apply them to an Indian context. This way we can have an exchange of ideas.
 
