@@ -1,6 +1,7 @@
 ---
 title: "GPT-6 Astra for Healthcare: What a 1-Million-Token Context Window Means for India's ICD-10 Coding Challenge"
 date: '2026-09-29 19:00:00 +0530'
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 013. GPT-6 Astra, the most capable model OpenAI has broadly deployed, is now available to Healthcare users and carries a 1,050,000-token context window. For India's PM-JAY ecosystem, where ICD-10 coding errors are a leading driver of claim denials under NHCX, frontier model intelligence combined with OpenAI's Agents API opens a path to automated, auditable coding at scale."
 keywords: "medical coding ICD-10 India, AI medical coding PM-JAY, NHCX coding automation India, GPT-6 Astra healthcare, ICD-10 coding automation India, PM-JAY claim coding AI, medical coding shortage India, ABDM diagnosis coding, AI healthcare revenue cycle India, clinical documentation coding ICD-10"
@@ -46,6 +47,8 @@ faq:
 
 > **The Clinical Frontier** · 29 September 2026 · Issue 013
 > A context window large enough to hold an entire patient record changes what AI can do at the moment a coder reads a discharge summary.
+
+*Correction, 27 December 2026: An earlier version called a patient record "sensitive personal data", and said logging satisfies the Act. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 **In this issue**
 
@@ -104,17 +107,17 @@ The [Agents API](https://openai.com/index/introducing-the-agents-api/) adds the 
 
 **Step 5: Route.** Cases where confidence is high go to the coder's review queue as pre-coded suggestions. Cases with low confidence, ambiguous documentation, or conflicting entries in different sections of the record go to the expert coder queue for full manual review.
 
-Each step is logged with inputs, outputs, and the specific text evidence used. This creates the audit trail that NABH accreditation processes require and satisfies the DPDP Act's accountability obligations.
+Each step is logged with inputs, outputs, and the specific text evidence used. This creates the audit trail that NABH accreditation processes require and helps with the logging the DPDP Rules ask for. Logs alone do not make a hospital compliant.
 
 ## The DPDP Act constraint
 
-A complete patient record sent to an external API is sensitive personal data under India's [Digital Personal Data Protection Act 2023](https://www.meity.gov.in/writereadfile/files/Digital%20Personal%20Data%20Protection%20Act%202023.pdf). Any platform deploying GPT-6 Astra for coding automation must address three obligations before the first API call:
+A patient record is personal data under India's [Digital Personal Data Protection Act 2023](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf), which has no separate class for health data. The hospital needs a legal ground for sending it to an outside model, and the Act's main duties start on 13 May 2027. We suggest settling three things before the first API call:
 
 - **Data minimisation.** Send only the clinical text required for coding. Strip the ABHA ID, patient name, phone number, and other identifiers from the document before it leaves the hospital network. Coding does not require the patient's identity; it requires the clinical facts.
-- **Data processing agreement.** Under DPDP, the hospital is the Data Fiduciary and the API provider is a Data Processor. A documented data processing agreement covering purpose limitation (coding only), retention limits, sub-processing controls, and security standards is mandatory.
+- **Data processing agreement.** Under DPDP, the hospital is the Data Fiduciary and the API provider is a Data Processor. The Act requires a valid contract ([section 8(2)](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)) and the Rules require it to include security terms ([rule 6](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)). We suggest it also covers purpose (coding only), retention and sub-processors.
 - **Audit logging.** Log every API call with the case reference (not the patient name), the operator ID, the timestamp, and the output. These logs support both DPDP accountability audits and clinical quality reviews.
 
-These obligations are not specific to AI or to OpenAI. Any system that sends patient records to an external service for processing carries the same obligations. The difference with a frontier model integration is scale: a system that codes thousands of records per day generates a corresponding volume of data processing events, and the DPA structure must accommodate that scale from the design phase.
+None of this is specific to AI or to OpenAI. The same points apply to any system that sends patient records to an outside service. The difference with a frontier model integration is scale: a system that codes thousands of records per day generates a corresponding volume of data processing events, and the DPA structure must accommodate that scale from the design phase.
 
 ## The takeaway
 

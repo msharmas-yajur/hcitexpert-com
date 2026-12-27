@@ -1,6 +1,7 @@
 ---
 title: "Claude's AI Wellbeing Stack: A Mental Health Support Layer for India's 84 Percent Treatment Gap"
 date: 2026-10-06 19:00:00 +0530
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 019. Anthropic's $5M wellbeing research grants, its suicide/self-harm classifier on Claude.ai, and the underlying dataset of 4.5 million support conversations set a clear technical baseline. For India, where 84 percent of people with mental disorders never reach treatment and Tele MANAS is the frontline, this stack is directly applicable."
 keywords: "mental health AI India, Claude wellbeing safeguards, Anthropic wellbeing research grants, iCall TISS, Tele MANAS AI, India mental health treatment gap, AI mental health chatbot India, NIMHANS AI, DPDP mental health data, digital mental health India"
@@ -38,11 +39,13 @@ faq:
   - q: "What is Tele MANAS and how could an AI layer integrate with it?"
     a: "Tele MANAS (Tele Mental Health Assistance and Networking Across States) is India's national digital mental health initiative under the National Mental Health Programme, providing free tele-counselling and referral services. An AI layer could handle initial psychoeducation, screen for severity, and route users to Tele MANAS counsellors or iCall TISS for structured therapy, reducing wait times and extending reach to Tier 2 and Tier 3 cities."
   - q: "How should a hospital or digital health company in India use Claude for mental health?"
-    a: "The safest and most compliant approach is to use Claude as a psychoeducation and triage layer, not as a replacement for clinical assessment. The API lets a deployer configure system prompts with crisis protocols, connect the same ThroughLine or local helpline escalation path (Vandrevala Foundation at +91 9999 666 555, iCall TISS at 022-25521111), and keep all conversation data on-premise under India's DPDP Act 2023."
+    a: "The safest and most compliant approach is to use Claude as a psychoeducation and triage layer, not as a replacement for clinical assessment. The API lets a deployer configure system prompts with crisis protocols, connect the same ThroughLine or local helpline escalation path (Vandrevala Foundation at +91 9999 666 555, iCall TISS at 022-25521111), and choose where conversation logs are stored. India's DPDP Act 2023 does not require them to stay on-premise, but it keeps the operator responsible for them."
 ---
 
 > **The Clinical Frontier** · 6 October 2026 · Issue 019
 > How frontier AI and open models land in real clinical workflows, for India's health-IT community.
+
+*Correction, 27 December 2026: An earlier version said the Act classifies health data as sensitive and requires registration as a data fiduciary. It does neither. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 **In this issue**
 
@@ -95,13 +98,13 @@ The access gap is not primarily a willingness problem. People in Tier 2 and Tier
 - Clinical diagnosis. AI should never tell a user they have a specific disorder.
 - Medication advice beyond general psychoeducation.
 - Sole support for an actively suicidal user. A human handoff is required; the classifier and ThroughLine banner are a floor, not a ceiling.
-- Storage of sensitive mental health data in a foreign cloud without explicit, DPDP-compliant consent and a data processing agreement.
+- Storage of mental health conversations with a cloud provider without a legal ground under the DPDP Act and a contract with that provider.
 
 ## The DPDP angle
 
-India's **Digital Personal Data Protection Act 2023** classifies health data as sensitive personal data requiring clear consent and purpose limitation. Mental health conversation logs are health data. An AI mental health application that logs conversations, even for model improvement, needs a valid legal basis under the DPDP Act, consent in the prescribed form, and a data fiduciary registration.
+India's **Digital Personal Data Protection Act 2023** has one definition of personal data, with no separate class for health data. Conversation logs that identify a person are personal data. An app that keeps them needs a legal ground, and for a consumer app that will usually be consent: specific, informed and limited to what the service needs ([section 6(1)](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)). Using the logs to improve a model is a separate purpose, so ask for it separately. There is no registration for data fiduciaries. Users under 18 need a parent's or guardian's verifiable consent, unless an exemption applies ([section 9](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)). These duties start on 13 May 2027.
 
-The cleanest architecture from a compliance standpoint: Claude running on-premise or on a private cloud within India, with no conversation data leaving the hospital network, and logging only structured encounter records (date, PHQ-9 score, referral outcome) to the patient's ABHA-linked health record.
+A cautious design: use Claude through a cloud provider under a contract that rules out keeping the conversations, remove identifiers before each call, and log only structured encounter records (date, PHQ-9 score, referral outcome) to the patient's ABHA-linked health record.
 
 ## The takeaway
 
@@ -112,7 +115,7 @@ For India's digital health builders and hospital groups, the actionable checklis
 - **Configure the crisis escalation path** in your Claude API system prompt, with Vandrevala Foundation and Tele MANAS numbers, not just ThroughLine.
 - **Add PHQ-9 or GAD-7 screening** as a structured tool call, not a free-text conversation.
 - **Define the human handoff threshold** before launch, not after the first adverse event.
-- **Keep mental health logs on-premise** and map them to the DPDP Act's consent requirements.
+- **Keep mental health logs under your own control**, for as short a time as the law allows, and have a legal ground for each use.
 - **Submit to the Anthropic Wellbeing Research Grants program**, or align your evaluation framework with its criteria, so your product's impact on users is measurable.
 
 The technology is ready. The gap is documented. The question is whether India's health-IT community will build the applications that close it.

@@ -1,6 +1,7 @@
 ---
 title: "Anthropic's 2026 Usage Policy: The Human Oversight and Disclosure Rules That Now Apply to Clinical AI in India"
 date: 2026-10-15 19:00:00 +0530
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 028. Anthropic's updated Usage Policy, announced October 8 and effective November 12, 2026, explicitly covers uses that affect someone's health in its high-risk requirements. Qualified human review, mandatory AI disclosure to patients, and hardware safety controls are now Anthropic API terms. Indian health-IT vendors have 28 days to add these mechanisms."
 keywords: "Anthropic usage policy 2026 India healthcare, clinical AI governance India, human oversight clinical AI India, AI patient disclosure DPDP India, CDSCO AI medical device India 2026, NHA PM-JAY AI compliance India, clinical AI regulation India 2026, AI high risk healthcare India"
@@ -33,7 +34,7 @@ faq:
   - q: "Who is the operator under Anthropic's policy and who carries the obligation?"
     a: "Under Anthropic's policy, the operator is the company or developer who builds a product on the Claude API. If an Indian health-IT vendor integrates Claude into a clinical decision support tool, diagnostic assistant, or patient communication system, that vendor is the operator and carries the obligation to implement human review and AI disclosure before its product reaches patients."
   - q: "How does Anthropic's AI disclosure requirement relate to India's DPDP Act?"
-    a: "India's Digital Personal Data Protection Act (August 2023) classifies health data as sensitive personal data, requiring explicit consent and transparency in automated processing. Anthropic's obligation to notify affected individuals that AI was used in a health-affecting decision directly aligns with this transparency requirement. Satisfying the Anthropic policy notice also moves a vendor toward DPDP Act compliance on automated health-data processing."
+    a: "They are separate duties. India's Digital Personal Data Protection Act has no separate class for health data and no rule that people be told when AI is used. It asks for a notice of what data is used and why when consent is requested, and for data to be accurate and complete when it is used to make a decision about someone. Telling patients that AI was used meets Anthropic's policy, not the Act. The two notices can be planned together. The Act's main duties start on 13 May 2027."
   - q: "Does the human oversight requirement apply to Indian hospitals using Claude through a third-party product?"
     a: "The obligation rests with the operator, which is the vendor who built the product using the Claude API. Indian hospitals using a vendor product do not directly carry Anthropic's policy obligations, but they should verify with their vendors that human review and AI disclosure are in place. As DPDP Act enforcement matures, Indian hospitals may face direct obligations under Indian law regardless of which AI vendor their software uses."
 ---
@@ -41,11 +42,13 @@ faq:
 > **The Clinical Frontier** · 15 October 2026 · Issue 028
 > Anthropic's updated Usage Policy names health among the categories where a qualified human reviewer is now a terms-of-service requirement, not a best practice.
 
+*Correction, 27 December 2026: An earlier version said the Act classifies health data as sensitive and has a transparency rule for automated processing. It has neither. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
+
 **In this issue**
 
 - [Anthropic's 2026 Usage Policy](https://www.anthropic.com/news/2026-usage-policy-update), announced October 8 and effective November 12, explicitly covers "uses that can affect someone's health" in its rewritten High-Risk Use Case Requirements section.
 - Three clinical AI requirements apply: a qualified human reviewer before output reaches the patient, mandatory AI disclosure to the affected individual, and hardware safety controls for AI-integrated physical equipment.
-- India's DPDP Act transparency obligations and the country's emerging medical software regulatory landscape point in the same direction, creating a converging compliance floor.
+- India's DPDP Act does not ask for an AI notice, so Anthropic's requirement goes further than the Act on that point. The Act's own notice, security and accuracy duties start on 13 May 2027.
 - Indian health-IT vendors deploying Claude in clinical workflows have 28 days from today to audit their architecture and add the required mechanisms.
 
 ## The signal
@@ -78,11 +81,11 @@ These are not guidance or best practices. They are Anthropic API terms of servic
 
 ## The India-specific compliance landscape
 
-Three frameworks are now pointing in the same direction for Indian health-IT vendors.
+Indian health-IT vendors have several separate frameworks to plan for.
 
 **Anthropic's Usage Policy (effective November 12, 2026).** Applies to every Indian vendor or hospital IT team that deploys Claude through the Anthropic API. The vendor is the operator and carries the obligation. This is not optional and does not depend on Indian law.
 
-**India's Digital Personal Data Protection Act (August 2023).** India's DPDP Act classifies health data as sensitive personal data requiring explicit consent. It embeds transparency in automated data processing as a core principle. The Anthropic AI disclosure requirement directly overlaps with this: notifying a patient that AI was used in their health-affecting decision is both an Anthropic contractual obligation and a step toward DPDP Act compliance on automated health-data processing.
+**India's Digital Personal Data Protection Act (August 2023).** The DPDP Act treats health data as personal data, with no separate class, and does not require anyone to be told that AI was used. It does ask for a notice of the data and purpose when consent is requested ([section 5](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)), and for data to be accurate and complete when it is likely to be used for a decision about the person ([section 8(3)](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)). Anthropic's AI notice is a contract duty on top of that. The Act's main duties start on 13 May 2027.
 
 **India's medical device software regulatory landscape.** India's drug and medical device regulator, CDSCO, operates under the Medical Devices Rules, 2017, and has been developing software-as-medical-device guidance covering AI-enabled software, quality management systems, and post-market surveillance obligations. Internationally, regulators including the US FDA and the EU MDR require AI medical devices to document their algorithm change plans and demonstrate human oversight in their quality management systems. CDSCO's emerging framework is moving in the same direction. Indian vendors building AI diagnostic tools should be preparing their technical documentation to demonstrate human oversight, regardless of which AI API they use.
 
@@ -98,7 +101,7 @@ The November 12 deadline is 28 days from today. For vendors already in productio
 
 **For AI-integrated hardware.** Document the override procedure. Test the safe-state mechanism on a disconnected Claude session. Confirm that a clinician at the bedside can physically halt the device without needing the AI to cooperate.
 
-**Document the compliance.** Anthropic enforces through operator monitoring. India's DPDP enforcement framework, when fully operational, will look for documented processes. Build an internal compliance record now.
+**Document the compliance.** Anthropic enforces through operator monitoring. Under the DPDP Act, a hospital that relies on consent has to be able to prove that it gave notice and got consent. Build an internal compliance record now.
 
 ## The APAC governance signal
 

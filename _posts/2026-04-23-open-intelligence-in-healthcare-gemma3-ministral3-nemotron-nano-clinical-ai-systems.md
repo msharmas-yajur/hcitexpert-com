@@ -2,6 +2,7 @@
 featured: true
 title: "Open Intelligence in Healthcare: How Gemma 3, Ministral 3, and Nemotron Nano Are Powering the Next Generation of Clinical AI Systems"
 date: 2026-04-23 08:00:00 +0530
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "How Gemma 3, Ministral 3, and Nemotron Nano power healthcare AI — data lakehouses, cancer registries, virtual tumour boards, and PM-JAY claims intelligence in India."
 keywords: "open-weight AI healthcare India, Gemma 3 clinical AI, Ministral 3 healthcare, Nemotron Nano healthcare, PM-JAY claims intelligence AI, healthcare data lakehouse, cancer registry AI India, virtual tumour board AI, ABDM AI, foundation models healthcare"
@@ -42,7 +43,7 @@ faq:
   - q: "What is the difference between Gemma 3, Ministral 3, and Nemotron Nano for healthcare AI?"
     a: "Gemma 3 is the vision-language model — best for reading clinical images, scanned documents, and radiology reports. Ministral 3 is the speed-and-efficiency model — best for high-volume document classification and text extraction. Nemotron Nano 30B is the agentic reasoning model — best for multi-document synthesis, STG compliance decisions, and structured clinical output generation. They are complementary tiers in a clinical AI pipeline, not competing alternatives."
   - q: "Can open-weight AI models be deployed in Indian hospitals under DPDP compliance?"
-    a: "Yes. All three models can be deployed entirely on-premise. Gemma 3 4B requires only 2.6 GB of GPU memory at Int4 quantization. Patient data never leaves the hospital infrastructure — a categorical improvement over proprietary API models for DPDP compliance and ABDM data residency requirements."
+    a: "Yes. All three models can be deployed entirely on-premise. Gemma 3 4B requires only 2.6 GB of GPU memory at Int4 quantization. Patient data never leaves the hospital infrastructure — which removes one outside company from the DPDP Act duties. It does not meet the Act by itself."
   - q: "What is a healthcare data lakehouse?"
     a: "A healthcare data lakehouse combines the scalability of a data lake with the query consistency of a data warehouse. It ingests structured data from EHRs, labs, and claims systems alongside unstructured clinical notes and scanned documents. AI models like Gemma 3, Ministral 3, and Nemotron Nano process the unstructured content into structured form, enabling unified analytical queries across the entire patient data estate."
   - q: "How does AI support cancer registry automation in India?"
@@ -55,6 +56,8 @@ faq:
 
 * TOC
 {:toc}
+
+*Correction, 27 December 2026: An earlier version credited in-house AI with meeting DPDP and ABDM storage rules that we could not find in the Act. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 ---
 
@@ -208,7 +211,7 @@ The deployment of AI systems in healthcare settings is governed by a complex int
 
 On the clinical safety side, all three models discussed here are general-purpose language models, not medical devices. Their outputs are decision support tools — they surface information, extract structure, and synthesise evidence — but they are not, and should not be positioned as, autonomous clinical decision-makers. The virtual tumour board application, for example, must present Nemotron's pre-meeting synthesis with explicit uncertainty quantification and must preserve the clinical authority of the human tumour board to override, correct, or disregard the AI-generated summary. The STG compliance engine must produce outputs that are reviewable by a human adjudicator before final claim decisions are made, particularly for edge cases where the model's confidence is low.
 
-On data protection, the Digital Personal Data Protection Act (DPDP) 2023 and ABDM's security framework impose requirements on how patient data is processed by AI systems. For on-premise deployments of open-weight models — which is the deployment mode that these models enable, and which was not feasible with proprietary API-based models — patient data never leaves the health system's own infrastructure. This is a categorical improvement over the API deployment model for DPDP compliance. However, it introduces a new obligation: the health system must implement appropriate access controls, audit logging, and model versioning governance for the AI systems it operates.
+On data protection, the Digital Personal Data Protection Act (DPDP) 2023 and ABDM's security framework impose requirements on how patient data is processed by AI systems. For on-premise deployments of open-weight models — which is the deployment mode that these models enable, and which was not feasible with proprietary API-based models — patient data never leaves the health system's own infrastructure. That removes one outside company from the hospital's DPDP Act duties. The other duties stay, and it adds a practical one: the health system must implement appropriate access controls, audit logging, and model versioning governance for the AI systems it operates.
 
 On model safety specifically, Gemma 3's technical report documents significantly lower memorisation rates than prior models (approximately 24× improvement in the ratio of approximate to exact memorisation), and explicitly low scores on CBRN (chemical, biological, radiological, nuclear) knowledge benchmarks [1]. ShieldGemma 2, a 4B open-weight image safety classifier released alongside Gemma 3, can be integrated as a content safety filter for any patient-facing or clinician-facing AI output. For healthcare deployments under DPDP, integrating ShieldGemma 2 and logging its classifications creates an auditable safety layer that supports regulatory accountability.
 
@@ -234,7 +237,7 @@ Gemma 3 is the vision-language model — best for reading clinical images, scann
 
 **Can open-weight AI models be deployed in Indian hospitals under DPDP compliance?**
 
-Yes. All three models can be deployed entirely on-premise. Gemma 3 4B requires only 2.6 GB of GPU memory at Int4 quantization. Patient data never leaves the hospital infrastructure — a categorical improvement over proprietary API models for DPDP compliance and ABDM data residency requirements.
+Yes. All three models can be deployed entirely on-premise. Gemma 3 4B requires only 2.6 GB of GPU memory at Int4 quantization. Patient data never leaves the hospital infrastructure, which removes one outside company from the DPDP Act duties. It does not meet the Act by itself.
 
 **What is a healthcare data lakehouse?**
 

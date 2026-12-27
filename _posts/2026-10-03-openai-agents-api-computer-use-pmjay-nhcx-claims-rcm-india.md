@@ -1,6 +1,7 @@
 ---
 title: "OpenAI Agents API Gains Computer Use: Automating PM-JAY Claims on NHCX for Indian Hospitals"
 date: '2026-10-03 19:00:00 +0530'
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 017. OpenAI announced GPT-6.1 Sol and computer use in the Agents API at DevDay 2026. For India's PM-JAY ecosystem, this means agents that can navigate NHCX portals, submit pre-authorisation forms, and chase claim status without custom integrations, at one-fifth the cost of GPT-6 Astra."
 keywords: "PM-JAY claims automation India, NHCX AI claims processing, OpenAI Agents API computer use India, GPT-6.1 Sol healthcare India, AI prior authorisation PM-JAY, NHCX portal automation India, health insurance claims AI India, revenue cycle management AI India, ABDM claims exchange, TPA claims processing AI India"
@@ -47,6 +48,8 @@ faq:
 > **The Clinical Frontier** · 3 October 2026 · Issue 017
 >
 > *Agents that click buttons: computer use arrives in the OpenAI Agents API just as India's PM-JAY claims portal begs for automation.*
+
+*Correction, 27 December 2026: An earlier version implied that ABDM consent and logging meet the Act. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 ## In this issue
 
@@ -105,7 +108,7 @@ Computer use is not a complete claims automation solution on its own.
 
 **Clinical review stays human.** The pre-auth form requires ICD codes, clinical severity, and treatment justification. The agent reads from HIS data; a clinician must verify those inputs are correct before submission. The workflow is agent-assisted, not agent-only.
 
-**DPDP Act compliance.** Every NHCX submission carries patient health data. Under India's Digital Personal Data Protection Act 2023, the hospital is the data fiduciary. Any automated agent workflow must log what was submitted, maintain an audit trail, and operate within ABDM's consent framework.
+**DPDP Act compliance.** Every NHCX submission carries patient health data. Under India's Digital Personal Data Protection Act 2023, the hospital is the data fiduciary. It needs a legal ground for the use, a contract with any vendor that runs the agent, and security safeguards that include logs. ABDM consent covers sharing on the ABDM network and does not replace these. The Act's main duties start on 13 May 2027.
 
 **Portal changes break agents.** NHCX and insurer portals update without notice. A production deployment needs a monitoring layer, and a human oversight loop for the times the agent encounters an unexpected form state.
 

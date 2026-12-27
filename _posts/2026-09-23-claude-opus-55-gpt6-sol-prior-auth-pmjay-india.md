@@ -1,6 +1,7 @@
 ---
 title: "Cost Curves Down: Claude Opus 5.5, GPT-6 Sol, and AI Prior Auth for India's PMJAY"
 date: '2026-09-23 19:00:00 +0530'
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 008. On September 22, 2026, Anthropic launched Claude Opus 5.5 at 40 percent lower cost and 30 percent faster output than its predecessor, while OpenAI released GPT-6 Sol and Luna on the same day. For Indian health IT, the story is not benchmarks: it is that frontier-class intelligence is now priced within reach of the workflows that health insurance prior authorisation demands."
 keywords: "Claude Opus 5.5, prior authorisation India, PMJAY AI, GPT-6 Sol Luna, health insurance prior auth, NHCX India, Ayushman Bharat AI, NHA pre-authorisation, LLM cost healthcare India, medical necessity AI, ABDM health IT, TPA automation India, insurance claims AI India"
@@ -34,13 +35,15 @@ faq:
   - q: "Does a cheaper AI model mean less accurate prior authorisation extraction?"
     a: "Not if the task is document review and structured extraction rather than clinical judgment. Claude Opus 5.5 costs 40 percent less than its predecessor because Anthropic improved token efficiency and inference speed, not by reducing reasoning capability. The model achieves 67.7 percent on Humanity's Last Exam with tools, a multidisciplinary reasoning benchmark, higher than most prior Claude generations. In prior auth use cases the AI is extracting structured answers from clinical notes and matching them against package criteria. The final authorisation decision remains with a human reviewer."
   - q: "What regulatory framework applies to AI-assisted prior authorisation in India?"
-    a: "Three frameworks are relevant. India's Medical Device Rules 2017 apply if software makes a diagnostic or therapeutic claim for a specific patient; a system that extracts structured data and classifies against insurance package criteria is document automation, not a regulated medical device, but legal review is advisable. The DPDP Act 2023 applies to patient clinical data used as input and requires a documented processing purpose, data minimisation, and appropriate legal basis. IRDAI guidelines govern turnaround times and audit trails for prior auth decisions, which means the AI's reasoning must be logged and reviewable alongside the human decision."
+    a: "Three frameworks are relevant. India's Medical Device Rules 2017 apply if software makes a diagnostic or therapeutic claim for a specific patient; a system that extracts structured data and classifies against insurance package criteria is document automation, not a regulated medical device, but legal review is advisable. The DPDP Act 2023 applies to patient data used as input. It asks for a legal ground, a contract with any vendor that handles the data, and security safeguards. Its main duties start on 13 May 2027. IRDAI guidelines govern turnaround times and audit trails for prior auth decisions, which means the AI's reasoning must be logged and reviewable alongside the human decision."
   - q: "Can a hospital or TPA access Claude Opus 5.5 through existing cloud agreements?"
     a: "Yes. Claude Opus 5.5 is available through Anthropic's direct API and through Amazon Web Services, Google Cloud, and Microsoft Azure. Indian organisations that already have AWS or Azure contracts can access the model through their existing cloud agreement without a separate Anthropic contract, which simplifies procurement and data residency discussions."
 ---
 
 > **The Clinical Frontier** · 23 September 2026 · Issue 008
 > A daily briefing on how frontier AI models and hardware land in real healthcare workflows, written for India's health-IT community. No hype, just what changed and what to do about it.
+
+*Correction, 27 December 2026: An earlier version called clinical documents "sensitive personal data" under the Act. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 **In this issue**
 
@@ -91,7 +94,7 @@ Every component exists today. Claude Opus 5.5 is available on AWS, Google Cloud,
 
 **The AI does not decide.** Prior authorisation is a clinical and contractual determination. The AI extracts and classifies. A qualified reviewer issues the decision. Logging the AI's contribution separately from the human decision is not optional: IRDAI audit requirements for prior auth decisions apply regardless of how the initial classification was generated.
 
-**DPDP compliance is table stakes.** Clinical documents contain sensitive personal data under the DPDP Act 2023. The processing purpose (pre-auth review) must be documented. Anthropic's API terms include a zero data retention option, relevant for health data pipelines where patient data must not persist at a third-party model provider without explicit policy coverage. Data minimisation applies: send only the documents needed for the specific request, not the patient's entire health record.
+**DPDP compliance is table stakes.** Clinical documents are personal data under the DPDP Act 2023, which has no separate class for health data. The hospital needs a legal ground for the use and a contract with the model provider ([sections 4 and 8](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)), and we suggest writing the purpose down. These duties start on 13 May 2027. Anthropic's API terms include a zero data retention option, relevant for health data pipelines where patient data must not persist at a third-party model provider without explicit policy coverage. Send only the documents needed for the specific request, not the patient's entire health record.
 
 **Test on Indian clinical language.** PMJAY package criteria and clinical indications are documented in mixed English and regional language transliterations, and doctors' clinical notes regularly combine English medical terminology with regional language descriptions. Test the model's extraction accuracy on real or representative Indian clinical documents before going live, not only on the benchmarks Anthropic publishes for US and European datasets.
 

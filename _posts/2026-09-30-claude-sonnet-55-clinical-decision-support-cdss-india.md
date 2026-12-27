@@ -1,6 +1,7 @@
 ---
 title: "Claude Sonnet 5.5: What 30 Percent Faster, 30 Percent Cheaper Means for AI Clinical Decision Support in India"
 date: '2026-09-30 19:00:00 +0530'
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 014. Claude Sonnet 5.5, released September 28, generates output 30% faster and costs up to 30% less per task than Sonnet 5. India has already proven AI-CDSS at national telemedicine scale; frontier reasoning models make the next layer, grounded in MOHFW Standard Treatment Guidelines, economically viable."
 keywords: "clinical decision support India AI, Claude Sonnet 5.5 healthcare, CDSS India eSanjeevani, AI clinical decision support India, standard treatment guidelines AI India, ICMR-MINDS eSanjeevani, MOHFW standard treatment guidelines, healthcare AI India cost, frontier AI CDSS India, ABDM clinical decision support"
@@ -43,6 +44,8 @@ faq:
 
 > **The Clinical Frontier** · 30 September 2026 · Issue 014
 > India has proven AI-enabled clinical decision support at national telemedicine scale. Frontier reasoning models change what that system can do next.
+
+*Correction, 27 December 2026: An earlier version said the Act requires data localisation. It doesn't, for hospitals in general. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 **In this issue**
 
@@ -123,14 +126,14 @@ This arithmetic is illustrative. Actual costs vary by query complexity, STG corp
 [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) is available on multiple cloud platforms with Indian data centre presence:
 
 - **Amazon Bedrock**: AWS has India-region endpoints. Claude on Bedrock in an Indian AWS region supports data residency requirements.
-- **Microsoft Foundry on Azure**: Azure operates data centres in Pune and Chennai. Foundry deployments in Azure India regions support DPDP Act data localisation.
+- **Microsoft Foundry on Azure**: Azure operates data centres in Pune and Chennai. Foundry deployments in Azure India regions keep data in India, for hospitals that want that. The DPDP Act does not require it. It lets the government restrict countries ([section 16](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)), and set limits for organisations it names as Significant Data Fiduciaries ([rule 13](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)).
 - **Google Cloud Vertex AI**: GCP has an India region in Mumbai.
 
-For any CDSS deployment sending patient queries to an external API, the Digital Personal Data Protection Act 2023 applies:
+For any CDSS deployment sending patient queries to an external API, the Digital Personal Data Protection Act 2023 applies wherever a patient can be identified. Its main duties start on 13 May 2027. We suggest three steps:
 
-**Data minimisation.** The query must contain only the clinical facts needed for the decision: chief complaint, vital signs, current medications, and relevant history. The patient's ABHA number, name, and phone number are not needed for a CDSS query and must be stripped before the API call leaves the hospital network.
+**Data minimisation.** The query must contain only the clinical facts needed for the decision: chief complaint, vital signs, current medications, and relevant history. The patient's ABHA number, name, and phone number are not needed for a CDSS query, so strip them before the API call leaves the hospital network.
 
-**Data Processing Agreement.** The hospital is the Data Fiduciary; the cloud provider hosting the model is a Data Processor. A documented DPA covering purpose limitation (CDSS queries only), retention limits, and security standards is mandatory before the first API call.
+**Data Processing Agreement.** The hospital is the Data Fiduciary; the cloud provider hosting the model is a Data Processor. The Act requires a valid contract, and the Rules require it to include security terms. We suggest it also covers purpose (CDSS queries only) and retention.
 
 **Audit logging.** Log every API call with a case reference, operator identifier, timestamp, and output. These logs support DPDP accountability audits and clinical quality reviews.
 
