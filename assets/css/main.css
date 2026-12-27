@@ -176,7 +176,12 @@ a { color: inherit; text-decoration: none; }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2rem; }
 .section-head h2, .section-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3vw, 2.5rem); letter-spacing: -.01em; line-height: 1.15; }
 .section-head a { font-weight: 600; color: var(--blue); }
-.edition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+/* Five cards: three then two on a wide screen, two by two with a full-width last card on a tablet, one column on a phone */
+.edition-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; }
+.edition-card { grid-column: span 2; }
+.edition-card:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 960px) { .edition-card, .edition-card:nth-child(n+4) { grid-column: span 3; } .edition-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .edition-card, .edition-card:nth-child(n+4), .edition-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .edition-card {
   display: flex; flex-direction: column; gap: .85rem;
   background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem;
@@ -190,6 +195,8 @@ a { color: inherit; text-decoration: none; }
 .ed-frontier { background: #E9F4DC; }
 .ed-radar { background: #ECE6FF; }
 .ed-series { background: #FBF6CF; }
+.ed-papers { background: #FBE9E1; }
+.ed-dpdp { background: #E4E2F3; }
 
 /* ── Home: latest list + archive sidebar ───────────────── */
 .posts-section { padding: 3.5rem 0 4rem; }
