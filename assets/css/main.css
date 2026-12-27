@@ -652,3 +652,11 @@ body.filtered .home-papers { display: none; }
 .cookie-note button { flex: 1; }
 .cookie-note button:hover, .cookie-settings-btn:hover { background: var(--blue); color: #fff; }
 @media print { .cookie-note { display: none; } }
+
+/* ── Article cards inside a page's text (_includes/article-cards.html) ── */
+.post-body .article-cards { margin: 0 0 2rem; }
+.post-body .article-cards .post-card:first-child { padding-top: .5rem; }
+.post-body .article-cards .card-title { margin: 0; font-family: var(--serif); font-size: 1.3rem; font-weight: 500; line-height: 1.25; }
+.post-body .article-cards .card-title a { text-decoration: none; }
+.post-body .article-cards .card-title a:hover { color: var(--blue); text-decoration: underline; }
+.post-body .article-cards .card-excerpt { display: block; overflow: visible; }

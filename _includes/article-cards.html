@@ -1,0 +1,19 @@
+{%- comment -%}
+  A hand-picked list of articles in the edition pages' card style, for use
+  inside a page's text. Input: include.items, a front matter list of:
+    url: the post's address on this site (required; date and reading time come from the post)
+    text: one or two sentences on what the article says (required)
+    title: shorter title to show (default: the post's own title)
+    label: line above the title (default: the post's edition or category)
+  Output has no blank lines or indents, so kramdown leaves it alone.
+{%- endcomment -%}
+<div class="article-cards">
+{%- for item in include.items -%}
+{%- assign post = site.posts | where: "url", item.url | first -%}
+{%- if post -%}
+{%- include edition.html post=post -%}
+{%- assign words = post.content | strip_html | number_of_words -%}
+<div class="post-card"><div class="card-date">{{ post.date | date: "%-d %b" }}<br>{{ post.date | date: "%Y" }}</div><div class="card-body"><span class="card-ed is-{{ ed_kind }}">{{ item.label | default: ed_label | escape }}</span><h3 class="card-title"><a href="{{ post.url | relative_url }}" class="card-title-link">{{ item.title | default: post.title | escape }}</a></h3><div class="card-excerpt">{{ item.text | escape }}</div><span class="card-rt">{{ words | divided_by: 200 | plus: 1 }} min read</span></div></div>
+{%- endif -%}
+{%- endfor -%}
+</div>

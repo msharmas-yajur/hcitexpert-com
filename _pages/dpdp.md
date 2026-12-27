@@ -6,6 +6,36 @@ description: "What India's Digital Personal Data Protection Act and Rules mean f
 hero:
   kicker: "Guide &middot; HCITExpert"
   meta: "3 guides &middot; main duties start 13 May 2027"
+articles:
+  now:
+    - url: /2026/11/11/claude-fable-52-gemini-4-carbon-patient-consent-dpdp-india/
+      text: "A year after the DPDP Rules were notified, two new AI models arrived in one week. The article explains why consent, purpose and vendor checks decide what a hospital can do with them."
+    - url: /2026/10/10/anthropic-cyber-mission-hospital-cybersecurity-india-dpdp/
+      text: "What the 2022 ransomware attack on AIIMS Delhi showed, how AI can help defend hospital networks, and where the Act's breach reporting duty comes in."
+    - url: /2026/09/16/anonymisation-by-architecture-hospital-data-vault-blueprint/
+      label: "Data privacy"
+      text: "A design for a hospital data vault that keeps a patient's identity in a separate store from the clinical record. It summarises Yajur Healthcare's concept paper."
+  before:
+    - url: /2020/08/01/digital-healthcare-laws-regulations-in-india-by-sujeet-katiyar-sujeetkatiyar/
+      title: "Digital healthcare: laws and regulations in India"
+      label: "Guest post · Sujeet Katiyar"
+      text: "The rules a digital health company had to know in 2020, from the telemedicine guidelines to the 2019 data protection bill, which was later withdrawn."
+    - url: /2018/10/11/electronic-health-record-system-from-the-perspective-of-data-privacy-by-dr-sb-bh/
+      title: "Electronic health record systems from the perspective of data privacy"
+      label: "Guest post · Dr. SB Bhattacharyya"
+      text: "How privacy, confidentiality and security differ in a health record system, and the tools that protect each, such as encryption, role based access and audit trails."
+    - url: /2018/07/30/new-data-protection-law-proposed-in-india-flavors-of-gdpr-by-tmt-practice-team-a/
+      title: "New data protection law proposed in India: flavors of GDPR"
+      label: "Guest post · Nishith Desai Associates"
+      text: "A law firm's first look at the draft Personal Data Protection Bill of 2018. That draft had a separate class for sensitive data, which today's Act does not."
+    - url: /2018/06/13/my-thoughts-on-disha-the-digital-information-security-in-healthcare-act-india-by/
+      title: "My thoughts on DISHA, the Digital Information Security in Healthcare Act"
+      label: "Guest post · Inder Davalur"
+      text: "A hospital CIO reads the 2018 draft law on health data and lists what a hospital's systems would need to do, such as recording consent and letting a patient withdraw it."
+    - url: /2018/02/09/consent-fatigue-by-karunakar-rayker-krayker/
+      title: "Consent fatigue"
+      label: "Guest post · Karunakar Rayker"
+      text: "Why people click yes to everything, told through one doctor's day with his devices. Useful when you write a consent notice that patients will read."
 faq:
   - q: "When does the DPDP Act start to apply to hospitals?"
     a: "The main duties start on 13 May 2027, the date the Ministry of Electronics and IT gave in its release of 14 November 2026. They include notice, consent, security safeguards, breach reporting and patients' rights."
@@ -26,6 +56,8 @@ India's Digital Personal Data Protection (DPDP) Act covers the digital records a
 - **[What the DPDP Act asks of a hospital](/dpdp/hospital-duties/):** the duties, in the order a hospital meets them.
 - **[Patient consent, and where ABDM fits](/dpdp/patient-consent-abdm/):** when you need consent, what the notice says, and a sample to adapt.
 - **[Hospital readiness checklist](/dpdp/hospital-checklist/):** what to do between now and May 2027, and who should own it.
+
+You can also go straight to [our articles on patient data and privacy](#articles).
 
 ## The dates
 
@@ -54,12 +86,19 @@ In January 2026 the [press reported a proposal][press] to shorten the eighteen m
 
 **Still open:** we have not found a notification that names any Significant Data Fiduciary, or one that appoints the Chairperson or Members of the Data Protection Board. We will update this page when that changes.
 
-## Read more on HCITExpert
+## Our articles on patient data and privacy
+{: #articles}
 
-- [Consent is the harder problem: the DPDP Rules a year on](/2026/11/11/claude-fable-52-gemini-4-carbon-patient-consent-dpdp-india/) (November 2026)
-- [Anonymisation by architecture: a blueprint for hospital data vaults](/2026/09/16/anonymisation-by-architecture-hospital-data-vault-blueprint/) (September 2026)
-- [New data protection law proposed in India](/2018/07/30/new-data-protection-law-proposed-in-india-flavors-of-gdpr-by-tmt-practice-team-a/) (July 2018, on an earlier draft)
-- [DISHA: Digital Information Security in Healthcare Act](/disha-digital-information-security-in-healthcare-act/) (2018, on a separate health data draft)
+{% include article-cards.html items=page.articles.now %}
+
+### From before the Act
+{: #articles-before-the-act}
+
+These date from 2018 to 2020. Where they discuss a law, it is an earlier draft or an older rule, not today's Act.
+
+{% include article-cards.html items=page.articles.before %}
+
+We also keep a [mind map of DISHA and its sources](/disha-digital-information-security-in-healthcare-act/) from 2018.
 
 ## Official sources
 
