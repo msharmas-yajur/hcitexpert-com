@@ -1,6 +1,7 @@
 ---
 title: "Google AMIE's Lancet Debut: Real-World AI Diagnostic Reasoning and the Primary Care Opportunity for India"
 date: 2026-10-12 19:00:00 +0530
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 025. On 8 October 2026, Google published a prospective real-world feasibility study of its AMIE diagnostic AI in The Lancet: 98 patients at a US primary care clinic, 90% diagnostic inclusion across seven suggestions, zero safety stops. For India's 25,000-plus primary health centres facing acute doctor shortages, this sets the baseline for credible AI-assisted pre-assessment."
 keywords: "Google AMIE Lancet India, AI diagnostic reasoning primary care India, PHC AI India, primary health centre AI India, ABDM AI diagnosis India, AI primary care India 2026, Claude Haiku 5.5 healthcare India, clinical AI safety India, NHM PHC doctor shortage India, DPDP Act AI healthcare India"
@@ -44,6 +45,8 @@ faq:
 
 > **The Clinical Frontier** · 12 October 2026 · Issue 025
 > Google's diagnostic AI reached The Lancet this week. India's primary health centres are the right place to think about what comes next.
+
+*Correction, 27 December 2026: An earlier version said an AI service must get "verifiable consent" from patients in general. In the Act, that phrase covers children and people with a disability who have a lawful guardian. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 **In this issue**
 
@@ -91,7 +94,7 @@ The practical problem the AMIE study addresses, how to use a physician's limited
 - **Language.** The AMIE study used English. India's PHCs serve patients across 22 scheduled languages and hundreds of regional dialects. Any India adaptation requires multilingual conversational capability, not just translation of English prompts.
 - **Connectivity.** Urban PHCs and sub-district hospitals may have reliable broadband. Many rural PHCs operate on intermittent connectivity. AI pre-assessment workflows need either an offline-capable design or a reliable low-bandwidth fallback mode.
 - **ABDM integration.** India's Ayushman Bharat Digital Mission provides a FHIR-based health records infrastructure. An AI pre-assessment tool that writes structured outputs (chief complaint, history summary, preliminary differential) to an ABDM-linked record could make that clinical context available to any subsequent provider, not just the PHC doctor who saw the patient initially.
-- **DPDP Act 2023.** Any patient interaction through an AI system collects personal data. Under India's Digital Personal Data Protection Act, the data fiduciary (the hospital or app operator) must establish lawful purpose, obtain verifiable consent, and meet breach notification obligations. The patient trust finding from the AMIE study (fewer than half of patients felt the AI was trustworthy about privacy) makes this not just a compliance checkbox but a genuine product design challenge.
+- **DPDP Act 2023.** Any patient interaction through an AI system collects personal data. Under India's Digital Personal Data Protection Act, the data fiduciary (the hospital or app operator) needs a legal ground, usually consent for a consumer app, and must report breaches. Verifiable consent from a parent or guardian applies to users under 18, and from the guardian for a person with a disability who has one. There is an exemption for some health services ([section 9](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)). These duties start on 13 May 2027. The patient trust finding from the AMIE study (fewer than half of patients felt the AI was trustworthy about privacy) makes this not just a compliance checkbox but a genuine product design challenge.
 
 ## The cost angle: Claude Haiku 5.5
 

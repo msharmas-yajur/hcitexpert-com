@@ -1,6 +1,7 @@
 ---
 title: "Cursor Projects and the OpenAI Agents API: What Persistent AI Coordinators Mean for EHR Workflows in India"
 date: 2026-09-18 19:00:00 +0530
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 003. Cursor Projects and the OpenAI Agents API both launched on September 10, 2026, introducing persistent coordinator agents that plan, delegate, and run for months without being re-prompted. Here is what that architecture means for building agentic workflows inside India's ABDM-compliant EHR systems."
 keywords: "EHR agentic workflows India, Cursor Projects coordinator agent, OpenAI Agents API healthcare, ABDM FHIR automation, NHCX claims agent, DPDP Act EHR compliance, hospital AI agent India, agentic AI healthcare India, persistent AI agents hospital, EHR workflow automation FHIR, Indian health IT AI 2026"
@@ -36,7 +37,7 @@ faq:
   - q: "What is the OpenAI Agents API and how does it work?"
     a: "The OpenAI Agents API, launched September 10, 2026, provides a fully managed cloud harness derived from the same infrastructure that powers Codex. It manages context across long-running sessions, coordinates subagents, calls tools, and keeps agents running reliably for days. Each agent gets a private file environment and code execution capability. One early user reported evaluation scores improving from 0.71 to 0.85 after migrating from a hand-rolled agent loop."
   - q: "Can Cursor Projects or the OpenAI Agents API be used in Indian hospitals under the DPDP Act 2023?"
-    a: "The cloud-hosted versions route agent context through external infrastructure outside India's data boundary. For workflows touching identifiable patient data, Cursor's self-hosted machine option (announced September 2, 2026) lets hospital IT teams run tool and code execution on machines inside their own network, though the agent's planning loop and model inference still run in Cursor's cloud, so identifiable data must not be placed in the agent's context. Non-identifiable tasks such as FHIR schema validation, code generation, and test writing can use cloud harnesses without a DPDP compliance exposure."
+    a: "The cloud-hosted versions route agent context through external infrastructure outside India's data boundary. For workflows touching identifiable patient data, Cursor's self-hosted machine option (announced September 2, 2026) lets hospital IT teams run tool and code execution on machines inside their own network, though the agent's planning loop and model inference still run in Cursor's cloud, so we suggest keeping identifiable data out of the agent's context. The DPDP Act 2023 does not forbid it, but the hospital would need a legal ground and a contract with the provider. Tasks with no patient data, such as FHIR schema validation, code generation, and test writing, fall outside the Act."
   - q: "Which EHR workflows in India are most ready for agentic automation in 2026?"
     a: "The workflows most ready for agentic automation in India's ABDM-compliant EHR ecosystem are NHCX claims bundle generation and submission, ABDM consent artefact compliance checking, discharge summary drafting against a structured template, and FHIR R4 integration maintenance. Each maps naturally onto a coordinator-plus-subagent pattern where context must persist across dozens of tool calls and multiple systems."
 ---
@@ -44,11 +45,13 @@ faq:
 > **The Clinical Frontier** · 18 September 2026 · Issue 003
 > A daily briefing on how frontier AI models and hardware land in real healthcare workflows, written for India's health-IT community. No hype, just what changed and what to do about it.
 
+*Correction, 27 December 2026: An earlier version said the Act forbids giving an outside agent identifiable data. The Act asks for a legal ground and a contract. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
+
 **In this issue**
 
 - Cursor Projects and the OpenAI Agents API both launched on September 10, 2026, and both use the same coordinator-plus-subagent architecture: a planner agent at the top, a pool of execution agents below it, and persistent cloud infrastructure keeping work running without a developer at the keyboard.
 - The coordinator pattern maps directly onto the structure of healthcare workflows, where a discharge, a claims submission, or an ABDM compliance check is a sequence of delegated subtasks, not a single model call.
-- For Indian EHR vendors and hospital IT teams, these releases provide a production-grade orchestration layer that did not exist six months ago, alongside a self-hosted execution option that keeps patient data within the DPDP boundary.
+- For Indian EHR vendors and hospital IT teams, these releases provide a production-grade orchestration layer that did not exist six months ago, alongside a self-hosted execution option that keeps tool and code execution inside the hospital's own network.
 
 ## What shipped
 
@@ -83,11 +86,11 @@ The [task framework Yajur.ai published in March 2025](https://yajur.ai/2025/03/1
 
 The data substrate question remains. A coordinator agent that maintains multi-month context needs a structured, versioned, queryable data layer to read from and write to reliably. A [well-designed hospital data lakehouse](https://yajur.ai/2026/03/11/building-a-data-lakehouse-for-your-hospital.html) provides ACID-compliant, auditable access to clinical records, so the coordinator is reading from a reliable source rather than parsing flat files or hitting fragile EHR query APIs for every task.
 
-One compliance note: the cloud-hosted versions of both Cursor Projects and the OpenAI Agents API route agent context through external infrastructure. For workflows that touch identifiable patient data, Cursor's self-hosted machine option keeps tool and code execution within the hospital's data boundary, but the agent's planning loop and model inference still run in Cursor's cloud, so identifiable patient data must not be placed in the agent's context or prompts under DPDP 2023. For non-identifiable work such as code generation, test writing, and FHIR schema validation, the cloud harness is available without a compliance exposure.
+One compliance note: the cloud-hosted versions of both Cursor Projects and the OpenAI Agents API route agent context through external infrastructure. For workflows that touch identifiable patient data, Cursor's self-hosted machine option keeps tool and code execution within the hospital's data boundary, but the agent's planning loop and model inference still run in Cursor's cloud, so we suggest keeping identifiable patient data out of the agent's context and prompts. The DPDP Act 2023 does not forbid it, but the hospital would need a legal ground and a contract with the provider. Work with no patient data, such as code generation, test writing, and FHIR schema validation, falls outside the Act.
 
 ## The takeaway
 
-Cursor Projects and the OpenAI Agents API did not ship new clinical models. They shipped production infrastructure: the coordinator-plus-subagent harness that healthcare workflow automation has needed for two years. The architecture is composable, auditable, and, with self-hosted execution, data-boundary compliant under Indian law.
+Cursor Projects and the OpenAI Agents API did not ship new clinical models. They shipped production infrastructure: the coordinator-plus-subagent harness that healthcare workflow automation has needed for two years. The architecture is composable and auditable, and self-hosted execution keeps more of the work inside the hospital.
 
 Indian EHR vendors and hospital CIOs who have been building point-to-point integrations and one-shot AI scripts now have an orchestration layer they can build on. The constraint is the same one that has blocked every previous automation effort: whether the hospital's underlying data is structured, versioned, and traceable enough for an agent to navigate. Solve the data layer first, and the coordinator model is ready to run.
 

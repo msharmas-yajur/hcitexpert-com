@@ -1,6 +1,7 @@
 ---
 title: "MedGemma 1.5 and Diabetic Retinopathy Screening: A Path to District-Level Eye Care for India"
 date: 2026-10-04 19:00:00 +0530
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 018. Google's open MedGemma 1.5 model interprets retinal fundus images and can be fine-tuned to detect diabetic retinopathy on a smartphone. With more than 90 million adults with diabetes in India and about 1 in 5 showing some degree of DR, an AI-assisted district screening program is now technically and financially feasible."
 keywords: "diabetic retinopathy screening India, MedGemma 1.5, Google medical AI, ophthalmology AI India, MedASR, retinal fundus AI, ABDM eye care, diabetes India AI screening, Visilant, DPDP Act healthcare AI"
@@ -32,7 +33,7 @@ mentions:
     url: "https://developers.google.com/health-ai-developer-foundations/showcase/visilant"
 faq:
   - q: "What is MedGemma 1.5 and can Indian hospitals use it?"
-    a: "MedGemma 1.5 is Google's open collection of medical vision-language foundation models, released January 2026, available on Google Cloud Vertex AI and HuggingFace for research and commercial use. The 4B multimodal version can be fine-tuned on a hospital's own de-identified retinal dataset without sending patient data to an external server, making it compatible with India's DPDP Act 2023 data-residency requirements."
+    a: "MedGemma 1.5 is Google's open collection of medical vision-language foundation models, released January 2026, available on Google Cloud Vertex AI and HuggingFace for research and commercial use. The 4B multimodal version can be fine-tuned on a hospital's own de-identified retinal dataset without sending patient data to an external server, so there is no outside model provider to contract with. The DPDP Act 2023 does not itself require data to stay in India."
   - q: "Can MedGemma detect diabetic retinopathy?"
     a: "MedGemma 1.5 is designed and trained for ophthalmology image interpretation, including diabetic retinopathy detection, as one of its key image classification applications. Production accuracy depends on the fine-tuning dataset and clinical grading protocol, but the foundation model pretraining significantly reduces the labelled data needed compared to training from scratch."
   - q: "Why does diabetic retinopathy screening matter so urgently for India?"
@@ -43,6 +44,8 @@ faq:
 
 > **The Clinical Frontier** · 4 October 2026 · Issue 018
 > How frontier AI and open models land in real clinical workflows, for India's health-IT community.
+
+*Correction, 27 December 2026: An earlier version said the Act has data-residency requirements, asks for consent in a prescribed form, and is met by keeping data in-house. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 **In this issue**
 
@@ -83,11 +86,11 @@ That is a population requiring annual fundus screening. The clinical standard is
 
 Today, many DR screening camps work like this: images are captured, sent to a grader in a city, and results returned days later. The patient who needed an urgent referral is long gone, back to their village, and the delay costs them their vision. An on-device AI model that grades the image at the moment of capture collapses that latency to zero.
 
-## The DPDP and data-residency fit
+## What the DPDP Act means here
 
-Under India's **Digital Personal Data Protection Act 2023**, clinical images are personal data. Sending a fundus image to an external cloud API for grading is an act of data transfer that requires a valid legal basis, consent in a prescribed form, and potentially a data processing agreement with the cloud provider. On-device or on-premise inference sidesteps all of that: the image never leaves the health facility.
+Under India's **Digital Personal Data Protection Act 2023**, a clinical image that can be linked to a patient is personal data. Taking, storing and grading it needs a legal ground, wherever the model runs. Sending it to a cloud provider adds a valid contract with that provider ([section 8(2)](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)). On-device or on-premise inference removes that outside company, because the image never leaves the health facility. Notice where consent is the ground, security, and breach reporting still apply, from 13 May 2027.
 
-MedGemma's open weights mean the fine-tuned model can run entirely inside the screening device or a local server at the primary health centre, with zero data egress. This is not just a nice property. For NHM-funded screening programs and state health departments, it is the difference between a legally simple deployment and a programme that needs a lawyer before it can start.
+MedGemma's open weights mean the fine-tuned model can run entirely inside the screening device or a local server at the primary health centre, with zero data egress. This is not just a nice property. For NHM-funded screening programs and state health departments, it means fewer contracts and fewer places where patient data can leak. The programme still needs its legal ground and notice checked.
 
 ## An ABDM-linked screening workflow
 
@@ -107,7 +110,7 @@ MedGemma 1.5 is not a finished product. It is an open foundation model with a cl
 
 - The **model pretraining is already done** and given away. The hard compute and data cost has been paid by Google.
 - **Fine-tuning on local data is feasible** for a district hospital network or NIN programme, with significantly less labelled data than training a model from scratch.
-- **Deployment behind the firewall is the architecture**, not a constraint. DPDP compliance is built in.
+- **Deployment behind the firewall is the architecture**, not a constraint. It makes some DPDP Act duties simpler, but it does not meet them by itself.
 - **MedASR reduces workflow friction** at the point of screening, which is usually the bottleneck in camp-based settings.
 
 The screening gap in India is real and large. The model infrastructure to close it now exists, is free to use, and has already been deployed by an India-focused startup. The remaining work is building the fine-tuning datasets, the integration with ABDM health records, and the camp logistics to reach the 1 in 5 diabetics who do not yet know they have retinopathy.

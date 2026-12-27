@@ -1,6 +1,7 @@
 ---
 title: "Claude Sonnet 5.5: Faster, Cheaper Discharge Summary Generation for ABDM-Compliant Indian Hospitals"
 date: '2026-10-02 19:00:00 +0530'
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 016. Claude Sonnet 5.5, released September 28, generates output 30% faster and costs up to 30% less per task than Sonnet 5. India discharges tens of millions of patients from hospitals each year, and every one of them legally requires a structured summary. Speed and cost finally align."
 keywords: "discharge summary AI India, Claude Sonnet 5.5 hospital India, ABDM discharge summary FHIR, AI discharge summary generation India, ABDM HIP discharge record, hospital discharge automation India, patient communication AI India, clinical documentation AI India, ABDM FHIR DischargeSummaryRecord, DPDP Act patient records India"
@@ -38,11 +39,13 @@ faq:
   - q: "How does prompt caching reduce the cost of ABDM-compliant discharge summary generation?"
     a: "A hospital can cache its standard discharge template, ICD-11 code mappings, SNOMED-CT procedure catalog, and ABDM section-heading schema as a shared prompt prefix. At $0.20 per million cached input tokens versus $2 per million uncached, a 50,000-token template cached once and reused across 500 daily discharges costs $5.00 in cache reads for the template portion, compared with $50 uncached. Variable patient data (admission notes, lab results, medication list) is the only non-cached input."
   - q: "What does the DPDP Act 2023 require for AI-generated discharge summaries in India?"
-    a: "Under the Digital Personal Data Protection Act 2023, a patient's clinical record is personal data. Any AI workflow that processes admission notes, diagnoses, medications, and lab results to generate a discharge summary must establish a lawful purpose (healthcare delivery), implement data minimisation (only the fields needed for the summary), maintain audit logs for all processing, and ensure the data principal's consent rights are respected. A Data Processing Agreement is required if the AI API call is processed outside India's data borders."
+    a: "Under the Digital Personal Data Protection Act 2023, a patient's clinical record is personal data. Any AI workflow that processes admission notes, diagnoses, medications, and lab results to generate a discharge summary needs a legal ground, security safeguards that include logs, and respect for the patient's rights. A valid contract is needed with any vendor that processes the data for the hospital, in India or abroad. We also suggest sending only the fields the summary needs. These duties start on 13 May 2027."
 ---
 
 > **The Clinical Frontier** · 2 October 2026 · Issue 016
 > India discharges tens of millions of patients from hospitals each year. The summary is the last bottleneck before the door.
+
+*Correction, 27 December 2026: An earlier version tied the Act to localisation, said a contract is needed only for processing abroad, and said ABDM consent covers AI use. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 **In this issue**
 
@@ -117,8 +120,8 @@ The 30% per-task cost improvement in Sonnet 5.5 versus Sonnet 5 means this month
 
 Every discharge summary generation call processes personal data as defined under the Digital Personal Data Protection Act 2023: name, ABHA ID, diagnosis, medication, and clinical history. Before building this workflow:
 
-- **Consent**: ABDM's consent artefact must be in place before pushing a DischargeSummaryRecord to the HIE. The same consent governs whether the patient's data can be processed for AI-assisted generation.
-- **Data residency**: Calls to the Anthropic API route through cloud infrastructure. A hospital subject to data localisation requirements under DPDP must confirm the API routing and retain a Data Processing Agreement with Anthropic.
+- **Consent**: ABDM's consent artefact must be in place before pushing a DischargeSummaryRecord to the HIE. That consent covers sharing on the ABDM network. It does not cover using the record to generate a summary with AI, which needs its own legal ground under the DPDP Act. [Our guide explains the difference](/dpdp/patient-consent-abdm/).
+- **Vendor contract**: Calls to the Anthropic API route through cloud infrastructure. The DPDP Act does not require the data to stay in India, unless the government restricts a country or sets limits for a Significant Data Fiduciary. The hospital does need a valid contract with the provider wherever the data goes ([section 8(2)](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf)). Check your insurers' and other contracts for their own rules on where data is kept.
 - **Data minimisation**: Only the fields needed for the summary (not the full longitudinal EMR) should be in the generation call. Progress notes from prior admissions are not needed; structured final diagnosis and medication data are.
 - **Audit logging**: Every generation call should be logged with a timestamp, summary ID, and clinician-sign-off record so any dispute about what the AI produced versus what the physician signed can be resolved.
 

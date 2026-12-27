@@ -1,6 +1,7 @@
 ---
 title: "GPT-Rosalind Out of Preview: What OpenAI's Life Sciences Model Means for Tumour Board Synthesis in India"
 date: '2026-10-01 19:00:00 +0530'
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 015. OpenAI's GPT-Rosalind came out of research preview on September 11, 2026, and is now available globally to verified organisations. For India's National Cancer Grid, which runs Virtual Tumour Boards across 300-plus cancer centres twice a week, the model's genomics, molecular profiling, and literature synthesis capabilities point to a practical new layer for case preparation."
 keywords: "GPT-Rosalind India tumour board, OpenAI life sciences model healthcare India, National Cancer Grid AI, oncology AI India, tumour board synthesis AI, cancer genomics India AI, molecular tumour board India, NCRP India cancer AI, ABDM oncology AI, Rosalind Workbench healthcare"
@@ -38,11 +39,13 @@ faq:
   - q: "What are the genomics capabilities of GPT-Rosalind relevant to tumour board preparation?"
     a: "GPT-Rosalind supports genomics and NGS workflows including FASTQ QC, bulk RNA-seq, and single-cell analysis, as well as protein structure and sequence analysis and multi-step literature review. Through Rosalind Workbench's Research mode, it enables advanced, multi-step biological workflows that can assist in preparing the molecular component of a tumour board case brief."
   - q: "What data governance requirements apply to using GPT-Rosalind for tumour board preparation in India?"
-    a: "Under the Digital Personal Data Protection Act 2023, patient genomic and clinical data are personal data. Any workflow that sends a patient's NGS report or clinical summary to an external model API requires a Data Processing Agreement with the cloud provider, data minimisation (only clinically necessary fields in the query), and audit logging. ABDM consent artefacts must be in place before using ABHA-linked health records in a research workflow."
+    a: "Under the Digital Personal Data Protection Act 2023, patient genomic and clinical data are personal data. Any workflow that sends a patient's NGS report or clinical summary to an external model API needs a legal ground and a valid contract with the provider. We also suggest sending only the fields the query needs and logging each call. The Act's main duties start on 13 May 2027. ABDM consent artefacts must be in place before using ABHA-linked health records in a research workflow."
 ---
 
 > **The Clinical Frontier** · 1 October 2026 · Issue 015
 > OpenAI's life sciences model is out of preview. India's tumour boards are ready for a synthesis layer.
+
+*Correction, 27 December 2026: An earlier version listed good practice as if the Act required each item. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 **In this issue**
 
@@ -102,7 +105,7 @@ The NCG's Virtual Tumour Board infrastructure provides a natural distribution ch
 
 The governance requirements have two components.
 
-**Data governance under DPDP.** Patient genomic and clinical data are personal data under the Digital Personal Data Protection Act 2023. Any workflow that sends a patient's NGS report, pathology summary, or clinical history to an external model API requires:
+**Data governance under DPDP.** Patient genomic and clinical data are personal data under the Digital Personal Data Protection Act 2023. Any workflow that sends a patient's NGS report, pathology summary, or clinical history to an external model API needs a legal ground and a valid contract with the provider, from 13 May 2027. We suggest:
 
 - A Data Processing Agreement with the cloud provider covering purpose limitation (tumour board preparation only), defined data retention, and security standards
 - Data minimisation: the query should include only the variant calls, pathology markers, imaging summary, and relevant history needed for synthesis, not name, ABHA number, or contact details

@@ -1,6 +1,7 @@
 ---
 title: "Claude Sonnet 5.5 for ABDM FHIR: Closing India's Health Record Interoperability Gap"
 date: 2026-10-07 19:00:00 +0530
+last_modified_at: 2026-12-27 21:16:06 +0530
 author: Manish Sharma
 description: "The Clinical Frontier, Issue 020. India's ABDM has enrolled more than 90 crore citizens in ABHA, but most hospitals still cannot produce FHIR-compliant records. Claude Sonnet 5.5's agentic coding capabilities can reduce FHIR transformation work from weeks to days for Indian health-IT teams."
 keywords: "ABDM FHIR India, ABHA health records, Claude Sonnet 5.5 FHIR, AI FHIR transformation India, ABDM HIP HIU integration, NHCX FHIR, digital health India 2026, ABDM interoperability AI, health records exchange India"
@@ -35,11 +36,13 @@ faq:
   - q: "What is the Unified Health Interface (UHI) and how does FHIR support it?"
     a: "UHI is ABDM's open protocol for health service discovery and delivery, built on FHIR R4. It lets patients share ABHA-linked health records with any registered health facility or teleconsultation platform, replacing paper-based record handoffs. FHIR bundles carry structured OPD notes, discharge summaries, diagnostic reports, and prescriptions as machine-readable resources that any standards-compliant system can parse."
   - q: "Does DPDP Act 2023 affect how hospitals share FHIR records via ABDM?"
-    a: "Yes. Under the Digital Personal Data Protection Act 2023, health records are personal data requiring explicit, purpose-limited consent. ABDM's consent manager layer handles patient consent for each health information request. Hospitals building HIP connectors must ensure FHIR payloads are encrypted in transit, that records are not cached beyond the consent window, and that all data access is logged for audit under DPDP's accountability provisions."
+    a: "Yes. Under the Digital Personal Data Protection Act 2023, health records are personal data, and each use needs a legal ground: consent, or a use the Act lists. ABDM has its own consent step, which its consent manager handles for each request on the network. That consent covers the exchange only, so the hospital still needs its own ground and safeguards for everything else it does with the record. Hospitals building HIP connectors should encrypt FHIR payloads in transit, respect the consent window and log access. The Act's main duties start on 13 May 2027."
 ---
 
 > **The Clinical Frontier** · 7 October 2026 · Issue 020
 > From enrollment to structured exchange: AI-assisted FHIR development for India's ABDM.
+
+*Correction, 27 December 2026: An earlier version said the Act requires explicit consent for every sharing of health records. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
 
 **In this issue**
 
@@ -90,7 +93,7 @@ A team at a mid-sized hospital can take an HL7 v2 discharge summary workflow fro
 
 ## The consent and DPDP layer
 
-ABDM interoperability is consent-based. Under India's Digital Personal Data Protection Act 2023, health records are personal data requiring explicit, purpose-limited consent before sharing. The ABDM Consent Manager handles this, but every FHIR integration must:
+ABDM interoperability is consent-based. Under India's Digital Personal Data Protection Act 2023, health records are personal data, and sharing them needs a legal ground. The ABDM consent manager handles consent for exchanges on its own network. It does not cover the hospital's other uses, and it is not the same thing as a [Consent Manager under the DPDP Act](/dpdp/patient-consent-abdm/). Every FHIR integration should:
 
 - Carry the patient's ABHA ID as a linked identifier within each FHIR resource.
 - Encrypt FHIR payloads in transit per ABDM technical specifications.
