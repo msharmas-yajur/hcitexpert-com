@@ -653,10 +653,10 @@ body.filtered .home-papers { display: none; }
 .cookie-note button:hover, .cookie-settings-btn:hover { background: var(--blue); color: #fff; }
 @media print { .cookie-note { display: none; } }
 
-/* ── Article cards inside a page's text (_includes/article-cards.html) ── */
-.post-body .article-cards { margin: 0 0 2rem; }
-.post-body .article-cards .post-card:first-child { padding-top: .5rem; }
-.post-body .article-cards .card-title { margin: 0; font-family: var(--serif); font-size: 1.3rem; font-weight: 500; line-height: 1.25; }
-.post-body .article-cards .card-title a { text-decoration: none; }
-.post-body .article-cards .card-title a:hover { color: var(--blue); text-decoration: underline; }
-.post-body .article-cards .card-excerpt { display: block; overflow: visible; }
+/* ── Card list under a page's header (`cards:` in front matter) ── */
+.article-cards .card-excerpt { display: block; overflow: visible; }
+.page-list { padding-bottom: 0; }
+.page-list + .post-article { padding-top: 1.5rem; }
+.page-list + .post-article .post-container { max-width: 880px; padding: 0 2rem; }
+.page-list + .post-article .post-body > h2:first-child { margin-top: 1.5rem; }
+@media (max-width: 760px) { .page-list + .post-article .post-container { padding: 0 1rem; } }
