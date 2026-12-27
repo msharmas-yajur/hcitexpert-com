@@ -385,6 +385,8 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .post-body a:hover { text-decoration-color: var(--text); }
 
 .post-body img { width: 100%; border-radius: 6px; margin: 2rem 0; }
+/* Lost images (_includes/fix-images.html): take no room, so no blank gap is left */
+.post-body img[hidden] { display: none; }
 .post-body figure { margin: 2rem 0; }
 .post-body figcaption { font-family: 'Inter', sans-serif; font-size: .8rem; color: var(--muted); text-align: center; margin-top: .5rem; }
 
