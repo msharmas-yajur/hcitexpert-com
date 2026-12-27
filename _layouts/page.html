@@ -1,11 +1,35 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Optional blue section header, as on the edition pages. Front matter:
+  hero:
+    kicker: small line above the title
+    lede: sentence under the title (default: the page's description)
+    meta: yellow line at the bottom
+  Without `hero` the page keeps its plain title.
+{%- endcomment -%}
+{%- if page.hero %}
+<section class="about-hero dots list-hero">
+  <div class="wrap list-hero-wrap">
+    <div>
+      <p class="kicker">{{ page.hero.kicker }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="lede">{{ page.hero.lede | default: page.description }}</p>
+      {%- if page.hero.meta %}
+      <p class="list-hero-meta">{{ page.hero.meta }}</p>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
 <article class="post-article">
   <div class="post-container">
+    {%- unless page.hero %}
     <header class="post-header">
       <h1 class="post-title">{{ page.title }}</h1>
     </header>
+    {%- endunless %}
     <div class="post-body">{% include fix-images.html html=content %}</div>
   </div>
 </article>
