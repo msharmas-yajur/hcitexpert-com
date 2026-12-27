@@ -1,0 +1,38 @@
+---
+layout: default
+title: "Reading List: websites worth following"
+permalink: /reading-list/
+description: "Websites the HCITExpert blog has found worth reading on AI, digital health and health technology, each with a short note on what it covers."
+---
+{%- assign sites = site.data.reading_list -%}
+<!-- Data: _data/reading_list.yml, newest first. Add a website there; this page needs no change. -->
+<section class="about-hero dots list-hero pt-hero">
+  <div class="wrap list-hero-wrap">
+    <div>
+      <p class="kicker">HCITExpert</p>
+      <h1>Reading List</h1>
+      <p class="lede">Websites we come across and think are worth your time, with a short note on what each one covers.</p>
+      <p class="list-hero-meta">{{ sites.size }} {% if sites.size == 1 %}website{% else %}websites{% endif %} &middot; updated {{ sites.first.added | date: "%-d %b %Y" }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="pt-body">
+  <div class="wrap">
+    <ul class="rl-list">
+      {% for s in sites %}
+      <li id="{{ s.name | slugify }}">
+        <p class="rl-meta"><span>{{ s.topic | escape }}</span>Added {{ s.added | date: "%-d %b %Y" }}</p>
+        <div>
+          <h2><a href="{{ s.url | escape }}" target="_blank" rel="noopener">{{ s.name | escape }}</a></h2>
+          <p>{{ s.note | escape }}</p>
+          <a class="rl-visit" href="{{ s.url | escape }}" target="_blank" rel="noopener" aria-label="Visit {{ s.name | escape }}">{{ s.url | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | join: "/" | escape }} &rarr;</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="pt-how rl-how">
+      <p>HCITExpert is not affiliated with these websites unless an entry says so. Know one we should add? <a href="{{ '/contact-us/' | relative_url }}">Tell us</a>.</p>
+    </div>
+  </div>
+</section>
