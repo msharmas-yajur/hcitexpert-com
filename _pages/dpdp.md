@@ -5,7 +5,7 @@ permalink: /dpdp/
 description: "What India's Digital Personal Data Protection Act and Rules mean for hospitals, clinics, labs and health IT teams, with the dates that matter and a source for every legal statement."
 hero:
   kicker: "Guide &middot; HCITExpert"
-  meta: "3 guides and 8 articles &middot; main duties start 13 May 2027"
+  meta: "3 guides, 1 analysis and 8 articles &middot; main duties start 13 May 2027"
 cards:
   - url: /dpdp/hospital-duties/
     label: "Guide 1 of 3"
@@ -16,6 +16,9 @@ cards:
   - url: /dpdp/hospital-checklist/
     label: "Guide 3 of 3"
     text: "What to do between now and May 2027, month by month, and who should own it."
+  - url: /dpdp/act-analysis/
+    label: "Analysis"
+    text: "The Act and the Rules read for hospitals, healthcare IT companies, healthtech teams and insuretech teams: who carries which duties, what is still open, and what to do before May 2027."
   - url: /2026/11/11/claude-fable-52-gemini-4-carbon-patient-consent-dpdp-india/
     text: "A year after the DPDP Rules were notified, two new AI models arrived in one week. The article explains why consent, purpose and vendor checks decide what a hospital can do with them."
   - url: /2026/10/10/anthropic-cyber-mission-hospital-cybersecurity-india-dpdp/
