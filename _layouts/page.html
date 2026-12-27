@@ -8,6 +8,8 @@ layout: default
     lede: sentence under the title (default: the page's description)
     meta: yellow line at the bottom
   Without `hero` the page keeps its plain title.
+  Optional `cards:` lists articles and pages right under that header, as the
+  edition pages do; the page's own text follows. See _includes/article-cards.html.
 {%- endcomment -%}
 {%- if page.hero %}
 <section class="about-hero dots list-hero">
@@ -19,6 +21,15 @@ layout: default
       {%- if page.hero.meta %}
       <p class="list-hero-meta">{{ page.hero.meta }}</p>
       {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+{%- if page.cards %}
+<section class="posts-section page-list">
+  <div class="posts-inner list-only">
+    <div class="posts-main">
+      {% include article-cards.html items=page.cards %}
     </div>
   </div>
 </section>
