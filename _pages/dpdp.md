@@ -5,17 +5,26 @@ permalink: /dpdp/
 description: "What India's Digital Personal Data Protection Act and Rules mean for hospitals, clinics, labs and health IT teams, with the dates that matter and a source for every legal statement."
 hero:
   kicker: "Guide &middot; HCITExpert"
-  meta: "3 guides, 1 analysis and 8 articles &middot; main duties start 13 May 2027"
+  meta: "6 guides, 1 analysis and 8 articles &middot; main duties start 13 May 2027"
 cards:
   - url: /dpdp/hospital-duties/
-    label: "Guide 1 of 3"
+    label: "Guide 1 of 6"
     text: "The duties, in the order a hospital meets them, from legal grounds and notice to security, breach reporting and patients' rights."
   - url: /dpdp/patient-consent-abdm/
-    label: "Guide 2 of 3"
+    label: "Guide 2 of 6"
     text: "When you need consent, what the notice says, and a sample to adapt. It also explains how consent under the Act differs from ABDM consent."
   - url: /dpdp/hospital-checklist/
-    label: "Guide 3 of 3"
+    label: "Guide 3 of 6"
     text: "What to do between now and May 2027, month by month, and who should own it."
+  - url: /dpdp/healthcare-it-vendors/
+    label: "Guide 4 of 6"
+    text: "What reaches a vendor through its customers' contracts, which features hospitals will need, and eight questions to be ready for."
+  - url: /dpdp/health-apps/
+    label: "Guide 5 of 6"
+    text: "Consent screens, account deletion, users under 18 and AI features, with a sample notice to adapt."
+  - url: /dpdp/health-insurance/
+    label: "Guide 6 of 6"
+    text: "Consent for each insured adult, what to keep under IRDAI's rules, and contracts with TPAs, with a sample notice to adapt."
   - url: /dpdp/act-analysis/
     label: "Analysis"
     text: "The Act and the Rules read for hospitals, healthcare IT companies, healthtech teams and insuretech teams: who carries which duties, what is still open, and what to do before May 2027."

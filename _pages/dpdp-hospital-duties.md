@@ -5,7 +5,7 @@ permalink: /dpdp/hospital-duties/
 description: "The duties India's DPDP Act and Rules place on hospitals, clinics and labs from 13 May 2027: legal grounds, notice, security, breach reporting, children, vendors, retention and patients' rights."
 hero:
   kicker: "DPDP guide &middot; HCITExpert"
-  meta: "Guide 1 of 3 &middot; main duties start 13 May 2027"
+  meta: "Guide 1 of 6 &middot; main duties start 13 May 2027"
 faq:
   - q: "Is a hospital a Data Fiduciary under the DPDP Act?"
     a: "Usually, yes. A Data Fiduciary is whoever decides why and how personal data is processed, and a hospital does that for its patients' records. A vendor that only processes data on the hospital's behalf is a Data Processor."
