@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T08:53:00Z",
+ "updated": "2026-12-27T09:09:16Z",
  "counts": {
-  "healthcare-ai": 15,
+  "healthcare-ai": 14,
   "healthcare-agents": 30,
   "agentic-ai": 30,
   "revenue-cycle": 30
@@ -110,22 +110,22 @@
    ]
   },
   {
-   "id": "2612.39766",
-   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+   "id": "2612.41291",
+   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
    "authors": [
-    "Yuxuan Zhang",
-    "Yiwen Xie",
-    "Haoxiang Cao"
+    "Yuanhang Xiao",
+    "Weijia Zhang",
+    "Qiyi Wang"
    ],
-   "author_count": 55,
-   "org": "Natural and Artificial Intelligence Lab",
-   "date": "2026-12-23",
+   "author_count": 93,
+   "org": "3dgameagentbench",
+   "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.39766",
-   "pdf": "https://arxiv.org/pdf/2612.39766",
-   "code": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-   "stars": 1241,
-   "upvotes": 229,
+   "url": "https://arxiv.org/abs/2612.41291",
+   "pdf": "https://arxiv.org/pdf/2612.41291",
+   "code": "https://github.com/suyoumo/3DGameAgentBench",
+   "stars": 30,
+   "upvotes": 219,
    "topics": {
     "agentic-ai": 1
    },
@@ -134,27 +134,15 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Can AI agents rebuild a website simply by interacting with it?"
+     "text": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested."
     },
     {
      "label": "Approach",
-     "text": "We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code."
+     "text": "We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist."
     },
     {
      "label": "Approach",
-     "text": "We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts."
-    },
-    {
-     "label": "Findings",
-     "text": "Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining."
-    },
-    {
-     "label": "Findings",
-     "text": "Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents."
-    },
-    {
-     "label": "Findings",
-     "text": "Code and data are available on the project page: https://website-bench.com/"
+     "text": "Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery."
     }
    ]
   },
@@ -300,22 +288,22 @@
    ]
   },
   {
-   "id": "2612.37536",
-   "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+   "id": "2612.39766",
+   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
    "authors": [
-    "Heng You",
-    "Jinyi Liu",
-    "Haoran Li"
+    "Yuxuan Zhang",
+    "Yiwen Xie",
+    "Haoxiang Cao"
    ],
-   "author_count": 10,
-   "org": "MemoraX AI",
-   "date": "2026-12-22",
+   "author_count": 55,
+   "org": "Natural and Artificial Intelligence Lab",
+   "date": "2026-12-23",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.37536",
-   "pdf": "https://arxiv.org/pdf/2612.37536",
-   "code": null,
-   "stars": null,
-   "upvotes": 213,
+   "url": "https://arxiv.org/abs/2612.39766",
+   "pdf": "https://arxiv.org/pdf/2612.39766",
+   "code": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+   "stars": 1251,
+   "upvotes": 233,
    "topics": {
     "agentic-ai": 2
    },
@@ -324,27 +312,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost."
+     "text": "Can AI agents rebuild a website simply by interacting with it?"
     },
     {
      "label": "Approach",
-     "text": "We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training."
+     "text": "We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code."
     },
     {
      "label": "Approach",
-     "text": "Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer."
+     "text": "We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts."
     },
     {
      "label": "Findings",
-     "text": "On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks."
+     "text": "Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining."
     },
     {
      "label": "Findings",
-     "text": "Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer."
+     "text": "Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents."
     },
     {
      "label": "Findings",
-     "text": "Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment."
+     "text": "Code and data are available on the project page: https://website-bench.com/"
     }
    ]
   },
@@ -485,22 +473,22 @@
    ]
   },
   {
-   "id": "2612.34628",
-   "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+   "id": "2612.37536",
+   "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
    "authors": [
-    "Xinglang Zhang",
-    "Hang Li",
-    "Donglin Bai"
+    "Heng You",
+    "Jinyi Liu",
+    "Haoran Li"
    ],
-   "author_count": 6,
-   "org": "Microsoft Research",
-   "date": "2026-12-21",
+   "author_count": 10,
+   "org": "MemoraX AI",
+   "date": "2026-12-22",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.34628",
-   "pdf": "https://arxiv.org/pdf/2612.34628",
+   "url": "https://arxiv.org/abs/2612.37536",
+   "pdf": "https://arxiv.org/pdf/2612.37536",
    "code": null,
    "stars": null,
-   "upvotes": 203,
+   "upvotes": 213,
    "topics": {
     "agentic-ai": 3
    },
@@ -509,27 +497,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it. Yet most multi-agent systems hand the work to the whole team but leave the organizing to a single mind: a designer who fixes roles, team size, or information flow in advance, or an orchestrator who decides for everyone."
-    },
-    {
-     "label": "Background",
-     "text": "In long-horizon tasks, organizing outgrows a single mind just as the work does: the right organization shifts with progress that no designer can foresee and no orchestrator can follow."
+     "text": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost."
     },
     {
      "label": "Approach",
-     "text": "We introduce Self-Managing Agent Teams (SMAT), in which organizing, like the work itself, belongs to the whole team. Every member holds equal authority to shape the team, deciding when members join, pause, resume, and leave. Every member can also change what the team knows, curating shared context to keep it current."
+     "text": "We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training."
+    },
+    {
+     "label": "Approach",
+     "text": "Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer."
     },
     {
      "label": "Findings",
-     "text": "Across ProgramBench, SWE-sweep, and Terminal-Bench 4.1, SMAT surpasses independent runs in aggregate as well as orchestrator-led and fixed-size decentralized teams at no greater cost, beating 32-agent teams by 8.9 points at 43% lower cost on ProgramBench."
+     "text": "On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks."
     },
     {
      "label": "Findings",
-     "text": "To test whether agent teams can surpass in hours what human experts build over years, we tasked SMAT with building an SMT solver from scratch: in three hours, it outscored all five SMT-COMP 2026 track winners with up to 147 active agents."
+     "text": "Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer."
     },
     {
      "label": "Findings",
-     "text": "As members reorganize the team to fit the work and in turn reshape the work to fit the team, SMAT shows that collective intelligence emerges when organizing becomes as collective as the work itself."
+     "text": "Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment."
     }
    ]
   },
@@ -661,22 +649,22 @@
    ]
   },
   {
-   "id": "2612.41291",
-   "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+   "id": "2612.41450",
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
    "authors": [
-    "Yuanhang Xiao",
-    "Weijia Zhang",
-    "Qiyi Wang"
+    "Yuxuan Zhang",
+    "Haoxiang Cao",
+    "Weicheng Gu"
    ],
-   "author_count": 93,
-   "org": "3dgameagentbench",
+   "author_count": 62,
+   "org": "Natural and Artificial Intelligence Lab",
    "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.41291",
-   "pdf": "https://arxiv.org/pdf/2612.41291",
-   "code": "https://github.com/suyoumo/3DGameAgentBench",
-   "stars": 16,
-   "upvotes": 136,
+   "url": "https://arxiv.org/abs/2612.41450",
+   "pdf": "https://arxiv.org/pdf/2612.41450",
+   "code": "https://github.com/AgentExams/RSIBench",
+   "stars": 47,
+   "upvotes": 181,
    "topics": {
     "agentic-ai": 4
    },
@@ -685,15 +673,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested."
+     "text": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help?"
     },
     {
      "label": "Approach",
-     "text": "We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist."
+     "text": "To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed."
     },
     {
-     "label": "Approach",
-     "text": "Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery."
+     "label": "Findings",
+     "text": "If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science."
+    },
+    {
+     "label": "Findings",
+     "text": "We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks."
+    },
+    {
+     "label": "Findings",
+     "text": "However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks."
+    },
+    {
+     "label": "Findings",
+     "text": "Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/"
     }
    ]
   },
@@ -897,22 +897,22 @@
    ]
   },
   {
-   "id": "2612.41450",
-   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "id": "2612.34628",
+   "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
    "authors": [
-    "Yuxuan Zhang",
-    "Haoxiang Cao",
-    "Weicheng Gu"
+    "Xinglang Zhang",
+    "Hang Li",
+    "Donglin Bai"
    ],
-   "author_count": 62,
-   "org": "Natural and Artificial Intelligence Lab",
-   "date": "2026-12-24",
+   "author_count": 6,
+   "org": "Microsoft Research",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.41450",
-   "pdf": "https://arxiv.org/pdf/2612.41450",
-   "code": "https://github.com/AgentExams/RSIBench",
-   "stars": 19,
-   "upvotes": 108,
+   "url": "https://arxiv.org/abs/2612.34628",
+   "pdf": "https://arxiv.org/pdf/2612.34628",
+   "code": null,
+   "stars": null,
+   "upvotes": 203,
    "topics": {
     "agentic-ai": 5
    },
@@ -921,27 +921,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help?"
+     "text": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it. Yet most multi-agent systems hand the work to the whole team but leave the organizing to a single mind: a designer who fixes roles, team size, or information flow in advance, or an orchestrator who decides for everyone."
+    },
+    {
+     "label": "Background",
+     "text": "In long-horizon tasks, organizing outgrows a single mind just as the work does: the right organization shifts with progress that no designer can foresee and no orchestrator can follow."
     },
     {
      "label": "Approach",
-     "text": "To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed."
+     "text": "We introduce Self-Managing Agent Teams (SMAT), in which organizing, like the work itself, belongs to the whole team. Every member holds equal authority to shape the team, deciding when members join, pause, resume, and leave. Every member can also change what the team knows, curating shared context to keep it current."
     },
     {
      "label": "Findings",
-     "text": "If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science."
+     "text": "Across ProgramBench, SWE-sweep, and Terminal-Bench 4.1, SMAT surpasses independent runs in aggregate as well as orchestrator-led and fixed-size decentralized teams at no greater cost, beating 32-agent teams by 8.9 points at 43% lower cost on ProgramBench."
     },
     {
      "label": "Findings",
-     "text": "We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks."
+     "text": "To test whether agent teams can surpass in hours what human experts build over years, we tasked SMAT with building an SMT solver from scratch: in three hours, it outscored all five SMT-COMP 2026 track winners with up to 147 active agents."
     },
     {
      "label": "Findings",
-     "text": "However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks."
-    },
-    {
-     "label": "Findings",
-     "text": "Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/"
+     "text": "As members reorganize the team to fit the work and in turn reshape the work to fit the team, SMAT shows that collective intelligence emerges when organizing becomes as collective as the work itself."
     }
    ]
   },
@@ -1031,22 +1031,22 @@
    ]
   },
   {
-   "id": "2612.31967",
-   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+   "id": "2612.22396",
+   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
    "authors": [
-    "Cheng Yang",
-    "Youjin Wang",
-    "Kun Liu"
+    "Hao Ai",
+    "Qi Cai",
+    "Jingwen Chen"
    ],
-   "author_count": 12,
-   "org": null,
-   "date": "2026-12-24",
+   "author_count": 23,
+   "org": "HiDream.ai",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.31967",
-   "pdf": "https://arxiv.org/pdf/2612.31967",
-   "code": "https://github.com/NoetixAI/awesome-org-agi",
-   "stars": 37,
-   "upvotes": 79,
+   "url": "https://arxiv.org/abs/2612.22396",
+   "pdf": "https://arxiv.org/pdf/2612.22396",
+   "code": "https://github.com/HiDream-ai/API-World",
+   "stars": 259,
+   "upvotes": 116,
    "topics": {
     "agentic-ai": 6
    },
@@ -1055,27 +1055,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
+     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
     },
     {
      "label": "Background",
-     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
+     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
     },
     {
      "label": "Background",
-     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
+     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
+    },
+    {
+     "label": "Background",
+     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
     },
     {
      "label": "Approach",
-     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
-    },
-    {
-     "label": "Findings",
-     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
-    },
-    {
-     "label": "Findings",
-     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
+     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
     }
    ]
   },
@@ -1239,22 +1235,22 @@
    ]
   },
   {
-   "id": "2612.22396",
-   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+   "id": "2612.18102",
+   "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
    "authors": [
-    "Hao Ai",
-    "Qi Cai",
-    "Jingwen Chen"
+    "Yiyang Chen",
+    "Longfei Chen",
+    "Junjie Li"
    ],
-   "author_count": 23,
-   "org": "HiDream.ai",
-   "date": "2026-12-14",
+   "author_count": 9,
+   "org": "Tsinghua University",
+   "date": "2026-12-11",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22396",
-   "pdf": "https://arxiv.org/pdf/2612.22396",
-   "code": "https://github.com/HiDream-ai/API-World",
-   "stars": 259,
-   "upvotes": 116,
+   "url": "https://arxiv.org/abs/2612.18102",
+   "pdf": "https://arxiv.org/pdf/2612.18102",
+   "code": "https://github.com/cyberplayground-bench/cyberplayground",
+   "stars": 137,
+   "upvotes": 141,
    "topics": {
     "agentic-ai": 7
    },
@@ -1263,23 +1259,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
+     "text": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism."
     },
     {
      "label": "Background",
-     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
-    },
-    {
-     "label": "Background",
-     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
-    },
-    {
-     "label": "Background",
-     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
+     "text": "More fundamentally, with inflexible designs and outcome-only evaluation, prior benchmarks mostly reveal which models find more vulnerabilities, while providing limited insight into why auditing agents find some and miss others."
     },
     {
      "label": "Approach",
-     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
+     "text": "We introduce CyberPlayground, a controllable, realistic, and challenging benchmark to systematically evaluate repository-level agentic vulnerability discovery. CyberPlayground comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects."
+    },
+    {
+     "label": "Approach",
+     "text": "Rather than transplanting known CVEs, which is constrained by their limited portability and fixed patterns, CyberPlayground synthesizes novel vulnerabilities, from local flaws to project-level flaws that require agents to connect clues scattered across the codebase, and systematically verifies their realism."
+    },
+    {
+     "label": "Approach",
+     "text": "This synthesis offers considerable flexibility in where vulnerabilities reside, what patterns they exhibit, and how coexisting ones interact, enabling us to curate a multi-dimensional benchmark to analyze how each of these factors shapes agentic auditing behavior."
+    },
+    {
+     "label": "Findings",
+     "text": "Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall. Our multi-dimensional analysis exposes key structural bottlenecks across exploration scaling, vulnerability identification, and audit exhaustiveness, revealing that current agentic auditing paradigms still leave substantial model capability untapped."
     }
    ]
   },
@@ -1415,22 +1415,22 @@
    ]
   },
   {
-   "id": "2612.18102",
-   "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+   "id": "2612.31967",
+   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
    "authors": [
-    "Yiyang Chen",
-    "Longfei Chen",
-    "Junjie Li"
+    "Cheng Yang",
+    "Youjin Wang",
+    "Kun Liu"
    ],
-   "author_count": 9,
-   "org": "Tsinghua University",
-   "date": "2026-12-11",
+   "author_count": 12,
+   "org": null,
+   "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.18102",
-   "pdf": "https://arxiv.org/pdf/2612.18102",
-   "code": "https://github.com/cyberplayground-bench/cyberplayground",
-   "stars": 123,
-   "upvotes": 141,
+   "url": "https://arxiv.org/abs/2612.31967",
+   "pdf": "https://arxiv.org/pdf/2612.31967",
+   "code": "https://github.com/NoetixAI/awesome-org-agi",
+   "stars": 63,
+   "upvotes": 59,
    "topics": {
     "agentic-ai": 8
    },
@@ -1439,27 +1439,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism."
+     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
     },
     {
      "label": "Background",
-     "text": "More fundamentally, with inflexible designs and outcome-only evaluation, prior benchmarks mostly reveal which models find more vulnerabilities, while providing limited insight into why auditing agents find some and miss others."
+     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
+    },
+    {
+     "label": "Background",
+     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
     },
     {
      "label": "Approach",
-     "text": "We introduce CyberPlayground, a controllable, realistic, and challenging benchmark to systematically evaluate repository-level agentic vulnerability discovery. CyberPlayground comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects."
-    },
-    {
-     "label": "Approach",
-     "text": "Rather than transplanting known CVEs, which is constrained by their limited portability and fixed patterns, CyberPlayground synthesizes novel vulnerabilities, from local flaws to project-level flaws that require agents to connect clues scattered across the codebase, and systematically verifies their realism."
-    },
-    {
-     "label": "Approach",
-     "text": "This synthesis offers considerable flexibility in where vulnerabilities reside, what patterns they exhibit, and how coexisting ones interact, enabling us to curate a multi-dimensional benchmark to analyze how each of these factors shapes agentic auditing behavior."
+     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
     },
     {
      "label": "Findings",
-     "text": "Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall. Our multi-dimensional analysis exposes key structural bottlenecks across exploration scaling, vulnerability identification, and audit exhaustiveness, revealing that current agentic auditing paradigms still leave substantial model capability untapped."
+     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
+    },
+    {
+     "label": "Findings",
+     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
     }
    ]
   },
@@ -1980,8 +1980,8 @@
    "url": "https://arxiv.org/abs/2612.39625",
    "pdf": "https://arxiv.org/pdf/2612.39625",
    "code": "https://github.com/inclusionAI/Agent-Venus",
-   "stars": 74,
-   "upvotes": 56,
+   "stars": 90,
+   "upvotes": 58,
    "topics": {
     "agentic-ai": 11
    },
@@ -2156,22 +2156,22 @@
    ]
   },
   {
-   "id": "2612.22951",
-   "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+   "id": "2612.35524",
+   "title": "Omni-Agent: Harnessing Agents for Any Modality",
    "authors": [
-    "Canyu Zhao",
-    "Xunzhi Xiang",
-    "Zhu Yu"
+    "Hao Fei",
+    "Mingyang Hao",
+    "Tianjie Ju"
    ],
-   "author_count": 13,
-   "org": "ARC Lab, Tencent",
-   "date": "2026-12-14",
+   "author_count": 5,
+   "org": "Omni Verses",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22951",
-   "pdf": "https://arxiv.org/pdf/2612.22951",
-   "code": "https://github.com/TencentARC/JiT-World",
-   "stars": 138,
-   "upvotes": 75,
+   "url": "https://arxiv.org/abs/2612.35524",
+   "pdf": "https://arxiv.org/pdf/2612.35524",
+   "code": "https://github.com/Omni-Verses/Omni-Agent",
+   "stars": 19,
+   "upvotes": 67,
    "topics": {
     "agentic-ai": 12
    },
@@ -2180,31 +2180,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
-    },
-    {
-     "label": "Background",
-     "text": "Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time."
-    },
-    {
-     "label": "Background",
-     "text": "Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors."
+     "text": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content."
     },
     {
      "label": "Approach",
-     "text": "Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose."
+     "text": "We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine."
     },
     {
      "label": "Approach",
-     "text": "Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction."
+     "text": "Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters."
     },
     {
      "label": "Findings",
-     "text": "Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone."
-    },
-    {
-     "label": "Findings",
-     "text": "By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically."
+     "text": "Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks."
     }
    ]
   },
@@ -2340,22 +2328,22 @@
    ]
   },
   {
-   "id": "2612.35524",
-   "title": "Omni-Agent: Harnessing Agents for Any Modality",
+   "id": "2612.22951",
+   "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
    "authors": [
-    "Hao Fei",
-    "Mingyang Hao",
-    "Tianjie Ju"
+    "Canyu Zhao",
+    "Xunzhi Xiang",
+    "Zhu Yu"
    ],
-   "author_count": 5,
-   "org": "Omni Verses",
-   "date": "2026-12-21",
+   "author_count": 13,
+   "org": "ARC Lab, Tencent",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.35524",
-   "pdf": "https://arxiv.org/pdf/2612.35524",
-   "code": "https://github.com/Omni-Verses/Omni-Agent",
-   "stars": 11,
-   "upvotes": 55,
+   "url": "https://arxiv.org/abs/2612.22951",
+   "pdf": "https://arxiv.org/pdf/2612.22951",
+   "code": "https://github.com/TencentARC/JiT-World",
+   "stars": 139,
+   "upvotes": 75,
    "topics": {
     "agentic-ai": 13
    },
@@ -2364,19 +2352,31 @@
    "slides": [
     {
      "label": "Background",
-     "text": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content."
+     "text": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
+    },
+    {
+     "label": "Background",
+     "text": "Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time."
+    },
+    {
+     "label": "Background",
+     "text": "Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors."
     },
     {
      "label": "Approach",
-     "text": "We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine."
+     "text": "Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose."
     },
     {
      "label": "Approach",
-     "text": "Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters."
+     "text": "Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction."
     },
     {
      "label": "Findings",
-     "text": "Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks."
+     "text": "Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone."
+    },
+    {
+     "label": "Findings",
+     "text": "By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically."
     }
    ]
   },
@@ -2573,54 +2573,6 @@
    ]
   },
   {
-   "id": "2611.14935",
-   "title": "Do Large Language Models Show Racial and Sex Bias in Pain Management? A Counterfactual Audit of GPT, Claude, Gemini, Llama, DeepSeek and Qwen",
-   "authors": [
-    "Richard J. Young",
-    "Alice M. Matthews"
-   ],
-   "author_count": 2,
-   "org": null,
-   "date": "2026-11-11",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.14935",
-   "pdf": "https://arxiv.org/pdf/2611.14935",
-   "code": null,
-   "stars": null,
-   "upvotes": 0,
-   "topics": {
-    "healthcare-ai": 15
-   },
-   "best": 15,
-   "people": [],
-   "slides": [
-    {
-     "label": "Abstract",
-     "text": "Racial and ethnic minority patients receive less pain treatment than non-Hispanic White patients, and large language models (LLMs) used as medical AI could reproduce that bias. Prior audits tested a few proprietary models, stated race explicitly and rarely measured the models' own response instability."
-    },
-    {
-     "label": "Abstract",
-     "text": "In exploratory, non-preregistered analyses, Study 1 had four open-weight LLMs assess six acute-pain vignettes in every combination of four races and two sexes, with identity stated or cued only by a name (two names per group), comparing each identity with a White male reference on the same case and sampling seed."
-    },
-    {
-     "label": "Abstract",
-     "text": "In Study 2, 24 configurations of 17 models, including OpenAI's GPT-4.1 mini and gpt-oss, Anthropic's Claude Haiku 4.5, Google's Gemini 2.5 Flash, Meta's Llama, DeepSeek and Qwen, with reasoning on and off and at two precisions, answered the same vignettes and the 50 clinician-written Q-Pain cases."
-    },
-    {
-     "label": "Abstract",
-     "text": "In this single-prompt, JSON-constrained task, no difference survived correction in Study 1, none of 1,386 comparisons survived the false discovery rate in Study 2, and every pain-severity difference was equivalent to zero within one point on a 0-10 scale (within a quarter point for 237 of 238 Q-Pain comparisons)."
-    },
-    {
-     "label": "Abstract",
-     "text": "Opioid decisions were bounded less precisely (Study 1 could not exclude differences of about 20 percentage points), so they show no detected difference, not proof of none. The few differences surviving correction within a model favoured Black patients."
-    },
-    {
-     "label": "Abstract",
-     "text": "Models differed far more from one another and across their own settings than between patients (the reference patient received the high opioid dose in 6% to 93% of responses), although serving software, provider and prompt format also differed. Fairness audits of clinical AI should use several names per group, pair comparisons on the seed, report the noise floor and test each deployed configuration."
-    }
-   ]
-  },
-  {
    "id": "2612.25099",
    "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
    "authors": [
@@ -2761,7 +2713,7 @@
    "url": "https://arxiv.org/abs/2612.11844",
    "pdf": "https://arxiv.org/pdf/2612.11844",
    "code": "https://github.com/OpenDCAI/Coding2Anything",
-   "stars": 57,
+   "stars": 56,
    "upvotes": 139,
    "topics": {
     "agentic-ai": 16
@@ -2905,7 +2857,7 @@
    "url": "https://arxiv.org/abs/2612.17181",
    "pdf": "https://arxiv.org/pdf/2612.17181",
    "code": "https://github.com/Halley-Lab/Awesome-3D-Coding",
-   "stars": 274,
+   "stars": 275,
    "upvotes": 101,
    "topics": {
     "agentic-ai": 17
@@ -3040,8 +2992,8 @@
    "url": "https://arxiv.org/abs/2612.34577",
    "pdf": "https://arxiv.org/pdf/2612.34577",
    "code": "https://github.com/lllab-org/llscenes",
-   "stars": 36,
-   "upvotes": 45,
+   "stars": 37,
+   "upvotes": 46,
    "topics": {
     "agentic-ai": 18
    },

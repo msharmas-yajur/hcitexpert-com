@@ -1,6 +1,6 @@
 {
  "min": 2,
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "people": [
   {
    "id": "avinatan-hassidim",
@@ -813,9 +813,9 @@
    ]
   },
   {
-   "id": "dahua-lin",
-   "name": "Dahua Lin",
-   "count": 8,
+   "id": "cheng-qian",
+   "name": "Cheng Qian",
+   "count": 9,
    "topics": {
     "agentic-ai": {
      "rank": 5,
@@ -823,58 +823,64 @@
     }
    },
    "with": [
-    "Bowen Zhou",
-    "Bo Zhang",
-    "Chen Zhang"
+    "Heng Ji",
+    "Jiayu Liu",
+    "Xiusi Chen"
    ],
    "papers": [
     {
-     "id": "2610.35138",
-     "title": "Co-Design Bench: Multimodal Collaborative Coding Evaluation for Agentic Models",
-     "url": "https://arxiv.org/abs/2610.35138",
-     "date": "2026-10-26"
+     "id": "2612.33947",
+     "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+     "url": "https://arxiv.org/abs/2612.33947",
+     "date": "2026-12-21"
     },
     {
-     "id": "2610.28578",
-     "title": "Sage-A1.5: From Long-Horizon Execution to Scientific Exploration with Capability Composition",
-     "url": "https://arxiv.org/abs/2610.28578",
-     "date": "2026-10-20"
+     "id": "2612.06455",
+     "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+     "url": "https://arxiv.org/abs/2612.06455",
+     "date": "2026-12-03"
     },
     {
-     "id": "2610.22471",
-     "title": "Has GPT-6-Astra Achieved Embodied Intelligence?",
-     "url": "https://arxiv.org/abs/2610.22471",
+     "id": "2611.40844",
+     "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
+     "url": "https://arxiv.org/abs/2611.40844",
+     "date": "2026-11-30"
+    },
+    {
+     "id": "2610.25950",
+     "title": "AdaExploreBench: Benchmarking LLM Agents for Proactive Exploration and Test-time Adaptation in Evolving Environments",
+     "url": "https://arxiv.org/abs/2610.25950",
+     "date": "2026-10-19"
+    },
+    {
+     "id": "2610.22194",
+     "title": "AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning",
+     "url": "https://arxiv.org/abs/2610.22194",
      "date": "2026-10-15"
     },
     {
-     "id": "2610.23986",
-     "title": "BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References",
-     "url": "https://arxiv.org/abs/2610.23986",
-     "date": "2026-10-14"
+     "id": "2610.04292",
+     "title": "LMBuild: Evaluating LLM Agents for Generating Buildable and Functional Structures",
+     "url": "https://arxiv.org/abs/2610.04292",
+     "date": "2026-10-03"
     },
     {
-     "id": "2610.20442",
-     "title": "Towards Agentic Robots: Model, Data, Environment, and Harness",
-     "url": "https://arxiv.org/abs/2610.20442",
-     "date": "2026-10-14"
+     "id": "2609.40111",
+     "title": "Agent Error Dataset: Scaling 50,000 Error-Diagnosis Pairs for Failure Analysis and Error-Aware Post-Training",
+     "url": "https://arxiv.org/abs/2609.40111",
+     "date": "2026-09-30"
     },
     {
-     "id": "2609.06703",
-     "title": "DianShi-RxnDB: A Large-Scale, Fine-Grained Organic Reaction Data Platform Built via a Fully Automated Pipeline for Researchers and AI Agents",
-     "url": "https://arxiv.org/abs/2609.06703",
-     "date": "2026-09-06"
+     "id": "2608.10299",
+     "title": "Co-Evolution in Agentic Systems: Toward Self-Directed Evolution Beyond Human Design",
+     "url": "https://arxiv.org/abs/2608.10299",
+     "date": "2026-08-10"
     },
     {
-     "id": "2608.13505",
-     "title": "Intern-S2-Preview: Scientific Agentic Foundation Model",
-     "url": "https://arxiv.org/abs/2608.13505",
-     "date": "2026-08-13"
-    },
-    {
-     "id": "2606.30616",
-     "title": "Scaling the Horizon, Not the Parameters: Reaching Trillion-Parameter Performance with a 35B Agent",
-     "url": "https://arxiv.org/abs/2606.30616",
-     "date": "2026-06-29"
+     "id": "2601.12538",
+     "title": "A Survey of Agentic Reasoning for Large Language Models: Towards Recursively Self-Improving and Collective Agents",
+     "url": "https://arxiv.org/abs/2601.12538",
+     "date": "2026-01-18"
     }
    ]
   },
@@ -955,9 +961,9 @@
    ]
   },
   {
-   "id": "cheng-qian",
-   "name": "Cheng Qian",
-   "count": 9,
+   "id": "zhensu-sun",
+   "name": "Zhensu Sun",
+   "count": 8,
    "topics": {
     "agentic-ai": {
      "rank": 6,
@@ -965,64 +971,58 @@
     }
    },
    "with": [
-    "Heng Ji",
-    "Jiayu Liu",
-    "Xiusi Chen"
+    "David Lo",
+    "Yuling Shi",
+    "Xiaodong Gu"
    ],
    "papers": [
     {
-     "id": "2612.33947",
-     "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
-     "url": "https://arxiv.org/abs/2612.33947",
-     "date": "2026-12-21"
+     "id": "2611.01484",
+     "title": "CrossSWE: Benchmarking Cross-Repository Joint Development for Coding Agents",
+     "url": "https://arxiv.org/abs/2611.01484",
+     "date": "2026-11-01"
     },
     {
-     "id": "2612.06455",
-     "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
-     "url": "https://arxiv.org/abs/2612.06455",
-     "date": "2026-12-03"
+     "id": "2610.40753",
+     "title": "\"Shall We Approve?\" Consequence-Aware Approval for Autonomous Coding Agents",
+     "url": "https://arxiv.org/abs/2610.40753",
+     "date": "2026-10-29"
     },
     {
-     "id": "2611.40844",
-     "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
-     "url": "https://arxiv.org/abs/2611.40844",
-     "date": "2026-11-30"
-    },
-    {
-     "id": "2610.25950",
-     "title": "AdaExploreBench: Benchmarking LLM Agents for Proactive Exploration and Test-time Adaptation in Evolving Environments",
-     "url": "https://arxiv.org/abs/2610.25950",
-     "date": "2026-10-19"
-    },
-    {
-     "id": "2610.22194",
-     "title": "AutoSFT: An Agentic System for Automated Data Research in Supervised Fine-Tuning",
-     "url": "https://arxiv.org/abs/2610.22194",
+     "id": "2610.21359",
+     "title": "SWE-at-Scale: Scalable Issue Synthesis from Historical Bug Fixes",
+     "url": "https://arxiv.org/abs/2610.21359",
      "date": "2026-10-15"
     },
     {
-     "id": "2610.04292",
-     "title": "LMBuild: Evaluating LLM Agents for Generating Buildable and Functional Structures",
-     "url": "https://arxiv.org/abs/2610.04292",
-     "date": "2026-10-03"
+     "id": "2610.12569",
+     "title": "SWE-Duel: Towards a Self-Scaling Arena for Coding Agents",
+     "url": "https://arxiv.org/abs/2610.12569",
+     "date": "2026-10-08"
     },
     {
-     "id": "2609.40111",
-     "title": "Agent Error Dataset: Scaling 50,000 Error-Diagnosis Pairs for Failure Analysis and Error-Aware Post-Training",
-     "url": "https://arxiv.org/abs/2609.40111",
-     "date": "2026-09-30"
+     "id": "2609.02783",
+     "title": "EarlyEval: Cheaper Agent Evaluation via Early Outcome Prediction",
+     "url": "https://arxiv.org/abs/2609.02783",
+     "date": "2026-09-02"
     },
     {
-     "id": "2608.10299",
-     "title": "Co-Evolution in Agentic Systems: Toward Self-Directed Evolution Beyond Human Design",
-     "url": "https://arxiv.org/abs/2608.10299",
-     "date": "2026-08-10"
+     "id": "2608.13667",
+     "title": "Second Thought: Reasoning in Parallel as LLM Agents Act and Observe",
+     "url": "https://arxiv.org/abs/2608.13667",
+     "date": "2026-08-13"
     },
     {
-     "id": "2601.12538",
-     "title": "A Survey of Agentic Reasoning for Large Language Models: Towards Recursively Self-Improving and Collective Agents",
-     "url": "https://arxiv.org/abs/2601.12538",
-     "date": "2026-01-18"
+     "id": "2607.01213",
+     "title": "RepoRescue: An Empirical Study of LLM Agents on Whole-Repository Compatibility Rescue",
+     "url": "https://arxiv.org/abs/2607.01213",
+     "date": "2026-07-01"
+    },
+    {
+     "id": "2607.01211",
+     "title": "Are Performance-Optimization Benchmarks Reliably Measuring Coding Agents?",
+     "url": "https://arxiv.org/abs/2607.01211",
+     "date": "2026-07-01"
     }
    ]
   },
@@ -1103,8 +1103,8 @@
    ]
   },
   {
-   "id": "zhensu-sun",
-   "name": "Zhensu Sun",
+   "id": "james-zou",
+   "name": "James Zou",
    "count": 8,
    "topics": {
     "agentic-ai": {
@@ -1113,58 +1113,58 @@
     }
    },
    "with": [
-    "David Lo",
-    "Yuling Shi",
-    "Xiaodong Gu"
+    "Aneesh Pappu",
+    "Jiaru Zou",
+    "Pan Lu"
    ],
    "papers": [
     {
-     "id": "2611.01484",
-     "title": "CrossSWE: Benchmarking Cross-Repository Joint Development for Coding Agents",
-     "url": "https://arxiv.org/abs/2611.01484",
-     "date": "2026-11-01"
+     "id": "2612.17324",
+     "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+     "url": "https://arxiv.org/abs/2612.17324",
+     "date": "2026-12-10"
     },
     {
-     "id": "2610.40753",
-     "title": "\"Shall We Approve?\" Consequence-Aware Approval for Autonomous Coding Agents",
-     "url": "https://arxiv.org/abs/2610.40753",
-     "date": "2026-10-29"
+     "id": "2612.06945",
+     "title": "AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems",
+     "url": "https://arxiv.org/abs/2612.06945",
+     "date": "2026-12-04"
     },
     {
-     "id": "2610.21359",
-     "title": "SWE-at-Scale: Scalable Issue Synthesis from Historical Bug Fixes",
-     "url": "https://arxiv.org/abs/2610.21359",
-     "date": "2026-10-15"
+     "id": "2612.06455",
+     "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+     "url": "https://arxiv.org/abs/2612.06455",
+     "date": "2026-12-03"
     },
     {
-     "id": "2610.12569",
-     "title": "SWE-Duel: Towards a Self-Scaling Arena for Coding Agents",
-     "url": "https://arxiv.org/abs/2610.12569",
-     "date": "2026-10-08"
+     "id": "2611.02633",
+     "title": "Measuring AI Agents as Teammates with Collaborative Intelligence",
+     "url": "https://arxiv.org/abs/2611.02633",
+     "date": "2026-11-02"
     },
     {
-     "id": "2609.02783",
-     "title": "EarlyEval: Cheaper Agent Evaluation via Early Outcome Prediction",
-     "url": "https://arxiv.org/abs/2609.02783",
-     "date": "2026-09-02"
+     "id": "2610.23839",
+     "title": "DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses",
+     "url": "https://arxiv.org/abs/2610.23839",
+     "date": "2026-10-16"
     },
     {
-     "id": "2608.13667",
-     "title": "Second Thought: Reasoning in Parallel as LLM Agents Act and Observe",
-     "url": "https://arxiv.org/abs/2608.13667",
-     "date": "2026-08-13"
+     "id": "2610.18861",
+     "title": "Hybrid Reasoning Agents",
+     "url": "https://arxiv.org/abs/2610.18861",
+     "date": "2026-10-13"
     },
     {
-     "id": "2607.01213",
-     "title": "RepoRescue: An Empirical Study of LLM Agents on Whole-Repository Compatibility Rescue",
-     "url": "https://arxiv.org/abs/2607.01213",
-     "date": "2026-07-01"
+     "id": "2609.22682",
+     "title": "Self-Organizing Agent Teams Learn to Reason Together",
+     "url": "https://arxiv.org/abs/2609.22682",
+     "date": "2026-09-19"
     },
     {
-     "id": "2607.01211",
-     "title": "Are Performance-Optimization Benchmarks Reliably Measuring Coding Agents?",
-     "url": "https://arxiv.org/abs/2607.01211",
-     "date": "2026-07-01"
+     "id": "2607.18754",
+     "title": "AgentDebugX: An Open-Source Toolkit for Failure Observability, Attribution, and Recovery in LLM Agents",
+     "url": "https://arxiv.org/abs/2607.18754",
+     "date": "2026-07-21"
     }
    ]
   },
@@ -1270,68 +1270,62 @@
    ]
   },
   {
-   "id": "james-zou",
-   "name": "James Zou",
-   "count": 8,
+   "id": "zhicheng-dou",
+   "name": "Zhicheng Dou",
+   "count": 7,
    "topics": {
     "agentic-ai": {
      "rank": 8,
-     "count": 8
+     "count": 7
     }
    },
    "with": [
-    "Aneesh Pappu",
-    "Jiaru Zou",
-    "Pan Lu"
+    "Yuyang Hu",
+    "Zheng Liu",
+    "Hongjin Qian"
    ],
    "papers": [
     {
-     "id": "2612.17324",
-     "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
-     "url": "https://arxiv.org/abs/2612.17324",
-     "date": "2026-12-10"
+     "id": "2612.13082",
+     "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+     "url": "https://arxiv.org/abs/2612.13082",
+     "date": "2026-12-09"
     },
     {
-     "id": "2612.06945",
-     "title": "AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems",
-     "url": "https://arxiv.org/abs/2612.06945",
-     "date": "2026-12-04"
-    },
-    {
-     "id": "2612.06455",
-     "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
-     "url": "https://arxiv.org/abs/2612.06455",
-     "date": "2026-12-03"
-    },
-    {
-     "id": "2611.02633",
-     "title": "Measuring AI Agents as Teammates with Collaborative Intelligence",
-     "url": "https://arxiv.org/abs/2611.02633",
-     "date": "2026-11-02"
-    },
-    {
-     "id": "2610.23839",
-     "title": "DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses",
-     "url": "https://arxiv.org/abs/2610.23839",
-     "date": "2026-10-16"
-    },
-    {
-     "id": "2610.18861",
-     "title": "Hybrid Reasoning Agents",
-     "url": "https://arxiv.org/abs/2610.18861",
+     "id": "2610.17953",
+     "title": "Agent-Reflex: Teaching Language Agents to Act Reflectively",
+     "url": "https://arxiv.org/abs/2610.17953",
      "date": "2026-10-13"
     },
     {
-     "id": "2609.22682",
-     "title": "Self-Organizing Agent Teams Learn to Reason Together",
-     "url": "https://arxiv.org/abs/2609.22682",
-     "date": "2026-09-19"
+     "id": "2609.38288",
+     "title": "AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks",
+     "url": "https://arxiv.org/abs/2609.38288",
+     "date": "2026-09-29"
     },
     {
-     "id": "2607.18754",
-     "title": "AgentDebugX: An Open-Source Toolkit for Failure Observability, Attribution, and Recovery in LLM Agents",
-     "url": "https://arxiv.org/abs/2607.18754",
-     "date": "2026-07-21"
+     "id": "2609.15818",
+     "title": "Atria Dawn: The Dawn of Agentic Superintelligence",
+     "url": "https://arxiv.org/abs/2609.15818",
+     "date": "2026-09-14"
+    },
+    {
+     "id": "2609.02749",
+     "title": "Repo-To-Skill: Distilling GitHub Repositories Into AI4AI Skills",
+     "url": "https://arxiv.org/abs/2609.02749",
+     "date": "2026-09-02"
+    },
+    {
+     "id": "2607.21461",
+     "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
+     "url": "https://arxiv.org/abs/2607.21461",
+     "date": "2026-07-23"
+    },
+    {
+     "id": "2607.15257",
+     "title": "SearchOS-V1: Towards Robust Open-Domain Information-Seeking Agent Collaboration",
+     "url": "https://arxiv.org/abs/2607.15257",
+     "date": "2026-07-16"
     }
    ]
   },
@@ -1456,8 +1450,8 @@
    ]
   },
   {
-   "id": "zhicheng-dou",
-   "name": "Zhicheng Dou",
+   "id": "yuyang-hu",
+   "name": "Yuyang Hu",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1466,8 +1460,8 @@
     }
    },
    "with": [
-    "Yuyang Hu",
     "Zheng Liu",
+    "Zhicheng Dou",
     "Hongjin Qian"
    ],
    "papers": [
@@ -1482,6 +1476,12 @@
      "title": "Agent-Reflex: Teaching Language Agents to Act Reflectively",
      "url": "https://arxiv.org/abs/2610.17953",
      "date": "2026-10-13"
+    },
+    {
+     "id": "2610.13361",
+     "title": "AgentSWE: Can Coding Agents Build the Agent You Actually Want?",
+     "url": "https://arxiv.org/abs/2610.13361",
+     "date": "2026-10-09"
     },
     {
      "id": "2609.38288",
@@ -1506,12 +1506,6 @@
      "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
      "url": "https://arxiv.org/abs/2607.21461",
      "date": "2026-07-23"
-    },
-    {
-     "id": "2607.15257",
-     "title": "SearchOS-V1: Towards Robust Open-Domain Information-Seeking Agent Collaboration",
-     "url": "https://arxiv.org/abs/2607.15257",
-     "date": "2026-07-16"
     }
    ]
   },
@@ -1634,8 +1628,8 @@
    ]
   },
   {
-   "id": "yuyang-hu",
-   "name": "Yuyang Hu",
+   "id": "kang-liu",
+   "name": "Kang Liu",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1644,34 +1638,22 @@
     }
    },
    "with": [
-    "Zheng Liu",
-    "Zhicheng Dou",
-    "Hongjin Qian"
+    "Jun Zhao",
+    "Jiaxiang Liu",
+    "Rui Wang"
    ],
    "papers": [
     {
-     "id": "2612.13082",
-     "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
-     "url": "https://arxiv.org/abs/2612.13082",
-     "date": "2026-12-09"
+     "id": "2611.06483",
+     "title": "What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?",
+     "url": "https://arxiv.org/abs/2611.06483",
+     "date": "2026-11-04"
     },
     {
-     "id": "2610.17953",
-     "title": "Agent-Reflex: Teaching Language Agents to Act Reflectively",
-     "url": "https://arxiv.org/abs/2610.17953",
-     "date": "2026-10-13"
-    },
-    {
-     "id": "2610.13361",
-     "title": "AgentSWE: Can Coding Agents Build the Agent You Actually Want?",
-     "url": "https://arxiv.org/abs/2610.13361",
-     "date": "2026-10-09"
-    },
-    {
-     "id": "2609.38288",
-     "title": "AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks",
-     "url": "https://arxiv.org/abs/2609.38288",
-     "date": "2026-09-29"
+     "id": "2610.19698",
+     "title": "RuleTrek: Benchmarking Agentic Rule Reasoning in Complex Scenarios",
+     "url": "https://arxiv.org/abs/2610.19698",
+     "date": "2026-10-14"
     },
     {
      "id": "2609.15818",
@@ -1680,10 +1662,22 @@
      "date": "2026-09-14"
     },
     {
-     "id": "2609.02749",
-     "title": "Repo-To-Skill: Distilling GitHub Repositories Into AI4AI Skills",
-     "url": "https://arxiv.org/abs/2609.02749",
-     "date": "2026-09-02"
+     "id": "2609.09113",
+     "title": "SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?",
+     "url": "https://arxiv.org/abs/2609.09113",
+     "date": "2026-09-08"
+    },
+    {
+     "id": "2608.02499",
+     "title": "SWE-Touch: Benchmarking Coding Agents When Users Touch the Code",
+     "url": "https://arxiv.org/abs/2608.02499",
+     "date": "2026-08-03"
+    },
+    {
+     "id": "2607.24720",
+     "title": "The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation",
+     "url": "https://arxiv.org/abs/2607.24720",
+     "date": "2026-07-27"
     },
     {
      "id": "2607.21461",
@@ -1803,8 +1797,8 @@
    ]
   },
   {
-   "id": "kang-liu",
-   "name": "Kang Liu",
+   "id": "jun-zhao",
+   "name": "Jun Zhao",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1813,9 +1807,9 @@
     }
    },
    "with": [
-    "Jun Zhao",
+    "Kang Liu",
     "Jiaxiang Liu",
-    "Rui Wang"
+    "Qi Zhang"
    ],
    "papers": [
     {
@@ -1829,6 +1823,12 @@
      "title": "RuleTrek: Benchmarking Agentic Rule Reasoning in Complex Scenarios",
      "url": "https://arxiv.org/abs/2610.19698",
      "date": "2026-10-14"
+    },
+    {
+     "id": "2610.09872",
+     "title": "LiveMACE: Process-Aware Evaluation of LLM Agent Capabilities in Evolving Markets",
+     "url": "https://arxiv.org/abs/2610.09872",
+     "date": "2026-10-07"
     },
     {
      "id": "2609.15818",
@@ -1853,12 +1853,6 @@
      "title": "The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation",
      "url": "https://arxiv.org/abs/2607.24720",
      "date": "2026-07-27"
-    },
-    {
-     "id": "2607.21461",
-     "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
-     "url": "https://arxiv.org/abs/2607.21461",
-     "date": "2026-07-23"
     }
    ]
   },
@@ -1927,8 +1921,8 @@
    ]
   },
   {
-   "id": "jun-zhao",
-   "name": "Jun Zhao",
+   "id": "dahua-lin",
+   "name": "Dahua Lin",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1937,52 +1931,52 @@
     }
    },
    "with": [
-    "Kang Liu",
-    "Jiaxiang Liu",
-    "Qi Zhang"
+    "Bowen Zhou",
+    "Yuhang Zang",
+    "Ziyi Wang"
    ],
    "papers": [
     {
-     "id": "2611.06483",
-     "title": "What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?",
-     "url": "https://arxiv.org/abs/2611.06483",
-     "date": "2026-11-04"
+     "id": "2610.35138",
+     "title": "Co-Design Bench: Multimodal Collaborative Coding Evaluation for Agentic Models",
+     "url": "https://arxiv.org/abs/2610.35138",
+     "date": "2026-10-26"
     },
     {
-     "id": "2610.19698",
-     "title": "RuleTrek: Benchmarking Agentic Rule Reasoning in Complex Scenarios",
-     "url": "https://arxiv.org/abs/2610.19698",
+     "id": "2610.28578",
+     "title": "Sage-A1.5: From Long-Horizon Execution to Scientific Exploration with Capability Composition",
+     "url": "https://arxiv.org/abs/2610.28578",
+     "date": "2026-10-20"
+    },
+    {
+     "id": "2610.22471",
+     "title": "Has GPT-6-Astra Achieved Embodied Intelligence?",
+     "url": "https://arxiv.org/abs/2610.22471",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2610.23986",
+     "title": "BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References",
+     "url": "https://arxiv.org/abs/2610.23986",
      "date": "2026-10-14"
     },
     {
-     "id": "2610.09872",
-     "title": "LiveMACE: Process-Aware Evaluation of LLM Agent Capabilities in Evolving Markets",
-     "url": "https://arxiv.org/abs/2610.09872",
-     "date": "2026-10-07"
+     "id": "2610.20442",
+     "title": "Towards Agentic Robots: Model, Data, Environment, and Harness",
+     "url": "https://arxiv.org/abs/2610.20442",
+     "date": "2026-10-14"
     },
     {
-     "id": "2609.15818",
-     "title": "Atria Dawn: The Dawn of Agentic Superintelligence",
-     "url": "https://arxiv.org/abs/2609.15818",
-     "date": "2026-09-14"
+     "id": "2609.06703",
+     "title": "DianShi-RxnDB: A Large-Scale, Fine-Grained Organic Reaction Data Platform Built via a Fully Automated Pipeline for Researchers and AI Agents",
+     "url": "https://arxiv.org/abs/2609.06703",
+     "date": "2026-09-06"
     },
     {
-     "id": "2609.09113",
-     "title": "SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?",
-     "url": "https://arxiv.org/abs/2609.09113",
-     "date": "2026-09-08"
-    },
-    {
-     "id": "2608.02499",
-     "title": "SWE-Touch: Benchmarking Coding Agents When Users Touch the Code",
-     "url": "https://arxiv.org/abs/2608.02499",
-     "date": "2026-08-03"
-    },
-    {
-     "id": "2607.24720",
-     "title": "The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation",
-     "url": "https://arxiv.org/abs/2607.24720",
-     "date": "2026-07-27"
+     "id": "2608.13505",
+     "title": "Intern-S2-Preview: Scientific Agentic Foundation Model",
+     "url": "https://arxiv.org/abs/2608.13505",
+     "date": "2026-08-13"
     }
    ]
   },
