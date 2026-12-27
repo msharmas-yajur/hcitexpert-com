@@ -1,68 +1,66 @@
 ---
-title: Why Publish on HCITExpert Blog
+layout: page
+title: "Why publish on the HCITExpert Blog"
 date: 2016-11-01 12:31:00 +0000
 permalink: /why-publish-on-hcitexpert-blog/
 original_url: https://hcitexpert.com/why-publish-on-hcitexpert-blog/
+description: "Write for HCITExpert. We publish only technology related posts, by the people who build and use digital health. See what we cover, how it helps you and how to send your article."
+hero:
+  kicker: "Write for us &middot; HCITExpert"
+  lede: "Share what you have built or learnt in digital health, in your own name."
+  meta: "We publish only technology related posts"
 ---
 
-<!-- wp:image {"linkDestination":"custom"} -->
-<figure class="wp-block-image"><a href="https://hcitexpert.com/wp-content/uploads/2020/02/b9cfc-3.png"><img src="https://hcitexpert.com/wp-content/uploads/2020/02/94677-3.png" alt=""/></a></figure>
-<!-- /wp:image -->
+<aside class="resource-box" markdown="1">
 
-<!-- wp:separator -->
-<hr class="wp-block-separator"/>
-<!-- /wp:separator -->
+### We publish only technology related posts
 
-<!-- wp:paragraph -->
-<p>HCITExpert Blog was started, with the idea of sharing the work happening in India around Digital Health. We have quite a few unique opportunities in India, regarding accessibility, affordability, scale and reach; which will enable solutions that can be innovative in their implementations and design. We can share that with the world. </p>
-<!-- /wp:paragraph -->
+Every guest article has to be about technology in healthcare. If technology is not the main subject of your article, it is not a fit for this blog.
 
-<!-- wp:core-embed/wordpress {"url":"https://hcitexpert.com/50-digitalhealth-companies-in-india/","type":"wp-embed","providerNameSlug":"the-hcitexperts-blog","className":""} -->
-<figure class="wp-block-embed-wordpress wp-block-embed is-type-wp-embed is-provider-the-hcitexperts-blog"><div class="wp-block-embed__wrapper">
-https://hcitexpert.com/50-digitalhealth-companies-in-india/
-</div></figure>
-<!-- /wp:core-embed/wordpress -->
+These are the topics we cover:
 
-<!-- wp:paragraph -->
-<p>And also have the ability to learn from the unique solutions from the world and apply them to an Indian context. This way we can have an exchange of Ideas.</p>
-<!-- /wp:paragraph -->
+- AI and machine learning in healthcare
+- EMR, EHR and hospital information systems
+- Interoperability and standards, such as ABDM, FHIR and SNOMED CT
+- Telemedicine, mHealth and wearables
+- MedTech
+- Cybersecurity and data privacy
+- HealthTech startups and the products they build
 
-<!-- wp:paragraph -->
-<p>While we have quite a few Healthcare Magazines and Blogs in India, and we wanted to focus only on the Digital Health stories and trends niche.&nbsp;</p>
-<!-- /wp:paragraph -->
+Articles on policy, hospital management or clinical practice are welcome when they are about the technology.
 
-<!-- wp:paragraph -->
-<p>With HCITExpert Blog, I hope to be the repository of these stories from experts who are coming up with Innovative Digital Health platforms.&nbsp;</p>
-<!-- /wp:paragraph -->
+</aside>
 
-<!-- wp:paragraph -->
-<p>How that benefits your company? Well frankly having your story being published on the HCITExpert Blog, helps us both, since Every conversation needs to be a two-way street.</p>
-<!-- /wp:paragraph -->
+## Why we started
 
-<!-- wp:heading {"level":1} -->
-<h1>How it helps us?&nbsp;</h1>
-<!-- /wp:heading -->
+We started the HCITExpert Blog in 2013 to share the work happening in India around Digital Health. India has quite a few unique opportunities in accessibility, affordability, scale and reach. These lead to solutions that are innovative in their design and implementation, and we can share them with the world. Our [list of digital health companies in India](/50-digitalhealth-companies-in-india/) is one example.
 
-<!-- wp:paragraph -->
-<p>Having your experience shared on our Blog is our reward. You trusting us with your Story and knowing it will be properly attributed to you is the validation for the Blog.<br><br>Please review the list of other Guest Bloggers on the HCITExpert Blog</p>
-<!-- /wp:paragraph -->
+We can also learn from solutions across the world and apply them to an Indian context. This way we can have an exchange of ideas.
 
-<!-- wp:heading {"level":1} -->
-<h1>How it helps you?&nbsp;</h1>
-<!-- /wp:heading -->
+There are quite a few healthcare magazines and blogs in India. We wanted to focus only on the stories and trends in Digital Health. I hope the blog will be the repository of these stories, told by the experts behind them.
 
-<!-- wp:paragraph -->
-<p>.... that is achieved by the following strategy:&nbsp;<br><br>1. I have identified and connected with various communities online who discuss about various Digital Health topics, at specific times. I believe its not about going viral, its about providing context to a story.<br><br>So for instance, there is a conference happening in December around IoT Trends, I will share articles and stories specific to IoT on the conference's official Hashtag, that ensure context.<br><br>Your article published once on your LinkedIn Pulse or via the HCITExpert Blog, is re-shared with the Hashtag Followers.&nbsp;<br><br>2. We have our Newsweekly, wherein we publish online the latest Blog Posts that have been shared on our Blog.<br><br>3. Once your article goes LIVE on the HCITExpert Blog, its shared with Digital Health specific online communities, and over the course of the next three to four months, each article is shared with these communities.&nbsp;<br><br>The reason for the above strategy is since the number of social media shares in a minute on each platform is very high, we have to re-share stories at regular intervals and to each of these communities regularly.<br><br>Most platforms like LinkedIn Pulse or Medium share the article out once, but at HCITExpert, we re-share the article multiple times and at specific &nbsp;time of day and month to increase the reach of the article.&nbsp;<br><br>4. I have been following various social media strategies to ensure the engagement with our stories: Social Media Technographics <br><br>Wherein Forrester Research suggests the ability to take each reader (inactives) on the HCITExpert Blog to be a future Creator (Guest Author), as indicated in the above model.<br><br>5. I want to be able to take each story shared with us, and provide context because thats when, I believe, it can make an impact.<br><br>6. We also have started a Hashtag: <a rel="noreferrer noopener" href="https://twitter.com/hashtag/hitsmind?f=tweets&amp;vertical=default&amp;src=hash" target="_blank">#HITsmIND</a>​ using which we tag all the articles we publish on Social Media (LinkedIn, Facebook, Twitter, Medium, Pinterest)<br><br>7. Consider the References section of a Journal Article, the more the number of times the article is referred is better, similarly, HCITExpert Blog becomes another reference-able link to your Blog on Pulse, with an added context.<br><br>Finally, Team HCITExperts is a lean startup. I have been working in the industry for about 16 Years and understand the context to each of the stories.&nbsp;<br><br>I am supported by mentors in Digital Health, experts (Guest Bloggers), journalists who understand the new &amp; old media, web designers and developers. By the way, quite a bit of the website for instance has been coded by me.&nbsp;<br><br>And, I reach out to each of the above people as I come across the context and enable the publishing schedule and processes.&nbsp;<br><br>I have bootstrapped HCITExpert Blog, since past 4 years. In the future I plan to bring in advertising, sponsorships and other modes of revenue generation.&nbsp;<br><br>I work as a Consultant and thats how I am able to carry forward this passion. I believe in learning from doing and what better way to enable learning, than by learning from the people who are able to Do IT !!<br><br>I hope and look forward to you sharing your knowledge and articles via the HCITExpert Blog !!</p>
-<!-- /wp:paragraph -->
+## How it helps you
 
-<!-- wp:paragraph -->
-<p><strong>Author </strong></p>
-<!-- /wp:paragraph -->
+- **Your work, in your name.** Your article is published on the blog and properly attributed to you.
+- **Context for your story.** I believe it is not about going viral, it is about providing context to a story. That is when it can make an impact.
+- **A link you can refer to.** The more a journal article is referred to, the better. In the same way, your article here becomes one more reference to your work, along with your own blog or LinkedIn.
+- **A wider audience.** Once your article is live, we share it on our [LinkedIn](https://www.linkedin.com/company/hcitexpert), [X](https://twitter.com/HCITExpert), [Facebook](https://www.facebook.com/HCITExpert/) and [Telegram](https://telegram.me/HCITExpertDHNews) pages.
 
-<!-- wp:paragraph -->
-<p><strong>Manish Sharma</strong> Founder HCITExpert.com, Digital Health Entrepreneur</p>
-<!-- /wp:paragraph -->
+## How it helps us
 
-<!-- wp:paragraph -->
-<p><a href="mailto:manish.sharma@hcitecxpert.com" target="_blank" rel="noreferrer noopener">email | manish.sharma@hcitexpert.com</a><a href="tel:+919880568628" target="_blank" rel="noreferrer noopener">mobile | +919880568628</a></p>
-<!-- /wp:paragraph -->
+Every conversation needs to be a two-way street. Having your experience shared on our blog is our reward. You trusting us with your story is the validation for the blog.
+
+Please have a look at [our guest authors](/authors-on-healthcare-it-experts-blog/) and [the articles they have written](/category/guest-blog/).
+
+## How to send your article
+
+Email your article, or just the idea, to [manish.sharma@hcitexpert.com](mailto:manish.sharma@hcitexpert.com). Please tell us in a line or two which technology it is about, and add a short note about yourself so that we can attribute it to you.
+
+## About the editor
+
+I am Manish Sharma, Founder Editor of the HCITExpert Blog. I have worked in healthcare IT for more than 26 years, and I am Co-Founder and CTPO at Caladrius Health AI.
+
+I believe in learning from doing, and what better way to learn than from the people who are able to Do IT! I look forward to you sharing your knowledge and articles via the HCITExpert Blog.
+
+- **Email:** [manish.sharma@hcitexpert.com](mailto:manish.sharma@hcitexpert.com)
+- **Mobile:** [+91 98805 68628](tel:+919880568628)
