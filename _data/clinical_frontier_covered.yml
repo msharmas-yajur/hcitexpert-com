@@ -425,8 +425,51 @@ covered:
       - https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
       - https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151
 
+  # Late edition, published 2026-12-27
+  - date: 2026-12-25
+    slug: 2026-12-25-mai-transcribe-dragon-copilot-nursing-handover-shift-notes-india
+    angle: nursing-handover-shift-notes
+    regions: [India, Saudi Arabia, Oman, US]
+    models: ["MAI Transcribe in Dragon Copilot (Microsoft AI)"]
+    sources:
+      - https://microsoft.ai/news/mai-transcribe-in-dragon-copilot/
+      - https://jmir.org/2026/1/e81604
+      - https://nursing.jmir.org/2026/1/e88567/PDF
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC13638071/
+      - https://portal.nabh.co/images/Standards/NABH%20Hospital%20Accreditation%20Standard%206th%20Edition%20January%202025.pdf
+      - https://huggingface.co/datasets/ekacare/eka-medical-asr-evaluation-dataset
+      - https://www.who.int/news/item/02-05-2007-who-launches-nine-patient-safety-solutions
+      - https://pubmed.ncbi.nlm.nih.gov/25372088/
+      - https://www.msjonline.org/index.php/ijrms/article/download/16384/10458/82442
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC10230764/
+      - https://moh.gov.om/en/hospitals-directorates/hospitals/al-masarra-hospital/
+      - https://moh.gov.om/media/nnwckquu/policy-and-procedure-of-nursing-handover.pdf
+      - https://arxiv.org/pdf/2609.05728
+      - https://support.microsoft.com/en-us/topic/dragon-copilot-experience-for-nurses-faqs-02aec53b-7e37-4b6c-be6b-dcb3b6a76782
+      - https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014
+
+  # Late edition, published 2026-12-27
+  - date: 2026-12-26
+    slug: 2026-12-26-google-earth-ai-outbreak-resilience-ebola-forecast-idsp-district-surveillance-india
+    angle: public-health-surveillance-idsp
+    regions: [India, Saudi Arabia, US]
+    models: ["Planetary Prediction Engine / Population Dynamics Foundation Model / Geospatial Reasoning (Google Research)", "Health Sentinel (Wadhwani AI, NCDC)"]
+    sources:
+      - https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/
+      - https://arxiv.org/abs/2608.26088
+      - https://www.epidemiological.org/t/real-time-spatiotemporal-risk-modelling-of-the-bundibugyo-ebola-virus-outbreak-2026/16
+      - https://www.cdc.gov/flu-forecasting/evaluation/2025-2026-report.html
+      - https://arxiv.org/html/2506.19548v2
+      - https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23
+      - https://arxiv.org/html/2608.26088
+      - https://www.medrxiv.org/content/10.64898/2026.11.27.26369138v1
+      - https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636
+      - https://www.medrxiv.org/content/10.64898/2026.11.05.26367335v1
+      - https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2026-05-21-002.aspx
+      - https://ncdc.mohfw.gov.in/includes/About/CentresAndDivision/IDSP.php
+
 held:
   - date: 2026-12-25
-    reason: "held: could not meet the research standard. blog.google, research.google, blogs.nvidia.com and openai.com do not resolve in this session, and who.int, pubmed, arxiv, pib.gov.in, gov.uk, fda.gov and cdc.gov are refused by the network policy, so no source from outside the lab announcement could be fetched. Only anthropic.com loads, and its December items are already covered (Opus 5.6 and Sonnet 5.6 in Issue 040, Claude Conjectures in Issue 039; the Model Hardware Standard post of 2026-12-16 has no healthcare claim). Angle considered: lab-information-systems-qc (unused). Owner action: allow those hosts in the environment network policy."
+    reason: "held: could not meet the research standard. blog.google, research.google, blogs.nvidia.com and openai.com do not resolve in this session, and who.int, pubmed, arxiv, pib.gov.in, gov.uk, fda.gov and cdc.gov are refused by the network policy, so no source from outside the lab announcement could be fetched. Only anthropic.com loads, and its December items are already covered (Opus 5.6 and Sonnet 5.6 in Issue 040, Claude Conjectures in Issue 039; the Model Hardware Standard post of 2026-12-16 has no healthcare claim). Angle considered: lab-information-systems-qc (unused). Owner action: allow those hosts in the environment network policy. Filled later: Issue 042, published 2026-12-27."
   - date: 2026-12-26
-    reason: "held: could not meet the research standard. Same network limits as 2026-12-25: only anthropic.com and export.arxiv.org resolve; blog.google, research.google, blogs.nvidia.com, openai.com, who.int, pubmed, arxiv.org, pib.gov.in, gov.uk, nhs.uk, fda.gov and cdc.gov are refused. Anthropic's newest items (21 Dec Opus 5.6 and Sonnet 5.6, Claude Conjectures, Model Hardware Standard) are already covered or carry no healthcare claim, and no source from outside the lab announcement could be fetched. Angle considered: lab-information-systems-qc (unused). Owner action: allow those hosts in the environment network policy."
+    reason: "held: could not meet the research standard. Same network limits as 2026-12-25: only anthropic.com and export.arxiv.org resolve; blog.google, research.google, blogs.nvidia.com, openai.com, who.int, pubmed, arxiv.org, pib.gov.in, gov.uk, nhs.uk, fda.gov and cdc.gov are refused. Anthropic's newest items (21 Dec Opus 5.6 and Sonnet 5.6, Claude Conjectures, Model Hardware Standard) are already covered or carry no healthcare claim, and no source from outside the lab announcement could be fetched. Angle considered: lab-information-systems-qc (unused). Owner action: allow those hosts in the environment network policy. Filled later: Issue 043, published 2026-12-27."
