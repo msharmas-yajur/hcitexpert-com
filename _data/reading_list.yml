@@ -1,0 +1,12 @@
+# Websites on /reading-list/. To add one, copy an entry to the TOP of the list.
+# name, url, topic: shown as written. added: YYYY-MM-DD, the day we found it.
+# note: two or three plain sentences, based on the site's own pages.
+- name: Turing Post
+  url: https://www.turingpost.com/
+  topic: Artificial intelligence
+  added: 2026-12-27
+  note: >-
+    An AI newsletter and publication from Ksenia Se and team. It explains AI models, methods,
+    agents and infrastructure in its AI 101 series, traces the history of large language models
+    and computer vision, and interviews people in the field. The newsletter is free to join,
+    and there is a premium option.

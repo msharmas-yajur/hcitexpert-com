@@ -622,6 +622,20 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .rs-with { margin-top: .9rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
 .rs-how { max-width: 68ch; margin-top: 3.5rem; }
 
+/* Reading List (/reading-list/) */
+.rl-list { list-style: none; max-width: 960px; }
+.rl-list li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: .5rem 2.5rem; padding: 2rem 0; border-bottom: 1px solid var(--border); scroll-margin-top: 90px; }
+.rl-list li:first-child { padding-top: 1rem; }
+.rl-meta { padding-top: .35rem; font-size: .925rem; line-height: 1.5; color: var(--muted); }
+.rl-meta span { display: block; font-weight: 600; color: var(--text); }
+.rl-list h2 { font-family: var(--serif); font-weight: 500; font-size: 1.75rem; line-height: 1.2; }
+.rl-list h2 a:hover { color: var(--blue); }
+.rl-list h2 + p { margin: .6rem 0 .75rem; max-width: 68ch; font-size: 1.0625rem; line-height: 1.65; }
+.rl-visit { font-weight: 600; color: var(--blue); overflow-wrap: anywhere; }
+.rl-visit:hover { text-decoration: underline; }
+.rl-how { max-width: 68ch; margin-top: 2rem; }
+@media (max-width: 640px) { .rl-list li { grid-template-columns: minmax(0, 1fr); } }
+
 /* Home: today's papers */
 .home-papers { padding: 2.5rem 0 0; }
 .home-papers ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem 2rem; }
