@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:09:16Z",
+ "updated": "2026-12-28T10:05:27Z",
  "counts": {
   "healthcare-ai": 14,
   "healthcare-agents": 30,
@@ -22,8 +22,8 @@
    "url": "https://arxiv.org/abs/2612.02356",
    "pdf": "https://arxiv.org/pdf/2612.02356",
    "code": "https://github.com/uni-medical/Sage-Med-Harness",
-   "stars": 100,
-   "upvotes": 58,
+   "stars": 103,
+   "upvotes": 59,
    "topics": {
     "healthcare-ai": 1
    },
@@ -124,8 +124,8 @@
    "url": "https://arxiv.org/abs/2612.41291",
    "pdf": "https://arxiv.org/pdf/2612.41291",
    "code": "https://github.com/suyoumo/3DGameAgentBench",
-   "stars": 30,
-   "upvotes": 219,
+   "stars": 37,
+   "upvotes": 240,
    "topics": {
     "agentic-ai": 1
    },
@@ -302,8 +302,8 @@
    "url": "https://arxiv.org/abs/2612.39766",
    "pdf": "https://arxiv.org/pdf/2612.39766",
    "code": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-   "stars": 1251,
-   "upvotes": 233,
+   "stars": 1256,
+   "upvotes": 236,
    "topics": {
     "agentic-ai": 2
    },
@@ -488,7 +488,7 @@
    "pdf": "https://arxiv.org/pdf/2612.37536",
    "code": null,
    "stars": null,
-   "upvotes": 213,
+   "upvotes": 220,
    "topics": {
     "agentic-ai": 3
    },
@@ -663,8 +663,8 @@
    "url": "https://arxiv.org/abs/2612.41450",
    "pdf": "https://arxiv.org/pdf/2612.41450",
    "code": "https://github.com/AgentExams/RSIBench",
-   "stars": 47,
-   "upvotes": 181,
+   "stars": 65,
+   "upvotes": 189,
    "topics": {
     "agentic-ai": 4
    },
@@ -912,7 +912,7 @@
    "pdf": "https://arxiv.org/pdf/2612.34628",
    "code": null,
    "stars": null,
-   "upvotes": 203,
+   "upvotes": 204,
    "topics": {
     "agentic-ai": 5
    },
@@ -1031,22 +1031,22 @@
    ]
   },
   {
-   "id": "2612.22396",
-   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+   "id": "2612.31967",
+   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
    "authors": [
-    "Hao Ai",
-    "Qi Cai",
-    "Jingwen Chen"
+    "Cheng Yang",
+    "Youjin Wang",
+    "Kun Liu"
    ],
-   "author_count": 23,
-   "org": "HiDream.ai",
-   "date": "2026-12-14",
+   "author_count": 12,
+   "org": null,
+   "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22396",
-   "pdf": "https://arxiv.org/pdf/2612.22396",
-   "code": "https://github.com/HiDream-ai/API-World",
-   "stars": 259,
-   "upvotes": 116,
+   "url": "https://arxiv.org/abs/2612.31967",
+   "pdf": "https://arxiv.org/pdf/2612.31967",
+   "code": "https://github.com/NoetixAI/awesome-org-agi",
+   "stars": 64,
+   "upvotes": 62,
    "topics": {
     "agentic-ai": 6
    },
@@ -1055,23 +1055,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
+     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
     },
     {
      "label": "Background",
-     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
+     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
     },
     {
      "label": "Background",
-     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
-    },
-    {
-     "label": "Background",
-     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
+     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
     },
     {
      "label": "Approach",
-     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
+     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
+    },
+    {
+     "label": "Findings",
+     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
+    },
+    {
+     "label": "Findings",
+     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
     }
    ]
   },
@@ -1249,8 +1253,8 @@
    "url": "https://arxiv.org/abs/2612.18102",
    "pdf": "https://arxiv.org/pdf/2612.18102",
    "code": "https://github.com/cyberplayground-bench/cyberplayground",
-   "stars": 137,
-   "upvotes": 141,
+   "stars": 146,
+   "upvotes": 142,
    "topics": {
     "agentic-ai": 7
    },
@@ -1415,22 +1419,22 @@
    ]
   },
   {
-   "id": "2612.31967",
-   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+   "id": "2612.22396",
+   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
    "authors": [
-    "Cheng Yang",
-    "Youjin Wang",
-    "Kun Liu"
+    "Hao Ai",
+    "Qi Cai",
+    "Jingwen Chen"
    ],
-   "author_count": 12,
-   "org": null,
-   "date": "2026-12-24",
+   "author_count": 23,
+   "org": "HiDream.ai",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.31967",
-   "pdf": "https://arxiv.org/pdf/2612.31967",
-   "code": "https://github.com/NoetixAI/awesome-org-agi",
-   "stars": 63,
-   "upvotes": 59,
+   "url": "https://arxiv.org/abs/2612.22396",
+   "pdf": "https://arxiv.org/pdf/2612.22396",
+   "code": "https://github.com/HiDream-ai/API-World",
+   "stars": 259,
+   "upvotes": 116,
    "topics": {
     "agentic-ai": 8
    },
@@ -1439,27 +1443,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
+     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
     },
     {
      "label": "Background",
-     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
+     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
     },
     {
      "label": "Background",
-     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
+     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
+    },
+    {
+     "label": "Background",
+     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
     },
     {
      "label": "Approach",
-     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
-    },
-    {
-     "label": "Findings",
-     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
-    },
-    {
-     "label": "Findings",
-     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
+     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
     }
    ]
   },
@@ -1597,7 +1597,7 @@
    "pdf": "https://arxiv.org/pdf/2612.35514",
    "code": null,
    "stars": null,
-   "upvotes": 61,
+   "upvotes": 62,
    "topics": {
     "agentic-ai": 9
    },
@@ -1771,56 +1771,51 @@
    ]
   },
   {
-   "id": "2612.18501",
-   "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+   "id": "2612.39625",
+   "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
    "authors": [
-    "Yixiong Chen",
-    "Yue Ma",
-    "Shujia Liang"
+    "Venus Team",
+    "Weizhi Chen",
+    "Sunhao Dai"
    ],
-   "author_count": 73,
-   "org": "OpenRSI-Physics",
-   "date": "2026-12-11",
+   "author_count": 55,
+   "org": "inclusionAI",
+   "date": "2026-12-23",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.18501",
-   "pdf": "https://arxiv.org/pdf/2612.18501",
-   "code": "https://github.com/OpenRSI-Foundation/openphysics-bench",
-   "stars": 15,
-   "upvotes": 156,
+   "url": "https://arxiv.org/abs/2612.39625",
+   "pdf": "https://arxiv.org/pdf/2612.39625",
+   "code": "https://github.com/inclusionAI/Agent-Venus",
+   "stars": 92,
+   "upvotes": 59,
    "topics": {
     "agentic-ai": 10
    },
    "best": 10,
-   "people": [
-    {
-     "id": "alan-yuille",
-     "name": "Alan Yuille"
-    },
-    {
-     "id": "yixiong-chen",
-     "name": "Yixiong Chen"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown."
+     "text": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions."
     },
     {
      "label": "Approach",
-     "text": "We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits."
+     "text": "We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision."
     },
     {
      "label": "Approach",
-     "text": "Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization."
+     "text": "On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work."
     },
     {
      "label": "Approach",
-     "text": "Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison."
+     "text": "We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators."
     },
     {
-     "label": "Approach",
-     "text": "Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell."
+     "label": "Findings",
+     "text": "Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%)."
+    },
+    {
+     "label": "Findings",
+     "text": "On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1."
     }
    ]
   },
@@ -1966,51 +1961,56 @@
    ]
   },
   {
-   "id": "2612.39625",
-   "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+   "id": "2612.18501",
+   "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
    "authors": [
-    "Venus Team",
-    "Weizhi Chen",
-    "Sunhao Dai"
+    "Yixiong Chen",
+    "Yue Ma",
+    "Shujia Liang"
    ],
-   "author_count": 55,
-   "org": "inclusionAI",
-   "date": "2026-12-23",
+   "author_count": 73,
+   "org": "OpenRSI-Physics",
+   "date": "2026-12-11",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.39625",
-   "pdf": "https://arxiv.org/pdf/2612.39625",
-   "code": "https://github.com/inclusionAI/Agent-Venus",
-   "stars": 90,
-   "upvotes": 58,
+   "url": "https://arxiv.org/abs/2612.18501",
+   "pdf": "https://arxiv.org/pdf/2612.18501",
+   "code": "https://github.com/OpenRSI-Foundation/openphysics-bench",
+   "stars": 15,
+   "upvotes": 156,
    "topics": {
     "agentic-ai": 11
    },
    "best": 11,
-   "people": [],
+   "people": [
+    {
+     "id": "alan-yuille",
+     "name": "Alan Yuille"
+    },
+    {
+     "id": "yixiong-chen",
+     "name": "Yixiong Chen"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
-     "text": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions."
+     "text": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown."
     },
     {
      "label": "Approach",
-     "text": "We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision."
+     "text": "We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits."
     },
     {
      "label": "Approach",
-     "text": "On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work."
+     "text": "Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization."
     },
     {
      "label": "Approach",
-     "text": "We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators."
+     "text": "Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison."
     },
     {
-     "label": "Findings",
-     "text": "Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%)."
-    },
-    {
-     "label": "Findings",
-     "text": "On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1."
+     "label": "Approach",
+     "text": "Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell."
     }
    ]
   },
@@ -2170,8 +2170,8 @@
    "url": "https://arxiv.org/abs/2612.35524",
    "pdf": "https://arxiv.org/pdf/2612.35524",
    "code": "https://github.com/Omni-Verses/Omni-Agent",
-   "stars": 19,
-   "upvotes": 67,
+   "stars": 43,
+   "upvotes": 68,
    "topics": {
     "agentic-ai": 12
    },
@@ -2699,48 +2699,47 @@
    "slides": []
   },
   {
-   "id": "2612.11844",
-   "title": "Coding2Anything",
+   "id": "2612.17181",
+   "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
    "authors": [
-    "Ke Wang",
-    "Jingtong Tan",
-    "Chengyu Shen"
+    "Junwei He",
+    "Hongbo Ma",
+    "Qinfeng Xiao"
    ],
-   "author_count": 25,
-   "org": "OpenDCAI",
-   "date": "2026-12-06",
+   "author_count": 29,
+   "org": "Halley-Lab",
+   "date": "2026-12-10",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.11844",
-   "pdf": "https://arxiv.org/pdf/2612.11844",
-   "code": "https://github.com/OpenDCAI/Coding2Anything",
-   "stars": 56,
-   "upvotes": 139,
+   "url": "https://arxiv.org/abs/2612.17181",
+   "pdf": "https://arxiv.org/pdf/2612.17181",
+   "code": "https://github.com/Halley-Lab/Awesome-3D-Coding",
+   "stars": 277,
+   "upvotes": 101,
    "topics": {
     "agentic-ai": 16
    },
    "best": 16,
-   "people": [
-    {
-     "id": "wentao-zhang",
-     "name": "Wentao Zhang"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions."
+     "text": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior."
+    },
+    {
+     "label": "Background",
+     "text": "The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions."
+    },
+    {
+     "label": "Background",
+     "text": "For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models."
     },
     {
      "label": "Approach",
-     "text": "We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated."
+     "text": "We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits."
     },
     {
      "label": "Approach",
-     "text": "Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions."
-    },
-    {
-     "label": "Findings",
-     "text": "By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations."
+     "text": "Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI."
     }
    ]
   },
@@ -2843,22 +2842,22 @@
    ]
   },
   {
-   "id": "2612.17181",
-   "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+   "id": "2612.34577",
+   "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
    "authors": [
-    "Junwei He",
-    "Hongbo Ma",
-    "Qinfeng Xiao"
+    "Yuheng Liu",
+    "Yuelin Xin",
+    "Baihan Yang"
    ],
-   "author_count": 29,
-   "org": "Halley-Lab",
-   "date": "2026-12-10",
+   "author_count": 7,
+   "org": "LLLab",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.17181",
-   "pdf": "https://arxiv.org/pdf/2612.17181",
-   "code": "https://github.com/Halley-Lab/Awesome-3D-Coding",
-   "stars": 275,
-   "upvotes": 101,
+   "url": "https://arxiv.org/abs/2612.34577",
+   "pdf": "https://arxiv.org/pdf/2612.34577",
+   "code": "https://github.com/lllab-org/llscenes",
+   "stars": 38,
+   "upvotes": 46,
    "topics": {
     "agentic-ai": 17
    },
@@ -2866,24 +2865,16 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior."
-    },
-    {
-     "label": "Background",
-     "text": "The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions."
-    },
-    {
-     "label": "Background",
-     "text": "For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models."
+     "label": "Approach",
+     "text": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV and 1,000 indoor scenes from ScanNet++."
     },
     {
      "label": "Approach",
-     "text": "We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits."
+     "text": "For each scene, a coding agent estimates the layout from multiple views and writes Python code to construct the geometry, assign materials, and set up lighting. It then renders the scene from the original camera viewpoints and compares the results with the source images to guide further revisions. We review every scene manually before release."
     },
     {
      "label": "Approach",
-     "text": "Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI."
+     "text": "Each Blender project preserves the camera trajectory alongside the geometry, materials, and lighting. Users can edit individual objects, add joints and physical properties, and render the resulting changes from the original viewpoints."
     }
    ]
   },
@@ -2978,39 +2969,56 @@
    ]
   },
   {
-   "id": "2612.34577",
-   "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+   "id": "2612.34691",
+   "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
    "authors": [
-    "Yuheng Liu",
-    "Yuelin Xin",
-    "Baihan Yang"
+    "Shuqi Lu",
+    "Hongwang Xiao",
+    "Hui Wang"
    ],
-   "author_count": 7,
-   "org": "LLLab",
-   "date": "2026-12-21",
+   "author_count": 12,
+   "org": "Beijing Academy of Artificial Intelligence",
+   "date": "2026-12-23",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.34577",
-   "pdf": "https://arxiv.org/pdf/2612.34577",
-   "code": "https://github.com/lllab-org/llscenes",
-   "stars": 37,
-   "upvotes": 46,
+   "url": "https://arxiv.org/abs/2612.34691",
+   "pdf": "https://arxiv.org/pdf/2612.34691",
+   "code": "https://github.com/ShuqiLu/LiveGeneBench",
+   "stars": 24,
+   "upvotes": 33,
    "topics": {
     "agentic-ai": 18
    },
    "best": 18,
-   "people": [],
+   "people": [
+    {
+     "id": "zheng-liu",
+     "name": "Zheng Liu"
+    }
+   ],
    "slides": [
     {
-     "label": "Approach",
-     "text": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV and 1,000 indoor scenes from ScanNet++."
+     "label": "Background",
+     "text": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations is central to genomic medicine and drug target discovery."
     },
     {
      "label": "Approach",
-     "text": "For each scene, a coding agent estimates the layout from multiple views and writes Python code to construct the geometry, assign materials, and set up lighting. It then renders the scene from the original camera viewpoints and compares the results with the source images to guide further revisions. We review every scene manually before release."
+     "text": "Autonomous AI agents powered by LLMs have advanced across coding, mathematics, and research workflows, yet we lack a rigorous test of whether they can conduct full scientific discovery in human genetics. We introduce LiveGeneBench, an extensible benchmark comprising 71 tasks from experimental and clinical discoveries (2022-2026), together with a 40 GB research environment."
     },
     {
      "label": "Approach",
-     "text": "Each Blender project preserves the camera trajectory alongside the geometry, materials, and lighting. Users can edit individual objects, add joints and physical properties, and render the resulting changes from the original viewpoints."
+     "text": "Curated from the ongoing literature stream rather than static exams, LiveGeneBench evaluates agents inside a unified sandbox restricting multiomics reference knowledge and literature search to before 2022, supporting local code execution and blinded, anonymized GWAS summary statistics on polygenic diseases."
+    },
+    {
+     "label": "Approach",
+     "text": "It spans Open-Discovery (Hard), covering genome-wide nomination of novel clinical disease genes, and Perturbation-V2F (Medium), covering coding and noncoding functional variant prioritization with decoupled contrastive mechanism probes. Across both tracks, tasks pair deterministic target ranking with mechanistic verification grounded in agents' own data analyses and admissible literature."
+    },
+    {
+     "label": "Findings",
+     "text": "Among 16 agent systems spanning frontier and compact open-weight models, the strongest agent (GPT-6.3-Astra) passes only 53.8% of the 65 tasks requiring both accurate predictions and mechanistic explanations, despite supporting evidence in the provided sandbox for most tasks."
+    },
+    {
+     "label": "Findings",
+     "text": "Temporal splits, closed-book controls, and non-LLM baselines show clear tool gains, yet frontier agents still struggle to prove mechanisms from raw data, reason over noncoding assays, abstain under ambiguity, and avoid unproductive compute loops, while compact or earlier open models (3B-31B active parameters) trail a classical bioinformatics baseline on variant prioritization."
     }
    ]
   },
@@ -3236,7 +3244,7 @@
    "url": "https://arxiv.org/abs/2612.35410",
    "pdf": "https://arxiv.org/pdf/2612.35410",
    "code": "https://github.com/LiixTT/BeyondDRC",
-   "stars": 52,
+   "stars": 53,
    "upvotes": 37,
    "topics": {
     "agentic-ai": 20
