@@ -71,8 +71,10 @@ function start() {
     }
   }
   const tmp = new THREE.Box3(), v = new THREE.Vector3();
-  function boxesOf(d, ids) { // where the parts will be once everything has settled
-    const keep = {...d.open}; for (const p of d.order) d.open[p] = goal(d, p);
+  function boxesOf(d, ids) { // where the parts will be once everything has settled; for the slider, at its far end
+    const keep = {...d.open}, amount = S.amount; if (S.mode === 'apart') S.amount = 1;
+    for (const p of d.order) d.open[p] = goal(d, p);
+    S.amount = amount;
     pose(d, true); d.root.updateMatrixWorld(true);
     const out = ids.flatMap((id) => d.parts[id].groups.map(({g}) => new THREE.Box3().setFromObject(g)));
     d.open = keep; pose(d); return out;
@@ -81,15 +83,16 @@ function start() {
   // ---- the camera: angles, a target and a distance, all eased
   const cam = {az: 30, el: 12, d: 14, t: new THREE.Vector3(), zoom: 1}, to = {az: 30, el: 12, d: 14, t: new THREE.Vector3()};
   const view = {x: 0, y: 0, w: 1, h: 1}; // the free part of the canvas, clear of the cards
-  function aim(instant) {
+  let boxes = [];
+  function aim(instant, turning) { // turning: a hand is on the machine, so keep its angle and only refit the distance
     const d = built[S.dev]; let ids = d.order, a = d.home;
-    if (S.mode === 'part') { ids = [S.part]; const w = d.parts[S.part].view || [30, 12]; a = {az: w[0], el: w[1]}; } else if (S.mode === 'apart' && S.amount > 0.05) a = d.apart;
+    if (S.mode === 'part') { ids = [S.part]; const w = d.parts[S.part].view || [30, 12]; a = {az: w[0], el: w[1]}; } else if (S.mode === 'apart') a = d.apart;
     if (S.mode === 'apart' && view.w < view.h * 1.5) a = {az: a.az - 24, el: a.el + 6}; // a narrow screen: look more along the machine
-    to.az = a.az; to.el = a.el;
+    if (turning) a = {az: to.az, el: to.el}; else { to.az = a.az; to.el = a.el; boxes = boxesOf(d, ids); }
     // fit every part's own box as seen from this side, with perspective, so the machine fills the free space
     const dir = dirOf(a.az, a.el), rt = v.set(0, 1, 0).cross(dir).normalize().clone(), u2 = dir.clone().cross(rt), C = [];
-    for (const b of boxesOf(d, ids)) for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z); C.push([v.dot(rt), v.dot(u2), v.dot(dir)]); }
-    const tan = Math.tan((camera.fov / 2) * D2R), pad = S.mode === 'part' ? 1.45 : 1.1, tx = (tan * view.w / size.h) / pad, ty = (tan * view.h / size.h) / pad;
+    for (const b of boxes) for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z); C.push([v.dot(rt), v.dot(u2), v.dot(dir)]); }
+    const tan = Math.tan((camera.fov / 2) * D2R), pad = S.mode === 'part' ? 1.45 : 1.1, tx = (tan * view.w / size.h) / pad, dotRoom = S.mode === 'apart' ? 32 : 0, ty = (tan * (view.h - dotRoom) / size.h) / pad;
     let cx = 0, cy = 0, D = 0; const mid = C.reduce((q, c) => q + c[2], 0) / C.length;
     for (let n = 0; n < 6; n++) { // settle the centre and the distance together
       let l = [1e9, 0], r = [-1e9, 0], lo = [1e9, 0], hi = [-1e9, 0]; D = 0;
@@ -97,10 +100,11 @@ function start() {
       for (const [x, y, z] of C) { const q = D - (z - mid), X = (x - cx) / q, Y = (y - cy) / q; if (X < l[0]) l = [X, q]; if (X > r[0]) r = [X, q]; if (Y < lo[0]) lo = [Y, q]; if (Y > hi[0]) hi = [Y, q]; }
       cx += ((l[0] + r[0]) / 2) * D; cy += ((lo[0] + hi[0]) / 2) * D;
     }
+    cy += (dotRoom * tan * D) / size.h; // the numbers sit above the parts
     to.t.copy(rt.multiplyScalar(cx)).addScaledVector(u2, cy).addScaledVector(dir, mid); to.d = Math.max(D, S.mode === 'part' ? 3 : 4);
     // the shortest way round
     while (to.az - cam.az > 180) cam.az += 360; while (to.az - cam.az < -180) cam.az -= 360;
-    cam.zoomTo = 1; if (instant) { Object.assign(cam, {az: to.az, el: to.el, d: to.d, zoom: 1}); cam.t.copy(to.t); }
+    if (!turning) cam.zoomTo = 1; if (instant) { Object.assign(cam, {az: to.az, el: to.el, d: to.d, zoom: 1}); cam.t.copy(to.t); }
     wake();
   }
   const dirOf = (az, elv) => new THREE.Vector3(Math.sin(az * D2R) * Math.cos(elv * D2R), Math.sin(elv * D2R), Math.cos(az * D2R) * Math.cos(elv * D2R));
@@ -147,7 +151,7 @@ const at = [];
   }
   function pick(p) { S.part = p; S.mode = 'part'; sync(); aim(); }
   function whole() { S.part = null; S.mode = 'whole'; S.amount = 0; sync(); aim(); }
-  function apart(k) { const was = S.mode === 'apart' && S.amount > 0.05; S.part = null; S.amount = k; S.mode = k > 0.004 ? 'apart' : 'whole'; sync(); if (!was || k < 0.06) aim(); else wake(); }
+  function apart(k) { const was = S.mode; S.part = null; S.amount = k; S.mode = k > 0.004 ? 'apart' : 'whole'; sync(); if (was !== S.mode) aim(); else wake(); }
   function sync() {
     const d = built[S.dev], T = text[S.dev], i = d.order.indexOf(S.part);
     $$('button', tabs).forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === S.dev));
@@ -162,7 +166,7 @@ const at = [];
   const stopTour = () => { S.auto = null; };
   const step = (n) => { const d = built[S.dev], i = d.order.indexOf(S.part) + n; if (i >= d.order.length || i < 0) whole(); else pick(d.order[i]); };
   $('.itm-prev', ui).onclick = () => step(-1); $('.itm-next', ui).onclick = () => step(1);
-  mainB.onclick = () => { stopTour(); if (S.mode !== 'whole') return whole(); S.auto = {from: performance.now(), ms: calm.matches ? 1 : 2600}; apart(0.02); S.amount = 1; aim(); S.amount = 0.02; };
+  mainB.onclick = () => { stopTour(); if (S.mode !== 'whole') return whole(); S.auto = {from: performance.now(), ms: calm.matches ? 1 : 2600}; apart(0.02); };
   range.oninput = () => { stopTour(); apart(range.value / 100); };
   runB.onclick = () => { S.run = !S.run; sync(); };
 
@@ -173,7 +177,7 @@ const at = [];
     const p = pts.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);
     if (pts.size === 2) { const [a, b] = [...pts.values()], q = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(pinch / q); pinch = q; moved = 99; return; }
-    to.az -= dx * 0.35; cam.az -= dx * 0.35; to.el = clamp(to.el + dy * 0.25, -12, 75); cam.el = to.el; wake();
+    to.az -= dx * 0.35; cam.az -= dx * 0.35; to.el = clamp(to.el + dy * 0.25, -12, 75); cam.el = to.el; aim(false, true);
   });
   const up = (e) => { if (!pts.delete(e.pointerId)) return; pinch = 0; if (e.type === 'pointerup' && moved < 6) { const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera); const h = ray.intersectObject(built[S.dev].root, true).find((x) => x.object.userData.part && x.object.visible); if (h) { stopTour(); pick(h.object.userData.part); } } };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
@@ -208,5 +212,5 @@ const at = [];
   addEventListener('resize', resize); new ResizeObserver(resize).observe(ui);
   S.dev = null; const want = location.hash.slice(1); choose(make[want] ? want : 'pump', true); resize(); aim(true);
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (make[h] && h !== S.dev) choose(h, true); });
-  window.__itm = {wake, S, cam, to, pick, whole, apart, choose, built, frame};
+  window.__itm = {wake, S, cam, to, pick, whole, apart, choose, built, frame, camera, view, size};
 }
