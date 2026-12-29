@@ -1,0 +1,20 @@
+# Technology showcases, newest first. The home page card and /showcases/ read this list:
+# add an entry at the top and both the count and the page update by themselves.
+#   name, url: the showcase and the page that launches it (required)
+#   date: day it was published, YYYY-MM-DD (required)
+#   label: short line above the name
+#   text: two or three sentences on what it does (required)
+#   note: small print, for example where the data comes from
+#   image, image_alt: 1200x630 picture and its description (required)
+#   button: words on the launch button
+#   article: address of the post about it
+- name: "Body Atlas"
+  url: /body-atlas/
+  date: 2026-12-25
+  label: "Digital twin showcase"
+  text: "A free, interactive 3D body that explains a lab report in plain English. It places each blood and urine result on the organ it relates to, and shows it beside the lab range. Take the guided tour or explore freely."
+  note: "Both people, the lab and every value are invented. It is general education, not medical advice. It works on a phone, and it is best on a larger screen."
+  image: /assets/body-atlas/share-vitruvian.jpg
+  image_alt: "The Body Atlas opening view: a translucent body with its organs and vessels, posed like the Vitruvian Man inside a circle and a square"
+  button: "Open the 3D tour"
+  article: /2026/12/25/body-atlas-lab-report-interactive-3d-tour-of-the-body/
