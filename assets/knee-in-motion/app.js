@@ -115,12 +115,12 @@
     meniscus: { tag: 'Meniscus', name: 'Menisci', role: 'Pad the joint', text: 'Two C-shaped pads of fibrocartilage between the thigh bone and the shin bone, thin on the inside edge and thick on the outside. They cushion the joint.', src: [4] },
   };
   const VIEWS = [
-    { id: 'whole', tab: 'Whole leg', title: 'A knee you can move', text: 'Drag the lower leg, or use the slider. Zero degrees is a straight knee, and the number grows as it bends. Tap a label to see what a part does.', src: [], box: [-250, -190, 470, 480], side: { kneecap: [66, -40] }, tags: ['quadriceps', 'kneecap', 'hamstrings'], show: ['angle'] },
+    { id: 'whole', tab: 'Whole leg', title: 'A knee you can move', text: 'Drag the lower leg, or use the slider. Zero degrees is a straight knee, and the number grows as it bends. Tap a label to see what a part does.', src: [], box: [-210, -195, 520, 530], side: { kneecap: [66, -40] }, tags: ['quadriceps', 'kneecap', 'hamstrings'], show: ['angle'] },
     { id: 'front', tab: 'Front', part: 'quadriceps', box: [-262, -120, 130, 130], tags: ['quadriceps', 'kneecap', 'tendon'], show: [] },
     { id: 'back', tab: 'Back', part: 'hamstrings', box: [-262, -80, 130, 170], tags: ['hamstrings', 'meniscus'], show: [] },
     { id: 'cap', tab: 'Kneecap', part: 'kneecap', box: [-95, -85, 118, 105], tags: ['kneecap', 'tendon', 'meniscus'], show: [] },
-    { id: 'lever', tab: 'The lever', title: 'A short lever against a long one', text: 'The tendon pulls about 4 cm from the centre of the knee. A weight at the ankle pulls from much further out, so the tendon has to pull several times harder than the weight.', src: [5], box: [-105, -195, 480, 420], tags: [], show: ['lever'], from: 20 },
-    { id: 'measure', tab: 'Measuring it', title: 'How sure is the number?', text: 'Surgeons and physiotherapists measure how far a knee bends, often after a knee replacement. The shaded band shows how far a second reading has to move, with the tool you pick, before you can be fairly sure the change is real.', src: [6], box: [-250, -150, 470, 480], tags: [], show: ['angle', 'measure'], from: 70 },
+    { id: 'lever', tab: 'The lever', title: 'A short lever against a long one', text: 'The tendon pulls about 4 cm from the centre of the knee. A weight at the ankle pulls from much further out, so the tendon has to pull several times harder than the weight.', src: [5], box: [-105, -195, 520, 530], tags: [], show: ['lever'], from: 20 },
+    { id: 'measure', tab: 'Measuring it', title: 'How sure is the number?', text: 'Surgeons and physiotherapists measure how far a knee bends, often after a knee replacement. The shaded band shows how far a second reading has to move, with the tool you pick, before you can be fairly sure the change is real.', src: [6], box: [-210, -195, 520, 530], tags: [], show: ['angle', 'measure'], from: 70 },
   ];
   const TOOLS = { digital: ['Digital goniometer', 6], long: ['Long-arm goniometer', 10], phone: ['Phone app', 12] };
   const DAILY = [[67, 'Walk normally'], [83, 'Climb stairs'], [90, 'Go down stairs'], [93, 'Stand up from a chair'], [105, 'Tie your shoes']];
@@ -237,11 +237,13 @@
   }
   const SIDE = { quadriceps: [-10, -74], hamstrings: [-6, 78], kneecap: [-4, -70], tendon: [70, -54], meniscus: [-104, 92] };
   function labels() {
-    const [x, y, w] = st.cam, W = stage.clientWidth, H = stage.clientHeight, k = W / w;
+    const [x, y, w] = st.cam, W = stage.clientWidth, H = stage.clientHeight, k = W / w, placed = [];
     for (const n in tags) {
       const b = tags[n], on = !b.hidden; b.lead.style.display = b.dot.style.display = on ? '' : 'none'; if (!on) continue;
       const p = now[n], sx = (p[0] - x) * k, sy = (p[1] - y) * k, bw = b.offsetWidth, bh = b.offsetHeight;
-      const [ox, oy] = (VIEWS[st.view].side || SIDE)[n] || SIDE[n], lx = clamp(sx + ox, bw / 2 + 8, W - bw / 2 - 8), ly = clamp(sy + oy, bh / 2 + 8, H - bh / 2 - 8);
+      const [ox, oy] = (VIEWS[st.view].side || SIDE)[n] || SIDE[n], lx = clamp(sx + ox, bw / 2 + 8, W - bw / 2 - 8), inY = (v) => clamp(v, bh / 2 + 8, H - bh / 2 - 8); let ly = inY(sy + oy);
+      for (const q of placed) if (Math.abs(lx - q[0]) < (bw + q[2]) / 2 + 4 && Math.abs(ly - q[1]) < bh + 4) ly = inY(q[1] + (ly < q[1] ? -1 : 1) * (bh + 6)); // on a narrow screen two labels may not share a spot
+      placed.push([lx, ly, bw]);
       b.style.transform = `translate(${f1(lx - bw / 2)}px,${f1(ly - bh / 2)}px)`;
       b.lead.setAttribute('d', `M${xy(p)}L${f1(lx / k + x)} ${f1(ly / k + y)}`); b.lead.setAttribute('stroke-width', f1(1.4 / k * 10) / 10); b.dot.setAttribute('cx', f1(p[0])); b.dot.setAttribute('cy', f1(p[1])); b.dot.setAttribute('r', 3.4 / k);
     }
