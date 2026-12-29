@@ -56,8 +56,8 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="kicker">Editions, series, papers and guides</p>
-        <h2>Five ways to read us</h2>
+        <p class="kicker">Editions, series, papers, guides and showcases</p>
+        <h2>Six ways to read us</h2>
       </div>
     </div>
     <div class="edition-grid">
@@ -94,6 +94,13 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
         <h3>DPDP for healthcare</h3>
         <p>What India's data protection law asks of hospitals, clinics and labs, in plain language, with a source for every legal statement.</p>
         <span class="edition-meta">{{ dpdp_guides.size }} guides and an analysis &middot; main duties start 13 May 2027</span>
+      </a>
+      {% assign showcases = site.data.showcases %}
+      <a class="edition-card" href="{{ '/showcases/' | relative_url }}">
+        <span class="edition-icon ed-showcases"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B5C6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
+        <h3>Technology showcases</h3>
+        <p>Working demonstrations of healthcare technology to open and try. The first is Body Atlas, a lab report on an interactive 3D body.</p>
+        <span class="edition-meta">{{ showcases.size }} {% if showcases.size == 1 %}showcase{% else %}showcases{% endif %} &middot; latest {{ showcases.first.date | date: "%-d %b %Y" }}</span>
       </a>
     </div>
   </div>

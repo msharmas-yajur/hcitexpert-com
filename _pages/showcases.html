@@ -1,0 +1,42 @@
+---
+layout: default
+title: "Technology showcases"
+permalink: /showcases/
+description: "Working demonstrations of healthcare technology that you can open and try in your browser. The first is Body Atlas, a lab report on an interactive 3D body."
+image: /assets/body-atlas/share-vitruvian.jpg
+---
+{%- assign showcases = site.data.showcases -%}
+<!-- Data: _data/showcases.yml. Add an entry there to add a showcase here and to the count on the home page. -->
+<section class="about-hero dots list-hero">
+  <div class="wrap list-hero-wrap">
+    <div>
+      <p class="kicker">Showcases &middot; HCITExpert</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="lede">{{ page.description }}</p>
+      <p class="list-hero-meta">{{ showcases.size }} {% if showcases.size == 1 %}showcase{% else %}showcases{% endif %} &middot; latest {{ showcases.first.date | date: "%-d %b %Y" }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="posts-section">
+  <div class="wrap showcase-wrap">
+    <div class="showcase-list">
+      {% for s in showcases %}
+      <article class="showcase-card">
+        <a class="showcase-image" href="{{ s.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ s.image | relative_url }}" width="1200" height="630" alt="{{ s.image_alt | escape }}"></a>
+        <div class="showcase-copy">
+          {% if s.label %}<p class="kicker">{{ s.label | escape }}</p>{% endif %}
+          <h2>{{ s.name | escape }}</h2>
+          <p>{{ s.text | escape }}</p>
+          {% if s.note %}<p class="showcase-note">{{ s.note | escape }}</p>{% endif %}
+          <div class="showcase-actions">
+            <a class="btn btn-blue" href="{{ s.url | relative_url }}">{{ s.button | default: "Open it" | escape }}</a>
+            {% if s.article %}<a class="showcase-more" href="{{ s.article | relative_url }}">Read the article</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="list-back"><a href="{{ '/#editions' | relative_url }}">&larr; All editions and series</a></p>
+  </div>
+</section>
