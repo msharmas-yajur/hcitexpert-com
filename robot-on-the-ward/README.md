@@ -1,6 +1,6 @@
 # Robot on the Ward
 
-Source for https://hcitexpert.com/robot-on-the-ward/: Asimov 1, the open source humanoid robot by Menlo Research, takes itself apart, then does four jobs in a clinic and four on a ward. The clinic, the ward and the jobs are invented.
+Source for https://hcitexpert.com/robot-on-the-ward/: Asimov 1, the open source humanoid robot by Menlo Research, takes itself apart, then does four jobs in a clinic and four on a ward, and the reader can drive it. The clinic, the ward and the jobs are invented.
 
 **Licence: CERN-OHL-S-2.0**, because Asimov 1's design files are under it and it asks that work built on them is shared the same way. Read `NOTICE.txt` first: it lists what is covered, what came from the maker and what we changed. three.js and cutaway's code stay MIT. Keep code from other parts of the site out of this folder, or that code comes under this licence too.
 
@@ -16,7 +16,8 @@ Source for https://hcitexpert.com/robot-on-the-ward/: Asimov 1, the open source 
 Rules for the content:
 - Keep both credits at the top of the page, on the showcase card and in `LICENSES.txt`. Name Asimov and Menlo Research only to say what this is. Don't use their logo, and don't suggest that they or any hospital work with us.
 - Say on the card what we drew ourselves. Don't add a part, a hand or a skill that Asimov 1 doesn't have without marking it.
-- Asimov 1 has no hands and walks only while someone drives it, so every room has a driver and people load the tray.
+- Asimov 1 has no hands and walks only while it is driven, so people load the tray and every room has a robot driver, always in a corner: a person, or a console that stands for control software. The reader switches between them.
+- `src/drive.js` lets the reader drive. The idea is Menlo Drive's (https://drive.menlo.ai/), credited on the page. Take no code or models from it.
 - Keep the four marks apart: Done, Only announced, Our imagination, A person's job. Every "Done" and "Only announced" line has its source on the same card. When the text changes, open the source again.
 
 ```
