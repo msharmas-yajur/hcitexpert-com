@@ -53,6 +53,8 @@ Start with five things: a named contact, a list of where patient data sits, a on
 
 NABH also has a free toolkit with forms for small hospitals. [Our article shows how to review it and what to add](/2026/12/28/how-to-review-and-use-nabh-dpdp-guide-small-hospitals/).
 
+**Test yourself:** [five questions on this guide](/dpdp/quiz/#hospital-checklist), or [a tutor for your AI assistant](/dpdp/tutor/).
+
 **Next:** [what the Act asks of a hospital](/dpdp/hospital-duties/), or [back to the DPDP section](/dpdp/).
 
 [act]: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf

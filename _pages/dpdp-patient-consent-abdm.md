@@ -83,6 +83,8 @@ ABDM consent also covers that exchange only. Your registration desk, billing, re
 
 **The two "consent managers" are different things.** ABDM uses the term for the service that handles consent on its own network. Under the DPDP Act, a Consent Manager is a company [registered with the Data Protection Board][pib26] through which people can give, review and withdraw consent. Applications for that opened in November 2026. Don't assume that one counts as the other.
 
+**Test yourself:** [five questions on this guide](/dpdp/quiz/#patient-consent-abdm), or [a tutor for your AI assistant](/dpdp/tutor/).
+
 **Next:** [the readiness checklist](/dpdp/hospital-checklist/), or [back to the DPDP section](/dpdp/).
 
 [act]: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf

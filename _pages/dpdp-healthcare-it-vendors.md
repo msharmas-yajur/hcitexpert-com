@@ -127,6 +127,8 @@ The months are our suggestion.
 - [Digital Personal Data Protection Rules, 2025](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)
 - [CERT-In Directions, 28 April 2022](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf)
 
+**Test yourself:** [five questions on this guide](/dpdp/quiz/#healthcare-it-vendors), or [a tutor for your AI assistant](/dpdp/tutor/).
+
 **Next:** [the guide for health apps](/dpdp/health-apps/), or [back to the DPDP section](/dpdp/).
 
 [act]: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf

@@ -702,3 +702,70 @@ body.filtered .home-papers { display: none; }
 .page-list + .post-article .post-container { max-width: 880px; padding: 0 2rem; }
 .page-list + .post-article .post-body > h2:first-child { margin-top: 1.5rem; }
 @media (max-width: 760px) { .page-list + .post-article .post-container { padding: 0 1rem; } }
+
+/* ── DPDP quiz (/dpdp/quiz/) and tutor (/dpdp/tutor/) ──── */
+.post-body [hidden] { display: none; }
+.quiz { font-family: 'Inter', sans-serif; line-height: 1.55; color: var(--text); margin-bottom: 3.5rem; }
+.quiz h2 { margin: 0 0 1.25rem; outline: 0; }
+.quiz-rounds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.quiz-rounds button { display: flex; flex-direction: column; gap: .35rem; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid #8A87A0; border-radius: 16px; padding: 1.25rem 1.35rem; cursor: pointer; transition: border-color .15s, background .15s; }
+.quiz-rounds button:hover { border-color: var(--blue); background: var(--faint); }
+.quiz-rounds b { font-size: 1.1rem; color: var(--blue); }
+.quiz-rounds span { font-size: .95rem; color: var(--muted); }
+.quiz-rounds i { font-style: normal; font-size: .9rem; font-weight: 600; color: var(--leaf-d); }
+.quiz-rounds i:empty { display: none; }
+.quiz button:focus-visible, .prompt-box:focus-visible, .prompt-copy button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.quiz-round + .quiz-round { margin-top: 3rem; }
+.is-live .quiz-round + .quiz-round { margin-top: 0; }
+.quiz-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1rem; }
+.quiz-bar h2 { margin: 0; }
+.quiz-back { order: 2; font: 600 .95rem 'Inter', sans-serif; color: var(--blue); background: none; border: 0; min-height: 44px; cursor: pointer; }
+.post-body .quiz-questions { margin: 0; padding-left: 1.25rem; }
+.post-body .is-live .quiz-questions { list-style: none; padding: 0; }
+.post-body .quiz-q { margin-bottom: 2.5rem; }
+.is-live .quiz-q { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 2rem; margin-bottom: 1.25rem; }
+.quiz p.quiz-count { font-size: .9rem; color: var(--muted); margin-bottom: .5rem; }
+.quiz .quiz-q h3 { font-size: 1.3rem; line-height: 1.35; margin: 0 0 1.25rem; outline: 0; }
+.quiz-options { display: grid; gap: .65rem; }
+.quiz-options button { font: 500 1rem/1.45 'Inter', sans-serif; text-align: left; color: var(--text); background: #fff; border: 1px solid #8A87A0; border-radius: 12px; padding: .8rem 1rem; min-height: 48px; cursor: pointer; transition: border-color .15s, background .15s; }
+.quiz-options button:hover:not(:disabled) { border-color: var(--blue); background: var(--faint); }
+.quiz-options button:disabled { cursor: default; border-color: var(--border); color: var(--muted); }
+.quiz-options button em { display: block; font-style: normal; font-size: .875rem; font-weight: 600; margin-top: .2rem; }
+.quiz-options button.is-right { border: 2px solid var(--leaf-d); background: #EEF6E6; color: var(--text); }
+.quiz-options button.is-right em { color: var(--leaf-d); }
+.quiz-options button.is-wrong { border: 2px dashed #8A87A0; background: var(--faint); color: var(--text); }
+.quiz:not(.is-live) .quiz-options button { cursor: default; }
+.quiz-answer { margin-top: 1.25rem; }
+.quiz-answer summary { cursor: pointer; font-weight: 600; color: var(--blue); min-height: 44px; display: flex; align-items: center; }
+.is-live .quiz-answer:not([open]), .is-live .quiz-answer summary { display: none; }
+.quiz .quiz-answer p { font-size: 1rem; margin-bottom: .75rem; }
+.quiz-verdict { outline: 0; }
+.quiz .is-live .quiz-verdict, .is-live .quiz-verdict strong { font-size: 1.1rem; }
+.quiz p.quiz-source { font-size: .925rem; margin-bottom: 0; }
+.quiz .quiz-answer a, .quiz-result a { color: var(--blue); }
+.quiz .btn { border: 0; cursor: pointer; font-family: 'Inter', sans-serif; }
+.quiz .btn-ghost { border: 1px solid var(--text); background: none; }
+.quiz-result { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 2rem; }
+.quiz .quiz-result h3 { font-family: var(--serif); font-weight: 500; font-size: 2.25rem; margin: 0 0 1rem; outline: 0; }
+.quiz-result p { font-size: 1rem; margin-bottom: .75rem; }
+.post-body .quiz-result ul { list-style: none; margin: 0 0 1.5rem; }
+.post-body .quiz-result li { border-top: 1px solid var(--border); padding: 1rem 0; margin: 0; display: grid; gap: .3rem; }
+.quiz-result li span { color: var(--muted); }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.quiz-actions .btn { text-align: center; padding-top: .5rem; padding-bottom: .5rem; }
+.post-body .prompt-copy { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; font: 500 1rem/1.5 'Inter', sans-serif; margin: 1.5rem 0 1rem; }
+.prompt-copy .btn { border: 0; cursor: pointer; font-family: 'Inter', sans-serif; }
+.post-body .prompt-box { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 26rem; overflow: auto; background: #fff; border-radius: 12px; font-family: 'Inter', sans-serif; font-size: .925rem; }
+.tutor-sample { font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.6; display: grid; gap: .3rem; margin: 0 0 1.75rem; }
+.tutor-sample dt { font-weight: 600; font-size: .9rem; color: var(--muted); margin-top: .75rem; }
+.tutor-sample dd { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.2rem; margin-right: 3rem; }
+.tutor-sample dt:nth-of-type(2), .tutor-sample dt:nth-of-type(2) + dd { margin-left: 3rem; margin-right: 0; }
+.tutor-sample dt:nth-of-type(2) + dd { background: #ECE6FF; border-color: #ECE6FF; }
+@media (max-width: 640px) {
+  .quiz-rounds { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .quiz-rounds button { padding: 1rem 1.1rem; }
+  .is-live .quiz-q, .quiz-result { padding: 1.25rem; border-radius: 16px; }
+  .quiz .quiz-q h3 { font-size: 1.15rem; }
+  .tutor-sample dd { margin-right: 1rem; }
+  .tutor-sample dt:nth-of-type(2), .tutor-sample dt:nth-of-type(2) + dd { margin-left: 1rem; }
+}

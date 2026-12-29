@@ -143,6 +143,8 @@ We have not found a notification that names anyone yet. A large hospital group s
 - **Research:** the Act doesn't apply to processing needed for research or statistics, if the data isn't used to take a decision about a particular person and the standards in the Rules are met ([section 17(2)][act], [rule 16 and the Second Schedule][rules]). Ethics committee and other research rules still apply.
 - **Work for clients abroad:** if you process data of people outside India under a contract with a foreign client, most of the duties above don't apply. You still have to keep the data secure, and you stay responsible for your own processors ([section 17(1)(d)][act]).
 
+**Test yourself:** [five questions on this guide](/dpdp/quiz/#hospital-duties), or [a tutor for your AI assistant](/dpdp/tutor/).
+
 **Next:** [the readiness checklist](/dpdp/hospital-checklist/), or [back to the DPDP section](/dpdp/).
 
 [act]: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf

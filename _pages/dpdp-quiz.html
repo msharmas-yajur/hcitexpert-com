@@ -1,0 +1,137 @@
+---
+layout: page
+title: "DPDP quiz for healthcare teams"
+permalink: /dpdp/quiz/
+description: "Thirty questions on India's DPDP Act for hospitals, healthcare IT companies, health apps and insurers. Each answer explains why and links to our guide and the official text."
+hero:
+  kicker: "Try it &middot; HCITExpert"
+  lede: "Situations from hospitals, health apps and insurance desks. Pick a round, choose an answer, and see at once what the law says and where."
+  meta: "6 rounds &middot; 5 questions each"
+---
+{%- comment -%}
+  Questions: _data/dpdp_quiz.yml. Without JavaScript the page is a plain list of questions with an
+  answer to open under each; the script below turns it into rounds, one question at a time.
+{%- endcomment -%}
+{%- assign quiz = site.data.dpdp_quiz -%}
+<div class="quiz" id="quiz">
+<div class="quiz-picker" data-quiz-picker hidden>
+<h2 tabindex="-1">Which round fits your work?</h2>
+<div class="quiz-rounds">
+{%- for r in quiz.rounds %}
+<button type="button" data-open="{{ r.id }}"><b>{{ r.title | escape }}</b><span>{{ r.about | escape }}</span><i data-score></i></button>
+{%- endfor %}
+</div>
+</div>
+{% for r in quiz.rounds %}
+<section class="quiz-round" id="{{ r.id }}" data-title="{{ r.title | escape }}" aria-label="{{ r.title | escape }}">
+<div class="quiz-bar"><button type="button" class="quiz-back" data-back hidden>&larr; All rounds</button><h2>{{ r.title | escape }}</h2></div>
+<ol class="quiz-questions">
+{%- for q in r.questions %}
+{%- assign right = q.answer | minus: 1 %}
+<li class="quiz-q" data-answer="{{ right }}">
+<p class="quiz-count" data-count hidden>Question {{ forloop.index }} of {{ r.questions.size }}</p>
+<h3 tabindex="-1">{{ q.q | escape }}</h3>
+<div class="quiz-options">
+{%- for o in q.options %}
+<button type="button">{{ o | escape }}</button>
+{%- endfor %}
+</div>
+<details class="quiz-answer">
+<summary>Show the answer</summary>
+<p class="quiz-verdict" tabindex="-1"><strong data-verdict>Right answer:</strong> <span data-right>{{ q.options[right] | escape }}</span></p>
+<p>{{ q.why | escape }}</p>
+<p class="quiz-source"><a href="{{ r.guide | relative_url }}{% unless q.at == 'top' %}#{{ q.at }}{% endunless %}" target="_blank" rel="noopener">Read this part of the guide</a>{% for c in q.cite %} &middot; <a href="{{ quiz.sources[c.doc] }}" target="_blank" rel="noopener">{% if c.doc == 'act' %}DPDP Act: {% elsif c.doc == 'rules' %}DPDP Rules: {% endif %}{{ c.text | escape }}</a>{% endfor %}</p>
+</details>
+</li>
+{%- endfor %}
+</ol>
+<div class="quiz-next" data-next hidden><button type="button" class="btn btn-blue">Next question</button></div>
+<div class="quiz-result" data-result hidden></div>
+</section>
+{% endfor %}
+</div>
+
+<h2>Want to be tested on your own reasoning?</h2>
+<p>A quiz can only mark the answer you pick. <a href="{{ '/dpdp/tutor/' | relative_url }}">Our DPDP tutor</a> is a prompt for your own AI assistant that asks open questions and works on what you get wrong.</p>
+
+<p><em>Last checked: 27 December 2026. This is general information, not legal advice. Your answers stay in your browser and are gone when you close the page. Seen something that looks wrong? Write to <a href="mailto:info@hcitexpert.com">info@hcitexpert.com</a>.</em></p>
+
+<script>
+(function () {
+  var quiz = document.getElementById('quiz'), $ = function (s, el) { return (el || quiz).querySelector(s); }, all = function (s, el) { return [].slice.call((el || quiz).querySelectorAll(s)); };
+  var picker = $('[data-quiz-picker]'), rounds = all('.quiz-round'), current = null, at = 0, picks = [];
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function address(id) { try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} }
+  function top(el) { el.focus({ preventScroll: true }); var y = quiz.getBoundingClientRect().top; if (y < 0 || y > innerHeight / 2) scrollTo(0, scrollY + y - 90); }
+
+  function showPicker(focus) {
+    current = null; rounds.forEach(function (r) { r.hidden = true; }); picker.hidden = false; address('');
+    if (focus) top($('h2', picker));
+  }
+  function openRound(round, focus) {
+    current = round; at = 0; picks = []; picker.hidden = true;
+    rounds.forEach(function (r) { r.hidden = r !== round; });
+    all('.quiz-q', round).forEach(function (q) {
+      q.classList.remove('is-done');
+      all('.quiz-options button', q).forEach(function (b) { b.disabled = false; b.className = ''; var t = $('em', b); if (t) t.remove(); });
+      $('details', q).open = false;
+    });
+    $('.quiz-questions', round).hidden = false; $('[data-result]', round).hidden = true;
+    address(round.id); showQuestion(focus);
+  }
+  function showQuestion(focus) {
+    var qs = all('.quiz-q', current); qs.forEach(function (q, i) { q.hidden = i !== at; });
+    $('[data-next]', current).hidden = true;
+    if (focus) top($('h3', qs[at]));
+  }
+  function answer(q, button) {
+    if (q.classList.contains('is-done')) return;
+    var options = all('.quiz-options button', q), right = options[+q.dataset.answer], ok = button === right;
+    picks[at] = ok; q.classList.add('is-done');
+    options.forEach(function (b) { b.disabled = true; });
+    right.className = 'is-right'; right.appendChild(make('em', '', ok ? 'Your answer, and right' : 'Right answer'));
+    if (!ok) { button.className = 'is-wrong'; button.appendChild(make('em', '', 'Your answer')); }
+    $('[data-verdict]', q).textContent = ok ? 'That\u2019s right.' : 'Not quite.';
+    $('[data-right]', q).hidden = true;
+    $('details', q).open = true;
+    var next = $('[data-next]', current); next.hidden = false;
+    $('button', next).textContent = at + 1 < all('.quiz-q', current).length ? 'Next question' : 'See your score';
+    $('.quiz-verdict', q).focus({ preventScroll: true });
+    var r = next.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy(0, Math.min(r.bottom - innerHeight + 16, q.getBoundingClientRect().top - 80));
+  }
+  function showResult() {
+    var qs = all('.quiz-q', current), score = picks.filter(Boolean).length, box = $('[data-result]', current), i = rounds.indexOf(current), following = rounds[i + 1];
+    $('.quiz-questions', current).hidden = true; $('[data-next]', current).hidden = true;
+    box.textContent = ''; box.hidden = false;
+    var h = make('h3', '', score + ' of ' + qs.length + ' right'); h.tabIndex = -1; box.appendChild(h);
+    if (score === qs.length) box.appendChild(make('p', '', 'Every answer was right.'));
+    else {
+      box.appendChild(make('p', '', 'Worth another look:')); var list = make('ul');
+      qs.forEach(function (q, n) {
+        if (picks[n]) return;
+        var li = make('li'); li.appendChild(make('span', '', $('h3', q).textContent));
+        li.appendChild(make('b', '', $('[data-right]', q).textContent));
+        li.appendChild($('.quiz-source a', q).cloneNode(true)); list.appendChild(li);
+      });
+      box.appendChild(list);
+    }
+    var row = make('div', 'quiz-actions'), go = make('button', 'btn btn-blue', following ? 'Next round: ' + following.dataset.title : 'Choose another round'), again = make('button', 'btn btn-ghost', 'Try this round again'), round = current;
+    go.type = again.type = 'button';
+    go.onclick = function () { following ? openRound(following, true) : showPicker(true); };
+    again.onclick = function () { openRound(round, true); };
+    row.appendChild(go); row.appendChild(again); box.appendChild(row);
+    $('[data-open="' + current.id + '"] [data-score]').textContent = 'Last score: ' + score + ' of ' + qs.length;
+    top(h);
+  }
+  quiz.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.open) openRound(document.getElementById(b.dataset.open), true);
+    else if (b.hasAttribute('data-back')) showPicker(true);
+    else if (b.closest('.quiz-options')) answer(b.closest('.quiz-q'), b);
+    else if (b.closest('[data-next]')) { at + 1 < all('.quiz-q', current).length ? (at++, showQuestion(true)) : showResult(); }
+  });
+  function fromAddress() { var r = rounds.filter(function (x) { return '#' + x.id === location.hash; })[0]; if (r) { if (r !== current) openRound(r); } else if (current || picker.hidden) showPicker(); }
+  quiz.classList.add('is-live'); all('[data-count], [data-back]').forEach(function (e) { e.hidden = false; });
+  addEventListener('hashchange', fromAddress); fromAddress();
+})();
+</script>
