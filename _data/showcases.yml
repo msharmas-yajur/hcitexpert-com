@@ -8,6 +8,15 @@
 #   image, image_alt: 1200x630 picture and its description (required)
 #   button: words on the launch button
 #   article: address of the post about it
+- name: "Cutaway's Robot Animals"
+  url: /cutaway-robots/
+  date: 2026-12-29
+  label: "Examples by Nyxera0x"
+  text: "A robotic tarantula, piranha and wasp that come apart in 3D. Tap an eye, a leg or a wing to open it, or slide the whole robot apart."
+  note: "These robots are Nyxera0x's own examples from the open source project cutaway, made with whaleyxbt (MIT licence). They are not HCITExpert's work. We used the same method for our infusion pump and CT scanner."
+  image: /assets/cutaway-robots/card.jpg
+  image_alt: "A robotic piranha with an open jaw, glass sides that show its gears, and green fins"
+  button: "Take a robot apart"
 - name: "Knee in Motion"
   url: /knee-in-motion/
   date: 2026-12-29

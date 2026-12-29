@@ -1,0 +1,10 @@
+{
+  "name": "cutaway-robots",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Viewer for the three example robots of cutaway",
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {"three": "0.188.0"},
+  "devDependencies": {"esbuild": "0.28.2"}
+}
