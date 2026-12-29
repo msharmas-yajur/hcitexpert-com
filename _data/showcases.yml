@@ -26,15 +26,24 @@
   image: /assets/blueprint-clinic/share.jpg
   image_alt: "A small clinic seen from above with its roof off, standing on its own blue floor plan"
   button: "Watch it build"
-- name: "Inside the Machine"
-  url: /inside-the-machine/
+- name: "Inside an Infusion Pump"
+  url: /inside-an-infusion-pump/
   date: 2026-12-29
-  label: "3D devices that come apart"
-  text: "Open an infusion pump and a CT scanner in 3D. Tap a part to see what it does, or slide the whole machine apart. Every explanation links to the source it came from."
-  note: "Both designs are invented. It is general education, not medical advice or operating instructions. Built with the method and shape code of cutaway by Nyxera0x and whaleyxbt (MIT licence)."
+  label: "A 3D device that comes apart"
+  text: "Open an infusion pump in 3D and watch its fingers push fluid along the tubing. Tap any of its 11 parts to see what it does, or slide the whole pump apart. Every explanation links to the source it came from."
+  note: "This design is invented. It is general education, not medical advice or operating instructions. Built with the method and shape code of cutaway by Nyxera0x and whaleyxbt (MIT licence)."
+  image: /assets/inside-the-machine/pump-card.jpg
+  image_alt: "An infusion pump pulled apart to show its door, screen, tubing, pumping fingers, control board and case"
+  button: "Take the pump apart"
+- name: "Inside a CT Scanner"
+  url: /inside-a-ct-scanner/
+  date: 2026-12-29
+  label: "A 3D device that comes apart"
+  text: "Open a CT scanner in 3D and see the ring that spins behind its covers. Tap any of its 9 parts to see what it does, or slide the whole scanner apart. Every explanation links to the source it came from."
+  note: "This design is invented. It is general education, not medical advice or operating instructions. Built with the method and shape code of cutaway by Nyxera0x and whaleyxbt (MIT licence)."
   image: /assets/inside-the-machine/card.jpg
   image_alt: "A CT scanner pulled apart to show its table, front cover, rotating ring, X-ray tube and rear cover"
-  button: "Take one apart"
+  button: "Take the scanner apart"
 - name: "Build a CT scanner with light"
   url: /build-a-light-ct-scanner/
   date: 2026-12-29

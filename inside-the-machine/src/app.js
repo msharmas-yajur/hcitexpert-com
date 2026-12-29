@@ -1,4 +1,5 @@
-// Inside the Machine: two invented medical devices that take themselves apart.
+// Inside the Machine: invented medical devices that take themselves apart, one to a page. The page's own
+// <section data-device> says which one; a page with several gets a switch at the top.
 // The method (every part its own group, the whole pose a function of a few numbers, a camera of its own for every
 // part) follows cutaway by Nyxera0x and whaleyxbt, MIT: https://github.com/Nyxera0x/cutaway
 import * as THREE from 'three';
@@ -139,7 +140,8 @@ const at = [];
   }
 
   // ---- state changes
-  const tabs = $('.itm-tabs', ui);
+  const tabs = $('.itm-tabs', ui), ids = Object.keys(text);
+  if (ids.length < 2) { tabs.remove(); ui.classList.add('itm-one'); } // a page of its own for each device: no switch
   for (const id in text) { const b = el('button', '', text[id].name); b.type = 'button'; b.dataset.id = id; b.onclick = () => { stopTour(); choose(id); }; tabs.append(b); }
   function choose(id, instant) {
     if (S.dev) { built[S.dev].root.visible = false; built[S.dev].order.forEach((p) => (built[S.dev].open[p] = 0)); }
@@ -147,7 +149,7 @@ const at = [];
     list.textContent = ''; const ol = el('ol'); list.append(ol);
     d.order.forEach((p, i) => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('i', '', String(i + 1)), el('span', '', text[id].parts[p].name)); b.dataset.p = p; b.onclick = () => { stopTour(); pick(p); }; li.append(b); ol.append(li); });
     makeDots(d); S.part = null; S.mode = 'whole'; S.amount = 0; sync(); aim(true);
-    if (!instant) history.replaceState(null, '', '#' + id);
+    if (!instant && ids.length > 1) history.replaceState(null, '', '#' + id);
   }
   function pick(p) { S.part = p; S.mode = 'part'; sync(); aim(); }
   function whole() { S.part = null; S.mode = 'whole'; S.amount = 0; sync(); aim(); }
@@ -210,7 +212,7 @@ const at = [];
     quiet = busy ? 0 : quiet + 1; awake = quiet < 8 && !document.hidden; if (awake) requestAnimationFrame(frame);
   }
   addEventListener('resize', resize); new ResizeObserver(resize).observe(ui);
-  S.dev = null; const want = location.hash.slice(1); choose(make[want] ? want : 'pump', true); resize(); aim(true);
-  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (make[h] && h !== S.dev) choose(h, true); });
+  S.dev = null; const want = location.hash.slice(1); choose(text[want] ? want : ids[0], true); resize(); aim(true);
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (text[h] && h !== S.dev) choose(h, true); });
   window.__itm = {wake, S, cam, to, pick, whole, apart, choose, built, frame, camera, view, size};
 }
