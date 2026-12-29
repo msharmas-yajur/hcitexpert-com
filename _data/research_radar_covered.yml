@@ -244,6 +244,47 @@ covered:
     skipped:
       - {url: "https://arxiv.org/abs/2612.37602", track: agents, reason: "AlienLab tests agents on altered scientific laws in simulated physics, chemistry, biology and earth science laboratories; general science. Shortlist rank 1, 29 upvotes at as_of."}
 
+  - date: 2026-12-29
+    slug: 2026-12-29-the-research-radar-issue-006-ten-digital-health-preprints-december-2026
+    issue: 006
+    window: {start: 2026-12-15, end: 2026-12-29}
+    as_of: "2026-12-29T13:38Z"
+    pool_size: 898
+    in_scope: 207
+    ranked_by_hf_upvotes: 0
+    papers:
+      - {rank: 1, url: "https://arxiv.org/abs/2612.42787", title: "CILMPLite: A Clinician-Inspired Vision Language Network for the Diagnosis of Potentially Malignant Oral Disorders and Cancer", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 2, url: "https://arxiv.org/abs/2612.44412", title: "MedGlocal-Bench: Evaluating LLM Adaptation to Chinese and International Healthcare Standards Across Languages", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 3, url: "https://arxiv.org/abs/2612.44310", title: "Tomographic supervision expands what models learn from chest radiographs", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 4, url: "https://arxiv.org/abs/2612.41711", title: "MotionV2R: LLM-Assisted Clinical Report Generation from Functional Assessment Videos for Patients with Multiple Sclerosis", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 5, url: "https://arxiv.org/abs/2612.43758", title: "Learning Cancer Treatment Decisions from Scans and Records with AlphaCura", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 6, url: "https://arxiv.org/abs/2612.45103", title: "Auditing Confounds in Medical Classifiers with Calibrated Iterative Falsification Tests", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 7, url: "https://arxiv.org/abs/2612.42580", title: "InquiryDx: Diagnostic-State-Guided Active Evidence Acquisition for Clinical Diagnosis", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 8, url: "https://arxiv.org/abs/2612.36356", title: "Does GPT-6.3 Astra End the Era of Task-Specific Models in Medical Imaging? An Empirical Study Across Multiple Tasks and Datasets", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 9, url: "https://arxiv.org/abs/2612.37758", title: "One Signal for All: Repurposing Photoplethysmography for Disease Risk Assessment Across the Clinical Spectrum", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 10, url: "https://arxiv.org/abs/2612.35774", title: "PathGrow: Learning from Report Errors for Whole-Slide Pathology Reporting", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    version: 3
+    phr_window: {start: 2026-09-30, end: 2026-12-29}
+    phr_as_of: "2026-12-29T13:40Z"
+    phr_pool_size: 2744
+    phr_in_scope: 0
+    phr_papers: []
+    phr_apps:
+      - {name: "Aarogya Setu 2.0", market: India, context: "national health app revamped as a PHR, launched by the Union Health Minister; PIB release of 29 June 2026 (also featured in Issue 001)", sources: ["https://www.pib.gov.in/PressReleasePage.aspx?PRID=2278988&reg=48&lang=1"]}
+      - {name: "Shifa app", market: "Middle East (Oman)", context: "Ministry of Health gateway to the National Unified Health Record; page footer shows Last updated 2026/12/21 and no content date (also featured in Issue 002)", sources: ["https://moh.gov.om/en/other/shifa-app/"]}
+      - {name: "Copilot Health", market: US, context: "Microsoft AI health space within Copilot, announced 12 March 2026; not a standalone app", sources: ["https://microsoft.ai/news/introducing-copilot-health/"]}
+    agents_window: {start: 2026-12-15, end: 2026-12-29}
+    agents_as_of: "2026-12-29T13:41Z"
+    agents_pool_size: 369
+    agents_in_scope: 20
+    agents_papers:
+      - {rank: 2, url: "https://arxiv.org/abs/2612.45214", title: "SteMy: Designing Agentic AI to Support Biology Lab Workflows", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 3, url: "https://arxiv.org/abs/2612.43759", title: "The Laboratory as a World Model: An Agentic Physical AI Platform for Science", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+      - {rank: 4, url: "https://arxiv.org/abs/2612.38052", title: "BG-AGT: Natural Language Driven Agentic Orchestration for End to End Bacterial Comparative Genomics", rank_basis: keyword_relevance_fallback, hf_upvotes: null}
+    skipped:
+      - {url: "https://arxiv.org/abs/2612.44020", track: agents, reason: "Sim-to-Real Distillation and Adapter Scaling for Autonomous Laboratory Agents runs electronic test and measurement instruments, not biomedical science. Shortlist rank 1, 3 upvotes at as_of."}
+    checking: "Restart used (runbook, unattended runs): checker passes 1 to 3 each returned CHANGES REQUIRED on wording and marking; the writer rechecked the whole draft; passes 4 and 5 (new checkers) also returned CHANGES REQUIRED on small wording items, all fixed; pass 6 (a new checker) returned APPROVED with no changes. Six checkers in all, within the limit of three passes plus one restart with three more. The earlier 2026-12-28 held entry concerns a different draft built from a different window."
+
 held:
   - date: 2026-11-21
     reason: "arXiv API unreachable after two attempts (DNS resolution failed: Name or service not known). Do not substitute a hand-picked list."
