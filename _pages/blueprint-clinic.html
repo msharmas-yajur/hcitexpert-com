@@ -1,0 +1,144 @@
+---
+layout: default
+title: "Blueprint Clinic: a floor plan that builds itself in 3D"
+permalink: /blueprint-clinic/
+description: "Watch a small clinic rise out of its floor plan, part by part, then walk through it as a patient would, standing or from a wheelchair. Free and invented."
+image: /assets/blueprint-clinic/share.jpg
+---
+{%- comment -%} Source and build: blueprint-clinic/. The stops' text is read by the script, so edit it here only. {%- endcomment %}
+<link rel="stylesheet" href="{{ '/assets/blueprint-clinic/app.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<!-- preview:start -->
+<div class="bc-head">
+  <p class="kicker">Technology showcase &middot; Floor plan to 3D</p>
+  <h1>A clinic that builds itself from its floor plan</h1>
+  <p class="bc-lede">Watch <span data-bc="parts">2,546</span> parts rise out of a drawing and become a small clinic. Then turn it round, take the roof off, or walk through it as a patient would.</p>
+</div>
+
+<div class="bc" id="blueprint-clinic">
+  <div class="bc-frame">
+    <div class="bc-top">
+    <div class="bc-stage">
+      <img class="bc-still" src="{{ '/assets/blueprint-clinic/still.jpg' | relative_url }}" width="1200" height="680" alt="The finished clinic seen from above with its roof off: a waiting room with a two-height desk, consulting rooms, a lab, a store and a pharmacy, standing on its own floor plan">
+      <canvas tabindex="0" role="img" aria-label="3D model of the clinic. Drag to turn it, or use the arrow keys, plus and minus."></canvas>
+      <div class="bc-ui">
+        <div class="bc-hud"><p class="bc-now">The drawing</p><p class="bc-count"></p><ul class="bc-rows"></ul></div>
+        <div class="bc-pins" hidden></div>
+        <div class="bc-zoom"><button type="button" class="bc-in" aria-label="Move closer">+</button><button type="button" class="bc-out" aria-label="Move back">&minus;</button></div>
+      </div>
+    </div>
+    <div class="bc-card bc-ui" hidden aria-live="polite">
+      <div class="bc-card-top"><span class="bc-card-no"></span><button type="button" class="bc-close" aria-label="End the visit">&times;</button></div>
+      <div class="bc-card-body"><p class="bc-card-title"></p><div class="bc-card-text"></div></div>
+      <div class="bc-card-view">
+        <div class="bc-seg bc-view" role="group" aria-label="View"><div><button type="button" value="stops" aria-pressed="true">From above</button><button type="button" value="eye" aria-pressed="false">Walk inside</button></div></div>
+        <div class="bc-seg bc-eye" role="group" aria-label="Eye height" hidden><div><button type="button" value="1.6" aria-pressed="true">Standing</button><button type="button" value="1.2" aria-pressed="false">In a wheelchair</button></div></div>
+      </div>
+      <div class="bc-card-foot"><button type="button" class="bc-prev">Back</button><button type="button" class="bc-next">Next</button></div>
+    </div>
+    </div>
+    <div class="bc-ui">
+      <div class="bc-bar">
+        <button type="button" class="bc-play" data-state="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M3 1.5v13l11-6.5z"/><path class="i-pause" d="M2.5 1.5h4v13h-4zM9.5 1.5h4v13h-4z"/><path class="i-again" d="M8 2.2V0L3.6 3.3 8 6.6V4.3a4.4 4.4 0 1 1-4.4 4.4H1.5A6.5 6.5 0 1 0 8 2.2z"/></svg><span>Build it</span></button>
+        <div class="bc-track"><div class="bc-ticks" aria-hidden="true"></div><input class="bc-range" type="range" min="0" max="27" step="0.01" value="0" aria-label="Building progress"></div>
+      </div>
+      <div class="bc-tools">
+        <button type="button" class="bc-visit">Start a patient's visit</button>
+        <div class="bc-seg bc-doctors" role="group" aria-label="Number of doctors"><span>Doctors</span><div><button type="button" value="1" aria-pressed="false">1</button><button type="button" value="2" aria-pressed="true">2</button><button type="button" value="3" aria-pressed="false">3</button></div></div>
+        <button type="button" class="bc-roof">Put the roof on</button>
+        <button type="button" class="bc-plan">See the drawing</button>
+      </div>
+    </div>
+    <p class="bc-flat">Your browser can't show the 3D model, so this is a picture of the finished clinic. The visit is described below.</p>
+    <noscript><p class="bc-flat" style="display:block">The 3D model needs JavaScript. This is a picture of the finished clinic, and the visit is described below.</p></noscript>
+  </div>
+  <p class="bc-invented"><strong>This clinic is invented.</strong> It shows what the technique can do. It isn't a design to build from, and no architect or engineer has checked it. The idea comes from <a href="https://github.com/Nyxera0x/blueprint" target="_blank" rel="noopener">blueprint by Nyxera0x</a>, an open source project (<a href="#credit">full credit</a>).</p>
+</div>
+
+<div class="bc-page">
+  <section>
+    <h2>The visit, stop by stop</h2>
+    <ol id="bc-stops">
+      <li data-name="Arrive"><div><h3>Arriving</h3><div class="bc-stop-text"><p>Steps and a ramp lead to the same door. The ramp climbs 30 cm over 3.6 m. The board outside gives the clinic's name in Hindi and English.</p><p class="bc-src">India's standard for consultation clinics asks for a board with the clinic's name in the local language (<a href="https://clinicalestablishments.mohfw.gov.in/sites/default/files/2022-06/9361.pdf" target="_blank" rel="noopener">CEA/Clinic-008</a>, 3.4).</p></div><button type="button" class="bc-go" data-go="0">Show me</button></div></li>
+      <li data-name="Registration"><div><h3>Registration</h3><div class="bc-stop-text"><p>The desk has a high part for people who stand and a low part, 78 cm high, for people who use a wheelchair. The small stand holds a QR code. With the ABHA Scan and Share service, a patient scans the code at the counter and their ABHA profile is shared for registration.</p><p class="bc-src">Scan and Share: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2009483" target="_blank" rel="noopener">Press Information Bureau, 27 February 2024</a>. Two-level desk, 75 to 80 cm for the low part: <a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2023/11/202311291347281424.pdf" target="_blank" rel="noopener">health ministry's accessibility standards</a>, 4.1.</p></div><button type="button" class="bc-go" data-go="1">Show me</button></div></li>
+      <li data-name="Waiting"><div><h3>Waiting</h3><div class="bc-stop-text"><p>The blue bay beside the seats is 1.1 m wide and stays clear for a wheelchair. The token screen shows whose turn it is, so nobody depends on hearing their name.</p><p class="bc-src">1.1 m beside a seat: <a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2023/11/202311291347281424.pdf" target="_blank" rel="noopener">health ministry's accessibility standards</a>, 4.2.</p></div><button type="button" class="bc-go" data-go="2">Show me</button></div></li>
+      <li data-name="Vitals"><div><h3>Vitals</h3><div class="bc-stop-text"><p>A nurse takes height, weight and blood pressure. When the readings go straight into the patient's record, nobody copies them from paper, and the doctor has them before the patient walks in.</p></div><button type="button" class="bc-go" data-go="3">Show me</button></div></li>
+      <li data-name="Consultation"><div><h3>Consultation</h3><div class="bc-stop-text"><p>The door leaves 90 cm clear. Inside, a circle 1.5 m across is kept free so that a wheelchair can turn; on the drawing it is the dashed ring. The doctor's screen stands to one side, so it doesn't come between doctor and patient.</p><p class="bc-src">Door and turning circle: <a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2023/11/202311291347281424.pdf" target="_blank" rel="noopener">health ministry's accessibility standards</a>, 5.1.</p></div><button type="button" class="bc-go" data-go="4">Show me</button></div></li>
+      <li data-name="Lab"><div><h3>Samples and lab</h3><div class="bc-stop-text"><p>Blood is drawn in the chair and tested on the bench behind it. A barcode on each tube ties the result to the right patient, and the result goes back to the doctor's screen.</p></div><button type="button" class="bc-go" data-go="5">Show me</button></div></li>
+      <li data-name="Store"><div><h3>Store and power, staff only</h3><div class="bc-stop-text"><p>Patients don't see this room, but the clinic depends on it: the vaccine fridge, the batteries for power cuts and the network cabinet. The yellow line along the corridor is the network. Follow it and you reach every screen.</p><p class="bc-src">India's immunisation handbook keeps vaccines at primary health centres between +2 and +8 &deg;C and has staff note the temperature twice a day (<a href="https://mohfw.gov.in/sites/default/files/Unit4ColdChainandLogisticsManagement.pdf" target="_blank" rel="noopener">Handbook for Medical Officers, unit 4</a>).</p></div><button type="button" class="bc-go" data-go="6">Show me</button></div></li>
+      <li data-name="Pharmacy"><div><h3>Pharmacy</h3><div class="bc-stop-text"><p>The prescription can reach this counter before the patient does. The counter is 94 cm at its highest, with a lower part beside it.</p><p class="bc-src">Not more than 1 m: <a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2023/11/202311291347281424.pdf" target="_blank" rel="noopener">health ministry's accessibility standards</a>, 5.6.</p></div><button type="button" class="bc-go" data-go="7">Show me</button></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How a drawing becomes a building</h2>
+    <div class="bc-how">
+      <dl>
+        <dt>Numbers first</dt><dd>The plan is a short list of numbers: rooms, walls, doors, furniture. The drawing and the building are both made from it, so they always match.</dd>
+        <dt>Every part on its own</dt><dd>Each block, floor board, chair and cable is a separate part, placed by code. Nothing was modelled by hand.</dd>
+        <dt>In building order</dt><dd>Groundwork, floors, walls, doors, furniture, equipment, network, ramp, roof. Each group flashes its own colour as it lands.</dd>
+        <dt>Change a number, get a new clinic</dt><dd>Choose one, two or three doctors. The building grows by a room, the waiting area gains seats, and every part is placed again.</dd>
+        <dt>Why try this for a clinic?</dt><dd>A floor plan is hard to read. A model that nurses, patients and wheelchair users can walk through lets them point out problems while they are still lines on a drawing.</dd>
+      </dl>
+      <table class="bc-table">
+        <caption>The numbers behind the clinic you see now: <span data-bc="area">153</span> square metres and <span data-bc="seats">17</span> waiting seats. Sizes are in metres, from wall line to wall line.</caption>
+        <thead><tr><th scope="col">Room</th><th scope="col">Wide</th><th scope="col">Deep</th><th scope="col">m&sup2;</th></tr></thead>
+        <tbody id="bc-rooms"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bc-credit" id="credit">
+    <h2>Credit</h2>
+    <div class="bc-text">
+      <p>This showcase is based on <a href="https://github.com/Nyxera0x/blueprint" target="_blank" rel="noopener">blueprint by Nyxera0x</a>, an open source project that turns a sketch, a floor plan or a few pictures into a 3D house and films the house building itself.</p>
+      <p>We took its ideas: numbers before shapes, every part separate, parts that flash as they land, clay that turns to colour, and a camera that starts straight above the drawing. We rewrote its camera and timing methods for the browser.</p>
+      <p>What is different: the original makes a lifelike film in Blender, with sound. Ours is drawn live on your device in simple shapes and plain colours, so you can turn it, change it and walk through it. It is a clinic, not a house, and we used none of the original's houses, pictures, materials or sounds.</p>
+      <p>blueprint is copyright 2026 Nyxera0x and whaleyxbt, used under the <a href="{{ '/assets/blueprint-clinic/LICENSE-blueprint.txt' | relative_url }}">MIT licence</a>. The 3D drawing uses <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>, also under the MIT licence.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <p class="bc-text">We read these on 29 December 2026. The accessibility standards are the final text, which the health ministry notified on 4 May 2023 for government and private hospitals and other healthcare institutions. The sizes on this page come from it.</p>
+    <ul class="bc-sources">
+      <li><a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2023/11/202311291347281424.pdf" target="_blank" rel="noopener">Accessibility Standards for Healthcare</a>, Ministry of Health and Family Welfare, Gazette of India, 9 May 2023 (notification of 4 May 2023)</li>
+      <li><a href="https://clinicalestablishments.mohfw.gov.in/sites/default/files/2022-06/9361.pdf" target="_blank" rel="noopener">Clinical Establishment Act Standards for Clinic / Polyclinic, only consultation</a> (CEA/Clinic-008)</li>
+      <li><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2009483" target="_blank" rel="noopener">ABHA based Scan and Share service facilitates 2 crore instant OPD registrations</a>, Press Information Bureau, 27 February 2024</li>
+      <li><a href="https://mohfw.gov.in/sites/default/files/Unit4ColdChainandLogisticsManagement.pdf" target="_blank" rel="noopener">Immunization Handbook for Medical Officers, unit 4: cold chain and logistics management</a></li>
+    </ul>
+    <p class="list-back" style="margin-top:2rem"><a href="{{ '/showcases/' | relative_url }}">&larr; All technology showcases</a></p>
+  </section>
+</div>
+<!-- preview:end -->
+<script type="module" src="{{ '/assets/blueprint-clinic/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page.url | absolute_url }}#app",
+      "name": "Blueprint Clinic",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "image": "{{ page.image | absolute_url }}",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. The 3D view needs WebGL.",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "isBasedOn": "https://github.com/Nyxera0x/blueprint",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Technology showcases", "item": "{{ '/showcases/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": "Blueprint Clinic", "item": "{{ page.url | absolute_url }}" }
+      ]
+    }
+  ]
+}
+</script>

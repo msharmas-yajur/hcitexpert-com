@@ -1,0 +1,60 @@
+---
+layout: default
+title: "Hospital Simulator: One Patient's Journey, Live"
+permalink: /hospital-simulator/
+description: "Watch a toy hospital run itself. Follow one invented patient from triage to surgery to going home, and see what each step writes to her health record."
+image: /assets/hospital-simulator/share.jpg
+full_bleed: true
+---
+<link rel="stylesheet" href="{{ '/assets/hospital-simulator/app.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<style>
+  body.full-bleed { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #dcd8f5; }
+  body.full-bleed .site-header { flex: none; }
+  body.full-bleed main { flex: 1; min-height: 0; }
+  #hospital-simulator { height: 100%; min-height: 0; }
+  .hs-intro { max-width: 640px; margin: 0 auto; padding: 48px 24px; color: #17152e; }
+  .hs-intro h1 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 2.2rem; line-height: 1.15; margin-bottom: 1rem; }
+  .hs-intro p { line-height: 1.6; margin-bottom: .8rem; }
+  .hs-intro a { color: #4500c8; text-decoration: underline; }
+</style>
+<div id="hospital-simulator" data-still="{{ '/assets/hospital-simulator/still.jpg' | relative_url }}?v={{ site.time | date: '%s' }}" data-licences="{{ '/assets/hospital-simulator/LICENCES.txt' | relative_url }}">
+  <div class="hs-intro">
+    <h1>Hospital Simulator: one patient's journey, live</h1>
+    <p>A toy hospital that runs itself in your browser. You follow Meera, an invented patient with appendicitis, through ten steps: arrival, triage, registration, examination, scan, decision, surgery, recovery, the ward and going home. At each step you see what gets written to her health record.</p>
+    <p>The hospital, the people and every number are invented. It is general education, not medical advice.</p>
+    <p>The idea and format come from <a href="https://github.com/Nyxera0x/simulator">simulator by Nyxera0x</a>, an open-source project under the MIT licence.</p>
+    <noscript><p>The simulator needs JavaScript.</p></noscript>
+  </div>
+</div>
+<script type="module" src="{{ '/assets/hospital-simulator/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page.url | absolute_url }}#app",
+      "name": "Hospital Simulator",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "image": "{{ page.image | absolute_url }}",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. The 3D view needs WebGL.",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "isBasedOn": "https://github.com/Nyxera0x/simulator",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Technology showcases", "item": "{{ '/showcases/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": "Hospital Simulator", "item": "{{ page.url | absolute_url }}" }
+      ]
+    }
+  ]
+}
+</script>

@@ -1,0 +1,120 @@
+---
+layout: page
+title: "Build a CT Scanner with Light"
+permalink: /build-a-light-ct-scanner/
+description: "Make a small, safe CT scanner with a phone, a cool LED light and a turntable. It uses light instead of X-rays, and shows how a real CT scanner makes its pictures."
+image: /assets/light-ct/share.jpg
+hero:
+  kicker: "Technology showcases &middot; Build it yourself"
+  lede: "A real CT scanner uses X-rays. This one uses a cool LED light, a phone and a turntable, and it sees inside a gummy sweet the same way."
+  meta: "Light only. Never X-rays, never people or animals."
+---
+<style>
+  .ct-sim { margin: 1.5rem 0 2rem; padding: 1.25rem; border-radius: 20px; background: #0D0B26; color: #fff; }
+  .ct-sim .sim-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .ct-sim figure { margin: 0; }
+  .ct-sim canvas { width: 100%; aspect-ratio: 1; display: block; border-radius: 12px; }
+  .ct-sim figcaption { margin-top: .5rem; font-size: .95rem; color: #D9D4F7; text-align: left; font-style: normal; }
+  .ct-sim .sim-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1rem; }
+  .ct-sim button { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid #5B4FA8; background: none; color: #fff; font: 600 .95rem Inter, sans-serif; cursor: pointer; }
+  .ct-sim button[aria-pressed=true], .ct-sim .sim-play { background: #EADF4A; border-color: #EADF4A; color: #1E0A5C; }
+  .ct-sim label { display: flex; align-items: center; gap: .6rem; min-height: 44px; font: 400 .95rem Inter, sans-serif; }
+  .ct-sim .sim-views { flex: 1 1 260px; } .ct-sim input[type=range] { flex: 1; min-width: 120px; accent-color: #EADF4A; height: 32px; }
+  .ct-sim input[type=checkbox] { width: 22px; height: 22px; accent-color: #EADF4A; }
+  .ct-sim .sim-n { font: 500 .9rem 'JetBrains Mono', monospace; min-width: 5.5em; }
+  .ct-sim :focus-visible { outline: 3px solid #EADF4A; outline-offset: 2px; }
+  .ct-warn { margin: 0 0 1.75rem; padding: 1.25rem 1.4rem; border-radius: 16px; background: #FFF6D6; border: 1px solid #E7CF6A; }
+  .ct-warn p:last-child, .ct-warn ul:last-child { margin-bottom: 0; }
+</style>
+
+<div class="ct-warn" role="note">
+<p><strong>Use light only.</strong> Never try to build an X-ray scanner. X-rays are ionising radiation, and real scanners need shielding and official approval. In India, a CT unit needs a licence from the <a href="https://aerb.gov.in/english/consenting-process-in-radiation-facilities">Atomic Energy Regulatory Board</a>, and so does making X-ray equipment for sale.</p>
+<ul>
+<li>This scanner is for small objects. Never put a person or an animal in it.</li>
+<li>Its pictures are for learning. They say nothing about anyone's health.</li>
+<li><strong>Use a small LED light that stays cool.</strong> Other bulbs get hot, and could set the paper or the box on fire. If your light feels hot, switch it off and use a different one.</li>
+<li>Never leave the light switched on unattended.</li>
+<li>Never use a laser, and don't stare into the light.</li>
+<li>Children should build it with an adult.</li>
+</ul>
+</div>
+
+<h2 id="how-it-works">How views become a slice</h2>
+<p>One photo through a sweet shows a shadow. It can't tell you how deep anything is. A CT scanner takes the shadow from many sides, then smears each one back across the picture. Where the shadows agree, the inside appears.</p>
+<p>Try it. Move the slider and watch the picture on the right form.</p>
+
+<div class="ct-sim" id="ct-sim" hidden>
+  <div class="sim-two">
+    <figure><canvas class="sim-real" role="img" aria-label="The made-up object, cut through the middle"></canvas><figcaption>The object, cut through</figcaption></figure>
+    <figure><canvas class="sim-made" role="img" aria-label="The picture built from the views"></canvas><figcaption>What the scanner works out</figcaption></figure>
+  </div>
+  <div class="sim-row"><label class="sim-views"><span class="sim-n">6 views</span><input type="range" min="0" max="12" value="4" aria-label="Number of views"></label><button type="button" class="sim-play">Play</button></div>
+  <div class="sim-row"><button type="button" data-thing="sweet" aria-pressed="true">Gummy sweet</button><button type="button" data-thing="lemon" aria-pressed="false">Lemon slice</button><button type="button" data-thing="mystery" aria-pressed="false">Mystery</button><label><input type="checkbox" class="sim-sharp" checked> Sharpen</label></div>
+</div>
+<noscript><p>The interactive picture needs JavaScript. The rest of the guide works without it.</p></noscript>
+
+<p>Untick Sharpen to see the plain smear. The sharpened version is called filtered back projection. The college scanner described below uses the same method.</p>
+
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li><strong>A camera that stays still:</strong> a phone or webcam on a stand.</li>
+<li><strong>An even light:</strong> a small LED light that stays cool, behind a sheet of thin white paper. No other kind of bulb.</li>
+<li><strong>A turntable:</strong> a jar lid or small turning tray, with our <a href="{{ '/assets/light-ct/dial.svg' | relative_url }}">printable dial</a> under it.</li>
+<li><strong>A dark box:</strong> a cardboard box lined with black paper, to keep room light out.</li>
+<li><strong>Something small to scan:</strong> it has to let light through. A gummy sweet works well, and so does a thin slice of lemon.</li>
+<li><strong>A cork and some toothpicks:</strong> to hold the object up.</li>
+<li><strong>A computer:</strong> to run our free <a href="{{ '/assets/light-ct/light_ct.py' | relative_url }}" download>slicing program</a>.</li>
+</ul>
+<p>You may have most of this already. If you want the turntable to move by itself, both published versions with a parts list below use a NEMA 17 stepper motor.</p>
+
+<h2 id="build-it">Build it</h2>
+<ol>
+<li>Line the box with black paper. Cut a hole for the camera at one end.</li>
+<li>Put the cool LED light at the other end, with the white paper in front of it. Leave a gap, so the light touches neither the paper nor the box. The paper should glow evenly. Switch the light off whenever you leave it.</li>
+<li>Print the dial and fix it to the base. Put the turntable on top, with a pointer that shows the marks.</li>
+<li>Place the turntable close to the paper, and the camera as far back as the box allows. Zoom in until the turntable fills the view.</li>
+<li>Push the toothpicks into the cork and stand it in the middle of the turntable. Turn it once by hand. The object should stay upright and near the middle of the picture.</li>
+<li>Lock the focus and the exposure on the phone, so every photo has the same brightness.</li>
+</ol>
+
+<h2 id="take-the-photos">Take the photos</h2>
+<ol>
+<li>With nothing on the turntable, take one photo. Name it <code>empty.jpg</code>.</li>
+<li>Add the object and take a photo.</li>
+<li>Turn the dial by one mark, which is 5 degrees, and take the next. Always turn the same way.</li>
+<li>Carry on for a full turn. That makes 72 photos.</li>
+<li>Copy them to a folder called <code>photos</code>, in JPG format and in order.</li>
+</ol>
+<p>More photos make a cleaner picture. The published scanners take 180 or 200 in a full turn.</p>
+
+<h2 id="make-the-slices">Make the slices</h2>
+<p>Install <a href="https://www.python.org/downloads/">Python</a>, download <a href="{{ '/assets/light-ct/light_ct.py' | relative_url }}" download>light_ct.py</a>, and put it next to your <code>photos</code> folder and <code>empty.jpg</code>. This step needs a computer, not a phone. The file must be called <code>light_ct.py</code>, so if your browser saved it as <code>light_ct.py.txt</code>, rename it. Then run these two lines:</p>
+<pre><code>python3 -m pip install numpy pillow
+python3 light_ct.py photos --empty empty.jpg</code></pre>
+<p>On Windows, type <code>python</code> instead of <code>python3</code>. The slices appear in a new folder called <code>slices</code>, from the top of the object to the bottom. Your photos stay on your computer.</p>
+<figure><img src="{{ '/assets/light-ct/test-slices.jpg' | relative_url }}" width="1200" height="430" alt="Two test slices of a made-up round object with a dense spot and a hollow. The slice from 24 photos is full of streaks. The slice from 200 photos is clean."><figcaption>The program's output for a made-up object: the same slice from 24, 72 and 200 test photos.</figcaption></figure>
+
+<h2 id="if-it-looks-wrong">If it looks wrong</h2>
+<ul>
+<li><strong>Everything is doubled or has a tail:</strong> the program guessed the middle wrong. Add <code>--centre</code> and the column number, and try a few values near the one it printed.</li>
+<li><strong>Lots of streaks:</strong> take more photos, in equal steps.</li>
+<li><strong>Bright edges:</strong> the light bends at the surface of the object. Flatter and thinner objects do better.</li>
+<li><strong>A solid shape with nothing inside:</strong> the object blocks the light. Try something clearer or thinner.</li>
+<li><strong>Left and right are swapped:</strong> you turned the other way. The slice is still correct, only mirrored.</li>
+</ul>
+
+<h2 id="what-it-cannot-do">What it can and can't show</h2>
+<p>Light only passes through thin or clear things, so this scanner can't see inside a phone, a bone or a box. For an object that blocks light, the best it can find is the outer shape. That is the reason hospitals use X-rays.</p>
+
+<h2 id="published-scanners">Go further: three published scanners</h2>
+<ul>
+<li><strong><a href="https://science-on-stage.eu/material/tomography-school-optical-ct-scanner-lego-and-arduino">School scanner, Greece</a>:</strong> Michalis Orfanakis uses Lego or Arduino, a webcam and two polarising filters to scan gummy bears in 180 photos.</li>
+<li><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12808011/">College scanner, United States</a>:</strong> a team at Rensselaer Polytechnic Institute scanned a lemon slice in 200 photos. Its parts cost about $705, and $600 of that is the camera and lens.</li>
+<li><strong><a href="https://www.sciencedirect.com/science/article/pii/S2949673X22000018">Kitchen-Based Light Tomography</a>:</strong> Emanuel Larsson, Doga G&uuml;rsoy and Stephen Hall built theirs around a Raspberry Pi. They put the cost at 150 to 1,000 euros, against about 37,000 euros for a teaching scanner that uses X-rays. Their software is open source.</li>
+</ul>
+
+<h2 id="about-this-guide">About this guide</h2>
+<p>We wrote these steps in our own words from the three projects above. We tested the slicing program on photos made by a computer, and we have not yet built this exact set-up ourselves. If you build one, <a href="{{ '/contact-us/' | relative_url }}">tell us how it went</a>.</p>
+<p>Want to see the real machine? <a href="{{ '/inside-the-machine/#ct' | relative_url }}">Take a CT scanner apart in 3D</a>.</p>
+<p>Last checked: 29 December 2026.</p>
+<script src="{{ '/assets/light-ct/sim.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
