@@ -141,7 +141,7 @@ export function createScene(canvas, { onFrame, small }) {
     if (!S.dirty) return false;
     S.dirty = false;
     const visit = S.mode === 'stops' || S.mode === 'eye'; patient.visible = S.mode === 'stops'; dots.visible = visit; if (visit) showDots(Math.max(0, Math.ceil(S.walkTo))); if (patient.visible) { const [i, u] = walker(S.walk, P); patient.position.copy(P); }
-    placeCamera(dt); renderer.render(scene, camera); onFrame(info); return true;
+    placeCamera(dt); renderer.render(scene, camera); onFrame(info); if (S.shiftTo !== shift) S.dirty = true; return true;
   }
   const smooth01 = (x) => clamp(x);
   function resize(w, h, dpr) { vw = w; vh = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); camera.aspect = w / h; S.dirty = true; }
