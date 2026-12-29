@@ -2,16 +2,16 @@
 .bc-head { max-width: var(--max-w); margin: 0 auto; padding: 2rem 2rem 1.25rem; }
 .bc-head h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
 .bc-head .bc-lede { margin-top: .6rem; font-size: 1.125rem; line-height: 1.6; color: #4A4862; max-width: 80ch; }
-.bc { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem; scroll-margin-top: 80px; }
+.bc { max-width: 1560px; margin: 0 auto; padding: 0 1.5rem; scroll-margin-top: 72px; }
 .bc button, .bc-go { font-family: inherit; font-size: 1rem; cursor: pointer; }
 .bc button:focus-visible, .bc canvas:focus-visible, .bc-page button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .bc-frame { border: 1px solid var(--border); border-radius: 20px; background: #fff; overflow: hidden; }
 .bc-top { position: relative; }
-.bc-stage { position: relative; height: clamp(420px, calc(100vh - 330px), 700px); background: #E9E6F5; overflow: hidden; }
+.bc-stage { position: relative; height: clamp(400px, calc(100vh - 330px), 860px); background: #E9E6F5; overflow: hidden; }
 .bc-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .4s; }
 .bc-stage canvas:active { cursor: grabbing; }
 .bc.is-live .bc-stage canvas { opacity: 1; }
-.bc-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bc-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .bc.is-live .bc-still { display: none; }
 .bc:not(.is-live) .bc-ui, .bc-card[hidden] { display: none; }
 .bc-flat { display: none; padding: 1rem 1.25rem; line-height: 1.6; color: #4A4862; }
@@ -67,7 +67,16 @@
 .bc-seg button { min-width: 46px; min-height: 42px; padding: 0 .95rem; border: 0; background: transparent; color: var(--text); font-weight: 600; font-size: .95rem; }
 .bc-seg button + button { border-left: 1px solid #C9C5DC; }
 .bc-seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
-.bc-invented { margin: .9rem .25rem 0; font-size: .95rem; line-height: 1.55; color: var(--muted); }
+.bc-invented { max-width: calc(var(--max-w) - 4rem); margin: .9rem auto 0; font-size: .95rem; line-height: 1.55; color: var(--muted); }
+
+/* a wide screen: a shorter heading and the controls in one row leave more of the height to the model */
+@media (min-width: 1240px) {
+  .bc-head { max-width: 1560px; padding: .9rem 1.5rem .8rem; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2.5rem; align-items: center; } .bc-head .kicker { grid-column: 1 / -1; } .bc-head h1 { font-size: 2.25rem; } .bc-head .bc-lede { max-width: 68ch; margin-top: 0; font-size: 1rem; line-height: 1.5; }
+  .bc-stage { height: clamp(400px, calc(100vh - 254px), 960px); }
+  .bc-controls { display: flex; align-items: center; } .bc:not(.is-live) .bc-controls { display: none; }
+  .bc-bar { flex: 1; min-width: 0; padding: .8rem 0 .8rem 1.25rem; } .bc-tools { flex-wrap: nowrap; white-space: nowrap; padding: .8rem 1.25rem; }
+}
+@media (min-width: 1240px) and (max-width: 1340px) { .bc-head { column-gap: 1.75rem; } .bc-head h1 { font-size: 2.1rem; } .bc-head .bc-lede { font-size: .95rem; } .bc-bar { gap: .9rem; } .bc-play { min-width: 0; padding: 0 1.1rem; } .bc-tools { gap: .5rem; } .bc-tools > button { padding: 0 .9rem; } }
 
 /* the visit card */
 .bc-card { position: absolute; top: 1rem; left: 1rem; bottom: 1rem; width: 350px; display: flex; flex-direction: column; background: rgba(255,255,255,.97); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
