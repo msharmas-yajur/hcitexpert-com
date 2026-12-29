@@ -1,0 +1,10 @@
+{
+  "name": "inside-the-machine",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Inside the Machine: an infusion pump and a CT scanner that take themselves apart",
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {"three": "0.188.0"},
+  "devDependencies": {"esbuild": "0.28.2"}
+}
