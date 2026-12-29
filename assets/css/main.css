@@ -529,6 +529,27 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
   .posts-side { position: static; }
 }
 
+/* About page: founder editor's profile */
+#author { scroll-margin-top: 72px; }
+.profile { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem 3rem; margin-top: 1.5rem; }
+.profile-copy p { margin-top: 1.1rem; font-size: 1.05rem; line-height: 1.7; color: #4A4862; }
+.profile-copy .profile-lead { margin-top: 0; font-family: var(--serif); font-size: 1.45rem; line-height: 1.45; color: var(--text); }
+.profile-copy p a:not(.btn) { color: var(--blue); font-weight: 600; }
+.profile-copy .btn { color: #fff; }
+.profile-copy .profile-link { margin-top: 1.6rem; }
+.profile h3 { font-family: var(--serif); font-weight: 500; font-size: 1.4rem; }
+.profile-side { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem; align-self: start; }
+.profile-side .news { margin-top: 1.25rem; margin-left: 6px; }
+.profile-side .news li { padding-left: 1.5rem; }
+.profile-side .news li:last-child { padding-bottom: 0; }
+.profile-side .news + h3 { margin-top: 1.75rem; }
+.profile-side .news-who { font-size: .95rem; }
+.profile-side > p { margin-top: .5rem; line-height: 1.6; color: #4A4862; }
+.profile-work { grid-column: 1 / -1; background: var(--faint); border-radius: 20px; padding: 1.75rem; }
+.profile-work ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .7rem 2.5rem; margin: 1rem 0 0; padding-left: 1.1rem; line-height: 1.55; color: #4A4862; }
+.profile-work li::marker { color: var(--leaf); }
+@media (max-width: 880px) { .profile, .profile-work ul { grid-template-columns: minmax(0, 1fr); } }
+
 /* About page: brand FAQ */
 .faq-list { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem 2rem; margin:1.25rem 0 0; }
 .faq-item { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.25rem; }
