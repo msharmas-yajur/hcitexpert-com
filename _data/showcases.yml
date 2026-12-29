@@ -8,6 +8,15 @@
 #   image, image_alt: 1200x630 picture and its description (required)
 #   button: words on the launch button
 #   article: address of the post about it
+- name: "DPDP tutor"
+  url: /dpdp/tutor/
+  date: 2026-12-29
+  label: "AI tutor showcase"
+  text: "A free prompt that turns your own AI assistant into a strict tutor on India's data protection law for healthcare. It asks one question at a time, works on what you get wrong, and marks each topic from 0 to 5."
+  note: "It is general information, not legal advice, and an AI assistant can make mistakes. There is also a quiz that needs no AI."
+  image: /assets/images/dpdp-tutor-card.png
+  image_alt: "A short lesson: the tutor asks whether a ransomware attack that stole nothing must be reported, the learner says no, and the tutor asks a narrower question"
+  button: "Get the tutor prompt"
 - name: "Body Atlas"
   url: /body-atlas/
   date: 2026-12-25

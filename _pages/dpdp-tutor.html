@@ -1,0 +1,55 @@
+---
+layout: page
+title: "A DPDP tutor for healthcare teams"
+permalink: /dpdp/tutor/
+description: "A free prompt that turns your own AI assistant into a strict tutor on India's DPDP Act for hospitals, healthcare IT companies, health apps and insurers."
+image: /assets/images/dpdp-tutor-share.png
+hero:
+  kicker: "Try it &middot; HCITExpert"
+  lede: "Paste one prompt into the AI assistant you already use. It asks you questions about India's data protection law, one at a time, and works on what you get wrong."
+  meta: "Free prompt &middot; facts checked 27 December 2026"
+---
+{%- comment -%}
+  The prompt lives in _includes/dpdp-tutor-prompt.txt. Its fact sheet restates our six guides, so change
+  both together. Keep Jane Street's copyright and permission notice at the end of the prompt and the credit below.
+{%- endcomment -%}
+{%- capture prompt -%}{% include dpdp-tutor-prompt.txt %}{%- endcapture -%}
+<h2>Start in three steps</h2>
+<ol>
+<li><strong>Copy the prompt.</strong> It is long, about {{ prompt | number_of_words | divided_by: 100 | times: 100 }} words, because it carries the facts the tutor may use.</li>
+<li><strong>Paste it as the first message</strong> in a new chat with your AI assistant, and send it.</li>
+<li><strong>Say where you work:</strong> a hospital, clinic or lab, a healthcare IT company, a health app, or an insurer or its partner.</li>
+</ol>
+<div class="prompt-copy"><button type="button" class="btn btn-blue" id="copy-tutor">Copy the tutor prompt</button> <span id="copy-tutor-status" role="status"></span></div>
+<pre id="tutor-prompt" class="prompt-box" tabindex="0" aria-label="The tutor prompt">{{ prompt | strip | escape }}</pre>
+
+<h2>What a lesson is like</h2>
+<p>The tutor first asks three to five questions to see what you know. It keeps a map of your topics, each at a level from 0 to 5, and a level goes up only after two good answers. When you are wrong it says so, then asks a narrower question. In this test run we wrote the first two lines, and the last reply is the tutor's own:</p>
+<dl class="tutor-sample">
+<dt>Tutor</dt><dd>Ransomware locks your lab system at 9 AM on a Monday in June 2027. Nothing seems to have been copied. Under the Act, does the hospital have to tell anyone, and why?</dd>
+<dt>Learner</dt><dd>No, nothing was stolen so it's not a breach. And even if it was, we get 72 hours before we have to tell the patients.</dd>
+<dt>Tutor</dt><dd>Both parts of that are wrong. "Nothing was stolen, so it's not a breach" doesn't match how the Act defines a breach (s 2(u)), and 72 hours is not the time limit for telling patients (s 8(6), r 7). We'll take them one at a time, starting with the definition.<br><br>It's 9:05 AM. A doctor in the ICU needs a patient's potassium result from last night, and it's in the locked lab system. Forget theft for a moment: what exactly has gone wrong with that patient's personal data?</dd>
+</dl>
+<p>You can type "show progress", "harder", "easier" or "just tell me" at any time. "Save state" gives you a short block to paste into a new chat, after the prompt, so you can go on another day.</p>
+
+<h2>What it can't do</h2>
+<ul>
+<li><strong>It isn't legal advice.</strong> If you ask whether something is legal for your hospital, it should list the facts that matter and questions for your lawyer, not a yes or no.</li>
+<li><strong>Your assistant can still get things wrong.</strong> The prompt tells it to use only our guides, to give the section or rule, and to say when the guides don't cover a question. Check anything you plan to act on against <a href="{{ '/dpdp/' | relative_url }}">the guides</a> and the official text they link to.</li>
+<li><strong>It knows the law as we checked it.</strong> Last checked: 27 December 2026. Copy the prompt again from this page after a change in the law.</li>
+<li><strong>Keep patients out of it.</strong> Your chat goes to the company that runs your AI assistant, not to us. Use made-up cases, never a real patient's details.</li>
+</ul>
+
+<h2>Prefer a quick check?</h2>
+<p><a href="{{ '/dpdp/quiz/' | relative_url }}">Our DPDP quiz</a> has six rounds of five questions and needs no AI assistant.</p>
+
+<h2>Credit</h2>
+<p>The teaching method is adapted from <a href="https://github.com/janestreet/agent_skills/tree/master/socratic-tutor">socratic-tutor by Jane Street</a>, shared under the MIT License. The notice is at the end of the prompt, so please keep it if you pass the prompt on. We wrote the instructions on the law and the fact sheet. Jane Street has not reviewed or endorsed this version.</p>
+
+<script>
+document.getElementById('copy-tutor').addEventListener('click', function () {
+  var box = document.getElementById('tutor-prompt'), status = document.getElementById('copy-tutor-status');
+  function select() { getSelection().selectAllChildren(box); status.textContent = 'Selected. Press Ctrl or Cmd and C to copy.'; }
+  try { navigator.clipboard.writeText(box.textContent).then(function () { status.textContent = 'Copied. Paste it into a new chat.'; }, select); } catch (e) { select(); }
+});
+</script>

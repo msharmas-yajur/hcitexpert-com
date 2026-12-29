@@ -5,7 +5,7 @@ permalink: /dpdp/
 description: "What India's Digital Personal Data Protection Act and Rules mean for hospitals, clinics, labs and health IT teams, with the dates that matter and a source for every legal statement."
 hero:
   kicker: "Guide &middot; HCITExpert"
-  meta: "6 guides, 1 analysis and 9 articles &middot; main duties start 13 May 2027"
+  meta: "6 guides, a quiz, a tutor, 1 analysis and 9 articles &middot; main duties start 13 May 2027"
 cards:
   - url: /dpdp/hospital-duties/
     label: "Guide 1 of 6"
@@ -25,6 +25,14 @@ cards:
   - url: /dpdp/health-insurance/
     label: "Guide 6 of 6"
     text: "Consent for each insured adult, what to keep under IRDAI's rules, and contracts with TPAs, with a sample notice to adapt."
+  - url: /dpdp/quiz/
+    label: "Quiz"
+    time: "5 questions a round"
+    text: "Thirty short questions in six rounds, one for each guide. Every answer says why and links to the guide and the law behind it."
+  - url: /dpdp/tutor/
+    label: "Tutor for your AI assistant"
+    time: "Free prompt to copy"
+    text: "A prompt that makes your own AI assistant ask you about the Act, one question at a time, and work on what you get wrong."
   - url: /dpdp/act-analysis/
     label: "Analysis"
     text: "The Act and the Rules read for hospitals, healthcare IT companies, healthtech teams and insuretech teams: who carries which duties, what is still open, and what to do before May 2027."

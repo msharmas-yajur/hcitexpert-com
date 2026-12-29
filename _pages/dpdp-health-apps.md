@@ -131,6 +131,8 @@ The months are our suggestion.
 - [Telemedicine Practice Guidelines, 25 March 2020](https://covid19dashboard.mohfw.gov.in/pdf/Telemedicine.pdf)
 - [Ministry release of 3 December 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198217)
 
+**Test yourself:** [five questions on this guide](/dpdp/quiz/#health-apps), or [a tutor for your AI assistant](/dpdp/tutor/).
+
 **Next:** [the guide for health insurers](/dpdp/health-insurance/), or [back to the DPDP section](/dpdp/).
 
 [act]: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf

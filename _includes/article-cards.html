@@ -5,6 +5,7 @@
     url: the post's or page's address on this site (required)
     text: one or two sentences on what it says (required)
     title: shorter title to show (default: its own title)
+    time: words to show in place of the reading time, for a page that isn't read from top to bottom
     label: line above the title (default for a post: its edition or category)
   A post shows its publish date. A page shows the date from its own
   "Last checked: 27 December 2026." line, so that date is kept in one place.
@@ -25,7 +26,7 @@
 {%- if plain contains "Last checked: " -%}{%- assign checked = plain | split: "Last checked: " | last | split: "." | first -%}{%- endif -%}
 {%- endif -%}
 {%- if entry -%}
-<article class="post-card"><div class="card-date">{% if checked != "" %}Checked<br>{{ checked | date: "%-d %b" }}<br>{{ checked | date: "%Y" }}{% elsif entry.date %}{{ entry.date | date: "%-d %b" }}<br>{{ entry.date | date: "%Y" }}{% endif %}</div><div class="card-body"><span class="card-ed is-{{ ed_kind }}">{{ item.label | default: ed_label | escape }}</span><a href="{{ entry.url | relative_url }}" class="card-title-link"><h2 class="card-title">{{ item.title | default: entry.title | escape }}</h2></a><p class="card-excerpt">{{ item.text | escape }}</p><span class="card-rt">{{ words | divided_by: 200 | plus: 1 }} min read</span></div></article>
+<article class="post-card"><div class="card-date">{% if checked != "" %}Checked<br>{{ checked | date: "%-d %b" }}<br>{{ checked | date: "%Y" }}{% elsif entry.date %}{{ entry.date | date: "%-d %b" }}<br>{{ entry.date | date: "%Y" }}{% endif %}</div><div class="card-body"><span class="card-ed is-{{ ed_kind }}">{{ item.label | default: ed_label | escape }}</span><a href="{{ entry.url | relative_url }}" class="card-title-link"><h2 class="card-title">{{ item.title | default: entry.title | escape }}</h2></a><p class="card-excerpt">{{ item.text | escape }}</p><span class="card-rt">{% if item.time %}{{ item.time | escape }}{% else %}{{ words | divided_by: 200 | plus: 1 }} min read{% endif %}</span></div></article>
 {%- endif -%}
 {%- endfor -%}
 </div>

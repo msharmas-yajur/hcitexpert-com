@@ -1,0 +1,322 @@
+# Questions for /dpdp/quiz/, one round for each DPDP guide. The page draws everything from this list.
+#   id: the round's address (/dpdp/quiz/#id), the same as the guide's address
+#   guide: the guide's page; title: the name on the round's button; about: line under it
+#   questions:
+#     q: the question
+#     options: the choices, in the order shown
+#     answer: which one is right, counted from 1
+#     why: shown after the reader answers
+#     at: heading in the guide that covers it (its id on the page)
+#     cite: the law or rule behind it; doc is a key in `sources`
+# Every answer comes from the guide's own text. When a guide changes, check its round here too.
+sources:
+  act: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  rules: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  certin: https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+  irdai: https://financialservices.gov.in/sites/default/files/Act-Policies/2026-01/1-IRDAI-Maintenance-of-Information-by-the-Regulated-Entities-and-Sharing.pdf
+rounds:
+  - id: hospital-duties
+    guide: /dpdp/hospital-duties/
+    title: "Hospital duties"
+    about: "Vendors, breaches, children's data and erasing records."
+    questions:
+      - q: "Your hospital information system is hosted by a vendor, and the vendor leaks patient records. Who answers for the vendor's work under the Act?"
+        options:
+          - "The vendor alone, because it held the records"
+          - "The hospital, even though a vendor did the work"
+          - "Whichever of the two the contract names as responsible"
+        answer: 2
+        why: "The hospital decides why and how the records are used, so the Act makes it responsible for its vendor's processing. No contract can move that duty."
+        at: 7-put-your-vendors-under-contract
+        cite: [{doc: act, text: "Section 8(1) and (2)"}]
+      - q: "Ransomware locks your patient records for a day. Nothing seems to have been stolen. Can this be a personal data breach?"
+        options:
+          - "Only if the hospital pays the ransom"
+          - "No, because no patient data left the hospital's systems"
+          - "Yes, because losing access to the data can count"
+        answer: 3
+        why: "The Act's definition covers unauthorised processing, and also accidental disclosure, destruction or loss of access that compromises the data's confidentiality, integrity or availability."
+        at: 5-report-every-breach
+        cite: [{doc: act, text: "Section 2(u)"}]
+      - q: "After 13 May 2027 you find a breach of patient data. What does the Data Protection Board need from you?"
+        options:
+          - "Word without delay, then a detailed report within 72 hours"
+          - "One report within 72 hours, and nothing before it"
+          - "A report only if a patient complains or the press finds out"
+        answer: 1
+        why: "The Board must hear without delay, and then get a detailed report within 72 hours of the hospital becoming aware. The Board can allow longer if you ask in writing. Each affected person must be told without delay too."
+        at: 5-report-every-breach
+        cite: [{doc: act, text: "Section 8(6)"}, {doc: rules, text: "Rule 7"}]
+      - q: "A child of 12 comes to your hospital with asthma. Does the Act require a parent's verifiable consent before you use the child's data for that care?"
+        options:
+          - "Yes, for every use of a child's data"
+          - "No, as far as it is needed to protect the child's health"
+          - "No, and the family's data can then be used for offers too"
+        answer: 2
+        why: "The Rules exempt clinical establishments and healthcare professionals when they provide health services to the child, as far as needed to protect her health. You still need a legal ground for the data, as for any patient, and consent to the treatment itself is a separate matter. The guide doesn't read the exemption as covering marketing."
+        at: 6-treat-childrens-data-with-care
+        cite: [{doc: act, text: "Sections 4 and 9"}, {doc: rules, text: "Rule 12 and Fourth Schedule"}]
+      - q: "Last month's inpatient withdraws her consent and asks you to erase everything. What should you do?"
+        options:
+          - "Erase all of it the same day, because she asked"
+          - "Refuse, because the Act doesn't cover medical records"
+          - "Erase only what no law requires you to keep"
+        answer: 3
+        why: "The Rules make you keep personal data and logs for at least a year from the processing, so most of last month's data has to stay for now. Medical record rules may ask for longer. Stop the uses that rested on her consent, and tell her what stays and why."
+        at: 8-keep-records-for-as-long-as-the-law-needs-then-erase
+        cite: [{doc: act, text: "Sections 8(7) and 12(3)"}, {doc: rules, text: "Rule 8(3)"}]
+
+  - id: patient-consent-abdm
+    guide: /dpdp/patient-consent-abdm/
+    title: "Consent and ABDM"
+    about: "What consent covers, when you don't need it, and how to prove it."
+    questions:
+      - q: "A telemedicine app asks to use a patient's data for the service, and also to read her phone's contact list. She agrees to both. What does her consent cover?"
+        options:
+          - "Only the telemedicine service"
+          - "Both, because she agreed to both"
+          - "Neither, because the two were asked together"
+        answer: 1
+        why: "Consent covers only the data needed for the stated purpose, and telemedicine doesn't need a contact list. This is the Act's own example."
+        at: what-makes-consent-valid
+        cite: [{doc: act, text: "Section 6(1), illustration"}]
+      - q: "A patient has given ABDM consent to share her records. Has your hospital met the DPDP Act's duties on notice and consent?"
+        options:
+          - "Yes, because ABDM consent takes the place of DPDP consent"
+          - "Yes, as long as ABDM keeps the record of it"
+          - "Not by itself, because it covers only that network"
+        answer: 3
+        why: "Registration, billing, reminders, analytics and vendors all use personal data outside the ABDM network, and the Act applies to them too. The hospital must also be able to prove its own notice and consent."
+        at: where-abdm-consent-fits
+        cite: [{doc: act, text: "Sections 4(1), 5(1) and 6(10)"}]
+      - q: "An unconscious patient arrives and her life is in danger. Can you use her personal data to treat her?"
+        options:
+          - "Only once a relative signs a consent form"
+          - "Yes, as far as the emergency needs it"
+          - "Only after telling the Data Protection Board"
+        answer: 2
+        why: "Responding to a medical emergency that threatens life, or is an immediate threat to health, is one of the uses the Act allows without consent."
+        at: when-you-dont-need-consent
+        cite: [{doc: act, text: "Section 7(f)"}]
+      - q: "Patients gave consent for health tips with one tap on their phone. Which way of withdrawing fits the Act?"
+        options:
+          - "A visit to the records office with ID"
+          - "A letter to the hospital's head office"
+          - "A switch in the same app"
+        answer: 3
+        why: "Withdrawing must be about as easy as giving consent was. After one tap on a phone, a visit or a letter is hard to justify."
+        at: what-makes-consent-valid
+        cite: [{doc: act, text: "Section 6(4)"}]
+      - q: "Your hospital relied on a patient's consent. She now says she never saw a notice and never agreed. Who has to prove what happened?"
+        options:
+          - "The hospital, for both the notice and the consent"
+          - "The patient, because she is the one complaining"
+          - "The hospital, but only for the consent"
+        answer: 1
+        why: "If consent is questioned, the hospital has to show that it gave notice and that it got consent. That is why the guide says to keep proof of both."
+        at: what-makes-consent-valid
+        cite: [{doc: act, text: "Section 6(10)"}]
+
+  - id: hospital-checklist
+    guide: /dpdp/hospital-checklist/
+    title: "Readiness checklist"
+    about: "Contacts, logs, existing patients and the clocks that matter."
+    questions:
+      - q: "Which of these must every hospital, large or small, publish from 13 May 2027?"
+        options:
+          - "The name and address of its Data Protection Officer"
+          - "The full report of its yearly data protection audit"
+          - "A contact who can answer questions about personal data"
+        answer: 3
+        why: "Every fiduciary publishes a contact. A Data Protection Officer and a yearly audit are required only of a Significant Data Fiduciary, which is a status the government gives."
+        at: january-know-what-you-hold
+        cite: [{doc: act, text: "Sections 8(9) and 10(2)"}, {doc: rules, text: "Rules 9 and 13"}]
+      - q: "What is the least time the DPDP Rules ask you to keep access logs?"
+        options:
+          - "180 days, the same as CERT-In asks"
+          - "One year"
+          - "Three years, the same as inpatient records"
+        answer: 2
+        why: "The Rules ask for logs to be kept for at least one year. CERT-In separately asks for 180 days, so keep the longer period. The checklist puts turning them on in February."
+        at: february-fix-security-and-contracts
+        cite: [{doc: rules, text: "Rules 6 and 8"}]
+      - q: "Thousands of your patients gave consent years before the Act starts. What must you do about them?"
+        options:
+          - "Send them a notice as soon as reasonably practicable"
+          - "Stop using their data until each one signs again"
+          - "Nothing, because the Act covers new patients only"
+        answer: 1
+        why: "People who gave consent earlier must get a notice too. You may go on using their data unless they withdraw."
+        at: march-rewrite-consent-and-notices
+        cite: [{doc: act, text: "Section 5(2)"}]
+      - q: "In your breach rehearsal, a cyber incident of a kind on CERT-In's list hits patient data. Which of these fixed deadlines runs out first?"
+        options:
+          - "The detailed report to the Data Protection Board"
+          - "The report to CERT-In"
+          - "The reply to a patient's complaint"
+        answer: 2
+        why: "CERT-In's six hour rule already applies today. The Board's detailed report is due within 72 hours, and a complaint must be answered within 90 days at most."
+        at: april-practise
+        cite: [{doc: certin, text: "CERT-In direction (ii)"}, {doc: rules, text: "Rules 7 and 14"}]
+      - q: "Your hospital must publish how long it takes to respond to a grievance. What is the longest it can say?"
+        options:
+          - "90 days"
+          - "30 days"
+          - "One year"
+        answer: 1
+        why: "You choose the period and publish it, but it can't be more than 90 days."
+        at: by-13-may-go-live
+        cite: [{doc: rules, text: "Rule 14(3)"}]
+
+  - id: healthcare-it-vendors
+    guide: /dpdp/healthcare-it-vendors/
+    title: "Healthcare IT companies"
+    about: "Roles, contracts and using customer data for yourself."
+    questions:
+      - q: "You host a hospital's records and use them only on its instructions. On the guide's reading, what are you under the Act?"
+        options:
+          - "A Data Processor"
+          - "A Data Fiduciary"
+          - "Neither, because you only host"
+        answer: 1
+        why: "A processor handles personal data for someone else, who decides why and how. The guide reads hosting, supporting or converting a hospital's records that way. You are still a fiduciary for your own staff and sales contacts."
+        at: 1-work-out-your-role-for-each-service
+        cite: [{doc: act, text: "Section 2(i) and (k)"}]
+      - q: "You want to train your own AI model on a customer hospital's patient records. What does the guide say you need?"
+        options:
+          - "Nothing more, because patients have already agreed to be treated"
+          - "A line about it in your own privacy policy"
+          - "The hospital's written agreement and your own legal ground"
+        answer: 3
+        why: "The guide reads training as a separate purpose that moves you from processor to fiduciary for that use. A hospital's consent for care is not permission for you to train a model."
+        at: 5-keep-ai-and-analytics-apart-from-the-service
+        cite: [{doc: act, text: "Sections 2(i) and 4"}]
+      - q: "How soon do the Act and the Rules say a vendor must tell its hospital customer about a breach?"
+        options:
+          - "They don't say, so the contract has to"
+          - "Within six hours"
+          - "Within 72 hours"
+        answer: 1
+        why: "The 72 hours is the hospital's deadline to the Board, and six hours is CERT-In's. Neither covers a vendor telling its customer. If the contract is silent, nobody has agreed on an answer."
+        at: 3-get-the-contract-ready-before-the-customer-asks
+        cite: [{doc: act, text: "Section 8(6)"}, {doc: rules, text: "Rule 7"}]
+      - q: "Which of these do the Rules require in a hospital's contract with its processor?"
+        options:
+          - "A fixed share of any penalty"
+          - "Terms on security safeguards"
+          - "A 24 hour limit for breach notice"
+        answer: 2
+        why: "The Rules ask for security terms in the contract. A limit in hours for breach notice is the guide's own suggestion, and a good one, but the law doesn't set it."
+        at: 3-get-the-contract-ready-before-the-customer-asks
+        cite: [{doc: act, text: "Section 8(2)"}, {doc: rules, text: "Rule 6(1)(f)"}]
+      - q: "You remove names from patient records but keep a rare diagnosis, a pin code and a date. Is the result free of the Act?"
+        options:
+          - "Not for certain, as it may still point to one person"
+          - "Yes, if you delete the original file"
+          - "Yes, because data without names is never personal data"
+        answer: 1
+        why: "Personal data is any data about a person who can be identified from it or in relation to it. The Act doesn't define anonymised data, so removing names may not be enough."
+        at: 5-keep-ai-and-analytics-apart-from-the-service
+        cite: [{doc: act, text: "Section 2(t)"}]
+
+  - id: health-apps
+    guide: /dpdp/health-apps/
+    title: "Health apps"
+    about: "Consent screens, users under 18, deleting accounts and startups."
+    questions:
+      - q: "Your notice is on screen. Which of these does the guide accept as consent?"
+        options:
+          - "A box that is already ticked"
+          - "A button the user taps to agree to one stated purpose"
+          - "One button for care, marketing and sharing with partners"
+        answer: 2
+        why: "Consent must be free, specific, informed, unconditional and unambiguous, with a clear action by the user. The guide reads a ticked box, and one button for everything, as failing that test."
+        at: 2-ask-only-for-what-the-service-needs
+        cite: [{doc: act, text: "Section 6(1)"}]
+      - q: "A 17 year old signs up to your wellness app. How does the DPDP Act treat this user?"
+        options:
+          - "As a child, so a parent's verifiable consent comes first"
+          - "As an adult, because the telemedicine guidelines stop at 16"
+          - "As an adult, once the user accepts your terms"
+        answer: 1
+        why: "Everyone under 18 is a child under the Act. You also may not track children, monitor their behaviour or direct targeted advertising at them. The healthcare exemption doesn't name apps."
+        at: 5-decide-about-users-under-18
+        cite: [{doc: act, text: "Sections 2(f) and 9"}, {doc: rules, text: "Rules 10 and 12, Fourth Schedule Part A"}]
+      - q: "A user deletes her account. Which message on the screen is right?"
+        options:
+          - "\"All your data has been erased today.\""
+          - "\"We keep your data until you ask a second time.\""
+          - "\"The law makes us keep some records for at least a year.\""
+        answer: 3
+        why: "The Rules ask you to keep personal data and logs for at least a year from the processing, even if she deletes her account. The screen should say what goes now, what stays, for how long and why."
+        at: 4-make-leaving-as-easy-as-joining
+        cite: [{doc: rules, text: "Rule 8(3)"}]
+      - q: "Your company and its servers are in Singapore, and your app offers consultations to people in India. Does the Act apply?"
+        options:
+          - "No, because the servers are abroad"
+          - "Yes, because you offer a service to people in India"
+          - "Only if you open an office in India"
+        answer: 2
+        why: "The Act also covers processing abroad when it is connected with offering goods or services to people in India."
+        at: top
+        cite: [{doc: act, text: "Section 3(b)"}]
+      - q: "You run a health startup. On the guide's last check, 27 December 2026, what could you count on?"
+        options:
+          - "No exemption yet, and the startup clause leaves consent and security in place"
+          - "A full exemption from the Act for companies recognised as startups"
+          - "An exemption until your first crore of revenue"
+        answer: 1
+        why: "Section 17(3) lets the government exempt startups from some duties by notification, but the guide found none. Consent, security, breach reporting and the rules on children are not among those duties. A wider power in section 17(5) is limited in time."
+        at: three-things-not-to-count-on
+        cite: [{doc: act, text: "Section 17(3) and (5)"}]
+
+  - id: health-insurance
+    guide: /dpdp/health-insurance/
+    title: "Health insurance"
+    about: "Family members, signing away rights, and IRDAI's record rules."
+    questions:
+      - q: "A woman buys a policy that also covers her husband and her father. Whose consent does the guide say to collect?"
+        options:
+          - "Hers alone, because she is the one who buys the policy"
+          - "Hers, with a line saying she speaks for the family"
+          - "Each adult's own"
+        answer: 3
+        why: "Each insured person is her or his own Data Principal. The guide's reading is that a buyer's answers about a spouse or parent don't fit the Act's ground for data that people give themselves."
+        at: 3-ask-each-insured-adult
+        cite: [{doc: act, text: "Sections 2(j) and 7(a)"}]
+      - q: "An insurer's app asks buyers to agree not to complain to the Data Protection Board. A buyer accepts. What is that worth?"
+        options:
+          - "It binds her, because she agreed of her own free will"
+          - "It cancels her whole policy"
+          - "Nothing: that part of her consent is invalid"
+        answer: 3
+        why: "Consent can't be used to break the Act's own rules or give up the rights it protects. This is the Act's own example."
+        at: 4-cut-the-questions
+        cite: [{doc: act, text: "Section 6(2), illustration"}]
+      - q: "You settled a claim made for ₹5 lakh, and the customer has now withdrawn her consent. How long do IRDAI's rules make you keep the claim record?"
+        options:
+          - "Five years from settlement"
+          - "Three years from settlement"
+          - "Until the day she withdrew consent"
+        answer: 1
+        why: "The period for claims of ₹1 lakh to under ₹10 lakh is five years from settlement. The DPDP Act allows records to stay when another law requires it."
+        at: 6-keep-what-the-insurance-rules-require-and-erase-the-rest
+        cite: [{doc: irdai, text: "IRDAI Schedule I, paragraph 8"}, {doc: act, text: "Section 8(7)"}]
+      - q: "Can an insurer keep records of policies issued in India only in a data centre abroad?"
+        options:
+          - "No, because IRDAI's rules ask for data centres in India"
+          - "Yes, because the DPDP Act has no general ban on transfers"
+          - "Yes, if each customer agrees"
+        answer: 1
+        why: "Insurers must keep records of policies and claims made in India in data centres in India only. The DPDP Act leaves stricter rules like this one in place."
+        at: 6-keep-what-the-insurance-rules-require-and-erase-the-rest
+        cite: [{doc: irdai, text: "IRDAI regulation 9(iii)"}, {doc: act, text: "Section 16(2)"}]
+      - q: "A parent adds a 10 year old to a policy. Does the healthcare exemption spare the insurer from asking for a parent's verifiable consent?"
+        options:
+          - "Yes, because health insurance is healthcare"
+          - "Yes, if the child has been treated in a hospital"
+          - "No, because insurers are not on the exemption's list"
+        answer: 3
+        why: "The healthcare entries on the list are clinical and mental health establishments, healthcare professionals and allied healthcare professionals. Insurers appear nowhere on it, so an insurer needs the parent's verifiable consent."
+        at: 3-ask-each-insured-adult
+        cite: [{doc: act, text: "Section 9(1)"}, {doc: rules, text: "Rule 10 and Fourth Schedule Part A"}]

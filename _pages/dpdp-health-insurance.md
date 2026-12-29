@@ -144,6 +144,8 @@ The months are our suggestion.
 - [CERT-In Directions, 28 April 2022](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf)
 - Press report: [MediaNama on IRDAI's 2026 cyber guidelines](https://www.medianama.com/2026/04/223-lowdown-insurers-comply-dpdp-irdai-updates-cyber-security-guidelines/)
 
+**Test yourself:** [five questions on this guide](/dpdp/quiz/#health-insurance), or [a tutor for your AI assistant](/dpdp/tutor/).
+
 **Next:** [our analysis of the Act for four audiences](/dpdp/act-analysis/), or [back to the DPDP section](/dpdp/).
 
 [act]: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
