@@ -8,6 +8,15 @@
 #   image, image_alt: 1200x630 picture and its description (required)
 #   button: words on the launch button
 #   article: address of the post about it
+- name: "Blueprint Clinic"
+  url: /blueprint-clinic/
+  date: 2026-12-29
+  label: "Floor plan to 3D"
+  text: "A small clinic rises out of its floor plan, one part at a time. Choose one, two or three doctors and it builds itself again. Then take the roof off, or walk through a patient's visit in eight stops, standing or from a wheelchair."
+  note: "The clinic is invented and isn't a design to build from. Based on blueprint by Nyxera0x, an open source project."
+  image: /assets/blueprint-clinic/share.jpg
+  image_alt: "A small clinic seen from above with its roof off, standing on its own blue floor plan"
+  button: "Watch it build"
 - name: "Inside the Machine"
   url: /inside-the-machine/
   date: 2026-12-29
