@@ -1,0 +1,14 @@
+{
+  "name": "blueprint-clinic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Blueprint Clinic: a floor plan that builds itself into a 3D clinic, in the browser",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "stills": "node scripts/still.mjs"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

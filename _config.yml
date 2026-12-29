@@ -116,3 +116,4 @@ exclude:
   - AGENTS.md
   - body-atlas/
   - inside-the-machine/
+  - blueprint-clinic/
