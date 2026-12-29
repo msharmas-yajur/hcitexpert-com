@@ -1,10 +1,12 @@
 ---
-title: 150+ Digital Health Startups and Companies in India
+title: "HealthTech companies in India: a list of 150+ digital health startups"
+description: "A list of 150+ HealthTech and digital health companies and startups in India, collected by the HCITExpert editorial team and last updated in June 2020."
 date: 2019-10-13 17:19:00 +0000
 permalink: /list-of-digital-health-startups-and-companies-from-india-healthcare-it-experts-blog/
 original_url: https://hcitexpert.com/list-of-digital-health-startups-and-companies-from-india-healthcare-it-experts-blog/
 ---
 
+<p><em>This list was last updated on 1 June 2020. Entries may be out of date, so check a company before you rely on its entry.</em></p>
 <h3>Introducing the list of</h3>
 <h2>150+ digital Health Startups from india</h2>
 <p>This is a list of 150+ #DigitalHealth Startups in India. The list content is curated by the Editorial team at the HCITExperts Blog. Visit the page on the HCITExpert Blog</p>
