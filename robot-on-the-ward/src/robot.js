@@ -2,7 +2,7 @@
 // Asimov 1, an open source humanoid robot by Menlo Research (https://github.com/asimovinc/asimov-1), standing, walking
 // and coming apart. Its parts come from the maker's own files by way of assets/robot-on-the-ward/asimov-1.{json,bin}.
 // What is ours: the colours, the green light, the glass, the screws in the maker's holes, the boards' blocks, the cells
-// in the battery, the camera lens, the inside of the waist motor and the tray. The page says so too.
+// in the battery, the camera, the speaker, the inside of the waist motor and the tray. The page says so too.
 // The look, the materials and the shape kit are cutaway's (MIT, Copyright (c) 2026 Nyxera0x, Copyright (c) 2026
 // whaleyxbt, https://github.com/Nyxera0x/cutaway); the lens eye is adapted from its tarantula-shared/spider.js.
 // Axes inside the robot are the maker's: x forward, y to its left, z up, metres. Outside: x right, y up, z to the viewer.
@@ -50,7 +50,7 @@ const ROLE = {
 };
 const HOME = { pelvis: 'hips', knee: 'legs', ankle_roll: 'feet', hip_yaw: 'legs', wrist_yaw: 'wrists' };
 // where each of our parts goes, in the viewer's axes (right, up, towards the viewer); limbs mirror the first number
-const OUT = { head: [0, 0.34, 0], camera: [0, 0.2, 0.7], shell: [0, 0.14, 0], computer: [0.38, 0.32, 0.1], battery: [-0.36, 0, 0.36], waist: [0, 0.02, 0.42], shoulders: [0.27, 0.15, 0], arms: [0.41, 0.06, 0], wrists: [0.46, -0.05, 0], hips: [0, -0.02, 0], legs: [0.2, -0.06, 0], feet: [0.24, -0.17, 0] };
+const OUT = { head: [0, 0.34, 0], camera: [0, 0.3, 0.46], shell: [0, 0.14, 0], computer: [0.38, 0.32, 0.1], battery: [-0.36, 0, 0.36], waist: [0, 0.02, 0.42], shoulders: [0.27, 0.15, 0], arms: [0.41, 0.06, 0], wrists: [0.46, -0.05, 0], hips: [0, -0.02, 0], legs: [0.2, -0.06, 0], feet: [0.24, -0.17, 0] };
 
 /** data: asimov-1.json, bin: asimov-1.bin as an ArrayBuffer */
 export function buildRobot(data, bin) {
@@ -86,14 +86,21 @@ export function buildRobot(data, bin) {
   }
 
   // ================================================================ what the maker's 3D files leave out, drawn by us
-  // the camera: a lens eye in the chest window, x forward
+  // the camera: a lens eye behind the hole low on the face, where the maker's head has one 12 mm wide, x forward
   now = 'camera'; {
-    const eye = node(at('camera', 'waist_yaw', 0), 0.05, 0, 0.2375), R0 = 0.0245, f = R0 / 0.2; let i = 0; const lay = (off, o = {}) => piece(eye, [off * 0.16, 0, 0], { a: 0.1 + 0.03 * (i % 9), axis: [1, 0, 0], turn: i++ % 2 ? 4 : -3.4, ...o }), rg = (off, x0, x1, r0, r1, m, rd = 0.0006) => { const g = lay(off); put(g, ring(x0 * f, x1 * f, r0 * R0, r1 * R0, rd), m); return g; };
-    const pl = lay(0, { turn: 0 }); put(pl, rbox(0.003, 0.056, 0.05, 0.001), M.pcb, -0.018, 0, 0); for (const [y, z] of [[-0.02, 0.017], [0.02, 0.017], [-0.02, -0.017], [0.02, -0.017]]) put(pl, cylX(0.0022, 0.0022, 0.012, 10), M.steel, -0.012, y, z); put(pl, rbox(0.005, 0.012, 0.012, 0.001), M.black, -0.014, 0, 0);
+    const cam = at('camera', 'neck_pitch', 0), eye = node(cam, 0.0875, 0, -0.003), R0 = 0.0245, f = R0 / 0.2; let i = 0; eye.scale.setScalar(0.27); const lay = (off, o = {}) => piece(eye, [off * 0.16, 0, 0], { a: 0.1 + 0.03 * (i % 9), axis: [1, 0, 0], turn: i++ % 2 ? 4 : -3.4, ...o }), rg = (off, x0, x1, r0, r1, m, rd = 0.0006) => { const g = lay(off); put(g, ring(x0 * f, x1 * f, r0 * R0, r1 * R0, rd), m); return g; };
+    const pl = piece(cam, [-0.012, 0, 0], { a: 0.1, at: [0.076, 0, -0.003] }); put(pl, rbox(0.0016, 0.03, 0.03, 0.0006), M.pcb); put(pl, rbox(0.004, 0.013, 0.013, 0.0008), M.black, 0.003, 0, 0); put(pl, rbox(0.004, 0.012, 0.005, 0.0006), M.white ?? M.shell, -0.0026, 0, -0.011); screws(pl, [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([y, z]) => [V(0.001, 0.0125 * y, 0.0125 * z), V(1, 0, 0)]));
     rg(0.1, -0.09, 0.074, 0.84, 1.0, M.black, 0.001); rg(0.24, 0.05, 0.09, 0.9, 1.12, M.lit, 0.0009); rg(0.36, 0.03, 0.062, 0.72, 0.88, M.graphite); rg(0.44, 0.036, 0.054, 0.56, 0.74, M.gunmetal); rg(0.1, -0.02, 0.03, 0, 0.9, M.black);
     for (let k = 0; k < 8; k++) { const a = (k / 8) * TAU, b = piece(eye, [0.09, Math.cos(a) * 0.008, Math.sin(a) * 0.008], { a: 0.4, axis: [1, 0, 0], turn: 1.1 }), m = put(b, rbox(0.0009, R0 * 0.46, R0 * 0.26, 0.0003), k % 2 ? M.black : M.graphite, 0.046 * f, Math.cos(a) * R0 * 0.42, Math.sin(a) * R0 * 0.42); m.rotation.x = a + 0.6; }
     const inn = lay(0.74), q = put(inn, new THREE.SphereGeometry(R0 * 0.36, 28, 14, 0, TAU, 0, 1.2), M.lens, 0.002, 0, 0); q.rotation.z = -Math.PI / 2; put(inn, cylX(R0 * 0.1, R0 * 0.1, 0.0014, 18), M.amber, 0.002 + R0 * 0.36, 0, 0);
     const d = put(lay(1.0), new THREE.SphereGeometry(R0, 48, 20, 0, TAU, 0, 1.0), M.lensGlass, 0.07 * f - R0 * Math.cos(1.0) + 0.001, 0, 0); d.rotation.z = -Math.PI / 2;
+  }
+  // the speaker sits in the opening at the front of the chest
+  now = 'shell'; {
+    const c = at('shell', 'waist_yaw', 0), o = [0.047, 0, 0.2325], fr = piece(c, [0.42, 0, 0], { a: 0.2, at: o }), co = piece(c, [0.47, 0, 0], { a: 0.3, at: o }), mg = piece(c, [0.37, 0, 0], { a: 0.15, at: o }), cone = new THREE.LatheGeometry([[0.0065, -0.009], [0.012, -0.0058], [0.0185, -0.0008], [0.0195, 0]].map(([r, y]) => new THREE.Vector2(r, y)), 48).rotateZ(-Math.PI / 2), paper = M.graphite.clone(); paper.side = THREE.DoubleSide; for (const g of [fr, co, mg]) g.scale.setScalar(0.74);
+    put(fr, ring(-0.003, 0.0012, 0.0212, 0.0262, 0.0008), M.black); put(fr, ring(-0.001, 0.0018, 0.0262, 0.0276, 0.0005), M.lit); put(fr, ring(-0.012, -0.003, 0.0185, 0.0225, 0.0006), M.gunmetal);
+    put(co, cone, paper); put(co, ring(-0.0012, 0.0022, 0.0188, 0.0222, 0.0012), M.rubber); const d = put(co, new THREE.SphereGeometry(0.0085, 28, 12, 0, TAU, 0, 1.1), M.black, -0.0125, 0, 0); d.rotation.z = -Math.PI / 2;
+    put(mg, cylX(0.0155, 0.0155, 0.009, 36), M.steel, -0.018, 0, 0); put(mg, cylX(0.012, 0.012, 0.004, 30), M.black, -0.0245, 0, 0);
   }
   // boards: outlines and the places of the bigger parts are read from the maker's board files, the blocks are ours
   const board = (g, b, z, hgt = 0.005) => { put(g, rbox(b.h / 1000, b.w / 1000, 0.0016, 0.0005), M.pcb, 0, 0, z); b.f.forEach(([x, y, w, h], i) => put(g, rbox(h / 1000, w / 1000, w * h > 150 ? hgt * 1.7 : hgt, 0.0004), w * h > 700 ? M.black : i % 4 === 1 ? M.steel : i % 5 === 2 ? M.warn : i % 3 ? M.black : M.graphite, y / 1000, -x / 1000, z + 0.0008 + (w * h > 150 ? hgt * 0.85 : hgt / 2))); };
@@ -127,13 +134,13 @@ export function buildRobot(data, bin) {
   for (const g of all) bake(g);
 
   // ================================================================ the pose
-  const S = { dist: 0, go: 0, grip: 0, tray: 0, point: 0, yaw: 0, nod: 0, lean: 0, apart: 0, tick: 0 }, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), qa = new THREE.Quaternion();
+  const S = { dist: 0, go: 0, grip: 0, tray: 0, point: 0, yaw: 0, nod: 0, lean: 0, limp: 0, apart: 0, tick: 0 }, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), qa = new THREE.Quaternion();
   const turn = (link, i, list) => { const g = L[link][i]; g.quaternion.copy(rest[link][i]); for (const [ax, a] of list) g.quaternion.multiply(qa.setFromAxisAngle(ax, a)); };
   /** S.dist metres walked · S.go 0 to 1 how much it is walking · S.grip arms held level, with the tray if S.tray · S.point right arm out */
   function pose() {
-    const go = S.go, ph = S.dist / (STRIDE / 0.6), w = go, bob = 0.006 * w * Math.cos(ph * Math.PI * 4), sway = 0.01 * w * Math.sin(ph * TAU), H = STAND - 0.012 * w + bob;
+    const lp = S.limp;    const go = S.go, ph = S.dist / (STRIDE / 0.6), w = go, bob = 0.006 * w * Math.cos(ph * Math.PI * 4), sway = 0.01 * w * Math.sin(ph * TAU), H = mix(STAND - 0.012 * w + bob, 0.5, lp);
     inner.position.set(sway, H + 0.27 * S.apart, -HIPX);
-    turn('waist_yaw', 0, [[Z, 0.05 * w * Math.sin(ph * TAU)], [Y, S.lean + 0.03 * w]]); turn('neck_yaw', 0, [[Z, S.yaw]]); turn('neck_pitch', 0, [[Y, clamp(S.nod - S.lean - 0.03 * w, -0.32, 0.39)]]);
+    turn('waist_yaw', 0, [[Z, 0.05 * w * Math.sin(ph * TAU)], [Y, S.lean + 0.03 * w + 0.25 * lp]]); turn('neck_yaw', 0, [[Z, S.yaw]]); turn('neck_pitch', 0, [[Y, clamp(S.nod - S.lean - 0.03 * w, -0.32, 0.39)]]);
     for (const i of [0, 1]) {
       const s = i ? -1 : 1, p = (((ph + i * 0.5) % 1) + 1) % 1, st = p < 0.6, q = (p - 0.6) / 0.4, x = (st ? STRIDE / 2 - (STRIDE * p) / 0.6 : -STRIDE / 2 + STRIDE * smooth(q)) * go + 0.004, up = st ? 0 : 0.032 * Math.sin(Math.PI * q) * go;
       const dz = H - 0.044 - ANKLE - up, d = clamp(Math.hypot(x, dz), 0.2, THIGH + SHIN - 0.0006), al = Math.acos(clamp((THIGH * THIGH + d * d - SHIN * SHIN) / (2 * THIGH * d), -1, 1)), be = Math.PI - Math.acos(clamp((THIGH * THIGH + SHIN * SHIN - d * d) / (2 * THIGH * SHIN), -1, 1)), hp = -Math.atan2(x, dz) - al;
@@ -144,6 +151,7 @@ export function buildRobot(data, bin) {
     tray.visible = S.tray > 0.5 && S.grip > 0.5;
     for (const [g, d] of gears) g.rotation.z = S.tick * d;
   }
+  const eye = node(L.neck_pitch[0], 0.1, 0, -0.003); eye.userData.own = true; // where the camera looks out, along x
   const holdAt = () => V(0, STAND + 0.074755 + 0.041, 0.262); // the middle of the tray, in the robot's own space
   for (const p in P) for (const { g } of P[p].groups) g.traverse((o) => { if (o.isMesh) o.userData.part = p; });
   // open the parts: o[part] 0 to 1, `reach` how far the pieces go of their own way. `out` is given in the robot's own axes, so undo the joint's turn first
@@ -163,7 +171,7 @@ export function buildRobot(data, bin) {
   const plain = new Map();
   function mark(ids) { for (const [m, mat] of plain) m.material = mat; plain.clear(); for (const p of ids) for (const { g } of P[p].groups) g.traverse((o) => { if (o.isMesh && !plain.has(o) && o.material !== M.black && !o.material.userData.clear) { plain.set(o, o.material); o.material = M.germ; } }); }
   open({});
-  return { root, parts: P, S, pose, open, mark, cheap, M, holdAt, order: ['head', 'camera', 'shell', 'computer', 'battery', 'waist', 'shoulders', 'arms', 'wrists', 'hips', 'legs', 'feet'],
+  return { root, parts: P, S, pose, open, mark, cheap, M, holdAt, eye, order: ['head', 'camera', 'shell', 'computer', 'battery', 'waist', 'shoulders', 'arms', 'wrists', 'hips', 'legs', 'feet'],
     pairs: ['shoulders', 'arms', 'wrists', 'legs', 'feet'], // limbs come in pairs: the camera shows the left one
     needs: { computer: ['shell'], battery: ['shell'] },
     view: { head: [34, 12], camera: [38, 10], shell: [62, 12], computer: [30, 22], battery: [-28, 18], waist: [34, 16], shoulders: [38, 10], arms: [40, 8], wrists: [44, 10], hips: [16, 14], legs: [52, 8], feet: [50, 16] } };

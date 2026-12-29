@@ -32,6 +32,10 @@ What HCITExpert changed, 29 December 2026:
   and the battery block is replaced by drawn cells.
 - Screw positions were measured from holes in the meshes. The screws are drawn. Board outlines and the places of the larger
   connectors were read from the KiCad board files. The blocks on the boards are drawn.
-- Added: colours, green light, clear covers, battery cells, camera lens, microphones, coils and gears in the waist motor, a
-  tray that clips to the wrists, the way the parts open, the walk, the rooms, the people and the words.
+- Added: colours, green light, clear covers, battery cells, camera, speaker, microphones, coils and gears in the waist motor, a
+  tray that clips to the wrists, the way the parts open, the walk, the fall, the rooms, the people, a console that stands
+  for control software, a mode in which the reader drives the robot, and the words. The driving mode was inspired by Menlo
+  Drive (https://drive.menlo.ai/) and uses none of its code or models. It is a simple animation, not a physics model.
+- Corrected later on 29 December 2026: the camera was first drawn in the chest opening. It is now in the head, where the maker
+  puts it, and the chest opening holds the speaker.
 These files are for looking at. Do not build a robot from them: use the maker's own files.
