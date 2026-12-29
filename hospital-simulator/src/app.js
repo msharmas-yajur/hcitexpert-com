@@ -126,7 +126,7 @@ addEventListener('keydown', (e) => { if (e.target.closest?.('dialog, input, text
 
 // ---------------------------------------------------------------- the clock
 function resize() { // the free part of the screen: under the title, over the step bar, left of the story
-  if (!scene) return; const r = stage.getBoundingClientRect(), wideNow = wideScreen.matches, right = wideNow ? panel.getBoundingClientRect().left - r.left : r.width, t = top.getBoundingClientRect().bottom - r.top + 6, low = wideNow ? bar.getBoundingClientRect().top - r.top - 8 : r.height - 6;
+  if (!scene) return stage.style.setProperty('--hs-low', top.offsetTop + top.offsetHeight + 8 + 'px'); const r = stage.getBoundingClientRect(), wideNow = wideScreen.matches, right = wideNow ? panel.getBoundingClientRect().left - r.left : r.width, t = top.getBoundingClientRect().bottom - r.top + 6, low = wideNow ? bar.getBoundingClientRect().top - r.top - 8 : r.height - 6;
   const side = wideNow ? 0 : r.height < 300 ? 50 : 30; scene.resize(r.width, r.height, { w: right - 24 - side, h: low - t, sx: (right - side - r.width) / 2, sy: (t + low - r.height) / 2 }); cover();
 }
 let last = 0, slow = 0, frames = 0, visible = true, snap = true;
@@ -134,11 +134,12 @@ function frame(now) {
   requestAnimationFrame(frame); if (!visible || document.hidden) { last = 0; return; } const raw = last ? (now - last) / 1000 : 0; last = now; const dt = Math.min(0.6, raw);
   if (S.playing && !S.done && !about.open && !record.open) { S.t += dt * (S.fast ? FAST : RATE); if (S.t >= DUR) { S.t = DUR; S.done = true; S.playing = false; paint(); } }
   tick(); if (!scene) return; scene.render(S.t, dt, snap); snap = false; drawLabels();
-  // step down the drawing quality on slower machines
-  if (raw && !q.has('hq')) { slow += Math.min(raw, 3); if (++frames === 45 || (slow > 4 && frames > 2)) { const avg = slow / frames; if (avg > 0.034) scene.quality > 0 ? scene.setQuality(scene.quality - 1) : avg > 0.45 && flat(); frames = 0; slow = 0; } }
+  // step down the drawing quality on slower machines. Long gaps can also mean the browser is holding the tab back, so time one drawing before deciding
+  if (raw && !q.has('hq')) { slow += Math.min(raw, 3); if (++frames === 45 || (slow > 4 && frames > 2)) { const late = slow / frames > 0.034; frames = 0; slow = 0; if (late) { const ms = cost(); if (ms > 28) scene.quality > 0 ? scene.setQuality(scene.quality - 1) : ms > 450 && flat(); } } }
 }
+function cost() { const g = scene.renderer.getContext(), px = new Uint8Array(4), once = () => { const a = performance.now(); scene.render(S.t, 0, false); drawLabels(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); return performance.now() - a; }; once(); return once(); } // reading a pixel waits for the drawing to finish
 function flat() { // no 3D, or too slow to be any use: a still picture, with every step still working
-  scene = null; canvas.remove(); labels.remove(); stage.classList.add('flat'); const im = attr(el('img', 'hs-still'), { src: root.dataset.still || 'still.jpg', alt: 'The toy hospital seen from above, with its roof off' }); stage.prepend(im); tools.hidden = true; closeRoom(); stage.append(el('p', 'hs-flatnote', 'This browser can\u2019t draw the 3D map well, so here is a picture of it. You can still follow every step.')); root.dataset.ready = 'flat'; paint();
+  scene = null; canvas.remove(); labels.remove(); stage.classList.add('flat'); const im = attr(el('img', 'hs-still'), { src: root.dataset.still || 'still.jpg', alt: 'The toy hospital seen from above, with its roof off' }); stage.prepend(im); tools.hidden = true; closeRoom(); stage.append(el('p', 'hs-flatnote', 'This browser can\u2019t draw the map in 3D, so here is a picture. Every step still works.')); root.dataset.ready = 'flat'; resize(); paint();
 }
 async function start() {
   const touch = matchMedia('(pointer: coarse)').matches;
@@ -146,7 +147,7 @@ async function start() {
   catch (e) { flat(); }
   if (q.has('t')) S.t = Math.min(DUR, Math.max(0, +q.get('t') || 0)); else if (q.has('step')) S.t = STEPS[Math.min(STEPS.length, Math.max(1, +q.get('step') || 1)) - 1].t + 0.02;
   resize(); tick(); paint(); new ResizeObserver(resize).observe(stage); new ResizeObserver(resize).observe(panel); let tall = top.offsetHeight; new ResizeObserver(() => { if (top.offsetHeight !== tall) { tall = top.offsetHeight; resize(); } else cover(); }).observe(top); new IntersectionObserver((l) => { visible = l[0].isIntersecting; }).observe(root);
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); }); window.hospitalSim = { S, get scene() { return scene; }, seek, go, frame: (dt = 0, now = true) => { tick(); scene?.render(S.t, dt, now); if (scene) drawLabels(); } };
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); }); window.hospitalSim = { S, cost, get scene() { return scene; }, seek, go, frame: (dt = 0, now = true) => { tick(); scene?.render(S.t, dt, now); if (scene) drawLabels(); } };
   requestAnimationFrame(frame); root.dataset.ready = scene ? '3d' : 'flat';
 }
 start();
