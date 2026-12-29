@@ -13,7 +13,7 @@ const link = (text, href) => attr(el('a', '', text), /^https?:/.test(href) ? { h
 const REPO = 'https://github.com/Nyxera0x/simulator';
 
 const S = { t: 0, playing: !matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('still'), fast: false, step: -1, room: null, count: -1, done: false };
-let scene = null;
+let scene = null; const wideScreen = matchMedia('(min-width: 900px)');
 root.textContent = ''; root.classList.add('hs');
 
 // ---------------------------------------------------------------- the frame
@@ -61,7 +61,7 @@ function seek(t) { S.t = Math.min(DUR, Math.max(0, t)); S.done = S.t >= DUR; if 
 function paint() {
   play.replaceChildren(icon(S.done ? I.again : S.playing ? I.pause : I.play, 22)); const l = S.done ? 'Play again' : S.playing ? 'Pause' : 'Play'; play.setAttribute('aria-label', l); play.title = l;
   speed.textContent = S.fast ? '2\u00d7' : '1\u00d7'; speed.setAttribute('aria-pressed', S.fast); follow.hidden = !scene || (scene.state.follow && scene.state.select === 'meera');
-  next.firstChild.textContent = S.done ? 'Start again' : S.step === STEPS.length - 1 ? 'Finish' : 'Next step'; prev.disabled = !S.done && S.step === 0;
+  next.firstChild.textContent = S.done ? 'Start again' : S.step === STEPS.length - 1 ? 'Finish' : 'Next step'; prev.disabled = !S.done && S.step === 0; cover();
 }
 function tick() {
   const t = S.t, i = stepAt(t), key = S.done ? 'end' : i;
@@ -87,15 +87,27 @@ function tick() {
 const pins = ROOMS.map((r) => { const p = el('div', 'hs-pin', r.name); labels.append(p); return p; }), insurer = el('div', 'hs-pin alt', 'Insurer'), tag = el('div', 'hs-tag', el('b'), el('span')); labels.append(insurer, tag);
 const wide = (e) => { const k = e.textContent; if (e.dataset.k !== k) { e.dataset.k = k; e.w = e.offsetWidth || e.w || 80; } return e.w; };
 const at = (e, x, y) => { e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`; };
-function closeRoom() { S.room = null; info.classList.remove('on'); }
-function openRoom(id) { const r = ROOMS.find((o) => o.id === id); S.room = id; info.replaceChildren(el('b', '', r.name), el('p', '', r.about), button('hs-x', 'Close', I.close, '', closeRoom)); info.classList.add('on'); }
+// what lies over the map, so that no label ends up behind it
+let covers = []; const cover = () => { const o = stage.getBoundingClientRect(); covers = [...top.querySelectorAll('.hs-title, .hs-stat'), tools, follow, info, ...(wideScreen.matches ? [bar, panel] : [])].filter((e) => e.offsetWidth && (e !== info || S.room)).map((e) => { const r = e.getBoundingClientRect(); return [r.left - o.left - 4, r.top - o.top - 4, r.right - o.left + 4, r.bottom - o.top + 4]; }); };
+function closeRoom() { S.room = null; info.classList.remove('on'); cover(); }
+function openRoom(id) { const r = ROOMS.find((o) => o.id === id); S.room = id; info.replaceChildren(el('b', '', r.name), el('p', '', r.about), button('hs-x', 'Close', I.close, '', closeRoom)); info.classList.add('on'); cover(); }
+// places in a room where its name can go: the usual one first, then the nearest that is free
+const SPOTS = ROOMS.map((r) => { const w = r.x[1] - r.x[0], d = r.z[1] - r.z[0], u0 = r.id === 'reception' ? 0.16 : r.z[0] < 0 ? 0.5 : 0.1 + 0.6 / w, l = [[u0, 0.3 / d]]; for (const v of [0.03, 0.2, 0.4, 0.6, 0.8, 1]) for (const u of [0.1, 0.25, 0.4, 0.55, 0.7, 0.85]) l.push([u, v]); return l.sort((a, b) => Math.hypot((a[0] - u0) * w, a[1] * d) - Math.hypot((b[0] - u0) * w, b[1] * d)).map(([u, v]) => [r.x[0] + u * w, r.z[0] + v * d]); });
 function drawLabels() {
-  const here = scene.pose.meera, id = scene.state.select, p = scene.pose[id], W = scene.dim.w, H = scene.dim.h;
-  const taken = [], show = (e, x, y, free) => { const w = wide(e) / 2; const hit = !free && taken.some((o) => Math.abs(o[0] - x) < o[2] + w + 2 && Math.abs(o[1] - y) < 25); e.style.visibility = hit ? 'hidden' : ''; if (!hit) taken.push([x, y, w]); at(e, x, y); };
-  tag.hidden = !p || p.hidden; if (!tag.hidden) { const h = p.lying === 1 ? 1.9 : scene.height(id) + 0.25; let [x, y] = scene.project(p.x, h, p.z); const [b, s] = tag.children; if (b.textContent !== MOVERS[id].name) b.textContent = MOVERS[id].name; const d = doing(id, S.t); if (s.textContent !== d) s.textContent = d; tag.classList.toggle('me', id === 'meera'); if (x > -40 && x < W + 40) x = Math.max(wide(tag) / 2 + 6, Math.min(W - wide(tag) / 2 - 6, x)); show(tag, x, y - 6, true); }
-  const order = ROOMS.map((r, i) => [r, i]);
-  order.forEach(([r, i]) => { const [x, y, ok] = scene.project(r.x[0] + (r.x[1] - r.x[0]) * (r.id === 'reception' ? 0.16 : r.z[0] < 0 ? 0.5 : 0.1) + (r.z[0] < 0 ? 0 : 0.6), 2, r.z[0] + 0.3), hot = here.x > r.x[0] && here.x < r.x[1] && here.z > r.z[0] && here.z < r.z[1]; pins[i].hidden = !ok || x < -60 || x > W + 60 || y < 0 || y > H + 20; pins[i].classList.toggle('on', hot && !here.hidden); if (!pins[i].hidden) show(pins[i], x, y); });
-  { const [x, y, ok] = scene.project(34, 5.9, -8); insurer.hidden = !ok || x < -40 || x > W + 40 || y < 0; if (!insurer.hidden) show(insurer, x, y); }
+  const here = scene.pose.meera, id = scene.state.select, p = scene.pose[id], W = scene.dim.w, H = scene.dim.h, taken = [];
+  const clear = (b) => b[0] >= 2 && b[1] >= 2 && b[2] <= W - 2 && b[3] <= H - 2 && ![...covers, ...taken].some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  const rect = (e, x, y) => { const w = wide(e) / 2 + 2; return [x - w, y - 26, x + w, y]; };
+  tag.hidden = !p || p.hidden; if (!tag.hidden) {
+    const h = p.lying === 1 ? 1.9 : scene.height(id) + 0.25; let [x, y] = scene.project(p.x, h, p.z); const [b, s] = tag.children; if (b.textContent !== MOVERS[id].name) b.textContent = MOVERS[id].name; const d = doing(id, S.t); if (s.textContent !== d) s.textContent = d; tag.classList.toggle('me', id === 'meera');
+    const w = wide(tag) / 2 + 6, [, foot] = scene.project(p.x, 0, p.z), right = wideScreen.matches ? scene.dim.free.w : W;
+    if (x < -40 || x > right + 40 || y < 0 || y > H + 60) tag.hidden = true; else { x = Math.max(w, Math.min(right - w, x)); const o = covers.find((c) => c[0] > W / 3 && x + w > c[0] && x - w < c[2] && y - 40 < c[3] && y - 6 > c[1]); if (o) x = Math.max(w, o[0] - w); at(tag, x, y - 6); taken.push([x - w, y - 40, x + w, foot + 4]); }
+  }
+  const name = (e, spots, y3) => { // the place it has now, if that still works, then the others in turn
+    let to = null; for (const n of [e.n ?? 0, ...spots.keys()]) { const [x, y, ok] = scene.project(spots[n][0], y3, spots[n][1]); if (ok && clear(rect(e, x, y))) { to = [x, y, n]; break; } }
+    e.hidden = !to; if (!to) { e.n = null; return; } if (e.n !== to[2]) { e.n = to[2]; e.animate?.([{ opacity: 0 }, { opacity: 1 }], 250); } taken.push(rect(e, to[0], to[1])); at(e, to[0], to[1]);
+  };
+  const inside = (r) => !here.hidden && here.x > r.x[0] && here.x < r.x[1] && here.z > r.z[0] && here.z < r.z[1], order = [...ROOMS.keys()].sort((a, b) => inside(ROOMS[b]) - inside(ROOMS[a]));
+  for (const i of order) { pins[i].classList.toggle('on', inside(ROOMS[i])); name(pins[i], SPOTS[i], 2); } name(insurer, [[34, -8]], 5.9);
 }
 
 // ---------------------------------------------------------------- hands on the map
@@ -113,8 +125,10 @@ canvas.addEventListener('wheel', (e) => { e.preventDefault(); hold(); scene?.zoo
 addEventListener('keydown', (e) => { if (e.target.closest?.('dialog, input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return; const btn = e.target.closest?.('button, a'); if (e.key === ' ' && !btn) { e.preventDefault(); play.click(); } else if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } });
 
 // ---------------------------------------------------------------- the clock
-const wideScreen = matchMedia('(min-width: 900px)');
-function resize() { if (!scene) return; const r = stage.getBoundingClientRect(); if (wideScreen.matches) { const pr = panel.getBoundingClientRect(), free = pr.left - r.left, low = r.bottom - bar.getBoundingClientRect().top; scene.resize(r.width, r.height, { w: free, h: r.height - low - 40, sx: -(r.width - free) / 2, sy: -(low - 60) / 2 }); } else scene.resize(r.width, r.height, { w: r.width, h: r.height - 50, sx: 0, sy: 18 }); }
+function resize() { // the free part of the screen: under the title, over the step bar, left of the story
+  if (!scene) return; const r = stage.getBoundingClientRect(), wideNow = wideScreen.matches, right = wideNow ? panel.getBoundingClientRect().left - r.left : r.width, t = top.getBoundingClientRect().bottom - r.top + 6, low = wideNow ? bar.getBoundingClientRect().top - r.top - 8 : r.height - 6;
+  const side = wideNow ? 0 : r.height < 300 ? 50 : 30; scene.resize(r.width, r.height, { w: right - 24 - side, h: low - t, sx: (right - side - r.width) / 2, sy: (t + low - r.height) / 2 }); cover();
+}
 let last = 0, slow = 0, frames = 0, visible = true, snap = true;
 function frame(now) {
   requestAnimationFrame(frame); if (!visible || document.hidden) { last = 0; return; } const raw = last ? (now - last) / 1000 : 0; last = now; const dt = Math.min(0.6, raw);
@@ -131,7 +145,7 @@ async function start() {
   try { if (q.has('flat')) throw new Error('flat'); scene = createScene(canvas, { low: touch || (navigator.hardwareConcurrency || 8) <= 4 }); await scene.compile().catch(() => {}); }
   catch (e) { flat(); }
   if (q.has('t')) S.t = Math.min(DUR, Math.max(0, +q.get('t') || 0)); else if (q.has('step')) S.t = STEPS[Math.min(STEPS.length, Math.max(1, +q.get('step') || 1)) - 1].t + 0.02;
-  resize(); tick(); paint(); new ResizeObserver(resize).observe(stage); new ResizeObserver(resize).observe(panel); new IntersectionObserver((l) => { visible = l[0].isIntersecting; }).observe(root);
+  resize(); tick(); paint(); new ResizeObserver(resize).observe(stage); new ResizeObserver(resize).observe(panel); let tall = top.offsetHeight; new ResizeObserver(() => { if (top.offsetHeight !== tall) { tall = top.offsetHeight; resize(); } else cover(); }).observe(top); new IntersectionObserver((l) => { visible = l[0].isIntersecting; }).observe(root);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); }); window.hospitalSim = { S, get scene() { return scene; }, seek, go, frame: (dt = 0, now = true) => { tick(); scene?.render(S.t, dt, now); if (scene) drawLabels(); } };
   requestAnimationFrame(frame); root.dataset.ready = scene ? '3d' : 'flat';
 }
