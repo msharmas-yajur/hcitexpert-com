@@ -119,4 +119,5 @@ exclude:
   - robot-on-the-ward/
   - cutaway-robots/
   - blueprint-clinic/
+  - cancer-network/
   - hospital-simulator/

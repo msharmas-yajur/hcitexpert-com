@@ -8,6 +8,15 @@
 #   image, image_alt: 1200x630 picture and its description (required)
 #   button: words on the launch button
 #   article: address of the post about it
+- name: "Distributed Cancer Care Network"
+  url: /distributed-cancer-care-network/
+  date: 2026-12-29
+  label: "Care networks in 3D"
+  text: "Open a map of 19 cancer centres and step inside one of each level: an apex centre, a cancer hospital, a day care centre and a screening centre. Each one builds itself from its floor plan. Then visit it stop by stop, or follow one patient across the network."
+  note: "The region, the centres and the patient are invented. The four levels come from a 2022 paper by Venkataramanan and colleagues on a pilot in Kerala, linked on the page. It is general education, not medical advice. Based on blueprint by Nyxera0x, an open source project."
+  image: /assets/cancer-network/share.jpg
+  image_alt: "A blue map with small white buildings in four sizes, joined by yellow lines, with a tall apex centre in the middle"
+  button: "Open the network"
 - name: "Robot on the Ward"
   url: /robot-on-the-ward/
   date: 2026-12-29
