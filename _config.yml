@@ -97,6 +97,11 @@ defaults:
     values:
       layout: "page"
 
+# The light CT guide's program is a download, so it is let through the "*.py" rule below
+include:
+  - .htaccess
+  - light_ct.py
+
 # Exclude from processing
 exclude:
   - Gemfile
@@ -110,3 +115,4 @@ exclude:
   - DESIGN.md
   - AGENTS.md
   - body-atlas/
+  - inside-the-machine/

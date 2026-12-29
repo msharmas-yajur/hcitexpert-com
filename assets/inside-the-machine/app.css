@@ -1,0 +1,98 @@
+/* Inside the Machine: /inside-the-machine/. Without JavaScript or WebGL the page is plain text; with them, .itm-on lays the 3D view over it. */
+.itm { color: #17152E; }
+.itm-text { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+.itm h1, .itm h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; line-height: 1.12; }
+.itm-text h1 { font-size: 2.4rem; margin-bottom: .6rem; }
+.itm-text h2 { font-size: 1.8rem; margin: 2.4rem 0 .6rem; }
+.itm-text h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
+.itm-text p { line-height: 1.6; margin-bottom: .6rem; }
+.itm a { color: #4500C8; text-decoration: underline; text-underline-offset: .15em; }
+.itm-note, .itm-src { font-size: .85rem; color: #5D5B73; }
+
+html.itm-on body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #ECE9F7; }
+html.itm-on .site-header { flex: none; }
+html.itm-on main { flex: 1; min-height: 0; }
+html.itm-on .itm { position: relative; height: 100%; }
+html.itm-on .itm-text { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+html.itm-on .itm-text * { visibility: hidden; }
+
+.itm-ui { --l: 272px; --r: 372px; --t: 76px; --b: 92px; position: absolute; inset: 0; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+.itm-ui button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+.itm-ui :focus-visible { outline: 3px solid #4500C8; outline-offset: 2px; }
+.itm-stage, .itm-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.itm-stage canvas { touch-action: none; cursor: grab; opacity: 0; transition: opacity .5s; }
+.itm-ui.ready canvas { opacity: 1; }
+.itm-stage canvas:active { cursor: grabbing; }
+
+.itm-tabs { position: absolute; top: 20px; left: calc(var(--l) + (100% - var(--l) - var(--r)) / 2); transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; background: #fff; border-radius: 999px; box-shadow: 0 1px 2px rgba(30,10,92,.08), 0 8px 24px rgba(30,10,92,.08); }
+.itm-ui .itm-tabs button { min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: .95rem; white-space: nowrap; color: #5D5B73; }
+.itm-ui .itm-tabs button[aria-pressed=true] { background: #4500C8; color: #fff; }
+
+.itm-list { position: absolute; left: 20px; top: 20px; bottom: 20px; width: 236px; display: flex; align-items: center; pointer-events: none; }
+.itm-list ol { list-style: none; margin: 0; padding: 3px; width: 100%; display: grid; gap: 2px; max-height: 100%; overflow: auto; pointer-events: auto; }
+.itm-ui .itm-list button { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 4px 12px 4px 6px; border-radius: 999px; text-align: left; font-size: .94rem; font-weight: 500; color: #3a3753; background: rgba(236,233,247,.82); }
+.itm-list button i { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 500 .78rem 'JetBrains Mono', monospace; background: #fff; color: #4500C8; }
+.itm-ui .itm-list button:hover { background: rgba(255,255,255,.7); }
+.itm-ui .itm-list button[aria-current=true] { background: #fff; color: #17152E; font-weight: 600; }
+.itm-list button[aria-current=true] i { background: #4500C8; color: #fff; }
+
+.itm-card { position: absolute; right: 20px; top: 20px; width: 340px; max-height: calc(100% - 40px); display: flex; flex-direction: column; background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgba(30,10,92,.08), 0 16px 40px rgba(30,10,92,.1); }
+.itm-card-in { padding: 24px 24px 8px; overflow: auto; }
+.itm-card h2, .itm-card h3 { font: 500 1.7rem/1.12 'Newsreader', Georgia, serif; margin: 0 0 .7rem; }
+.itm-card p { font-size: 1rem; line-height: 1.55; margin: 0 0 .75rem; color: #34324a; }
+.itm-card .itm-note { font-size: .85rem; line-height: 1.5; color: #5D5B73; }
+.itm-card .itm-src { font-size: .8rem; color: #5D5B73; }
+.itm-card .itm-cta a { display: block; padding: 12px 16px; border-radius: 12px; background: #EADF4A; color: #1E0A5C; font-weight: 600; text-decoration: none; line-height: 1.35; }
+.itm-step { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 12px; border-top: 1px solid #E6E4EE; }
+.itm-ui .itm-step button { min-height: 44px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: .94rem; color: #4500C8; white-space: nowrap; }
+.itm-ui .itm-step button:hover { background: #F3F1FA; }
+.itm-ui .itm-step button:disabled { visibility: hidden; }
+.itm-count { font: 500 .78rem 'JetBrains Mono', monospace; color: #5D5B73; white-space: nowrap; }
+
+.itm-bar { position: absolute; bottom: 20px; left: calc(var(--l) + (100% - var(--l) - var(--r)) / 2); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px; background: #fff; border-radius: 999px; box-shadow: 0 1px 2px rgba(30,10,92,.08), 0 8px 24px rgba(30,10,92,.1); }
+.itm-ui .itm-bar button { min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.itm-ui .itm-main { background: #4500C8; color: #fff; min-width: 152px; }
+.itm-ui .itm-main:hover { background: #33009A; }
+.itm-ui .itm-run { color: #4500C8; min-width: 84px; }
+.itm-ui .itm-run:hover { background: #F3F1FA; }
+.itm-range { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: #5D5B73; }
+.itm-range input { width: 130px; height: 32px; accent-color: #4500C8; cursor: pointer; }
+
+.itm-dots { position: absolute; inset: 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.itm-dots.on { opacity: 1; visibility: visible; }
+.itm-ui .itm-dot { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: #4500C8; color: #fff; font: 500 .8rem 'JetBrains Mono', monospace; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(30,10,92,.3); pointer-events: auto; }
+.itm-dot::before { content: ''; position: absolute; inset: -8px; }
+.itm-dot::after { content: attr(data-name); position: absolute; left: 34px; top: 50%; transform: translateY(-50%); padding: 5px 10px; border-radius: 8px; background: #17152E; color: #fff; font: 500 .82rem Inter, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; }
+@media (hover: hover) { .itm-dot:hover { z-index: 2; } .itm-dot:hover::after { opacity: 1; } }
+
+@media (max-width: 1080px) { .itm-ui { --l: 232px; --r: 316px; } .itm-list { left: 12px; width: 212px; } .itm-card { right: 12px; width: 296px; } .itm-range span { display: none; } .itm-range input { width: 96px; } }
+
+/* phone and portrait tablet: the machine on top, the words below */
+@media (max-width: 860px) {
+  .itm-ui { --l: 0px; --r: 0px; --t: 62px; --b: 0; --bf: .5; }
+  .itm-tabs { top: 10px; left: 50%; }
+  .itm-ui .itm-tabs button { min-height: 40px; padding: 0 16px; font-size: .9rem; }
+  .itm-bar { left: 12px; right: 12px; bottom: auto; top: calc(50% - 4px); transform: none; justify-content: space-between; box-shadow: none; background: none; padding: 0; gap: 10px; }
+  .itm-ui .itm-main { min-width: 140px; }
+  .itm-range { flex: 1; } .itm-range input { width: 100%; min-width: 60px; }
+  .itm-ui .itm-run { background: #fff; padding: 0 16px; }
+  .itm-list { left: 0; right: 0; width: auto; top: calc(50% + 54px); bottom: auto; height: 44px; }
+  .itm-list ol { display: flex; gap: 8px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .itm-list ol::-webkit-scrollbar { display: none; }
+  .itm-list li { flex: none; }
+  .itm-ui .itm-list button { width: auto; padding-right: 14px; background: rgba(255,255,255,.65); }
+  .itm-card { left: 0; right: 0; width: auto; top: calc(50% + 108px); bottom: 0; max-height: none; border-radius: 20px 20px 0 0; }
+  .itm-card-in { flex: 1; padding: 18px 20px 4px; }
+  .itm-card h2, .itm-card h3 { font-size: 1.45rem; margin-bottom: .45rem; }
+  .itm-card p { margin-bottom: .6rem; }
+  .itm-step { padding: 4px 10px 8px; }
+  .itm-ui .itm-dot { width: 26px; height: 26px; left: -13px; top: -13px; font-size: .72rem; }
+}
+/* a phone on its side */
+@media (max-height: 520px) and (min-width: 600px) {
+  .itm-ui { --l: 0px; --r: 300px; --t: 56px; --b: 60px; --bf: 0; }
+  .itm-tabs { top: 6px; left: calc((100% - 300px) / 2); } .itm-list { display: none; }
+  .itm-card { left: auto; right: 8px; top: 8px; bottom: 8px; width: 284px; max-height: none; border-radius: 16px; }
+  .itm-bar { left: calc((100% - 300px) / 2); right: auto; top: auto; bottom: 6px; transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) { .itm-ui * { transition: none !important; } }
