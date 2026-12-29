@@ -164,7 +164,22 @@
         },
         "query-input": "required name=search_term_string"
       }
-    }{% if page.faq.size > 0 %},
+    }{% if page.url == '/about-hcitexpert/' %},
+    {
+      "@type": "Person",
+      "@id": "{{ site_url }}/about-hcitexpert/#author",
+      "name": "Manish Sharma",
+      "url": "{{ site_url }}/about-hcitexpert/#author",
+      "jobTitle": "Founder editor, HCITExpert",
+      "description": "Healthcare IT and HealthTech leader with 26+ years of building interoperable health data platforms, AI-driven healthcare products and national-scale digital health systems. Co-Founder of Caladrius Ventures, Founder of Yajur Healthcare and part of the founding team at Karkinos Healthcare (2020 to 2024).",
+      "worksFor": [
+        { "@type": "Organization", "name": "Caladrius Ventures" },
+        { "@type": "Organization", "name": "Yajur Healthcare", "url": "https://yajur.ai" }
+      ],
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Sri Sathya Sai Institute of Higher Learning" },
+      "knowsAbout": ["Healthcare information technology", "Health data platforms", "Interoperability", "Healthcare AI", "Revenue cycle management", "Personal health records", "Oncology informatics"],
+      "sameAs": ["https://www.linkedin.com/in/manishsharmas/"]
+    }{% endif %}{% if page.faq.size > 0 %},
     {
       "@type": "FAQPage",
       "@id": "{{ page.url | absolute_url }}#faq",
