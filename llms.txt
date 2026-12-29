@@ -18,6 +18,7 @@ Founder and editor: Manish Sharma. Publisher: Yajur Healthcare (https://yajur.ai
 - [Technology showcases](https://hcitexpert.com/showcases/): working demonstrations of healthcare technology to open and try. The first is Body Atlas.
 - [Body Atlas](https://hcitexpert.com/body-atlas/): an interactive 3D body that explains fictional sample lab reports, for a male and a female body, in plain English, with medical sources. A digital twin showcase; every person and value is synthetic.
 - [Body Atlas article](https://hcitexpert.com/2026/12/25/body-atlas-lab-report-interactive-3d-tour-of-the-body/): how Body Atlas was made, what a digital twin is, digital twin projects to follow, and the full prompt.
+- [Knee in Motion](https://hcitexpert.com/knee-in-motion/): an interactive drawing of a knee that bends and straightens, with the muscles, tendons and kneecap, the tendon's lever and how sure a measured knee angle is, with sources. Idea from the open project anatomy by Nyxera0x and whaleyxbt. General education, not medical advice.
 - [About HCITExpert](https://hcitexpert.com/about-hcitexpert/)
 - [Healthcare information technology in India](https://hcitexpert.com/healthcare-information-technology/): the main hospital systems, how they share data, and the rules that apply in India.
 - [ABDM guide](https://hcitexpert.com/abdm/): what the Ayushman Bharat Digital Mission is, who must join and by when, and what milestones M1 to M3 mean.
