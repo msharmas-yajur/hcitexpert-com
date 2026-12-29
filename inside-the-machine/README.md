@@ -1,8 +1,8 @@
 # Inside the Machine
 
-Source for https://hcitexpert.com/inside-the-machine/: an infusion pump and a CT scanner that take themselves apart. Both designs are invented.
+Source for https://hcitexpert.com/inside-an-infusion-pump/ and https://hcitexpert.com/inside-a-ct-scanner/: two devices that take themselves apart. Both designs are invented.
 
-- `_pages/inside-the-machine.html` (in the site): every word on the page. The script reads the parts from there, so change text there and nowhere else. `data-part` ties a text to a part of the model.
+- `_pages/inside-an-infusion-pump.html` and `_pages/inside-a-ct-scanner.html` (in the site): every word on those pages. The script reads the parts from there, so change text there and nowhere else. `data-part` ties a text to a part of the model.
 - `src/pump.js`, `src/ct.js`: the two devices. Each part is a group at its closed position, with `out` (where it goes when the machine opens), `view` (the camera's side and height) and, where needed, `out2` (step aside for another part). `needs` lists what has to open first.
 - `src/app.js`: the page around them: camera, list, card, slider, dots.
 - `src/shop.js`: materials and shape helpers. The first half is adapted from cutaway, https://github.com/Nyxera0x/cutaway (MIT). Keep the notice there, in the built file's banner and in `assets/inside-the-machine/LICENSES.txt`.

@@ -1,0 +1,71 @@
+---
+layout: default
+title: "Inside a CT Scanner: Take One Apart in 3D"
+permalink: /inside-a-ct-scanner/
+description: "A CT scanner in 3D that comes apart in your browser. Open it part by part, from the rotating ring to the detectors, and see what each piece does. Free."
+image: /assets/inside-the-machine/ct-share.jpg
+full_bleed: true
+---
+<link rel="stylesheet" href="{{ '/assets/inside-the-machine/app.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div id="itm" class="itm">
+  <div class="itm-text">
+    <header>
+      <h1>Inside a CT Scanner</h1>
+      <noscript><p>The 3D view needs JavaScript. Every part is described below.</p></noscript>
+    </header>
+
+    <section data-device="ct" data-name="CT scanner">
+      <div class="itm-intro">
+        <h2>CT scanner</h2>
+        <p>A CT scanner sends X-rays through the body from every side, and a computer turns what comes out into pictures of slices.</p>
+        <p class="itm-cta"><a href="{{ '/build-a-light-ct-scanner/' | relative_url }}">Build your own small one, with light instead of X-rays</a></p>
+        <p class="itm-note">This design is invented. It is for learning, not medical advice or operating instructions.</p>
+        <p class="itm-note">Built with the method and shape code of <a href="https://github.com/Nyxera0x/cutaway" target="_blank" rel="noopener">cutaway</a> by Nyxera0x and whaleyxbt (<a href="{{ '/assets/inside-the-machine/LICENSES.txt' | relative_url }}">MIT licence</a>).</p>
+        <p class="itm-src">Source: <a href="https://nibib.nih.gov/science-education/science-topics/computed-tomography-ct" target="_blank" rel="noopener">US NIBIB</a></p>
+      </div>
+      <ol>
+        <li data-part="covers"><h3>Covers</h3><p>The covers hide a ring that spins around the opening. The whole ring-shaped body is called the gantry.</p><p class="itm-src">Source: <a href="https://nibib.nih.gov/science-education/science-topics/computed-tomography-ct" target="_blank" rel="noopener">US NIBIB</a></p></li>
+        <li data-part="table"><h3>Table</h3><p>A motorised table moves the patient through the opening, in step with the turning X-ray source.</p><p>Here it carries a plastic test object. Test objects like this are called phantoms, and they are used to check a scanner's performance.</p><p class="itm-src">Sources: <a href="https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/what-computed-tomography" target="_blank" rel="noopener">US FDA</a>, <a href="https://www.aerb.gov.in/english/regulatory-requirements-and-guidelines-for-suppliers-of-x-ray-equipment" target="_blank" rel="noopener">AERB</a></p></li>
+        <li data-part="ring"><h3>Rotating ring</h3><p>The X-ray source and the detectors are fixed to this ring, facing each other, and turn together.</p><p>One full turn takes about a second, says the US regulator. A radiology physics guide gives a range of 0.25 to 3 seconds.</p><p class="itm-src">Sources: <a href="https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/what-computed-tomography" target="_blank" rel="noopener">US FDA</a>, <a href="https://www.radiologycafe.com/frcr-physics-notes/ct-imaging/ct-equipment/" target="_blank" rel="noopener">Radiology Cafe</a></p></li>
+        <li data-part="tube"><h3>X-ray source</h3><p>The source sends a thin, fan-shaped beam through the body while it travels round.</p><p>X-rays are ionising radiation, which can affect living tissue. So this part is drawn only as a closed box, and our build guide uses light instead.</p><p class="itm-src">Sources: <a href="https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/what-computed-tomography" target="_blank" rel="noopener">US FDA</a>, <a href="https://nibib.nih.gov/science-education/science-topics/computed-tomography-ct" target="_blank" rel="noopener">US NIBIB</a></p></li>
+        <li data-part="filter"><h3>Filter and collimator</h3><p>The curved block takes out the weakest X-rays, which add dose but do nothing for the picture. It also holds back more of the beam at its edges than in the middle.</p><p>The two blades below it narrow the beam to a thin slice.</p><p class="itm-src">Source: <a href="https://www.radiologycafe.com/frcr-physics-notes/ct-imaging/ct-equipment/" target="_blank" rel="noopener">Radiology Cafe</a></p></li>
+        <li data-part="detector"><h3>Detectors</h3><p>This curved strip faces the source and records what comes through the body.</p><p>Its first layer turns X-rays into visible light. The layer behind turns that light into an electrical signal.</p><p class="itm-src">Source: <a href="https://www.radiologycafe.com/frcr-physics-notes/ct-imaging/ct-equipment/" target="_blank" rel="noopener">Radiology Cafe</a></p></li>
+        <li data-part="slipring"><h3>Slip ring</h3><p>Ordinary cables would wind up if the ring kept turning. Here, brushes press on metal tracks instead.</p><p>Power goes in and the signal comes out while the ring spins without stopping.</p><p class="itm-src">Source: <a href="https://www.radiologycafe.com/frcr-physics-notes/ct-imaging/ct-equipment/" target="_blank" rel="noopener">Radiology Cafe</a></p></li>
+        <li data-part="frame"><h3>Fixed frame</h3><p>This part stands still and carries everything that turns.</p><p>In India, a CT unit needs a licence from the Atomic Energy Regulatory Board. So does making X-ray equipment for sale.</p><p class="itm-src">Source: <a href="https://aerb.gov.in/english/consenting-process-in-radiation-facilities" target="_blank" rel="noopener">AERB</a></p></li>
+        <li data-part="computer"><h3>Computer</h3><p>The computer combines the views from each full turn into one slice. It can stack the slices into a 3D picture.</p><p class="itm-cta"><a href="{{ '/build-a-light-ct-scanner/' | relative_url }}">See how views become a slice, and build one with light</a></p><p class="itm-src">Source: <a href="https://nibib.nih.gov/science-education/science-topics/computed-tomography-ct" target="_blank" rel="noopener">US NIBIB</a></p></li>
+      </ol>
+    </section>
+  </div>
+</div>
+<script type="module" src="{{ '/assets/inside-the-machine/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page.url | absolute_url }}#app",
+      "name": "Inside a CT Scanner",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "image": "{{ page.image | absolute_url }}",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. The 3D view needs WebGL.",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "isBasedOn": "https://github.com/Nyxera0x/cutaway",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Technology showcases", "item": "{{ '/showcases/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": "Inside a CT Scanner", "item": "{{ page.url | absolute_url }}" }
+      ]
+    }
+  ]
+}
+</script>

@@ -1,0 +1,72 @@
+---
+layout: default
+title: "Inside an Infusion Pump: Take One Apart in 3D"
+permalink: /inside-an-infusion-pump/
+description: "An infusion pump in 3D that comes apart in your browser. Open it part by part, from the pumping fingers to the air detector, and see what each piece does. Free."
+image: /assets/inside-the-machine/pump-share.jpg
+full_bleed: true
+---
+<link rel="stylesheet" href="{{ '/assets/inside-the-machine/app.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div id="itm" class="itm">
+  <div class="itm-text">
+    <header>
+      <h1>Inside an Infusion Pump</h1>
+      <noscript><p>The 3D view needs JavaScript. Every part is described below.</p></noscript>
+    </header>
+
+    <section data-device="pump" data-name="Infusion pump">
+      <div class="itm-intro">
+        <h2>Infusion pump</h2>
+        <p>An infusion pump delivers fluids into a patient's body in a controlled way. This one does it by squeezing soft tubing, a little at a time.</p>
+        <p class="itm-note">This design is invented. It is for learning, not medical advice or operating instructions.</p>
+        <p class="itm-note">Built with the method and shape code of <a href="https://github.com/Nyxera0x/cutaway" target="_blank" rel="noopener">cutaway</a> by Nyxera0x and whaleyxbt (<a href="{{ '/assets/inside-the-machine/LICENSES.txt' | relative_url }}">MIT licence</a>).</p>
+        <p class="itm-src">Source: <a href="https://www.fda.gov/medical-devices/infusion-pumps/what-infusion-pump" target="_blank" rel="noopener">US FDA</a></p>
+      </div>
+      <ol>
+        <li data-part="door"><h3>Door</h3><p>The door closes over the tubing and holds it against the pumping fingers.</p><p>The tubing has to match the pump. UK guidance warns that air detectors are designed for one type of tubing set, and the wrong set can disable them.</p><p class="itm-src">Source: <a href="https://assets.publishing.service.gov.uk/media/5d824486ed915d51eb4b7a90/Infusion_systems_2013_archived.pdf" target="_blank" rel="noopener">MHRA, Infusion systems (2013, archived)</a></p></li>
+        <li data-part="screen"><h3>Screen and keys</h3><p>Staff program the pump here, and it shows and sounds its alarms here.</p><p>The US regulator lists confusing design and unreadable displays among the hazards that a pump maker has to plan for.</p><p class="itm-src">Source: <a href="https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/Infusion-Pumps-Total-Product-Life-Cycle-Guidance.pdf" target="_blank" rel="noopener">US FDA, infusion pump guidance</a></p></li>
+        <li data-part="tubing"><h3>Tubing and drip chamber</h3><p>Fluid drips through the clear chamber, then runs down soft tubing to the patient. Some pumps watch the drops with a sensor.</p><p>The US regulator counts the whole path, from the container to the patient, as part of the pump system.</p><p class="itm-src">Sources: <a href="https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/Infusion-Pumps-Total-Product-Life-Cycle-Guidance.pdf" target="_blank" rel="noopener">US FDA</a>, <a href="https://assets.publishing.service.gov.uk/media/5d824486ed915d51eb4b7a90/Infusion_systems_2013_archived.pdf" target="_blank" rel="noopener">MHRA</a></p></li>
+        <li data-part="fingers"><h3>Pumping fingers</h3><p>The fingers press the tubing one after another, like a wave, and push the fluid along. You can see them move while the pump runs.</p><p>This is called linear peristaltic pumping. UK guidance says it is the most common mechanism in this kind of pump. The ten fingers here are our own choice.</p><p class="itm-src">Source: <a href="https://assets.publishing.service.gov.uk/media/5d824486ed915d51eb4b7a90/Infusion_systems_2013_archived.pdf" target="_blank" rel="noopener">MHRA, section 2.2.3</a></p></li>
+        <li data-part="drive"><h3>Motor and camshaft</h3><p>A small motor turns a shaft of off-centre discs, called cams.</p><p>Each cam sits at a slightly different angle, so each finger moves a moment after the one above it. That is what makes the wave.</p><p class="itm-src">Source: <a href="https://assets.publishing.service.gov.uk/media/5d824486ed915d51eb4b7a90/Infusion_systems_2013_archived.pdf" target="_blank" rel="noopener">MHRA, section 2.2.3</a></p></li>
+        <li data-part="pressure"><h3>Pressure sensors</h3><p>If the line is blocked, the pressure in the tubing rises. Past a set limit, the pump sounds an alarm.</p><p>A closed clamp or a clotted cannula can cause it. This design has one sensor on the supply side and one on the patient side.</p><p class="itm-src">Sources: <a href="https://assets.publishing.service.gov.uk/media/5d824486ed915d51eb4b7a90/Infusion_systems_2013_archived.pdf" target="_blank" rel="noopener">MHRA, sections 2.2.4 and 7.4</a>, <a href="https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/Infusion-Pumps-Total-Product-Life-Cycle-Guidance.pdf" target="_blank" rel="noopener">US FDA</a></p></li>
+        <li data-part="air"><h3>Air detector</h3><p>This sensor looks for bubbles in the tubing and stops the pump when it finds one that is too big.</p><p>UK guidance says most detectors stop single bubbles of around 100 microlitres, and that every pump of this kind should have a way to prevent air reaching the patient's blood.</p><p class="itm-src">Source: <a href="https://assets.publishing.service.gov.uk/media/5d824486ed915d51eb4b7a90/Infusion_systems_2013_archived.pdf" target="_blank" rel="noopener">MHRA, section 6.1.3</a></p></li>
+        <li data-part="clamp"><h3>Flow stop</h3><p>When the tubing comes out of the pump, this clamp pinches it shut so the fluid cannot run in freely.</p><p>UK guidance tells staff not to rely on a flow stop, and to close the clamp on the tubing first.</p><p class="itm-src">Source: <a href="https://assets.publishing.service.gov.uk/media/5d824486ed915d51eb4b7a90/Infusion_systems_2013_archived.pdf" target="_blank" rel="noopener">MHRA, section 6.1</a></p></li>
+        <li data-part="battery"><h3>Battery</h3><p>If the mains power fails, the pump switches to its battery by itself. The battery also runs it while a patient is being moved.</p><p>UK guidance says most give a few hours of extra use, and lists pumps found with flat batteries because nobody had charged them.</p><p class="itm-src">Source: <a href="https://assets.publishing.service.gov.uk/media/5d824486ed915d51eb4b7a90/Infusion_systems_2013_archived.pdf" target="_blank" rel="noopener">MHRA, section 6.3</a></p></li>
+        <li data-part="board"><h3>Control board</h3><p>The software here runs the motor, watches the sensors and raises the alarms.</p><p>In a smart pump it also warns staff when a setting is outside safe limits.</p><p class="itm-src">Sources: <a href="https://www.fda.gov/medical-devices/infusion-pumps/what-infusion-pump" target="_blank" rel="noopener">US FDA</a>, <a href="https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/Infusion-Pumps-Total-Product-Life-Cycle-Guidance.pdf" target="_blank" rel="noopener">pump guidance</a></p></li>
+        <li data-part="case"><h3>Case and pole clamp</h3><p>The case protects everything inside and clamps to a drip stand.</p><p>When the US regulator set out pump problems in 2010, housings that broke in routine use were on its list.</p><p class="itm-src">Source: <a href="https://fda.gov/media/116949/download" target="_blank" rel="noopener">US FDA, April 2010</a></p></li>
+      </ol>
+    </section>
+  </div>
+</div>
+<script type="module" src="{{ '/assets/inside-the-machine/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page.url | absolute_url }}#app",
+      "name": "Inside an Infusion Pump",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "image": "{{ page.image | absolute_url }}",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. The 3D view needs WebGL.",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "isBasedOn": "https://github.com/Nyxera0x/cutaway",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Technology showcases", "item": "{{ '/showcases/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": "Inside an Infusion Pump", "item": "{{ page.url | absolute_url }}" }
+      ]
+    }
+  ]
+}
+</script>
