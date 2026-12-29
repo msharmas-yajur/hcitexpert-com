@@ -35,6 +35,15 @@
   image: /assets/light-ct/card.jpg
   image_alt: "A lemon slice scanned from 4 views, where it is hard to make out, and from 180 views, where it is clear"
   button: "See how to build it"
+- name: "Hospital Simulator"
+  url: /hospital-simulator/
+  date: 2026-12-29
+  label: "Hospital operations showcase"
+  text: "A toy hospital that runs itself in your browser. Follow one patient with appendicitis from triage to surgery to going home, and watch what each step writes to her health record."
+  note: "The hospital, the people and every number are invented. It is general education, not medical advice. The idea and format come from simulator by Nyxera0x, an open-source project."
+  image: /assets/hospital-simulator/share.jpg
+  image_alt: "Part of a toy hospital seen from above with its roof off: a patient in yellow lies in an emergency bay with a nurse and a doctor, and the scanner and laboratory are behind"
+  button: "Open the simulator"
 - name: "DPDP tutor"
   url: /dpdp/tutor/
   date: 2026-12-29

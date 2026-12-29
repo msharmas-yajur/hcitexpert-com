@@ -117,3 +117,4 @@ exclude:
   - body-atlas/
   - inside-the-machine/
   - blueprint-clinic/
+  - hospital-simulator/

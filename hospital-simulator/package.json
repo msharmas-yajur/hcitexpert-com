@@ -1,0 +1,10 @@
+{
+  "name": "hospital-simulator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hospital Simulator: one invented patient's journey through a toy hospital",
+  "scripts": { "check": "node scripts/check.mjs", "build": "node scripts/build.mjs" },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
