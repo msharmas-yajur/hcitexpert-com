@@ -1,0 +1,136 @@
+---
+layout: default
+title: "Knee in Motion: How Muscles Bend and Straighten a Knee"
+permalink: /knee-in-motion/
+description: "Drag a lower leg to bend and straighten a knee. See what the quadriceps, hamstrings and kneecap do, how the tendon's lever works, and how sure a knee angle is."
+image: /assets/knee-in-motion/share.jpg
+---
+{%- assign v = site.time | date: '%s' -%}
+<link rel="stylesheet" href="{{ '/assets/knee-in-motion/app.css' | relative_url }}?v={{ v }}">
+<section class="about-hero dots list-hero kn-hero">
+  <div class="wrap list-hero-wrap">
+    <p class="kicker">Technology showcase</p>
+    <h1>Knee in motion</h1>
+    <p class="lede">Bend and straighten a knee, and watch the muscles, tendons and kneecap that do the work.</p>
+  </div>
+</section>
+
+<div class="kn-page">
+<div class="kn-wrap">
+  <div id="knee" data-img="{{ '/assets/knee-in-motion/' | relative_url }}">
+    <div class="kn-left">
+      <div class="kn-stage">
+        <svg class="kn-svg" role="img" aria-label="Side view of a right leg, sitting, with the thigh level. The lower leg swings between straight and bent."></svg>
+        <div class="kn-tags"></div>
+        <span class="kn-lab kn-l-angle" hidden>Bend</span>
+        <span class="kn-lab kn-l-lever" hidden>Tendon&rsquo;s lever</span>
+        <span class="kn-lab kn-l-weight" hidden>Weight pulls down</span>
+        <span class="kn-hint">Drag the lower leg</span>
+      </div>
+      <div class="kn-controls">
+        <button type="button" class="kn-play" aria-pressed="false"><span>Play</span></button>
+        <div class="kn-slide">
+          <label for="kn-angle"><span>Straight</span><span>Bent</span></label>
+          <input id="kn-angle" type="range" min="0" max="120" step="1" value="60" aria-label="How far the knee is bent">
+          <div class="kn-ticks" aria-hidden="true"></div>
+        </div>
+        <div class="kn-read"><div class="kn-num">60&deg;</div><div class="kn-word">bent</div></div>
+      </div>
+    </div>
+    <div class="kn-panel">
+      <div class="kn-tabs" role="group" aria-label="Views"></div>
+      <div class="kn-card">
+        <p class="kn-role">Start here</p>
+        <h2 class="kn-title">A knee you can move</h2>
+        <p class="kn-text">Drag the lower leg, or use the slider.</p>
+        <div class="kn-lever-out" hidden></div>
+        <p class="kn-lever-note" hidden>Our own arithmetic for someone sitting with a weight worn 35 cm below the centre of the knee, holding still. It leaves out the weight of the leg itself. Not an exercise plan.</p>
+        <div class="kn-tools" hidden>
+          <div role="group" aria-label="Measuring tool">
+            <button type="button" data-tool="digital">Digital goniometer</button>
+            <button type="button" data-tool="long">Long-arm goniometer</button>
+            <button type="button" data-tool="phone">Phone app</button>
+          </div>
+          <p class="kn-tool-out"></p>
+        </div>
+        <p class="kn-src"></p>
+      </div>
+      <div class="kn-day">
+        <h3>Bend needed for everyday things <a href="#source-6">(source)</a></h3>
+        <ul class="kn-daily"></ul>
+      </div>
+    </div>
+    <noscript><p style="padding:1.5rem">The moving knee needs JavaScript. The text below works without it.</p></noscript>
+  </div>
+  <p class="kn-strip"><strong>General education, not medical advice or an exercise plan.</strong> If your knee hurts or you are recovering from an injury or an operation, follow your doctor or physiotherapist.</p>
+</div>
+
+<article class="post-article">
+  <div class="post-container">
+    <div class="post-body">
+      <h2>Two groups of muscles, one hinge</h2>
+      <p>The quadriceps at the front of the thigh straighten the knee. The hamstrings at the back bend it. The knee works mainly as a hinge, though it can also turn a little when it is bent.</p>
+      <p>The kneecap sits inside the tendon at the front. By holding the tendon away from the joint it gives the quadriceps a longer lever, and so more effect for the same pull.</p>
+
+      <h2>Why the lever matters</h2>
+      <p>A 2020 study measured the patellar tendon&rsquo;s lever on MRI scans of 25 healthy adults. On average it was 4.3 cm with the knee straight and 3.6 cm at 60&deg; of bend. A weight at the ankle has a much longer lever, so the tendon must pull harder than the weight does.</p>
+      <p>Other studies, using other methods, found different values, and some found a different pattern as the knee bends. Read the figures here as one careful measurement, not the last word.</p>
+
+      <h2>What it means for health technology</h2>
+      <p>Phone apps and digital tools now report a knee&rsquo;s angle, and the question for anyone building or buying one is how much of a change is real. In a 2018 study of six healthy knees, two readings had to differ by more than 6&deg; with a digital goniometer, 10&deg; with a long-arm goniometer and 12&deg; with a phone app before the authors could be sure of a difference. That app and phone date from 2018, so a newer product needs its own test.</p>
+      <p>For comparison, healthy adults aged 20 to 44 in a US government study could bend a knee to about 138&deg; (men) and 142&deg; (women) on average. The drawing here stops at 120&deg;.</p>
+
+      <div class="kn-credit">
+        <h2>Credit and how it was made</h2>
+        <p>The idea comes from <a href="https://github.com/Nyxera0x/anatomy">anatomy by Nyxera0x and whaleyxbt</a>, an open project under the <a href="https://github.com/Nyxera0x/anatomy/blob/main/LICENSE">MIT licence</a> that turns a movement into live anatomy: a joint you drag, muscles you click, the angle and the lever on screen.</p>
+        <p>This version was built from scratch with Claude and uses none of the project&rsquo;s code, pictures or video. The original films an AI-generated specimen and reads its numbers off the clip. We drew the knee instead and took the numbers from published studies.</p>
+        <p>The bones are real shapes from BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adapted by open-anatomy-3d and for our <a href="{{ '/body-atlas/' | relative_url }}">Body Atlas</a>. The muscles, tendons and menisci are simplified drawings, and the joint is shown as a plain hinge, so don&rsquo;t measure anything off the picture.</p>
+      </div>
+
+      <h2>Sources</h2>
+      <ol class="kn-sources">
+        <li id="source-1"><a href="https://www.ncbi.nlm.nih.gov/books/NBK513334/">Anatomy, Bony Pelvis and Lower Limb: Thigh Quadriceps Muscle</a>. Bordoni and Varacallo, StatPearls, updated 2023.</li>
+        <li id="source-2"><a href="https://statpearls.com/point-of-care/36086">Anatomy, Bony Pelvis and Lower Limb, Hamstring Muscle</a>. StatPearls.</li>
+        <li id="source-3"><a href="https://pubmed.ncbi.nlm.nih.gov/30137819/">Anatomy, Bony Pelvis and Lower Limb, Knee Patella</a>. StatPearls (summary page).</li>
+        <li id="source-4"><a href="https://bio.libretexts.org/Bookshelves/Human_Biology/Human_Anatomy_Lab/07%3A_Joints/7.01%3A_Knee_Joint">Knee Joint</a>. Human Anatomy Lab, LibreTexts.</li>
+        <li id="source-5"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7547162/">Changes of the Patellar Tendon Moment Arm Length in Different Knee Angles</a>. Hosseinzadeh and others, Archives of Bone and Joint Surgery, 2020. Between its four measured angles we draw a straight line.</li>
+        <li id="source-6"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6195503/">Accuracy and reliability of knee goniometry methods</a>. Hancock, Hepworth and Wembridge, Journal of Experimental Orthopaedics, 2018. It takes the everyday angles from Dietz and others, 2017.</li>
+        <li id="source-7"><a href="https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html">Normal Joint Range of Motion Study</a>. US Centers for Disease Control and Prevention, measured 2003 to 2006.</li>
+      </ol>
+      <p class="list-back"><a href="{{ '/showcases/' | relative_url }}">&larr; All technology showcases</a></p>
+    </div>
+  </div>
+</article>
+</div>
+<script src="{{ '/assets/knee-in-motion/app.js' | relative_url }}?v={{ v }}" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page.url | absolute_url }}#app",
+      "name": "Knee in Motion",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "image": "{{ page.image | absolute_url }}",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript.",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "isBasedOn": "https://github.com/Nyxera0x/anatomy",
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Technology showcases", "item": "{{ '/showcases/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": "Knee in Motion", "item": "{{ page.url | absolute_url }}" }
+      ]
+    }
+  ]
+}
+</script>

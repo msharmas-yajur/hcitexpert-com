@@ -8,6 +8,15 @@
 #   image, image_alt: 1200x630 picture and its description (required)
 #   button: words on the launch button
 #   article: address of the post about it
+- name: "Knee in Motion"
+  url: /knee-in-motion/
+  date: 2026-12-29
+  label: "Interactive anatomy"
+  text: "Drag a lower leg to bend and straighten a knee. See which muscles do the work, how the kneecap helps, how short the tendon's lever is, and how sure a knee angle is when a phone app measures it."
+  note: "General education, not medical advice or an exercise plan. Idea from anatomy by Nyxera0x and whaleyxbt, an open project on GitHub."
+  image: /assets/knee-in-motion/share.jpg
+  image_alt: "Side view of a bent knee with its bones, thigh muscles and tendons, and the angle marked at the joint"
+  button: "Move the knee"
 - name: "Blueprint Clinic"
   url: /blueprint-clinic/
   date: 2026-12-29
