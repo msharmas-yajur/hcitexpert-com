@@ -1,0 +1,240 @@
+---
+layout: default
+title: "Distributed Cancer Care Network: four levels of care in 3D"
+permalink: /distributed-cancer-care-network/
+description: "Open a map of 19 invented cancer centres, then step inside one of each level: apex centre, cancer hospital, day care centre and screening centre."
+image: /assets/cancer-network/share.jpg
+---
+{%- comment -%} Source and build: cancer-network/. The stops' text is read by the script, so edit it here only. {%- endcomment %}
+<link rel="stylesheet" href="{{ '/assets/cancer-network/app.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<!-- preview:start -->
+<div class="bc-head">
+  <p class="kicker">Technology showcase &middot; Care networks in 3D</p>
+  <h1>A distributed cancer care network you can walk through</h1>
+  <p class="bc-lede">Four levels of centre share the work, so that people travel only for what can't be done near home. Open any centre and visit it as a patient would.</p>
+</div>
+
+<div class="bc" id="cancer-network" data-plan="network">
+  <div class="bc-frame">
+    <div class="dn-tabs bc-ui" role="group" aria-label="Choose what to open">
+      <button type="button" value="network" aria-pressed="true"><i>The network</i><em>Map</em></button>
+      <button type="button" value="l1" aria-pressed="false" style="--c:#5B3BD6"><b>L1</b><i>Apex centre</i><em>Apex</em></button>
+      <button type="button" value="l2" aria-pressed="false" style="--c:#1F8F86"><b>L2</b><i>Cancer hospital</i><em>Hospital</em></button>
+      <button type="button" value="l3" aria-pressed="false" style="--c:#D2583C"><b>L3</b><i>Day care centre</i><em>Day care</em></button>
+      <button type="button" value="l4" aria-pressed="false" style="--c:#4F7F1F"><b>L4</b><i>Screening centre</i><em>Screening</em></button>
+    </div>
+    <div class="bc-top">
+    <div class="bc-stage">
+      <img class="bc-still" src="{{ '/assets/cancer-network/still.jpg' | relative_url }}" width="1200" height="680" alt="A blue map with 19 small white buildings in four sizes, joined by yellow lines: one tall apex centre, two hospitals, four day care centres and twelve screening centres">
+      <canvas tabindex="0" role="img" aria-label="3D model of the network. Drag to turn it, or use the arrow keys, plus and minus."></canvas>
+      <div class="bc-ui">
+        <div class="bc-hud"><p class="bc-now">The map</p><p class="bc-count"></p><ul class="bc-rows"></ul></div>
+        <div class="bc-pins" hidden></div>
+        <div class="bc-zoom"><button type="button" class="bc-in" aria-label="Move closer">+</button><button type="button" class="bc-out" aria-label="Move back">&minus;</button></div>
+      </div>
+    </div>
+    <div class="bc-card bc-ui" hidden aria-live="polite">
+      <div class="bc-card-top"><span class="bc-card-no"></span><button type="button" class="bc-close" aria-label="End the visit">&times;</button></div>
+      <div class="bc-card-body"><p class="bc-card-title"></p><div class="bc-card-text"></div></div>
+      <div class="bc-card-view">
+        <button type="button" class="dn-open" hidden></button>
+        <div class="bc-seg bc-view" role="group" aria-label="View"><div><button type="button" value="stops" aria-pressed="true">From above</button><button type="button" value="eye" aria-pressed="false">Walk inside</button></div></div>
+        <div class="bc-seg bc-eye" role="group" aria-label="Eye height" hidden><div><button type="button" value="1.6" aria-pressed="true">Standing</button><button type="button" value="1.2" aria-pressed="false">In a wheelchair</button></div></div>
+      </div>
+      <div class="bc-card-foot"><button type="button" class="bc-prev">Back</button><button type="button" class="bc-next">Next</button></div>
+    </div>
+    </div>
+    <div class="bc-ui bc-controls">
+      <div class="bc-bar">
+        <button type="button" class="bc-play" data-state="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M3 1.5v13l11-6.5z"/><path class="i-pause" d="M2.5 1.5h4v13h-4zM9.5 1.5h4v13h-4z"/><path class="i-again" d="M8 2.2V0L3.6 3.3 8 6.6V4.3a4.4 4.4 0 1 1-4.4 4.4H1.5A6.5 6.5 0 1 0 8 2.2z"/></svg><span>Build it</span></button>
+        <div class="bc-track"><div class="bc-ticks" aria-hidden="true"></div><input class="bc-range" type="range" min="0" max="27" step="0.01" value="0" aria-label="Building progress"></div>
+      </div>
+      <div class="bc-tools dn-tools">
+        <button type="button" class="bc-visit">Follow one patient's way</button>
+        <button type="button" class="dn-skip">Show it finished</button>
+        <button type="button" class="bc-roof" hidden>Put the roof on</button>
+        <button type="button" class="bc-plan">See the map</button>
+      </div>
+    </div>
+    <p class="bc-flat">Your browser can't show the 3D model, so this is a picture of the finished map. The four levels and each visit are described below.</p>
+    <noscript><p class="bc-flat" style="display:block">The 3D model needs JavaScript. This is a picture of the finished map, and the four levels are described below.</p></noscript>
+  </div>
+  <p class="bc-invented"><strong>The region, the centres and the patient are invented.</strong> No real hospital's plan, name or size was used, and no architect, engineer or clinician has checked them. It is general education, not medical advice. The four levels come from <a href="https://pubmed.ncbi.nlm.nih.gov/36172676/" target="_blank" rel="noopener">a 2022 paper by Venkataramanan and colleagues</a>. The way it builds itself comes from <a href="https://github.com/Nyxera0x/blueprint" target="_blank" rel="noopener">blueprint by Nyxera0x</a>, an open source project (<a href="#credit">full credit</a>).</p>
+</div>
+
+<div class="bc-page">
+  <section>
+    <h2>Four levels, one network</h2>
+    <p class="bc-text" style="margin-top:.9rem">Cancer care in India is concentrated in cities, and many people travel long distances for it (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9859963" target="_blank" rel="noopener">Vijayakumar, 2022</a>). A distributed network turns this round. Each centre does what it can do well and safely, and passes on only what it can't.</p>
+    <p class="bc-text" style="margin-top:.9rem">The four levels, and the digital layer that joins them, come from <a href="https://pubmed.ncbi.nlm.nih.gov/36172676/" target="_blank" rel="noopener">A Distributed Cancer Care Model with a Technology-Driven Hub-and-Spoke and further Spoke Hierarchy</a> by Venkataramanan and colleagues, published in 2022. Each card says what the paper gives that level.</p>
+    <div class="dn-levels">
+      <article class="dn-level" style="--c:#5B3BD6"><p class="dn-no">Level 1</p><h3>Apex centre</h3><p>The most difficult treatments, research and teaching. It also guides the other centres, so that a day care centre in a small town follows the same plan as a large hospital.</p><p class="dn-paper"><b>In the paper:</b> well-recognised centres with a range of care, complex treatment included.</p><button type="button" class="bc-go" data-level="l1">Open it</button></article>
+      <article class="dn-level" style="--c:#1F8F86"><p class="dn-no">Level 2</p><h3>Cancer hospital</h3><p>Surgery, radiotherapy, chemotherapy, scans and wards under one roof, for a city and the districts around it.</p><p class="dn-paper"><b>In the paper:</b> dedicated, comprehensive units for less complex cancers.</p><button type="button" class="bc-go" data-level="l2">Open it</button></article>
+      <article class="dn-level" style="--c:#D2583C"><p class="dn-no">Level 3</p><h3>Day care centre</h3><p>Biopsies, chemotherapy, radiotherapy and small operations, beside a district hospital. Everyone goes home in the evening.</p><p class="dn-paper"><b>In the paper:</b> diagnosis with invasive methods, day care and cancer surgery. Radiotherapy here is our addition.</p><button type="button" class="bc-go" data-level="l3">Open it</button></article>
+      <article class="dn-level" style="--c:#4F7F1F"><p class="dn-no">Level 4</p><h3>Screening centre</h3><p>Checks for the common cancers, advice, follow-up, and a home care team for people who are too ill to travel.</p><p class="dn-paper"><b>In the paper:</b> screening and early diagnosis. Chemotherapy and palliative care are given here too.</p><button type="button" class="bc-go" data-level="l4">Open it</button></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Stop by stop</h2>
+    <p class="bc-text" style="margin-top:.9rem">These are the notes for the model that is open above. Links lead to published sources. Lines that start with "Our drawing" are our own imagination.</p>
+    <p class="dn-stops-title">One patient's way through the network, step by step</p>
+    <ol class="dn-stops" data-plan="network">
+      <li data-name="Check"><div><h3>A check close to home</h3><div class="bc-stop-text"><p>Our patient is invented. At the screening centre near her home, a health worker examines her breasts and feels a lump. Her record starts here.</p><p class="bc-src">India's plan asks for mouth, breast and cervix checks between the ages of 30 and 65, once every five years, the last two for women (<a href="https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/ind-cc-37-07-operational-guidance-2016-eng-operational-framework-management-of-common-cancers.pdf" target="_blank" rel="noopener">health ministry framework, 2016</a>).</p></div><button type="button" class="bc-go" data-go="0">Show me</button></div></li>
+      <li data-name="Biopsy"><div><h3>Answers in the district town</h3><div class="bc-stop-text"><p>The day care centre scans the lump with ultrasound and takes a small sample of it. She travels to the next town, not to the big city.</p><p class="bc-src">Ultrasound, then a biopsy if needed: <a href="https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/ind-cc-37-07-operational-guidance-2016-eng-operational-framework-management-of-common-cancers.pdf" target="_blank" rel="noopener">health ministry framework, 2016</a>. Diagnosis at the third level: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>.</p></div><button type="button" class="bc-go" data-go="1">Show me</button></div></li>
+      <li data-name="Plan"><div><h3>The record travels, she stays</h3><div class="bc-stop-text"><p>Specialists at the apex centre and at the hospital look at the same scans and results by video and agree on a plan with her own doctor. She waits at home.</p><p class="bc-src">India's National Cancer Grid ran 54 such meetings on head and neck cancers between December 2016 and February 2022, with a median of 19 centres in each (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10166436" target="_blank" rel="noopener">National Cancer Grid virtual tumour boards, 2023</a>).</p></div><button type="button" class="bc-go" data-go="2">Show me</button></div></li>
+      <li data-name="Surgery"><div><h3>Surgery at the cancer hospital</h3><div class="bc-stop-text"><p>For the operation she does travel, to a hospital with theatres, recovery beds and a ward. She has her first round of chemotherapy there too.</p><p class="bc-src">In the government's day care scheme, the first round is given at the larger hospital that guides the district centre, and later rounds in the district (<a href="https://www.deccanherald.com/india/466-day-care-cancer-centres-now-operational-across-india-3898657" target="_blank" rel="noopener">PTI, 14 February 2026</a>, quoting ministry sources).</p></div><button type="button" class="bc-go" data-go="3">Show me</button></div></li>
+      <li data-name="Treatment"><div><h3>Treatment back in her district</h3><div class="bc-stop-text"><p>The later rounds of chemotherapy happen at the day care centre, and so does her radiotherapy. She sleeps at home.</p><p class="bc-src">Day care radiotherapy and chemotherapy at the third level: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9859963" target="_blank" rel="noopener">Vijayakumar, 2022</a>. In the Kerala pilot, people went to a larger hospital for radiotherapy (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>).</p></div><button type="button" class="bc-go" data-go="4">Show me</button></div></li>
+      <li data-name="Follow-up"><div><h3>Follow-up near home</h3><div class="bc-stop-text"><p>Her check-ups move back to the screening centre. If something worries the health worker, the same record takes her straight back up. For people who need relief from pain, a home care team visits.</p><p class="bc-src">Nurse-led home care linked to health and wellness centres: <a href="https://ecancer.org/en/journal/article/1983-an-innovative-model-for-integrated-delivery-of-prevention-screening-and-palliative-care-services-of-cancers-at-health-and-wellness-centres-in-assam/pdf" target="_blank" rel="noopener">Assam health and wellness centres, 2025</a>.</p></div><button type="button" class="bc-go" data-go="5">Show me</button></div></li>
+    </ol>
+    <p class="dn-stops-title">Inside the apex centre, stop by stop</p>
+    <ol class="dn-stops" data-plan="l1">
+      <li data-name="Arrive"><div><h3>Arriving</h3><div class="bc-stop-text"><p>One centre for a whole state. It treats the most difficult cancers and helps every other centre in the network to do its own part well.</p><p class="bc-src">The government's scheme asks a state cancer institute for at least 100 beds, and to guide other centres, write treatment protocols and do research (<a href="https://main.mohfw.gov.in/sites/default/files/Cancer%20Centers%20Guidelines.pdf" target="_blank" rel="noopener">health ministry guidelines for cancer centres</a>).</p></div><button type="button" class="bc-go" data-go="0">Show me</button></div></li>
+      <li data-name="Command centre"><div><h3>The command centre</h3><div class="bc-stop-text"><p>Staff here follow each patient's next step across the network: who waits for a result, who missed an appointment, which centre has a free place. The yellow line on the drawing is the shared record that makes this possible.</p><p class="bc-src">The Kerala pilot calls this digital layer level 5. People checked themselves in an app, and a command centre guided them to a centre or a video consultation (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>).</p></div><button type="button" class="bc-go" data-go="1">Show me</button></div></li>
+      <li data-name="Tumour board"><div><h3>Tumour board hall</h3><div class="bc-stop-text"><p>Specialists meet at the table, other centres join on the wall, and trainees listen from the seats behind.</p><p class="bc-src">Five of the centres that joined the National Cancer Grid's meetings had no tumour board of their own (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10166436" target="_blank" rel="noopener">National Cancer Grid virtual tumour boards, 2023</a>).</p></div><button type="button" class="bc-go" data-go="2">Show me</button></div></li>
+      <li data-name="Genomics"><div><h3>Genomics and pathology</h3><div class="bc-stop-text"><p>Some treatments work only if the cancer carries a certain change in its genes. The tests need costly machines, so one lab serves the network and the samples travel.</p><p class="bc-src">High-end laboratory services at the first level: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9859963" target="_blank" rel="noopener">Vijayakumar, 2022</a>.</p><p class="dn-own">Our drawing: the genomics equipment.</p></div><button type="button" class="bc-go" data-go="3">Show me</button></div></li>
+      <li data-name="Nuclear medicine"><div><h3>Nuclear medicine</h3><div class="bc-stop-text"><p>Small amounts of radioactive medicine show a cancer on the scan, or treat it.</p><p class="bc-src">Nuclear medicine at the first level: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9859963" target="_blank" rel="noopener">Vijayakumar, 2022</a>.</p></div><button type="button" class="bc-go" data-go="4">Show me</button></div></li>
+      <li data-name="Complex surgery"><div><h3>Complex surgery</h3><div class="bc-stop-text"><p>Long operations with several teams. The surgeon at the console on the side moves the four arms over the table.</p><p class="bc-src">Complex treatment belongs to the first level (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>).</p><p class="dn-own">Our drawing: the robot, which none of our sources asks for.</p></div><button type="button" class="bc-go" data-go="5">Show me</button></div></li>
+      <li data-name="Intensive care"><div><h3>Intensive care</h3><div class="bc-stop-text"><p>Nine beds, each with its own monitor and pump, for the days after a major operation or when treatment makes someone very ill.</p><p class="dn-own">Our drawing: the unit and the number of beds.</p></div><button type="button" class="bc-go" data-go="6">Show me</button></div></li>
+      <li data-name="Transplant"><div><h3>Transplant unit</h3><div class="bc-stop-text"><p>After a bone marrow transplant, a common infection can kill. Visitors come in through an air lock, and each patient has a room of their own with filtered air.</p><p class="bc-src">Filtered air, higher pressure than the corridor and an entrance room: <a href="https://cdc.gov/infection-control/hcp/isolation-precautions/appendix-a-table-5.html" target="_blank" rel="noopener">CDC, United States</a>.</p><p class="dn-own">Our drawing: a transplant unit. The sources speak only of complex treatment.</p></div><button type="button" class="bc-go" data-go="7">Show me</button></div></li>
+      <li data-name="Training"><div><h3>Training and skills lab</h3><div class="bc-stop-text"><p>Nurses and doctors from the other centres practise here before they give the same care close to people's homes.</p><p class="bc-src">Medical officers and nurses from the districts train for four to six weeks at a larger hospital (<a href="https://www.deccanherald.com/india/466-day-care-cancer-centres-now-operational-across-india-3898657" target="_blank" rel="noopener">PTI, 14 February 2026</a>).</p></div><button type="button" class="bc-go" data-go="8">Show me</button></div></li>
+    </ol>
+    <p class="dn-stops-title">Inside the cancer hospital, stop by stop</p>
+    <ol class="dn-stops" data-plan="l2">
+      <li data-name="Arrive"><div><h3>Arriving</h3><div class="bc-stop-text"><p>A full cancer hospital for a city and the districts around it. We drew the inside of the ground floor. Lift the upper floors off to see it.</p><p class="bc-src">The government's scheme asks a tertiary care cancer centre for at least 50 beds (<a href="https://main.mohfw.gov.in/sites/default/files/Cancer%20Centers%20Guidelines.pdf" target="_blank" rel="noopener">health ministry guidelines for cancer centres</a>). Some hospitals at this level are linked to government medical colleges (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9859963" target="_blank" rel="noopener">Vijayakumar, 2022</a>).</p></div><button type="button" class="bc-go" data-go="0">Show me</button></div></li>
+      <li data-name="Pathology"><div><h3>Pathology lab</h3><div class="bc-stop-text"><p>Samples from the day care centres arrive here. A pathologist reads them under the microscope, and the report goes into the shared record.</p><p class="dn-own">Our drawing: the lab's size and equipment.</p></div><button type="button" class="bc-go" data-go="1">Show me</button></div></li>
+      <li data-name="PET-CT"><div><h3>PET-CT</h3><div class="bc-stop-text"><p>This scan shows where in the body a cancer is active. The patient rests in the quiet room first, while the tracer spreads through the body.</p><p class="bc-src">Patients in the Kerala pilot went to the larger hospital for a whole-body PET-CT (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>).</p></div><button type="button" class="bc-go" data-go="2">Show me</button></div></li>
+      <li data-name="Tumour board"><div><h3>Tumour board</h3><div class="bc-stop-text"><p>Surgeon, radiotherapist, cancer physician, pathologist and radiologist decide together. The people on the wall are colleagues in other towns.</p><p class="bc-src">In 54 online meetings, doctors from India's National Cancer Grid discussed 208 patients with head and neck cancer (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10166436" target="_blank" rel="noopener">National Cancer Grid virtual tumour boards, 2023</a>).</p></div><button type="button" class="bc-go" data-go="3">Show me</button></div></li>
+      <li data-name="Theatre"><div><h3>Operating theatre</h3><div class="bc-stop-text"><p>Most cancer operations can happen here. The scan stays on the wall in the surgeon's view, and recovery beds are just outside the door.</p><p class="bc-src">The second level treats less complex cancers in full, and the first level takes the complex ones (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>).</p></div><button type="button" class="bc-go" data-go="4">Show me</button></div></li>
+      <li data-name="Ward"><div><h3>The ward</h3><div class="bc-stop-text"><p>Seven of the hospital's beds. The nurses' desk stands where it can see all of them.</p><p class="dn-own">Our drawing: the ward, and two more floors of which only the outside is drawn.</p></div><button type="button" class="bc-go" data-go="5">Show me</button></div></li>
+      <li data-name="Radiotherapy"><div><h3>Radiotherapy</h3><div class="bc-stop-text"><p>The same kind of room as at the day care centre. If every district had one, fewer people would need to come this far for it.</p><p class="bc-src">Published models differ on where radiotherapy belongs. See the table below. Safety rules for the room: <a href="https://aerb.gov.in/storage/uploads/documents/regdocv54mP.pdf" target="_blank" rel="noopener">Atomic Energy Regulatory Board, safety code RF-MED/SC-1 (Rev. 1)</a>.</p></div><button type="button" class="bc-go" data-go="6">Show me</button></div></li>
+    </ol>
+    <p class="dn-stops-title">Inside the day care centre, stop by stop</p>
+    <ol class="dn-stops" data-plan="l3">
+      <li data-name="Arrive"><div><h3>Arriving</h3><div class="bc-stop-text"><p>This centre stands beside a district hospital. People come for the day and go home in the evening. There are no wards.</p><p class="bc-src">Third-level centres attached to district hospitals: <a href="https://horizons.tatatrusts.org/2025/october/tata-trusts-horizons-the-pyramid-rises.html" target="_blank" rel="noopener">Tata Trusts Horizons, October 2025</a>. In February 2026, ministry sources counted 466 day care cancer centres in India (<a href="https://www.deccanherald.com/india/466-day-care-cancer-centres-now-operational-across-india-3898657" target="_blank" rel="noopener">PTI, 14 February 2026</a>).</p></div><button type="button" class="bc-go" data-go="0">Show me</button></div></li>
+      <li data-name="Consultation"><div><h3>Consultation</h3><div class="bc-stop-text"><p>The doctor sees what the screening centre wrote and what the tumour board advised, on one screen.</p><p class="dn-own">Our drawing: two consulting rooms, each with a door that slides so that a wheelchair can pass.</p></div><button type="button" class="bc-go" data-go="1">Show me</button></div></li>
+      <li data-name="Biopsy"><div><h3>Scan and biopsy</h3><div class="bc-stop-text"><p>An ultrasound finds the exact spot, and a needle takes a sample from it. The sample travels to the pathology lab. The patient doesn't have to.</p><p class="bc-src">The third level makes the diagnosis with a biopsy (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>).</p></div><button type="button" class="bc-go" data-go="2">Show me</button></div></li>
+      <li data-name="Drug room"><div><h3>The drug room, staff only</h3><div class="bc-stop-text"><p>Chemotherapy drugs can harm the people who mix them. They are prepared in a cabinet that draws the air away from the pharmacist, in a room with restricted entry.</p><p class="bc-src">Safety cabinets and a restricted area for these drugs: <a href="https://www.osha.gov/hazardous-drugs/controlling-occex" target="_blank" rel="noopener">OSHA, United States</a>.</p></div><button type="button" class="bc-go" data-go="3">Show me</button></div></li>
+      <li data-name="Chemotherapy"><div><h3>Day care chemotherapy</h3><div class="bc-stop-text"><p>Eight chairs that lean back, each with a drip and a pump, in view of one nurses' desk. A treatment can take hours, so nobody faces a wall, and half of the chairs look out of the windows.</p><p class="bc-src">Day care chemotherapy at the third level: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9859963" target="_blank" rel="noopener">Vijayakumar, 2022</a>. The government plans a day care cancer centre in every district hospital (<a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2102729" target="_blank" rel="noopener">Press Information Bureau, February 2025</a>).</p><p class="dn-own">Our drawing: eight chairs. An official spoke of four to six beds in each government centre.</p></div><button type="button" class="bc-go" data-go="4">Show me</button></div></li>
+      <li data-name="Radiotherapy"><div><h3>Radiotherapy</h3><div class="bc-stop-text"><p>The machine stands behind a metre of concrete. The way in goes along the side and round the end of an inner wall, so that no straight line leads from the beam to the door. The team works from the control room, where they see and hear the patient.</p><p class="bc-src">Indirect way in, door that stops the beam, control room outside with a view of the patient and two-way talk: <a href="https://aerb.gov.in/storage/uploads/documents/regdocv54mP.pdf" target="_blank" rel="noopener">Atomic Energy Regulatory Board, safety code RF-MED/SC-1 (Rev. 1)</a>, 2.1, 3.4 and 3.8.</p><p class="dn-own">Our drawing: a radiotherapy room at this level, which the paper we follow gives at larger hospitals, and the thickness of the walls. A real room is calculated by a physicist and approved by the regulator.</p></div><button type="button" class="bc-go" data-go="5">Show me</button></div></li>
+      <li data-name="Minor theatre"><div><h3>Minor theatre</h3><div class="bc-stop-text"><p>Small operations that don't need a night in hospital.</p><p class="bc-src">The Kerala pilot did 17 operations at its third-level centres in six months (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>). The model described by <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9859963" target="_blank" rel="noopener">Vijayakumar, 2022</a> has no surgery at this level.</p></div><button type="button" class="bc-go" data-go="6">Show me</button></div></li>
+    </ol>
+    <p class="dn-stops-title">Inside the screening centre, stop by stop</p>
+    <ol class="dn-stops" data-plan="l4">
+      <li data-name="Arrive"><div><h3>Arriving</h3><div class="bc-stop-text"><p>A small building that people can reach without a day's journey. One gentle slope leads to the door, for feet and wheels alike, climbing 30 cm over 3.6 m.</p><p class="dn-own">Our drawing: the building, its size and its rooms. The sources describe what this level does, not what it looks like.</p></div><button type="button" class="bc-go" data-go="0">Show me</button></div></li>
+      <li data-name="Registration"><div><h3>Registration</h3><div class="bc-stop-text"><p>The desk has a high part to stand at and a low part, 78 cm high, for people who use a wheelchair. The same record opened here is used at every other level.</p><p class="bc-src">Two-level desk, 75 to 80 cm for the low part: <a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2023/11/202311291347281424.pdf" target="_blank" rel="noopener">health ministry's accessibility standards</a>, 4.1.</p></div><button type="button" class="bc-go" data-go="1">Show me</button></div></li>
+      <li data-name="Mouth check"><div><h3>Checking the mouth</h3><div class="bc-stop-text"><p>A trained health worker looks inside the mouth under a good light. It needs a chair, a lamp and a few minutes.</p><p class="bc-src">People who use tobacco, areca nut or alcohol are checked whatever their age (<a href="https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/ind-cc-37-07-operational-guidance-2016-eng-operational-framework-management-of-common-cancers.pdf" target="_blank" rel="noopener">health ministry framework, 2016</a>).</p></div><button type="button" class="bc-go" data-go="2">Show me</button></div></li>
+      <li data-name="Screening"><div><h3>Women's screening</h3><div class="bc-stop-text"><p>A private room for two checks: an examination of the breasts, and a look at the cervix after wiping it with dilute vinegar, which turns suspicious areas white.</p><p class="bc-src">Breast examination by a health worker, and visual inspection with acetic acid: <a href="https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/ind-cc-37-07-operational-guidance-2016-eng-operational-framework-management-of-common-cancers.pdf" target="_blank" rel="noopener">health ministry framework, 2016</a>.</p></div><button type="button" class="bc-go" data-go="3">Show me</button></div></li>
+      <li data-name="Results"><div><h3>Results and a video call</h3><div class="bc-stop-text"><p>Someone sits down and explains the result. If a specialist is needed, the first conversation can be on the screen, and the next appointment is made before the person leaves.</p><p class="bc-src">Remote consultations through a command centre served people in remote areas of Kerala (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>).</p></div><button type="button" class="bc-go" data-go="4">Show me</button></div></li>
+      <li data-name="Home care"><div><h3>The home care team</h3><div class="bc-stop-text"><p>Nurses pack their bags here for visits to people who are too ill to travel. The door on the side opens straight to the van.</p><p class="bc-src">Palliative care at the fourth level: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>. Home-based care: <a href="https://horizons.tatatrusts.org/2025/october/tata-trusts-horizons-the-pyramid-rises.html" target="_blank" rel="noopener">Tata Trusts Horizons, October 2025</a>.</p></div><button type="button" class="bc-go" data-go="5">Show me</button></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Where the published models differ</h2>
+    <p class="bc-text" style="margin-top:.9rem">There is no single rule for what each level does. We took the four levels from the paper in the first column. The radiotherapy room at the day care centre comes from the second. The paper also gives chemotherapy at the screening centre, which our drawing leaves out.</p>
+    <div class="dn-scroll" tabindex="0" role="region" aria-label="Table comparing three published models">
+      <table class="dn-compare">
+        <thead><tr><th scope="col">Level</th><th scope="col">The paper we follow: a pilot in Kerala, 2021</th><th scope="col">Centres in Assam and other states</th><th scope="col">National government schemes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Level 1</th><td>Well-recognised centres for the whole range of care, complex treatment included</td><td>Radiation, medical and surgical oncology, nuclear medicine, high-end labs and research</td><td>State cancer institute: at least 100 beds, guides other centres, protocols, research</td></tr>
+          <tr><th scope="row">Level 2</th><td>Comprehensive units for less complex cancers. Radiotherapy is given at these larger hospitals</td><td>Comprehensive hospitals, some linked to government medical colleges</td><td>Tertiary care cancer centre: at least 50 beds</td></tr>
+          <tr><th scope="row">Level 3</th><td>Diagnosis with a biopsy, day care, and surgery for common cancers</td><td>Diagnosis, day care radiotherapy and chemotherapy, attached to district hospitals</td><td>Day care cancer centre at a district hospital: chemotherapy after a first round at a larger hospital</td></tr>
+          <tr><th scope="row">Level 4</th><td>Screening and early diagnosis. Chemotherapy and palliative care are also given here</td><td>Health kiosks, awareness, screening and palliative care at home</td><td>Mouth, breast and cervix checks at sub-centres and primary health centres</td></tr>
+          <tr><th scope="row">Digital layer</th><td>"Level 5": an app for a first check, a command centre and video consultations</td><td>Not described as a level</td><td>Not described as a level</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bc-src" style="margin-top:.8rem;color:var(--muted);font-size:.95rem">Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">Kerala pilot study, 2022</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9859963" target="_blank" rel="noopener">Vijayakumar, 2022</a> and <a href="https://horizons.tatatrusts.org/2025/october/tata-trusts-horizons-the-pyramid-rises.html" target="_blank" rel="noopener">Tata Trusts Horizons, October 2025</a>; <a href="https://main.mohfw.gov.in/sites/default/files/Cancer%20Centers%20Guidelines.pdf" target="_blank" rel="noopener">health ministry guidelines for cancer centres</a>, <a href="https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/ind-cc-37-07-operational-guidance-2016-eng-operational-framework-management-of-common-cancers.pdf" target="_blank" rel="noopener">health ministry framework, 2016</a>, <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2102729" target="_blank" rel="noopener">Press Information Bureau, February 2025</a> and <a href="https://www.deccanherald.com/india/466-day-care-cancer-centres-now-operational-across-india-3898657" target="_blank" rel="noopener">PTI, 14 February 2026</a>. The government doesn't call its centres levels 1 to 4. We placed them in the closest row.</p>
+  </section>
+
+  <section>
+    <h2>How the model is made</h2>
+    <div class="bc-how">
+      <dl>
+        <dt>Numbers first</dt><dd>Each centre is a list of numbers: rooms, doors, furniture. The drawing and the building are both made from it, so they always match.</dd>
+        <dt>Every part on its own</dt><dd>Each block, floor board, bed and cable is a separate part, placed by code, and flashes the colour of its group as it lands.</dd>
+        <dt>The visitor finds the way</dt><dd>Nobody drew the dotted path. The page works out the shortest walk that keeps clear of walls and furniture.</dd>
+        <dt>Why build it?</dt><dd>A chart with four boxes doesn't show how different the four places are. Walking from a seven-room screening centre to an apex centre does.</dd>
+      </dl>
+      <div>
+        <table class="bc-table">
+          <caption>The four drawings in numbers. Area is in square metres and counts the ground floor only.</caption>
+          <thead><tr><th scope="col">Centre</th><th scope="col">Rooms</th><th scope="col">Area</th><th scope="col">Floors</th><th scope="col">Parts</th></tr></thead>
+          <tbody><tr><td>Level 1, apex</td><td>21</td><td>1,728</td><td>6</td><td>6,320</td></tr><tr><td>Level 2, hospital</td><td>19</td><td>976</td><td>3</td><td>4,280</td></tr><tr><td>Level 3, day care</td><td>14</td><td>500</td><td>1</td><td>5,503</td></tr><tr><td>Level 4, screening</td><td>7</td><td>140</td><td>1</td><td>2,200</td></tr></tbody>
+        </table>
+        <div class="dn-roomlist" hidden tabindex="0" role="region" aria-label="Rooms of the open centre" style="margin-top:1.4rem">
+          <table class="bc-table">
+            <caption>Rooms in the <span id="dn-open-name"></span> you have open, in metres.</caption>
+            <thead><tr><th scope="col">Room</th><th scope="col">Wide</th><th scope="col">Deep</th><th scope="col">m&sup2;</th></tr></thead>
+            <tbody id="dn-rooms"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bc-credit" id="credit">
+    <h2>Credit</h2>
+    <div class="bc-text">
+      <p><strong>The four levels</strong> are the work of Venkataramanan Ramachandran and colleagues, in <a href="https://pubmed.ncbi.nlm.nih.gov/36172676/" target="_blank" rel="noopener">A Distributed Cancer Care Model with a Technology-Driven Hub-and-Spoke and further Spoke Hierarchy: Findings from a Pilot Implementation Programme in Kerala, India</a> (Asian Pacific Journal of Cancer Prevention, 2022). Most of the authors worked for the company that ran the pilot, and one of them, Manish Sharma, is the founder editor of this blog. The buildings, their rooms and their sizes are ours, not the paper's. A paper by M. Vijayakumar on centres in Assam and other states describes four similar levels, and we compare the two above.</p>
+      <p><strong>The building that builds itself</strong> is based on <a href="https://github.com/Nyxera0x/blueprint" target="_blank" rel="noopener">blueprint by Nyxera0x</a>, an open source project that turns a sketch or a floor plan into a 3D house and films the house building itself. We took its ideas: numbers before shapes, every part separate, parts that flash as they land, clay that turns to colour, and a camera that starts straight above the drawing. We rewrote its camera and timing methods for the browser, first for our <a href="{{ '/blueprint-clinic/' | relative_url }}">Blueprint Clinic</a> and now for this page. None of its houses, pictures, materials or sounds are used.</p>
+      <p>blueprint is copyright 2026 Nyxera0x and whaleyxbt, used under the <a href="{{ '/assets/cancer-network/LICENSE-blueprint.txt' | relative_url }}">MIT licence</a>. The 3D drawing uses <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>, also under the MIT licence.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <p class="bc-text">We read these on 29 December 2026. None of the organisations named in them took part in this page or checked it.</p>
+    <ul class="bc-sources">
+      <li>Venkataramanan R, Pradhan A, Kumar A, and others. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9810301" target="_blank" rel="noopener">A Distributed Cancer Care Model with a Technology-Driven Hub-and-Spoke and further Spoke Hierarchy: Findings from a Pilot Implementation Programme in Kerala, India</a>. Asian Pacific Journal of Cancer Prevention, 2022; 23(9): 3133-3139 (<a href="https://pubmed.ncbi.nlm.nih.gov/36172676/" target="_blank" rel="noopener">PubMed 36172676</a>)</li>
+      <li>Vijayakumar M. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9859963" target="_blank" rel="noopener">Tata Trusts: Transforming Cancer Care Delivery in India</a>. Indian Journal of Surgical Oncology, 2022; 13(Suppl 1): 91-95</li>
+      <li><a href="https://horizons.tatatrusts.org/2025/october/tata-trusts-horizons-the-pyramid-rises.html" target="_blank" rel="noopener">The pyramid rises</a>, Tata Trusts Horizons, October 2025</li>
+      <li><a href="https://main.mohfw.gov.in/sites/default/files/Cancer%20Centers%20Guidelines.pdf" target="_blank" rel="noopener">Guidelines for State Cancer Institutes and Tertiary Care Cancer Centres</a>, Ministry of Health and Family Welfare</li>
+      <li><a href="https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/ind-cc-37-07-operational-guidance-2016-eng-operational-framework-management-of-common-cancers.pdf" target="_blank" rel="noopener">Operational Framework: Management of Common Cancers</a>, Ministry of Health and Family Welfare, 2016</li>
+      <li><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2102729" target="_blank" rel="noopener">Press release on day care cancer centres</a>, Press Information Bureau, February 2025</li>
+      <li><a href="https://www.deccanherald.com/india/466-day-care-cancer-centres-now-operational-across-india-3898657" target="_blank" rel="noopener">466 day care cancer centres now operational across India</a>, PTI in Deccan Herald, 14 February 2026. The figures come from ministry sources who are not named</li>
+      <li><a href="https://medicaldialogues.in/news/health/hospital-diagnostics/setting-up-daycare-cancer-centres-at-district-hospitals-centre-begins-infrastructure-review-143804" target="_blank" rel="noopener">Setting up day care cancer centres at district hospitals</a>, Medical Dialogues, for the four to six beds</li>
+      <li>Thiagarajan S and others. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10166436" target="_blank" rel="noopener">National Cancer Grid Virtual Tumor Boards of Head and Neck Cancers</a>. JCO Global Oncology, 2023; 9: e2200348</li>
+      <li>Rahul RR and others. <a href="https://ecancer.org/en/journal/article/1983-an-innovative-model-for-integrated-delivery-of-prevention-screening-and-palliative-care-services-of-cancers-at-health-and-wellness-centres-in-assam/pdf" target="_blank" rel="noopener">Prevention, screening and palliative care at health and wellness centres in Assam</a>. ecancer, 2025; 19: 1983</li>
+      <li><a href="https://aerb.gov.in/storage/uploads/documents/regdocv54mP.pdf" target="_blank" rel="noopener">Radiation Therapy Sources, Equipment and Installations</a>, AERB/RF-MED/SC-1 (Rev. 1), Atomic Energy Regulatory Board, 2011</li>
+      <li><a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2023/11/202311291347281424.pdf" target="_blank" rel="noopener">Accessibility Standards for Healthcare</a>, Ministry of Health and Family Welfare, Gazette of India, 9 May 2023</li>
+      <li><a href="https://www.osha.gov/hazardous-drugs/controlling-occex" target="_blank" rel="noopener">Controlling Occupational Exposure to Hazardous Drugs</a>, Occupational Safety and Health Administration, United States</li>
+      <li><a href="https://cdc.gov/infection-control/hcp/isolation-precautions/appendix-a-table-5.html" target="_blank" rel="noopener">Components of a Protective Environment</a>, Centers for Disease Control and Prevention, United States</li>
+    </ul>
+    <p class="list-back" style="margin-top:2rem"><a href="{{ '/showcases/' | relative_url }}">&larr; All technology showcases</a></p>
+  </section>
+</div>
+<!-- preview:end -->
+<script type="module" src="{{ '/assets/cancer-network/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page.url | absolute_url }}#app",
+      "name": "Distributed Cancer Care Network",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "image": "{{ page.image | absolute_url }}",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. The 3D view needs WebGL.",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "isBasedOn": ["https://pubmed.ncbi.nlm.nih.gov/36172676/", "https://github.com/Nyxera0x/blueprint"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Technology showcases", "item": "{{ '/showcases/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": "Distributed Cancer Care Network", "item": "{{ page.url | absolute_url }}" }
+      ]
+    }
+  ]
+}
+</script>

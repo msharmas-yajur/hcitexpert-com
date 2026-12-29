@@ -1,0 +1,14 @@
+{
+  "name": "cancer-network",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Distributed cancer care network: a map and four centres that build themselves in 3D, in the browser",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "stills": "node scripts/still.mjs"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
