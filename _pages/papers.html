@@ -28,8 +28,8 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
     </div>
     <div class="pt-tools">
       <div class="pt-sort" role="group" aria-label="Order">
-        <button type="button" data-sort="best" aria-pressed="true">Best</button>
-        <button type="button" data-sort="new" aria-pressed="false">Newest</button>
+        <button type="button" data-sort="new" aria-pressed="true">Newest</button>
+        <button type="button" data-sort="best" aria-pressed="false">Best</button>
       </div>
       <input type="search" id="pt-q" placeholder="Search papers" aria-label="Search papers">
     </div>
@@ -64,7 +64,7 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
       <h2 class="side-title" id="how">How this works</h2>
       <div class="pt-how">
         <p>A script searches arXiv once a day for each topic. Revenue cycle also includes journal articles from Europe PMC.</p>
-        <p>"Best" combines Hugging Face upvotes, how closely a paper fits the topic, and how new it is. Most papers have no upvotes, so for them the last two decide.</p>
+        <p>The page opens with the newest papers first. "Best" combines Hugging Face upvotes, how closely a paper fits the topic, and how new it is. Most papers have no upvotes, so for them the last two decide.</p>
         <p>Slides are the authors' own words. The script splits each abstract by sentence and guesses the labels. We have not reviewed these papers, and arXiv papers may not be peer reviewed.</p>
         <p>For papers we have read and checked, see <a href="{{ '/research-radar/' | relative_url }}">The Research Radar</a>.</p>
         <p>Thank you to arXiv for use of its open access interoperability. HCITExpert is not affiliated with arXiv, Europe PMC or Hugging Face.</p>
@@ -80,7 +80,7 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
   var more = document.getElementById('pt-more'), status = document.getElementById('pt-status');
   var old = document.getElementById('pt-old'), q = document.getElementById('pt-q');
   var cards = [].slice.call(feed.querySelectorAll('.pt-card'));
-  var state = { topic: 'all', sort: 'best', shown: PAGE };
+  var state = { topic: 'all', sort: 'new', shown: PAGE };
   bar.hidden = false;
 
   // ── Saved papers: kept in this browser only. Title and link are stored too,
@@ -155,7 +155,7 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
   function setUrl() {
     var p = new URLSearchParams();
     if (state.topic !== 'all') p.set('topic', state.topic);
-    if (state.sort !== 'best') p.set('sort', state.sort);
+    if (state.sort !== 'new') p.set('sort', state.sort);
     history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
   }
   bar.addEventListener('click', function (e) {
@@ -225,7 +225,7 @@ description: "New and most upvoted papers on healthcare AI, healthcare agents, a
 
   var p = new URLSearchParams(location.search), t = p.get('topic');
   if (t && bar.querySelector('[data-topic="' + CSS.escape(t) + '"]')) state.topic = t;
-  if (p.get('sort') === 'new') state.sort = 'new';
+  if (p.get('sort') === 'best') state.sort = 'best';
   countSaved(); render(); openCard();
   var tabs = bar.querySelector('.pt-tabs'), on = tabs.querySelector('[aria-pressed="true"]');
   tabs.scrollLeft = on.offsetLeft - tabs.offsetLeft - 16;
