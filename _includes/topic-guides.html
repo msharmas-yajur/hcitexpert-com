@@ -1,0 +1,25 @@
+{%- comment -%}
+  Links an article to the topic guides it touches, so every article on NHCX, ABDM or
+  NABH points to our own guide without editing the article. Used by _layouts/post.html.
+  A guide shows when its word is in the article's text or tags, and only if its page exists.
+  To add a guide: add its word, address and link text to the three lists, in the same order.
+{%- endcomment -%}
+{%- assign tg_words = "NHCX,ABDM,NABH,DPDP" | split: "," -%}
+{%- assign tg_urls = "/nhcx/,/abdm/,/nabh-digital-health-standards/,/dpdp/" | split: "," -%}
+{%- assign tg_texts = "NHCX explained: what it is, and is it mandatory for hospitals?|ABDM explained: a guide for hospitals and health IT teams|NABH digital health standards: which one applies to you|DPDP for healthcare in India" | split: "|" -%}
+{%- assign tg_tags = page.tags | join: " " -%}
+{%- capture tg_items -%}
+{%- for word in tg_words -%}
+{%- if include.html contains word or tg_tags contains word -%}
+{%- assign tg_url = tg_urls[forloop.index0] -%}
+{%- assign tg_page = site.pages | where: "url", tg_url | first -%}
+{%- if tg_page -%}<li><a href="{{ tg_url | relative_url }}">{{ tg_texts[forloop.index0] }}</a></li>{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if tg_items != "" -%}
+<aside class="resource-box topic-guides">
+<h3>Our guides on this topic</h3>
+<ul>{{ tg_items }}</ul>
+</aside>
+{%- endif -%}
