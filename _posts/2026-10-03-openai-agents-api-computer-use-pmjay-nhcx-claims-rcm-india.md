@@ -1,9 +1,9 @@
 ---
 title: "OpenAI Agents API Gains Computer Use: Automating PM-JAY Claims on NHCX for Indian Hospitals"
 date: '2026-10-03 19:00:00 +0530'
-last_modified_at: 2026-12-27 21:16:06 +0530
+last_modified_at: 2026-12-29 11:30:00 +0530
 author: Manish Sharma
-description: "The Clinical Frontier, Issue 017. OpenAI announced GPT-6.1 Sol and computer use in the Agents API at DevDay 2026. For India's PM-JAY ecosystem, this means agents that can navigate NHCX portals, submit pre-authorisation forms, and chase claim status without custom integrations, at one-fifth the cost of GPT-6 Astra."
+description: "The Clinical Frontier, Issue 017. OpenAI announced GPT-6.1 Sol and computer use in the Agents API at DevDay 2026. For India's PM-JAY ecosystem, this means agents that can navigate claims portals, submit pre-authorisation forms, and chase claim status without custom integrations, at one-fifth the cost of GPT-6 Astra."
 keywords: "PM-JAY claims automation India, NHCX AI claims processing, OpenAI Agents API computer use India, GPT-6.1 Sol healthcare India, AI prior authorisation PM-JAY, NHCX portal automation India, health insurance claims AI India, revenue cycle management AI India, ABDM claims exchange, TPA claims processing AI India"
 image: /assets/images/logo.png
 reading_time: "6 min read"
@@ -36,9 +36,9 @@ mentions:
     url: "https://nha.gov.in/PM-JAY"
 faq:
   - q: "What is computer use in the OpenAI Agents API, and how does it differ from a standard API integration?"
-    a: "Computer use in the Agents API lets an AI agent operate software through its user interface rather than through a dedicated API. The agent navigates to a website in a hosted browser, fills in forms, clicks buttons, and reads responses, exactly as a human operator would. For NHCX claims workflows, this matters because the portal handles pre-authorisation submission and status tracking through a web interface. A computer-use agent can work that portal without requiring a custom EDI or HL7 integration."
+    a: "Computer use in the Agents API lets an AI agent operate software through its user interface rather than through a dedicated API. The agent navigates to a website in a hosted browser, fills in forms, clicks buttons, and reads responses, exactly as a human operator would. For PM-JAY claims, this matters because hospitals work in a web portal for pre-authorisation, claims and status. A computer-use agent can work that portal without requiring a custom EDI or HL7 integration."
   - q: "How does PM-JAY pre-authorisation work, and where does AI help most?"
-    a: "Under PM-JAY, a beneficiary seeks cashless treatment at an empanelled hospital. The hospital submits a pre-authorisation request to the insurer or TPA via NHCX. If approved, treatment proceeds and the hospital raises a final claim after discharge. Each step requires structured data entry, document attachment, and manual follow-up on denials. AI agents with computer use can automate the pre-auth submission, monitor status, flag missing documents, and draft appeal letters, cutting the time a billing team spends per claim."
+    a: "Under PM-JAY, a beneficiary seeks cashless treatment at an empanelled hospital. The hospital submits a pre-authorisation request in the National Health Authority's claims portal. It goes to whoever pays under the scheme in that state: the State Health Agency, or an insurer or TPA working for it. If approved, treatment proceeds and the hospital raises a final claim after discharge. Each step requires structured data entry, document attachment, and manual follow-up on denials. AI agents with computer use can automate the pre-auth submission, monitor status, flag missing documents, and draft appeal letters, cutting the time a billing team spends per claim."
   - q: "Is GPT-6.1 Sol affordable for a mid-size Indian hospital running PM-JAY claims?"
     a: "At $2 per million input tokens, processing a 2,000-token PM-JAY pre-authorisation packet costs $0.004 per claim in input. Output at $10 per million tokens adds $0.005 for a 500-token form response. Total model cost: roughly $0.009 per claim, or under 1 rupee at current exchange rates, well within the administrative margin for a cashless scheme. A hospital doing 200 cashless pre-authorisations a day spends under $2 in total model costs."
   - q: "What is the Anthropic Frontier Academy and why does it matter for health-IT teams?"
@@ -50,6 +50,8 @@ faq:
 > *Agents that click buttons: computer use arrives in the OpenAI Agents API just as India's PM-JAY claims portal begs for automation.*
 
 *Correction, 27 December 2026: An earlier version implied that ABDM consent and logging meet the Act. The text now follows [the Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf). [Our DPDP guides](/dpdp/) explain it.*
+
+*Correction, 29 December 2026: An earlier version said that every cashless admission needs a request through NHCX, and that hospitals log in to NHCX. Hospitals file PM-JAY requests in the National Health Authority's [claims portal](https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2025/02/202502241901320024.pdf), and we have not found a rule that sends every cashless request through NHCX. [Our NHCX guide](/nhcx/) has the details.*
 
 ## In this issue
 
@@ -76,7 +78,7 @@ A conventional AI integration requires the target service to expose a clean REST
 
 Computer use flips this. The Agents API provisions a hosted browser, and the model navigates the target portal autonomously. For a PM-JAY claims workflow, the agent can:
 
-- Log in to NHCX with the hospital's stored credentials.
+- Log in to the PM-JAY claims portal with the hospital's stored credentials.
 - Fill the structured pre-authorisation form from the patient's admission data in the HIS.
 - Attach supporting documents: investigation reports, consultant notes, diagnosis summary.
 - Submit, then read the response: approval, query, or denial code.
@@ -88,7 +90,7 @@ The model doing all of this is GPT-6.1 Sol at $2 per million input tokens. A typ
 
 ## Why Indian hospitals need this now
 
-[PM-JAY](https://nha.gov.in/PM-JAY), implemented by the National Health Authority, covers over 100 million families for cashless treatment at empanelled hospitals. Every cashless admission requires a pre-authorisation request submitted via NHCX to the insurer or TPA, followed by a final claim after discharge.
+[PM-JAY](https://nha.gov.in/PM-JAY), implemented by the National Health Authority, covers over 100 million families for cashless treatment at empanelled hospitals. The hospital asks for pre-authorisation in the National Health Authority's [claims portal](https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2025/02/202502241901320024.pdf), and files the claim there after discharge. The portal's manual says that NHCX will route each request from the hospital to the payer. A [pilot](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285825) is testing how hospitals' own software connects to NHCX. Outside PM-JAY, a cashless request may go through NHCX or through the insurer's or TPA's own portal. [Our NHCX guide](/nhcx/) explains who has to use it.
 
 The process is manual at every step. Billing staff navigate a portal, enter structured patient and diagnosis data, attach scanned documents, wait for a response, and then chase queries or appeal denials. A single denied claim can require multiple re-submissions, each entered by hand. For a secondary hospital with a small billing team, PM-JAY claims management is a full-time burden that grows with bed capacity.
 
@@ -96,7 +98,7 @@ Three capabilities now align for the first time:
 
 **Near-Astra reasoning at one-fifth the price.** GPT-6.1 Sol at $2 per million input tokens brings high-quality agentic decision-making within reach of mid-market hospitals. Extracting the right ICD-10 codes and diagnosis narrative from an admission note to populate a pre-auth form is exactly the kind of professional work where this model excels.
 
-**Browser-native portal operation.** Computer use in the Agents API removes the need for custom NHCX integration code. The agent works the portal the same way a billing clerk does. When NHCX adds a new field or changes a form layout, you update the agent's prompt, not a fragile scraping script.
+**Browser-native portal operation.** Computer use in the Agents API removes the need for custom integration code. The agent works the portal the same way a billing clerk does. When the portal adds a new field or changes a form layout, you update the agent's prompt, not a fragile scraping script.
 
 **Structured deployment know-how.** Anthropic's Frontier Academy, with Deloitte, McKinsey, and Accenture among the founding cohort organisations, signals that the consulting ecosystem building health-IT AI systems now has a formal AI-deployment certification track. Partners active in Indian health-system engagements will carry this capability across.
 
@@ -110,7 +112,7 @@ Computer use is not a complete claims automation solution on its own.
 
 **DPDP Act compliance.** Every NHCX submission carries patient health data. Under India's Digital Personal Data Protection Act 2023, the hospital is the data fiduciary. It needs a legal ground for the use, a contract with any vendor that runs the agent, and security safeguards that include logs. ABDM consent covers sharing on the ABDM network and does not replace these. The Act's main duties start on 13 May 2027.
 
-**Portal changes break agents.** NHCX and insurer portals update without notice. A production deployment needs a monitoring layer, and a human oversight loop for the times the agent encounters an unexpected form state.
+**Portal changes break agents.** Government and insurer portals can change without notice. A production deployment needs a monitoring layer, and a human oversight loop for the times the agent encounters an unexpected form state.
 
 ---
 

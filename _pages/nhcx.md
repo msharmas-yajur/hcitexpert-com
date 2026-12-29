@@ -31,7 +31,7 @@ faq:
 
 NHCX is a gateway that carries health insurance claims between hospitals and payers in one standard format. We have not found a national rule that makes every hospital use it.
 
-*Last checked: 28 December 2026. This is general information, not legal advice. HCITExpert is published by Yajur Healthcare, which works in healthcare technology. This page recommends no product.*
+*Last checked: 29 December 2026. This is general information, not legal advice. HCITExpert is published by Yajur Healthcare, which works in healthcare technology. This page recommends no product.*
 
 ## What NHCX is
 
@@ -92,12 +92,24 @@ This list is our reading of the official papers.
 
 ## Is there an incentive?
 
-The last terms we found covered April to September 2026. Under those [Digital Health Incentive Scheme terms][dhis], a facility got INR 200 for each PM-JAY claim filed through NHCX in FHIR format, or 10% of the claim if that was lower. The software company got INR 10. We have not found the terms that follow, so check before you put an incentive in a budget.
+The last terms we found covered April to September 2026. Under those [Digital Health Incentive Scheme terms][dhis], a facility got INR 200 for each PM-JAY claim filed through NHCX in FHIR format, or 10% of the claim if that was lower. The software company got INR 10. We have not found the terms that follow, so check before you put an incentive in a budget. [What ABDM costs and returns](https://caladriushealth.ai/blog/2026/12/21/ABDM-on-the-Ledger/), on caladriushealth.ai, works through the sums.
 
 ## What we could not check
 
 - **Live numbers:** the NHCX site shows current counts of hospitals and claims. It did not open for us, so we quote none.
 - **The regulator's own text:** IRDAI's website did not open for us either. Our wording on its June 2023 circular comes from the government's press release.
+
+## Read more on caladriushealth.ai
+
+These articles are from Caladrius Health AI, a company that makes healthcare software. Manish Sharma, who runs this blog, is one of its co-founders.
+
+- **[NHCX in short](https://caladriushealth.ai/what-is-nhcx/):** a one-page explainer with the main terms.
+- **[138 questions put to the NHCX team](https://caladriushealth.ai/solutions/nhcx-nha-knowledge-base/):** answers from 17 recorded sessions held between 2024 and 2026. Its incentive figures are older than the ones on this page.
+- **[The eligibility check](https://caladriushealth.ai/blog/2025/12/25/nhcx-digital-eligibility-check/):** how a query through NHCX could replace the phone call about cover.
+- **[Connecting software to NHCX](https://caladriushealth.ai/blog/2026/03/13/Navigating-NHCX-Integration/):** for IT teams, on callbacks, tokens, errors and common mistakes.
+- **[Claims exchanges in other countries](https://caladriushealth.ai/blog/2026/04/24/Beyond-NHCX/):** what the United States, Australia, Singapore and Germany did, and what India can take from it.
+- **[Aarogya Manthan 2026](https://caladriushealth.ai/blog/2026/10/30/Aarogya-Manthan-2026/):** what officials and insurers said about claims in September 2026. The figures are the speakers' own and have not been audited.
+- **[Why a claim takes so long](https://caladriushealth.ai/blog/2026/08/07/Why-Insurance-Claim-Takes-So-Long/):** for patients and families.
 
 ## Common questions
 

@@ -39,7 +39,7 @@ faq:
 
 ABDM lets a patient's health records move between hospitals, labs, clinics and apps when the patient agrees. If your hospital treats patients under AB PM-JAY, it now carries a date: 31 December 2026.
 
-*Last checked: 28 December 2026. This is general information, not legal advice. HCITExpert is published by Yajur Healthcare, which works in healthcare technology. This page recommends no product.*
+*Last checked: 29 December 2026. This is general information, not legal advice. HCITExpert is published by Yajur Healthcare, which works in healthcare technology. This page recommends no product.*
 
 ## What ABDM is
 
@@ -81,7 +81,9 @@ There are different answers for different hospitals.
 | Hospitals already in AB PM-JAY, public and private | ABDM-enabled hospital software by 31 December 2026, in order to continue in the scheme | NHA order of 12 October 2026, [shown in our article][maha] |
 | Hospitals applying to join AB PM-JAY | ABDM-enabled software and ABHA-linked records from 1 March 2026, and a facility registry ID | [NHA guidelines, July 2026][nhaguide], paragraphs 3.2.2 and 5.1.1 |
 | Hospital software that wants NABH certification | A valid ABDM M3 certificate | [NABH programme page][nabhhis] |
-| Any other private hospital | We found no national rule. A state may set its own | We looked on 28 December 2026 |
+| Hospitals attached to medical colleges | The National Medical Commission told colleges in March 2026 to link these hospitals' software to ABDM. In July 2026 it told the ones that had not to do so at once | [NMC notice, March 2026][nmc1] and [NMC memorandum, July 2026][nmc2] |
+| Hospitals applying to join the central government health scheme, CGHS | A facility registry ID, which the hospital needs before it can apply | [CGHS circular, December 2025][cghs], in a copy on a pensioners' association site |
+| Any other private hospital | We found no national rule. A state may set its own | We looked on 29 December 2026 |
 
 </div>
 
@@ -116,7 +118,18 @@ These steps are our suggestion.
 
 The Digital Health Incentive Scheme pays hospitals and software companies for linking records. By 30 November 2026 it had [paid INR 156.19 crore][pibyear], of which INR 129.24 crore went to 7,254 facilities.
 
-The [last terms we found][dhis] cover April to September 2026. They paid a facility INR 10 for a linked diagnostic report or discharge summary, and INR 5 for most other record types, after the first 100 in a month. From July 2026 they paid only for software that meets version 3 of M1, M2 and M3. We have not found the terms that follow, so check before you budget.
+The [last terms we found][dhis] cover April to September 2026. They paid a facility INR 10 for a linked diagnostic report or discharge summary, and INR 5 for most other record types, after the first 100 in a month. From July 2026 they paid only for software that meets version 3 of M1, M2 and M3. We have not found the terms that follow, so check before you budget. [What ABDM costs and returns](https://caladriushealth.ai/blog/2026/12/21/ABDM-on-the-Ledger/), on caladriushealth.ai, works through the sums.
+
+## Read more on caladriushealth.ai
+
+These articles are from Caladrius Health AI, a company that makes healthcare software. Manish Sharma, who runs this blog, is one of its co-founders.
+
+- **[ABDM in short](https://caladriushealth.ai/what-is-abdm/):** a one-page explainer. Its counts are older than the ones on this page.
+- **[What ABHA is, and what it isn't](https://caladriushealth.ai/blog/2026/06/12/ABHA-Unpacked/):** four common mistakes, and why care can't depend on having one.
+- **[The two registries](https://caladriushealth.ai/blog/2026/06/18/HFR-and-HPR/):** how to register a facility and its professionals, and which schemes ask for it.
+- **[Adoption, state by state](https://caladriushealth.ai/blog/2026/08/25/Where-ABDM-Adoption-Stands/):** why some states are ahead of others.
+- **[Your next hospital visit with ABHA](https://caladriushealth.ai/blog/2026/07/30/how-to-use-abha-at-a-hospital/):** for patients.
+- **[Building an app on ABDM](https://caladriushealth.ai/solutions/phr-build-diary/day-1-the-app-starts-talking-to-abdm/):** a developer's diary of a health records app.
 
 ## Common questions
 
@@ -148,3 +161,6 @@ No. The health ministry told Parliament in July 2026 that there is no centralise
 [docs]: https://kiranma72.github.io/abdm-docs/1-basics/making_your_app_abdm_compliant
 [dhis]: https://abdmjharkhand.org/storage/notifications/01KP3D0XH8C03F2AYES70TGTMN.pdf
 [maha]: /2026/12/28/maharashtra-clinical-establishments-bill-2026-healthcare-technology/
+[nmc1]: https://nmc.org.in/whats-new/download/950
+[nmc2]: https://nmc.org.in/whats-new/download/1808
+[cghs]: https://snpwachq.com/Important%20Circulars/CGHS/CGHS%20OM%20on%20%20Empanelment%20of%20Fresh%20hospitals%20under%20CGHS%20%2022-12-25.pdf
