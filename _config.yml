@@ -120,4 +120,5 @@ exclude:
   - cutaway-robots/
   - blueprint-clinic/
   - cancer-network/
+  - self-checking-lab/
   - hospital-simulator/

@@ -8,6 +8,15 @@
 #   image, image_alt: 1200x630 picture and its description (required)
 #   button: words on the launch button
 #   article: address of the post about it
+- name: "A Cancer Lab That Checks Its Own Work"
+  url: /self-checking-lab/
+  date: 2026-12-29
+  label: "Cancer lab in 3D"
+  text: "Follow one person's samples through a cancer lab: mass screening, tissue slides, stains, DNA machines and the experts who look for a drug trial. Each step shows what proves that it happened. Switch some proof off, fail a stain or swap two tubes, and see which results fall."
+  note: "The lab, the person, the trial and every result are invented. The idea comes from a December 2026 preprint by Kaize Wu and colleagues, The Laboratory as a World Model, tested on one DNA workflow. Using it for a cancer lab is our idea. General education, not medical advice."
+  image: /assets/self-checking-lab/share.jpg
+  image_alt: "A cancer laboratory seen from above without its roof, with rooms for screening, tissue slides, staining, DNA machines and a meeting table, joined by a purple line that follows one sample"
+  button: "Enter the lab"
 - name: "Distributed Cancer Care Network"
   url: /distributed-cancer-care-network/
   date: 2026-12-29

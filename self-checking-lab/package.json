@@ -1,0 +1,10 @@
+{
+  "name": "self-checking-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A lab bench in 3D: a robot runs a DNA test in nine steps and the reader sees which evidence backs each one",
+  "scripts": { "build": "node scripts/build.mjs", "test": "node scripts/test.mjs" },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
