@@ -8,6 +8,15 @@
 #   image, image_alt: 1200x630 picture and its description (required)
 #   button: words on the launch button
 #   article: address of the post about it
+- name: "Robot on the Ward"
+  url: /robot-on-the-ward/
+  date: 2026-12-29
+  label: "An open source humanoid in 3D"
+  text: "Take Asimov 1, a real open source humanoid robot, apart. Then watch it try eight jobs in a clinic and on a hospital ward. Each job shows what real robots have done, what is only announced, what we imagined, and what should stay with people."
+  note: "Asimov 1 is by Menlo Research (CERN-OHL-S-2.0). We are not connected to them, and it does not work in these places. The look and method come from cutaway by Nyxera0x, made with whaleyxbt (MIT licence). General education, not medical advice."
+  image: /assets/robot-on-the-ward/share.jpg
+  image_alt: "Asimov 1, a white humanoid robot with a camera in its chest and no hands, next to the same robot taken apart"
+  button: "Meet the robot"
 - name: "Cutaway's Robot Animals"
   url: /cutaway-robots/
   date: 2026-12-29
@@ -40,7 +49,7 @@
   date: 2026-12-29
   label: "A 3D device that comes apart"
   text: "Open an infusion pump in 3D and watch its fingers push fluid along the tubing. Tap any of its 11 parts to see what it does, or slide the whole pump apart. Every explanation links to the source it came from."
-  note: "This design is invented. It is general education, not medical advice or operating instructions. Built with the method and shape code of cutaway by Nyxera0x and whaleyxbt (MIT licence)."
+  note: "This design is invented. It is general education, not medical advice or operating instructions. Its look, shapes and method come from the open source project cutaway by Nyxera0x, made with whaleyxbt (MIT licence)."
   image: /assets/inside-the-machine/pump-card.jpg
   image_alt: "An infusion pump pulled apart to show its door, screen, tubing, pumping fingers, control board and case"
   button: "Take the pump apart"
@@ -49,7 +58,7 @@
   date: 2026-12-29
   label: "A 3D device that comes apart"
   text: "Open a CT scanner in 3D and see the ring that spins behind its covers. Tap any of its 9 parts to see what it does, or slide the whole scanner apart. Every explanation links to the source it came from."
-  note: "This design is invented. It is general education, not medical advice or operating instructions. Built with the method and shape code of cutaway by Nyxera0x and whaleyxbt (MIT licence)."
+  note: "This design is invented. It is general education, not medical advice or operating instructions. Its look, shapes and method come from the open source project cutaway by Nyxera0x, made with whaleyxbt (MIT licence)."
   image: /assets/inside-the-machine/card.jpg
   image_alt: "A CT scanner pulled apart to show its table, front cover, rotating ring, X-ray tube and rear cover"
   button: "Take the scanner apart"

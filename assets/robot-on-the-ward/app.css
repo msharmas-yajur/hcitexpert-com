@@ -1,0 +1,119 @@
+/* SPDX-License-Identifier: CERN-OHL-S-2.0. Notices: LICENSES.txt.
+   Robot on the Ward: /robot-on-the-ward/. Adapted from Inside the Machine. Without JavaScript or WebGL the page is plain text; with them, .rw-on lays the 3D view over it. */
+.rw { color: #17152E; }
+.rw-text { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+.rw h1, .rw h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; line-height: 1.12; }
+.rw-text h1 { font-size: 2.4rem; margin-bottom: .6rem; }
+.rw-text h2 { font-size: 1.8rem; margin: 2.4rem 0 .6rem; }
+.rw-text h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
+.rw-text p { line-height: 1.6; margin-bottom: .6rem; }
+.rw a { color: #4500C8; text-decoration: underline; text-underline-offset: .15em; }
+.rw-note, .rw-src { font-size: .85rem; color: #5D5B73; }
+
+html.rw-on body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #ECE9F7; }
+html.rw-on .site-header { flex: none; }
+html.rw-on main { flex: 1; min-height: 0; }
+html.rw-on .rw { position: relative; height: 100%; }
+html.rw-on .rw-text { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+html.rw-on .rw-text * { visibility: hidden; }
+
+.rw-wait { position: absolute; inset: 0; display: grid; place-items: center; font: 500 1rem Inter, system-ui, sans-serif; color: #5D5B73; }
+.rw-wait[hidden] { display: none; }
+.rw-ui { --l: 272px; --r: 372px; --t: 76px; --b: 92px; position: absolute; inset: 0; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+.rw-ui button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+.rw-ui :focus-visible { outline: 3px solid #4500C8; outline-offset: 2px; }
+.rw-stage, .rw-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rw-stage canvas { touch-action: none; cursor: grab; opacity: 0; transition: opacity .5s; }
+.rw-ui.ready canvas { opacity: 1; }
+.rw-stage canvas:active { cursor: grabbing; }
+
+.rw-ui [hidden] { display: none !important; }
+.rw-tabs { position: absolute; top: 20px; left: calc(var(--l) + (100% - var(--l) - var(--r)) / 2); transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; background: #fff; border-radius: 999px; box-shadow: 0 1px 2px rgba(30,10,92,.08), 0 8px 24px rgba(30,10,92,.08); }
+.rw-ui .rw-tabs button { min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: .95rem; white-space: nowrap; color: #5D5B73; }
+.rw-ui .rw-tabs button[aria-pressed=true] { background: #4500C8; color: #fff; }
+
+
+.rw-list { position: absolute; left: 20px; top: 20px; bottom: 20px; width: 236px; display: flex; align-items: center; pointer-events: none; }
+.rw-list ol, .rw-card-in { scrollbar-width: thin; scrollbar-color: #C9C3E6 transparent; }
+.rw-list ol { list-style: none; margin: 0; padding: 3px; width: 100%; display: grid; gap: 2px; max-height: 100%; overflow: auto; pointer-events: auto; }
+.rw-ui .rw-list button { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 4px 12px 4px 6px; border-radius: 999px; text-align: left; font-size: .94rem; font-weight: 500; color: #3a3753; background: rgba(236,233,247,.82); }
+.rw-list button i { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 500 .78rem 'JetBrains Mono', monospace; background: #fff; color: #4500C8; }
+.rw-ui .rw-list button:hover { background: rgba(255,255,255,.7); }
+.rw-ui .rw-list button[aria-current=true] { background: #fff; color: #17152E; font-weight: 600; }
+.rw-list button[aria-current=true] i { background: #4500C8; color: #fff; }
+
+.rw-card { position: absolute; right: 20px; top: 20px; width: 340px; max-height: calc(100% - 40px); display: flex; flex-direction: column; background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgba(30,10,92,.08), 0 16px 40px rgba(30,10,92,.1); }
+.rw-card-in { padding: 24px 24px 8px; overflow: auto; }
+.rw-card h2, .rw-card h3 { font: 500 1.7rem/1.12 'Newsreader', Georgia, serif; margin: 0 0 .7rem; }
+.rw-card p { font-size: 1rem; line-height: 1.55; margin: 0 0 .75rem; color: #34324a; }
+.rw-card .rw-note { font-size: .85rem; line-height: 1.5; color: #5D5B73; }
+.rw-card .rw-src { font-size: .8rem; color: #5D5B73; }
+.rw-card .rw-cta a { display: block; padding: 12px 16px; border-radius: 12px; background: #EADF4A; color: #1E0A5C; font-weight: 600; text-decoration: none; line-height: 1.35; }
+.rw-step { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 12px; border-top: 1px solid #E6E4EE; }
+.rw-ui .rw-step button { min-height: 44px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: .94rem; color: #4500C8; white-space: nowrap; }
+.rw-ui .rw-step button:hover { background: #F3F1FA; }
+.rw-ui .rw-step button:disabled { display: none; }
+.rw-count { font: 500 .78rem 'JetBrains Mono', monospace; color: #5D5B73; white-space: nowrap; }
+
+.rw-bar { position: absolute; bottom: 20px; left: calc(var(--l) + (100% - var(--l) - var(--r)) / 2); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px; background: #fff; border-radius: 999px; box-shadow: 0 1px 2px rgba(30,10,92,.08), 0 8px 24px rgba(30,10,92,.1); }
+.rw-ui .rw-bar button { min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.rw-ui .rw-main { background: #4500C8; color: #fff; min-width: 152px; }
+.rw-ui .rw-main:hover { background: #33009A; }
+.rw-ui .rw-run { color: #4500C8; min-width: 84px; }
+.rw-ui .rw-run:hover { background: #F3F1FA; }
+.rw-range { display: flex; align-items: center; }
+.rw-range input { width: 130px; height: 32px; accent-color: #4500C8; cursor: pointer; }
+
+.rw-dots { position: absolute; inset: 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.rw-dots.on { opacity: 1; visibility: visible; }
+.rw-ui .rw-dot { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: #4500C8; color: #fff; font: 500 .8rem 'JetBrains Mono', monospace; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(30,10,92,.3); pointer-events: auto; }
+.rw-dot::before { content: ''; position: absolute; inset: -8px; }
+.rw-dot::after { content: attr(data-name); position: absolute; left: 34px; top: 50%; transform: translateY(-50%); padding: 5px 10px; border-radius: 8px; background: #17152E; color: #fff; font: 500 .82rem Inter, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; }
+@media (hover: hover) { .rw-dot:hover { z-index: 2; } .rw-dot:hover::after { opacity: 1; } }
+
+
+/* what is done, announced, imagined, or a person's */
+.rw .rw-row { position: relative; padding-left: 14px; font-size: .92rem; line-height: 1.5; }
+.rw .rw-row::before { content: ''; position: absolute; left: 0; top: 3px; bottom: 3px; width: 4px; border-radius: 4px; background: var(--c); }
+.rw .rw-row b { display: block; font-weight: 600; font-size: .85rem; color: #17152E; }
+.rw .rw-done { --c: #5E9A22; } .rw .rw-plan { --c: #E0C800; } .rw .rw-idea { --c: #9C8BE0; } .rw .rw-person { --c: #4500C8; }
+
+.rw-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.rw-tag { position: absolute; left: 0; top: 0; padding: 4px 10px; border-radius: 999px; background: #17152E; color: #fff; font: 500 .8rem Inter, sans-serif; white-space: nowrap; transition: opacity .25s; }
+
+@media (max-width: 1280px) { .rw-range input { width: 92px; } .rw-bar { gap: 8px; } .rw-ui .rw-bar .rw-main { min-width: 0; } .rw-ui .rw-bar .rw-run { min-width: 0; padding: 0 14px; } }
+@media (max-height: 680px) and (min-width: 861px) { .rw-ui .rw-list button { min-height: 38px; } }
+@media (max-width: 1080px) { .rw-ui { --l: 232px; --r: 316px; } .rw-list { left: 12px; width: 212px; } .rw-card { right: 12px; width: 296px; } .rw-range input { width: 84px; } .rw-bar { gap: 8px; } .rw-ui .rw-main { min-width: 0; } }
+
+/* phone and portrait tablet: the machine on top, the words below */
+@media (max-width: 860px) {
+  .rw-ui { --l: 0px; --r: 0px; --t: 62px; --b: 0; --bf: .5; }
+  .rw-tabs { top: 10px; left: 50%; }
+  .rw-ui .rw-tabs button { min-height: 40px; padding: 0 16px; font-size: .9rem; }
+  .rw-bar { left: 12px; right: 12px; bottom: auto; top: calc(50% - 4px); transform: none; justify-content: space-between; box-shadow: none; background: none; padding: 0; gap: 10px; }
+  .rw-ui .rw-bar .rw-main { min-width: 118px; padding: 0 12px; font-size: .92rem; }
+  .rw-ui[data-mode=whole] .rw-range { display: none; } .rw-bar button { flex: none; }
+  .rw-tag { font-size: .74rem; padding: 3px 8px; }
+  .rw-range { flex: 1; } .rw-range input { width: 100%; min-width: 44px; }
+  .rw-ui .rw-bar .rw-run { background: #fff; padding: 0 14px; }
+  .rw-list { left: 0; right: 0; width: auto; top: calc(50% + 54px); bottom: auto; height: 44px; }
+  .rw-list ol { display: flex; gap: 8px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .rw-list ol::-webkit-scrollbar { display: none; }
+  .rw-list li { flex: none; }
+  .rw-ui .rw-list button { width: auto; padding-right: 14px; background: rgba(255,255,255,.65); }
+  .rw-card { left: 0; right: 0; width: auto; top: calc(50% + 108px); bottom: 0; max-height: none; border-radius: 20px 20px 0 0; }
+  .rw-card-in { flex: 1; padding: 18px 20px 4px; }
+  .rw-card h2, .rw-card h3 { font-size: 1.45rem; margin-bottom: .45rem; }
+  .rw-card p { margin-bottom: .6rem; }
+  .rw-step { padding: 4px 10px 8px; }
+  .rw-ui .rw-dot { width: 26px; height: 26px; left: -13px; top: -13px; font-size: .72rem; }
+}
+/* a phone on its side */
+@media (max-height: 520px) and (min-width: 600px) {
+  .rw-ui { --l: 0px; --r: 300px; --t: 56px; --b: 60px; --bf: 0; }
+  .rw-tabs { top: 6px; left: calc((100% - 300px) / 2); } .rw-list { display: none; }
+  .rw-card { left: auto; right: 8px; top: 8px; bottom: 8px; width: 284px; max-height: none; border-radius: 16px; }
+  .rw-bar { left: calc((100% - 300px) / 2); right: auto; top: auto; bottom: 6px; transform: translateX(-50%); }
+}
+@media (max-height: 520px) and (min-width: 600px) and (max-width: 720px) { .rw-range { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rw-ui * { transition: none !important; } }
