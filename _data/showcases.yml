@@ -49,7 +49,7 @@
   date: 2026-12-29
   label: "A 3D device that comes apart"
   text: "Open an infusion pump in 3D and watch its fingers push fluid along the tubing. Tap any of its 11 parts to see what it does, or slide the whole pump apart. Every explanation links to the source it came from."
-  note: "This design is invented. It is general education, not medical advice or operating instructions. Its look, shapes and method come from the open source project cutaway by Nyxera0x, made with whaleyxbt (MIT licence)."
+  note: "This design is invented. It is general education, not medical advice or operating instructions. Built with the method and shape code of cutaway by Nyxera0x and whaleyxbt (MIT licence)."
   image: /assets/inside-the-machine/pump-card.jpg
   image_alt: "An infusion pump pulled apart to show its door, screen, tubing, pumping fingers, control board and case"
   button: "Take the pump apart"
@@ -58,7 +58,7 @@
   date: 2026-12-29
   label: "A 3D device that comes apart"
   text: "Open a CT scanner in 3D and see the ring that spins behind its covers. Tap any of its 9 parts to see what it does, or slide the whole scanner apart. Every explanation links to the source it came from."
-  note: "This design is invented. It is general education, not medical advice or operating instructions. Its look, shapes and method come from the open source project cutaway by Nyxera0x, made with whaleyxbt (MIT licence)."
+  note: "This design is invented. It is general education, not medical advice or operating instructions. Built with the method and shape code of cutaway by Nyxera0x and whaleyxbt (MIT licence)."
   image: /assets/inside-the-machine/card.jpg
   image_alt: "A CT scanner pulled apart to show its table, front cover, rotating ring, X-ray tube and rear cover"
   button: "Take the scanner apart"
