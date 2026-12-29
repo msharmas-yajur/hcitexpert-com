@@ -1,0 +1,90 @@
+Robot on the Ward, https://hcitexpert.com/robot-on-the-ward/
+
+Copyright (c) 2026 Menlo Research, for Asimov 1 and its parts.
+Copyright (c) 2026 HCITExpert, for the changes and additions listed below.
+
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2. You may redistribute and modify this source
+and make products using it under the terms of the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt). The full text is in
+HARDWARE-LICENSE.txt next to this file.
+
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND
+FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+
+Source location: https://github.com/msharmas-yajur/hcitexpert-com/tree/main/robot-on-the-ward
+As per CERN-OHL-S v2 section 4, should you produce hardware based on this source, you must where practicable maintain the
+Source Location visible on the external case or other products you make using this source.
+
+What this covers in the repository msharmas-yajur/hcitexpert-com:
+   robot-on-the-ward/            all source files, tools and texts
+   assets/robot-on-the-ward/     app.js, app.css, asimov-1.json, asimov-1.bin, share.jpg and the notices
+   _pages/robot-on-the-ward.html the page and its words
+What it does not cover: three.js and the code from cutaway, which stay under the MIT licence; everything else in that
+repository, which holds a separate website; and the names and logos of HCITExpert, Menlo Research and Asimov.
+
+The original: Asimov 1 by Menlo Research, https://github.com/asimovinc/asimov-1, taken at commit
+844a6e625fb89bb0abe45617a141c32793efdbc1 (14 December 2026), CERN-OHL-S-2.0 for the hardware files. Its software, which is
+under the GPL-2.0, is not used here. HCITExpert is not connected to Menlo Research, and Menlo Research has not checked or
+endorsed this work.
+
+What HCITExpert changed, 29 December 2026:
+- The 16 simulation meshes of the body and the left limbs were split into 109 parts and simplified to within 0.6 mm. The
+  right limbs are mirror images of the left. 107 parts are shown: the outer front cover with the maker's mark is left off,
+  and the battery block is replaced by drawn cells.
+- Screw positions were measured from holes in the meshes. The screws are drawn. Board outlines and the places of the larger
+  connectors were read from the KiCad board files. The blocks on the boards are drawn.
+- Added: colours, green light, clear covers, battery cells, camera lens, microphones, coils and gears in the waist motor, a
+  tray that clips to the wrists, the way the parts open, the walk, the rooms, the people and the words.
+These files are for looking at. Do not build a robot from them: use the maker's own files.
+
+Work by others that this page also uses, under the MIT licence:
+
+1. cutaway, https://github.com/Nyxera0x/cutaway
+   Used here: the method; materials and shape helpers from sims/tarantula-shared/parts.js and the green look from sims/green/look.js, unchanged; the lens eye adapted from sims/tarantula-shared/spider.js; studio light and tone curve adapted from sims/tarantula-shared/stage.js.
+   The project says it is built on claude-motion by whaleyxbt, https://github.com/whaleyxbt/claude-motion
+
+MIT License
+
+Copyright (c) 2026 Nyxera0x
+Copyright (c) 2026 whaleyxbt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. three.js, https://github.com/mrdoob/three.js
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
