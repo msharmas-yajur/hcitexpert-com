@@ -1,0 +1,50 @@
+/* A cancer lab that checks its own work. The shared look comes from Blueprint Clinic; below is only what this page adds. */
+@import '../../blueprint-clinic/src/app.css';
+.sl { --ok: #14744F; --no: #8A5A00; --bad: #A5281B; }
+.sl-steps { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); border-bottom: 1px solid var(--border); }
+.sl .sl-steps button { position: relative; display: grid; justify-items: center; align-content: start; gap: .3rem; min-height: 66px; padding: .6rem .3rem .55rem; border: 0; border-right: 1px solid var(--border); background: #fff; color: var(--text); font-size: .92rem; font-weight: 600; line-height: 1.2; }
+.sl-steps button:last-child { border-right: 0; } .sl-steps button:hover { background: var(--faint); }
+.sl .sl-steps button[aria-current="step"] { background: var(--blue); color: #fff; }
+.sl-steps b { font-weight: 600; opacity: .7; } .sl .sl-steps button { grid-template-columns: auto auto; justify-content: center; column-gap: .4rem; } .sl-dots { grid-column: 1 / -1; font-style: normal; }
+.sl-dots { display: flex; gap: 4px; height: 16px; align-items: center; }
+.sl-i { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #C9C5DC; color: #fff; flex: none; }
+.sl-i svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.sl-i[data-v="yes"] { background: var(--ok); } .sl-i[data-v="no"] { background: #fff; color: var(--no); box-shadow: inset 0 0 0 2px var(--no); } .sl-i[data-v="wrong"] { background: var(--bad); } .sl-i[data-v="later"] { background: #6D6A80; }
+.sl-steps button[aria-current="step"] .sl-i { box-shadow: 0 0 0 1.5px #fff; } .sl-steps button[aria-current="step"] .sl-i[data-v="no"] { box-shadow: inset 0 0 0 2px var(--no), 0 0 0 1.5px #fff; }
+.bc.sl .bc-card { width: 400px; } .bc.sl .bc-card-top { padding: .9rem 1.25rem .3rem; }
+.sl-pic { display: block; width: 100%; height: auto; margin-top: .8rem; border-radius: 12px; }
+.sl-top { position: absolute; right: 1rem; top: 1rem; display: flex; align-items: center; gap: .6rem; }
+.sl .sl-wide { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--border); border-radius: 99px; background: rgba(255,255,255,.95); color: var(--text); font-weight: 600; font-size: .95rem; } .sl .sl-wide:hover { border-color: var(--blue); color: var(--blue); }
+.sl-claims { list-style: none; margin-top: .9rem; display: grid; gap: .55rem; }
+.sl-claims li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 .7rem; padding: .7rem .8rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.sl-claims .sl-i { width: 24px; height: 24px; margin-top: 1px; } .sl-claims .sl-i svg { width: 14px; height: 14px; }
+.sl-claims b { font-weight: 600; line-height: 1.35; display: block; } .sl-claims p { margin-top: .2rem !important; font-size: .95rem !important; line-height: 1.5 !important; }
+.sl-v { font-weight: 600; } [data-v="yes"] .sl-v { color: var(--ok); } [data-v="no"] .sl-v { color: var(--no); } [data-v="wrong"] .sl-v { color: var(--bad); } [data-v="wait"] .sl-v, [data-v="later"] .sl-v { color: var(--muted); }
+.sl-ev { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.6rem; padding: .8rem 1.25rem .9rem; border-top: 1px solid var(--border); }
+.sl-group { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; } .sl-group > p { font-weight: 600; margin-right: .2rem; }
+.sl .sl-ev button.sl-e { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1rem 0 .7rem; border: 1px solid #C9C5DC; border-radius: 99px; background: #fff; color: var(--muted); font-weight: 600; font-size: .95rem; }
+.sl-e::before { content: ""; width: 32px; height: 20px; border-radius: 99px; background: radial-gradient(circle at 10px 10px, #fff 7px, transparent 7.5px) #A7A3BD; flex: none; transition: background-position .15s; }
+.sl .sl-ev button.sl-e[aria-pressed="true"] { color: var(--text); border-color: var(--blue); } .sl-e[aria-pressed="true"]::before { background: radial-gradient(circle at 22px 10px, #fff 7px, transparent 7.5px) var(--blue); }
+.sl .sl-ev button.sl-e:hover { border-color: var(--blue); }
+.sl-score { white-space: nowrap; font-size: .95rem; color: var(--muted); padding: 0 1.1rem; min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; border-radius: 99px; background: rgba(255,255,255,.95); } .sl-score b { font-size: 1.15rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.sl .sl-all { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--yellow); border-radius: 99px; background: var(--yellow); color: var(--blue-d); font-weight: 600; font-size: .95rem; } .sl .sl-all:hover { background: #f3ea6a; }
+.bc:not(.is-live) .sl-steps, .bc:not(.is-live) .sl-ev { display: none; }
+.sl-list { list-style: none; counter-reset: s; margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+.sl-list > li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 .9rem; padding: 1.4rem 0; border-top: 1px solid var(--border); }
+.sl-list > li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 600; font-size: .95rem; }
+.sl-list h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.35; padding-top: .3rem; } .sl-list p { margin-top: .5rem; color: #35334C; } .sl-list .bc-src, .bc-card-text .bc-src { font-size: .92rem; color: var(--muted); } .sl-list .bc-go { margin-top: .8rem; }
+.sl-checks { margin: .7rem 0 0 1.1rem; } .sl-checks li + li { margin-top: .35rem; } .sl-checks b { font-weight: 600; } .sl-checks [data-wrong] { display: none; } .sl-checks em { font-style: normal; font-weight: 600; color: var(--no); } .sl-area { margin: .35rem 0 0 !important; font-size: .9rem; font-weight: 600; color: var(--blue) !important; } .sl-area + h3 { padding-top: .1rem; }
+.sl-scroll { overflow-x: auto; margin-top: 1.4rem; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.sl-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .98rem; } .sl-table th, .sl-table td { text-align: left; vertical-align: top; padding: .9rem 1rem; border-top: 1px solid var(--border); line-height: 1.5; } .sl-table thead th { border-top: 0; background: var(--faint); font-weight: 600; } .sl-table tbody th { font-weight: 600; width: 32%; } .sl-table td:nth-child(2) { width: 22%; }
+.sl-notes { margin: 1rem 0 0 1.2rem; max-width: 72ch; } .sl-notes li + li { margin-top: .55rem; }
+@media (min-width: 1240px) { .bc.sl .bc-stage { height: clamp(430px, calc(100vh - 318px), 900px); } }
+@media (min-width: 1240px) and (max-width: 1540px) { .bc.sl .bc-stage { height: clamp(400px, calc(100vh - 318px), 900px); } .sl-ev { gap: .7rem 1rem; } .sl .sl-ev button.sl-e { padding: 0 .75rem 0 .55rem; font-size: .88rem; gap: .4rem; } .sl-e::before { transform: scale(.85); } .sl-fault button { padding: 0 .7rem; font-size: .88rem; } }
+@media (max-width: 1000px) { .bc.sl .bc-card { width: 340px; } .sl .sl-steps button { font-size: .82rem; } .sl .sl-steps button { grid-template-columns: auto; row-gap: .1rem; } .sl-dots { gap: 2px; } }
+@media (max-width: 760px) {
+  .bc.sl .bc-card { width: auto; } .bc.sl .bc-stage { height: 42vh; height: 42svh; min-height: 280px; } .sl .bc-card .bc-close { display: none; }
+  .bc.sl .bc-card-foot { order: 2; padding: .5rem .9rem .7rem; } .bc.sl .bc-card-body { order: 3; } .bc.sl .bc-card-top { padding: .8rem .9rem 0; }
+  .sl .sl-steps button { min-height: 54px; padding: .5rem .1rem; } .sl-steps span { display: none; } .sl-steps b { opacity: 1; font-size: 1rem; } .sl-dots { gap: 1px; } .sl-dots .sl-i { width: 9px; height: 9px; } .sl-dots .sl-i svg { width: 6px; height: 6px; }
+  .sl-ev { padding: .9rem; } .sl-group { width: 100%; } .sl-group > p { width: 100%; } .sl .sl-ev button.sl-e { flex: 1 1 44%; padding: 0 .6rem; font-size: .9rem; } .sl-fault { width: 100%; } .sl-fault button { padding: 0 .3rem; font-size: .88rem; } .sl-top { right: .5rem; top: .5rem; left: .5rem; gap: .35rem; justify-content: space-between; } .sl-score, .sl .sl-all, .sl .sl-wide { font-size: .85rem; padding: 0 .75rem; min-height: 40px; }
+  .sl-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .sl-e::before { transition: none; } }

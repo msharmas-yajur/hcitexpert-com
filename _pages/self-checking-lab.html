@@ -1,0 +1,239 @@
+---
+layout: default
+title: "A Cancer Lab That Checks Its Own Work: from screening to drug trials, in 3D"
+permalink: /self-checking-lab/
+description: "Follow one invented patient's samples through a 3D cancer lab, from screening to genomics and drug trials, and see what proves each step. Based on the LabWM paper."
+image: /assets/self-checking-lab/share.jpg
+---
+{%- comment -%} Source and build: self-checking-lab/. The steps' text and claims are read by the script, so edit them here only. {%- endcomment %}
+<link rel="stylesheet" href="{{ '/assets/self-checking-lab/app.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<!-- preview:start -->
+<div class="bc-head">
+  <p class="kicker">Technology showcase &middot; Cancer lab in 3D</p>
+  <h1>A cancer lab that checks its own work</h1>
+  <p class="bc-lede">Follow one person's samples from mass screening to a drug trial. At every step the lab asks what proves that it happened. Take some of the proof away and see what falls.</p>
+</div>
+
+<div class="bc sl" id="self-checking-lab">
+  <div class="bc-frame">
+    <div class="sl-steps bc-ui" role="group" aria-label="Steps through the lab">
+      <button type="button"><b>1</b><span>Arrive</span><i class="sl-dots"></i></button>
+      <button type="button"><b>2</b><span>Screen</span><i class="sl-dots"></i></button>
+      <button type="button"><b>3</b><span>Biopsy</span><i class="sl-dots"></i></button>
+      <button type="button"><b>4</b><span>Prepare</span><i class="sl-dots"></i></button>
+      <button type="button"><b>5</b><span>Read</span><i class="sl-dots"></i></button>
+      <button type="button"><b>6</b><span>Stain</span><i class="sl-dots"></i></button>
+      <button type="button"><b>7</b><span>Load DNA</span><i class="sl-dots"></i></button>
+      <button type="button"><b>8</b><span>Sequence</span><i class="sl-dots"></i></button>
+      <button type="button"><b>9</b><span>Trials</span><i class="sl-dots"></i></button>
+      <button type="button"><b>10</b><span>Report</span><i class="sl-dots"></i></button>
+    </div>
+    <div class="bc-top">
+      <div class="bc-stage">
+        <img class="bc-still" src="{{ '/assets/self-checking-lab/still.jpg' | relative_url }}" width="1200" height="680" alt="A cancer laboratory seen from above without its roof: a hall with a moving track of test tubes, rooms for tissue slides, staining machines and DNA machines, and a table where experts meet">
+        <canvas tabindex="0" role="img" aria-label="3D model of the lab. Drag to turn it, or use the arrow keys, plus and minus."></canvas>
+        <div class="bc-ui"><div class="sl-top"><span class="sl-score" role="status"></span><button type="button" class="sl-all">Play it all</button><button type="button" class="sl-wide" aria-pressed="false">See the whole lab</button></div><div class="bc-zoom"><button type="button" class="bc-in" aria-label="Move closer">+</button><button type="button" class="bc-out" aria-label="Move back">&minus;</button></div></div>
+      </div>
+      <div class="bc-card bc-ui">
+        <div class="bc-card-top"><span class="bc-card-no"></span></div>
+        <div class="bc-card-body">
+          <p class="bc-card-title"></p>
+          <div class="bc-card-text"></div>
+          <ul class="sl-claims" aria-live="polite"></ul>
+          <canvas class="sl-pic" width="960" height="510" role="img"></canvas>
+          <div class="bc-card-text"><p class="bc-src sl-src"></p></div>
+        </div>
+        <div class="bc-card-foot"><button type="button" class="bc-prev">Back</button><button type="button" class="bc-next">Next step</button></div>
+      </div>
+    </div>
+    <div class="sl-ev bc-ui">
+      <div class="sl-group" role="group" aria-label="Proof that the lab can use"><p>Proof</p>
+        <button type="button" class="sl-e" value="scan" aria-pressed="true">Barcode scans</button>
+        <button type="button" class="sl-e" value="log" aria-pressed="true">Machine logs</button>
+        <button type="button" class="sl-e" value="control" aria-pressed="true">Control samples</button>
+        <button type="button" class="sl-e" value="image" aria-pressed="true">Pictures</button>
+        <button type="button" class="sl-e" value="sign" aria-pressed="true">Expert sign-off</button>
+      </div>
+      <div class="sl-group" role="group" aria-label="What goes wrong"><p>What if</p>
+        <div class="bc-seg sl-fault"><div><button type="button" value="" aria-pressed="true">All goes well</button><button type="button" value="stain" aria-pressed="false">A stain fails</button><button type="button" value="swap" aria-pressed="false">Two tubes swap</button></div></div>
+      </div>
+    </div>
+    <p class="bc-flat">Your browser can't show the 3D model, so this is a picture of the lab. All ten steps and what proves each one are described below.</p>
+    <noscript><p class="bc-flat" style="display:block">The 3D model needs JavaScript. This is a picture of the lab, and all ten steps are described below.</p></noscript>
+  </div>
+  <p class="bc-invented"><strong>The lab, the person, the trial and every result are invented.</strong> The idea of a lab that checks each step comes from <a href="https://arxiv.org/abs/2612.43759" target="_blank" rel="noopener">The Laboratory as a World Model</a> by Kaize Wu and colleagues, a preprint of 24 December 2026. They tested it on one small DNA workflow in a research lab. Using it for a cancer lab is our idea and hasn't been tested. This is general education, not medical advice (<a href="#credit">full credit</a>).</p>
+</div>
+
+<div class="bc-page">
+  <section>
+    <h2>Did it happen, and how do you know?</h2>
+    <div class="bc-text">
+      <p>A protocol says what should happen in a lab. What did happen is scattered: some of it is in a machine's log, some in a picture, some in a signature. The paper describes software, called LabWM, that joins these records.</p>
+      <p>For each step it writes down what must be true before, what should change, and which record shows that it changed. When no record shows it, the step is marked unverified instead of being assumed.</p>
+      <p>A cancer lab is a good place to think about this. One result can rest on dozens of earlier steps in different rooms, and a treatment may depend on it. So we drew one and asked the same question at every hand-over.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step by step</h2>
+    <p class="bc-text" style="margin-top:.9rem">Each step has a few claims, and the text after a claim says what backs it up. Some claims also rest on earlier ones: if the slide isn't from this person, nothing read from it counts.</p>
+    <ol class="sl-list">
+      <li data-name="Arrive" data-area="Receiving"><div><p class="sl-area">Receiving</p><h3>A screening kit arrives</h3><div class="bc-stop-text"><p>A home test kit reaches the lab, one of thousands that day. It belongs to an invented person, and we follow it from here.</p></div>
+        <ul class="sl-checks">
+          <li data-id="kit" data-needs="scan"><b>This kit belongs to this person.</b> <span data-yes>The barcode on the tube matches the one that was sent to them.</span></li>
+        </ul><p class="bc-src">In a review of studies, barcodes cut mix-ups of patients' samples (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4518452" target="_blank" rel="noopener">Snyder and colleagues, 2012</a>).</p><button type="button" class="bc-go" data-go="0">Show me</button></div></li>
+      <li data-name="Screen" data-area="Large-scale screening"><div><p class="sl-area">Large-scale screening</p><h3>Machines test thousands of kits</h3><div class="bc-stop-text"><p>The machines look for traces of blood that nobody can see. In England, 2 to 3 people in 100 are asked to have more tests.</p></div>
+        <ul class="sl-checks">
+          <li data-id="meas" data-needs="control log"><b>The machine measured correctly.</b> <span data-yes>Samples of known strength, run before and after, gave the right values.</span></li>
+          <li data-id="high" data-needs="log" data-from="kit meas"><b>This kit is above the screening level.</b> <span data-yes>The log shows its value, and the kit and the machine both check out.</span></li>
+          <li data-id="x1" data-needs="nothing"><b>This person has cancer.</b> <em>Not shown.</em> <span data-no>Several things can cause blood. The result only means that more tests are needed.</span></li>
+        </ul><p class="bc-src">Figures and what a result means: <a href="https://www.england.nhs.uk/long-read/your-guide-to-nhs-bowel-cancer-screening/" target="_blank" rel="noopener">NHS England</a>. One screening lab there can serve up to 18 centres, each for 500,000 to 2 million people (<a href="https://www.england.nhs.uk/wp-content/uploads/2017/04/Service-Specification-No.26-Bowel_cancer_screening.pdf" target="_blank" rel="noopener">NHS England service specification</a>). Our example: the run of known samples.</p><button type="button" class="bc-go" data-go="1">Show me</button></div></li>
+      <li data-name="Biopsy" data-area="Receiving"><div><p class="sl-area">Receiving</p><h3>A piece of tissue arrives</h3><div class="bc-stop-text"><p>Doctors looked inside the bowel, found a growth and sent a small piece of it to the lab.</p></div>
+        <ul class="sl-checks">
+          <li data-id="tissue" data-needs="scan"><b>The tissue is from the same person.</b> <span data-yes>The code on the pot matches their record.</span></li>
+          <li data-id="x2" data-needs="nothing"><b>It went into preservative within an hour.</b> <em>Not shown.</em> <span data-no>Nobody wrote the times down, and the lab can't see them afterwards.</span></li>
+        </ul><p class="bc-src">One hour or less is the advice. Outside breast cancer, labs generally don't have to record it (<a href="https://www.cap.org/member-resources/articles/the-imprecision-in-precision-medicine" target="_blank" rel="noopener">College of American Pathologists</a>). That the times are missing here is our example.</p><button type="button" class="bc-go" data-go="2">Show me</button></div></li>
+      <li data-name="Prepare" data-area="Histopathology"><div><p class="sl-area">Histopathology</p><h3>Tissue becomes slides</h3><div class="bc-stop-text"><p>The tissue is preserved, set in wax, cut into very thin slices and stained, so that its cells can be seen.</p></div>
+        <ul class="sl-checks">
+          <li data-id="fixed" data-needs="log"><b>It was preserved for the right time.</b> <span data-yes>The log shows 18 hours. The advice is at least 6 and no more than about 24 to 36.</span></li>
+          <li data-id="slide" data-needs="scan" data-from="tissue"><b>These slides were cut from this block.</b> <span data-yes>The block and every slide carry the same code.</span></li>
+        </ul><p class="bc-src">How tissue is prepared: <a href="https://cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet" target="_blank" rel="noopener">National Cancer Institute</a>. Hours in preservative: <a href="https://www.cap.org/member-resources/articles/the-imprecision-in-precision-medicine" target="_blank" rel="noopener">College of American Pathologists</a>.</p><button type="button" class="bc-go" data-go="3">Show me</button></div></li>
+      <li data-name="Read" data-area="Histopathology"><div><p class="sl-area">Histopathology</p><h3>A pathologist reads the slide</h3><div class="bc-stop-text"><p>A pathologist looks for cancer, marks where it is, and judges whether there is enough of it for a DNA test.</p></div>
+        <ul class="sl-checks">
+          <li data-id="cancer" data-needs="image sign" data-from="slide"><b>There is cancer in this tissue.</b> <span data-yes>The picture shows it, and a pathologist has signed.</span></li>
+          <li data-id="enough" data-needs="image sign" data-from="cancer"><b>There are enough cancer cells for a DNA test.</b> <span data-yes>The pathologist marked the area and estimated the share of cancer cells.</span></li>
+        </ul><p class="bc-src">A pathologist should check the tumour type and estimate the share of cancer cells before the DNA test (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185" target="_blank" rel="noopener">Jennings and colleagues, 2017</a>).</p><button type="button" class="bc-go" data-go="4">Show me</button></div></li>
+      <li data-name="Stain" data-area="Immunohistochemistry"><div><p class="sl-area">Immunohistochemistry</p><h3>Four stains look for four proteins</h3><div class="bc-stop-text"><p>Cells use these proteins to repair copying mistakes in their DNA. If the cancer has lost some of them, certain drugs may suit it.</p></div>
+        <ul class="sl-checks">
+          <li data-id="stain" data-needs="control image" data-from="slide" data-fault="stain"><b>The stain worked.</b> <span data-yes>Normal cells on the same slide took the colour, so they act as a built-in check.</span> <span data-wrong>The normal cells stayed blank as well. The slide has to be stained again.</span></li>
+          <li data-id="loss" data-needs="image sign" data-from="stain cancer"><b>Two of the four proteins are missing from the cancer.</b> <span data-yes>The cancer cells are blank, the normal cells beside them are not, and a pathologist has signed.</span></li>
+        </ul><p class="bc-src">The four proteins are MLH1, PMS2, MSH2 and MSH6. A loss counts only when normal cells on the slide still stain (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10386921" target="_blank" rel="noopener">Grillo and colleagues, 2023</a>). The link with drugs: <a href="https://pubmed.ncbi.nlm.nih.gov/36603179/" target="_blank" rel="noopener">ASCO, 2023</a>.</p><button type="button" class="bc-go" data-go="5">Show me</button></div></li>
+      <li data-name="Load DNA" data-area="Genomics"><div><p class="sl-area">Genomics</p><h3>A robot loads the DNA</h3><div class="bc-stop-text"><p>The robot arm takes DNA from the cancer and from the same person's blood, puts both in a heating machine and closes the lid.</p></div>
+        <ul class="sl-checks">
+          <li data-id="loaded" data-needs="scan"><b>Both tubes were scanned on the way in.</b> <span data-yes>Both codes are on the list.</span></li>
+          <li data-id="x3" data-needs="nothing"><b>The lid is latched.</b> <em>Not shown.</em> <span data-no>The camera shows the lid down. It can't show whether the latch caught, so the lab says so.</span></li>
+        </ul><p class="bc-src">The lid is the paper's own example, and the arm at work comes from its research lab (<a href="https://arxiv.org/abs/2612.43759" target="_blank" rel="noopener">Wu and colleagues, 2026</a>, figures 1 and 3). We don't say that hospital labs load DNA this way.</p><button type="button" class="bc-go" data-go="6">Show me</button></div></li>
+      <li data-name="Sequence" data-area="Genomics"><div><p class="sl-area">Genomics</p><h3>Machines read the DNA</h3><div class="bc-stop-text"><p>The machines read the same stretches of DNA hundreds of times and look for changes that only the cancer has.</p></div>
+        <ul class="sl-checks">
+          <li data-id="same" data-needs="control log" data-from="loaded" data-fault="swap"><b>The cancer DNA is from the same person.</b> <span data-yes>Small inherited differences in the cancer match those in the blood.</span> <span data-wrong>The inherited differences don't match. Two tubes changed places after they were scanned.</span></li>
+          <li data-id="depth" data-needs="log" data-from="enough"><b>Each spot was read often enough.</b> <span data-yes>The log shows more than 250 reads at every spot.</span></li>
+          <li data-id="agree" data-needs="log sign" data-from="same depth loss"><b>The DNA result agrees with the stain.</b> <span data-yes>Both tests point to the same repair fault, and an expert has signed.</span></li>
+        </ul><p class="bc-src">More than 250 reads: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185" target="_blank" rel="noopener">Jennings and colleagues, 2017</a>. Inherited differences can reveal swapped samples (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5408803" target="_blank" rel="noopener">Schr&ouml;der and colleagues, 2016</a>). In one study of bowel cancer, the stains agreed with a DNA test of another kind, PCR, in 810 of 855 cases (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10197936" target="_blank" rel="noopener">Chen and colleagues, 2023</a>).</p><button type="button" class="bc-go" data-go="7">Show me</button></div></li>
+      <li data-name="Trials" data-area="Drug trials board"><div><p class="sl-area">Drug trials board</p><h3>Experts look for a drug trial</h3><div class="bc-stop-text"><p>Doctors, a pathologist and a geneticist compare the findings with the entry rules of an invented drug trial.</p></div>
+        <ul class="sl-checks">
+          <li data-id="fit" data-needs="sign" data-from="agree cancer"><b>The cancer fits the trial's rule.</b> <span data-yes>Two tests show the repair fault, and the board has signed.</span></li>
+          <li data-id="x4" data-needs="nothing"><b>Another board would say the same.</b> <em>Not shown.</em> <span data-no>Nobody asked one. In one study, a second board agreed fully or partly in 70 of 89 cases.</span></li>
+          <li data-id="x5" data-needs="nothing"><b>The drug will work for this person.</b> <em>Not shown.</em> <span data-no>Nobody knows yet. That is what the trial is for.</span></li>
+        </ul><p class="bc-src">Some trials ask for this protein test on a biopsy (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10386921" target="_blank" rel="noopener">Grillo and colleagues, 2023</a>). How often boards agree: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11000764" target="_blank" rel="noopener">Perez and colleagues, 2024</a>. Whether to join is always the person's own decision.</p><button type="button" class="bc-go" data-go="8">Show me</button></div></li>
+      <li data-name="Report" data-area="Reports and storage"><div><p class="sl-area">Reports and storage</p><h3>The report goes out</h3><div class="bc-stop-text"><p>The report lists what was found, what each finding rests on and what is still open. The rest of the tissue goes into storage.</p></div>
+        <ul class="sl-checks">
+          <li data-id="trace" data-needs="scan sign" data-from="fit same loss"><b>Every finding leads back to its record.</b> <span data-yes>Codes and signatures link the report to each slide, tube and machine.</span></li>
+          <li data-id="stored" data-needs="scan" data-from="tissue"><b>The rest of the tissue can be found again.</b> <span data-yes>The storage place is scanned with the block.</span></li>
+        </ul><p class="bc-src">Our example, after the paper's idea that a result should be traceable to its sample and to every step that made it.</p><button type="button" class="bc-go" data-go="9">Show me</button></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Three things to try</h2>
+    <ul class="sl-notes">
+      <li><strong>Let a stain fail.</strong> The cancer cells look blank, as before. But the normal cells are blank too, so it means nothing, and the trial falls away with it.</li>
+      <li><strong>Swap two tubes.</strong> The barcodes still look right, because the swap came after the scan. Only the comparison with the blood sample finds it.</li>
+      <li><strong>Switch off the barcode scans.</strong> Every machine still works and every picture is there, but only 2 of the 22 claims are left. Nobody can say whose results they are.</li>
+    </ul>
+    <p class="bc-text" style="margin-top:1rem">With all the proof and no faults, 17 of the 22 claims are backed up. The other five stay open, and the lab says which ones. The claims and the count are ours, not a score from the paper.</p>
+  </section>
+
+  <section>
+    <h2>What the paper shows, and what it doesn't</h2>
+    <p class="bc-text" style="margin-top:.9rem">We read the paper in full. It is an arXiv preprint, so it may not have been reviewed by other scientists yet. The authors tested their system on one common job in a research lab: copy a stretch of DNA in a heating machine, then check its length on a gel.</p>
+    <div class="sl-scroll" tabindex="0" role="region" aria-label="Results in the paper">
+      <table class="sl-table">
+        <thead><tr><th scope="col">What it reports</th><th scope="col">Where it was tested</th><th scope="col">What to keep in mind</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hands-on time fell from 49 minutes to zero</th><td>Real lab equipment</td><td>The count starts with tubes that people had already prepared. The whole run took longer with the robot: 89 minutes, against 49 by hand.</td></tr>
+          <tr><th scope="row">Both DNA samples came out at about the right length, as they did by hand</th><td>Real lab equipment</td><td>The paper shows one successful robot run, one failed one and one run by hand. Its times are averages over all attempts, but it doesn't say how many there were.</td></tr>
+          <tr><th scope="row">Four robot skills moved from simulation to the real robot</th><td>Real lab equipment</td><td>In the last round shown, the lid worked 20 times out of 20 and the other three skills 3 out of 3 each. A later, faster way of placing the gel case worked 10 times out of 14. A person supervised the practice on the real robot.</td></tr>
+          <tr><th scope="row">With practice, the robot's success rose from 73.5% to 86.7%</th><td>Simulation only, 49 tasks</td><td>These are from the paper itself. Its summary on the arXiv website gives 77.6% for the second figure.</td></tr>
+          <tr><th scope="row">Software agents scored 80.5 out of 100 on lab software, up from 72.2</th><td>104 software tasks</td><td>This is for one AI model, with and without the authors' tool. A smaller model went from 33.3 to 48.7.</td></tr>
+          <tr><th scope="row">3D copies of rooms had 10.8% less error, and hand movements 79.5% less</th><td>Public test sets</td><td>The rooms are furnished rooms and the objects are everyday ones. Neither set is a laboratory.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bc-text" style="margin-top:1rem">We didn't find a test of how often the "unverified" marks are right, or how many real gaps they miss. For a lab that would be the most useful number.</p>
+  </section>
+
+
+  <section>
+    <h2>What is ours in this model</h2>
+    <ul class="sl-notes">
+      <li>The paper doesn't cover screening, tissue slides, stains, DNA sequencing or drug trials. We added those, from the published sources listed below.</li>
+      <li>The rooms, machines, people and pictures are our own generic drawings. No real lab, product, trial or patient is shown.</li>
+      <li>We used bowel cancer because one story can then pass through every part of the lab. Screening differs from country to country.</li>
+      <li>A real lab has many more steps and checks. We also show days or weeks of work in about a minute.</li>
+      <li>The five kinds of proof and the 22 claims are our simplification. None of this is connected to the authors' software.</li>
+      <li>No pathologist, geneticist or other laboratory specialist has checked this page.</li>
+    </ul>
+  </section>
+
+  <section class="bc-credit" id="credit">
+    <h2>Credit</h2>
+    <div class="bc-text">
+      <p><strong>The idea of the self-checking lab, and the results in the table,</strong> are the work of the LabOS Team: Kaize Wu, Binxu Li, Kelsey Fu, Runchuan "Ricky" Feng, Di Yin, Junze Zhang, Brian Chang, Peiqi Liu, Yu Long, Ming Yin, Shilong Liu, Xu Kuang, Le Cong and Mengdi Wang, in <a href="https://arxiv.org/abs/2612.43759" target="_blank" rel="noopener">The Laboratory as a World Model: An Agentic Physical AI Platform for Science</a> (arXiv:2612.43759, version 1, 24 December 2026). We are not connected to them, and they have not checked this page.</p>
+      <p>The paper is under a <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0 licence</a>, which doesn't allow adapted versions to be shared. So we used none of its figures, photos, code or text. We describe its ideas and results in our own words, and we drew everything ourselves.</p>
+      <p><strong>The 3D drawing</strong> uses <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>, under the MIT licence.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <p class="bc-text">We read these on 29 December 2026. None of the authors or organisations took part in this page or checked it.</p>
+    <ul class="bc-sources">
+      <li>Wu K, Li B, Fu K, Feng R, and others. <a href="https://arxiv.org/abs/2612.43759" target="_blank" rel="noopener">The Laboratory as a World Model: An Agentic Physical AI Platform for Science</a>. arXiv:2612.43759v1, 24 December 2026. Preprint</li>
+      <li>Snyder SR and others. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4518452" target="_blank" rel="noopener">Effectiveness of Barcoding for Reducing Patient Specimen and Laboratory Testing Identification Errors</a>. Clinical Biochemistry, 2012; 45: 988-998</li>
+      <li><a href="https://www.england.nhs.uk/long-read/your-guide-to-nhs-bowel-cancer-screening/" target="_blank" rel="noopener">Your guide to NHS bowel cancer screening</a>, NHS England</li>
+      <li><a href="https://www.england.nhs.uk/wp-content/uploads/2017/04/Service-Specification-No.26-Bowel_cancer_screening.pdf" target="_blank" rel="noopener">Service Specification No. 26: Bowel cancer screening</a>, NHS England, 2017</li>
+      <li><a href="https://www.cap.org/member-resources/articles/the-imprecision-in-precision-medicine" target="_blank" rel="noopener">The imprecision in precision medicine</a>, College of American Pathologists</li>
+      <li><a href="https://cancer.gov/about-cancer/diagnosis-staging/diagnosis/pathology-reports-fact-sheet" target="_blank" rel="noopener">Pathology reports</a>, fact sheet, National Cancer Institute, United States</li>
+      <li>Grillo F and others. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10386921" target="_blank" rel="noopener">Evaluating mismatch repair deficiency in colorectal cancer biopsy specimens</a>. Histochemistry and Cell Biology, 2023; 160(2): 113-125</li>
+      <li>Vikas P and others. <a href="https://pubmed.ncbi.nlm.nih.gov/36603179/" target="_blank" rel="noopener">Mismatch Repair and Microsatellite Instability Testing for Immune Checkpoint Inhibitor Therapy: ASCO Endorsement of College of American Pathologists Guideline</a>. Journal of Clinical Oncology, 2023; 41(10): 1943-1948</li>
+      <li>Jennings LJ and others. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6941185" target="_blank" rel="noopener">Guidelines for Validation of Next-Generation Sequencing-Based Oncology Panels</a>. Journal of Molecular Diagnostics, 2017; 19(3): 341-365</li>
+      <li>Schr&ouml;der J, Corbin V, Papenfuss AT. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5408803" target="_blank" rel="noopener">HYSYS: have you swapped your samples?</a> Bioinformatics, 2016</li>
+      <li>Chen J and others. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10197936" target="_blank" rel="noopener">Microsatellite Status Detection of Colorectal Cancer: Evaluation of Inconsistency between PCR and IHC</a>, 2023</li>
+      <li>Perez JK and others. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11000764" target="_blank" rel="noopener">Concordance in Molecular Tumor Board Case Reviews in the ASCO TAPUR Study</a>. JCO Precision Oncology, 2024; 8: e2300615</li>
+    </ul>
+    <p class="list-back" style="margin-top:2rem"><a href="{{ '/showcases/' | relative_url }}">&larr; All technology showcases</a></p>
+  </section>
+</div>
+<!-- preview:end -->
+<script type="module" src="{{ '/assets/self-checking-lab/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page.url | absolute_url }}#app",
+      "name": "A Cancer Lab That Checks Its Own Work",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "image": "{{ page.image | absolute_url }}",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. The 3D view needs WebGL.",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "citation": "https://arxiv.org/abs/2612.43759",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Technology showcases", "item": "{{ '/showcases/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": "A Cancer Lab That Checks Its Own Work", "item": "{{ page.url | absolute_url }}" }
+      ]
+    }
+  ]
+}
+</script>
