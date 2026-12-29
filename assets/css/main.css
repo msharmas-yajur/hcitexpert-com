@@ -715,6 +715,7 @@ body.filtered .home-papers { display: none; }
 .quiz-rounds i { font-style: normal; font-size: .9rem; font-weight: 600; color: var(--leaf-d); }
 .quiz-rounds i:empty { display: none; }
 .quiz button:focus-visible, .prompt-box:focus-visible, .prompt-copy button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.quiz-round { scroll-margin-top: 88px; } /* direct links stop below the sticky header */
 .quiz-round + .quiz-round { margin-top: 3rem; }
 .is-live .quiz-round + .quiz-round { margin-top: 0; }
 .quiz-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1rem; }
