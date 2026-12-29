@@ -87,12 +87,14 @@ export function createScene(canvas, { low = false } = {}) {
   }
 
   // camera: one angle for the whole day. It only pans and zooms.
-  const cam = { x: -2.5, z: 14, d: 42, tx: -2.5, tz: 14, td: 42, sx: 0, sy: 0 }, dim = { w: 1, h: 1, near: 40, wide: 110 };
+  const cam = { x: -2.5, z: 14, d: 42, tx: -2.5, tz: 14, td: 42, sx: 0, sy: 0 }, dim = { w: 1, h: 1, near: 40, wide: 110, need: () => 40 };
   const dir = V(Math.cos(EL) * Math.sin(AZ), Math.sin(EL), Math.cos(EL) * Math.cos(AZ));
   const state = { select: 'meera', follow: true, showRoute: true };
+  // the whole of a room, walls included, inside the free part of the screen
+  const frame = (r) => { const w = r.x[1] - r.x[0], d = r.z[1] - r.z[0]; cam.tx = (r.x[0] + r.x[1]) / 2; cam.tz = (r.z[0] + r.z[1]) / 2; cam.td = Math.max(dim.near * 0.95, dim.need(w * Math.cos(AZ) + d * Math.sin(AZ) + 1.6, (w * Math.sin(AZ) + d * Math.cos(AZ)) * Math.sin(EL) + 3)); };
   function aim(t) { // where the camera would like to be when it follows the story
     if (!state.follow) return; const [, who, k] = state.select === 'meera' ? shot(t) : [0, state.select, 1], r = ROOMS.find((o) => o.id === who);
-    if (Array.isArray(who)) { [cam.tx, cam.tz] = who; cam.td = dim.near * k; } else if (who === 'wide') { cam.tx = 3; cam.tz = -3; cam.td = dim.wide; } else if (r) { cam.tx = (r.x[0] + r.x[1]) / 2; cam.tz = (r.z[0] + r.z[1]) / 2; cam.td = dim.near * k; } else { const p = pose[who]; if (!p.hidden) { cam.tx = p.x; cam.tz = p.z; cam.td = dim.near * k * (p.x > 28 || p.x < -30 ? 1.3 : 1); } }
+    if (Array.isArray(who)) { [cam.tx, cam.tz] = who; cam.td = dim.near * k; } else if (who === 'wide') { cam.tx = 3; cam.tz = -3; cam.td = dim.wide; } else if (r) frame(r); else { const p = pose[who]; if (!p.hidden) { const o = ROOMS.find((q) => p.x > q.x[0] && p.x < q.x[1] && p.z > q.z[0] && p.z < q.z[1]); if (o) frame(o); else { cam.tx = p.x; cam.tz = p.z; cam.td = dim.near * k * (p.x > 28 || p.x < -30 ? 1.3 : 1); } } }
   }
   let quality = low ? 1 : 2, pr = 1;
   function setQuality(n) { quality = n; resize(dim.w, dim.h); }
@@ -100,7 +102,7 @@ export function createScene(canvas, { low = false } = {}) {
     if (inset) { cam.sx = inset.sx; cam.sy = inset.sy; dim.free = inset; } dim.w = Math.max(1, w); dim.h = Math.max(1, h); const fw = Math.max(200, dim.free?.w || w), fh = Math.max(200, dim.free?.h || h);
     pr = Math.min(devicePixelRatio || 1, quality === 2 ? 2 : quality === 1 ? 1.75 : 1); renderer.setPixelRatio(pr); renderer.setSize(dim.w, dim.h, false); camera.aspect = dim.w / dim.h; camera.updateProjectionMatrix();
     // distance at which a given width and height of floor fits in the free part of the screen
-    const unit = 2 * Math.tan(FOV * Math.PI / 360) / dim.h, need = (fwid, fhei) => Math.max(fwid / (unit * fw), fhei / (unit * fh)); dim.near = clamp(need(17, 14.5), 36, 95); dim.wide = clamp(need(74, 42), 80, 300); dim.max = dim.wide * 1.08;
+    const unit = 2 * Math.tan(FOV * Math.PI / 360) / dim.h, need = (fwid, fhei) => Math.max(fwid / (unit * fw), fhei / (unit * fh)); dim.need = need; dim.near = clamp(need(15, 13), 36, 110); dim.wide = clamp(need(72, 43), 80, 340); dim.max = dim.wide * 1.08;
   }
   const look = () => { camera.position.set(cam.x + dir.x * cam.d, 0.8 + dir.y * cam.d, cam.z + dir.z * cam.d); camera.lookAt(cam.x, 0.8, cam.z); camera.setViewOffset(dim.w, dim.h, -cam.sx, -cam.sy, dim.w, dim.h); camera.updateMatrixWorld(); };
   function render(t, dt, snap) {
@@ -115,7 +117,7 @@ export function createScene(canvas, { low = false } = {}) {
   const pick = (sx, sy) => { let best = null, far = 30; for (const id in pose) { const p = pose[id]; if (p.hidden || !MOVERS[id].says || (id === 'meera' ? false : id === 'bed')) continue; const u = objs[id].userData, [x, y] = project(p.x, u.h * 0.55, p.z), [, y2] = project(p.x, u.h, p.z), r = Math.max(cam.d > dim.near * 1.6 ? 8 : 16, Math.abs(y - y2) * 1.5) * (id === 'meera' ? 1.15 : 1), d = Math.hypot(x - sx, y - sy); if (d < r && d < far + (id === 'meera' ? 8 : 0)) { best = id; far = d; } } if (best) return { mover: best }; const [x, z] = floor(sx, sy), r = ROOMS.find((o) => x > o.x[0] && x < o.x[1] && z > o.z[0] && z < o.z[1]); return r ? { room: r.id } : {}; };
   const pan = (a, b) => { const [x0, z0] = floor(...a), [x1, z1] = floor(...b); state.follow = false; cam.tx = cam.x = clamp(cam.x + x0 - x1, -34, 38); cam.tz = cam.z = clamp(cam.z + z0 - z1, -20, 24); };
   const zoom = (f) => { cam.td = clamp(cam.td * f, 24, dim.max); };
-  const goRoom = (id) => { const r = ROOMS.find((o) => o.id === id); state.follow = false; cam.tx = (r.x[0] + r.x[1]) / 2; cam.tz = (r.z[0] + r.z[1]) / 2; cam.td = dim.near * 1.05; };
+  const goRoom = (id) => { const r = ROOMS.find((o) => o.id === id); state.follow = false; frame(r); };
   const goWide = () => { state.follow = false; cam.tx = 2; cam.tz = -1; cam.td = dim.wide; };
   setQuality(quality);
   return { render, resize, project, pick, pan, zoom, goRoom, goWide, state, pose, cam, dim, renderer, setQuality, get quality() { return quality; }, compile: () => renderer.compileAsync(scene, camera), height: (id) => objs[id].userData.h };
