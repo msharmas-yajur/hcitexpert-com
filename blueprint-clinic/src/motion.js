@@ -34,5 +34,20 @@ export function tintAt(p, t, plan) {
   return [m, m > 0 ? f * (1 - m) : f < 0.01 ? 0 : f, TINT[p.st]];
 }
 
+/** Corners of everything that has to stay in the picture: the sheet, the building with its roof on, the trees and the sign. */
+export function framePoints(plan) {
+  const r = sheetRect(plan), out = [], box = (x0, x1, y0, y1, z0, z1) => { for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) out.push([x, y, z]); };
+  box(r.x0, r.x1, 0, 0, r.z0, r.z1); box(0, plan.W, 0, 4, 0, plan.D);
+  for (const p of plan.parts) if (p.st === 'outside' && p.y + p.sy / 2 > 1.5) box(p.x - p.sx / 2, p.x + p.sx / 2, p.y - p.sy / 2, p.y + p.sy / 2, p.z - p.sz / 2, p.z + p.sz / 2);
+  return out;
+}
+/** Where a camera must stand, looking along f with r to its right and u above, for every point to fit. tx and ty are the
+ *  tangents of the half angles to fill. Returns [right, up, forward]. The maximum is a soft one, so the camera moves without jerks. */
+export function fitView(pts, r, u, f, tx, ty, soft = 0.12) {
+  const dot = (p, v) => p[0] * v.x + p[1] * v.y + p[2] * v.z, most = (fn) => { let m = -Infinity, s = 0; for (const p of pts) m = Math.max(m, fn(p)); for (const p of pts) s += Math.exp((fn(p) - m) / soft); return m + soft * Math.log(s); };
+  const R = most((p) => dot(p, r) - tx * dot(p, f)), L = most((p) => -dot(p, r) - tx * dot(p, f)), U = most((p) => dot(p, u) - ty * dot(p, f)), D = most((p) => -dot(p, u) - ty * dot(p, f));
+  return [(R - L) / 2, (U - D) / 2, Math.min(-(R + L) / (2 * tx), -(U + D) / (2 * ty))];
+}
+
 /** The sheet of blueprint paper the clinic stands on. */
 export const sheetRect = (plan) => ({ x0: -3.4, x1: plan.W + 3.4, z0: -2.6, z1: plan.D + 5.6 });

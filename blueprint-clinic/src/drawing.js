@@ -52,7 +52,7 @@ export function drawPlan(plan, px = 2048) {
   const dim = (x0, z0, x1, z1, s, o) => { line(x0, z0, x1, z1, 0.02, SOFT); const v = x0 === x1; for (const [x, z] of [[x0, z0], [x1, z1]]) v ? line(x - 0.15, z, x + 0.15, z, 0.03, LINE) : line(x, z - 0.15, x, z + 0.15, 0.03, LINE); v ? text(s, x0 + o, (z0 + z1) / 2, 0.34, LINE, 'center', 600, -Math.PI / 2) : text(s, (x0 + x1) / 2, z0 + o, 0.34); };
   dim(0, -1.0, plan.W, -1.0, `${plan.W.toFixed(1)} m`, -0.4); dim(plan.W + 0.9, 0, plan.W + 0.9, plan.D, `${plan.D.toFixed(1)} m`, 0.42);
   const bx = plan.W - 4.4, bz = plan.D + 3.0; g.setLineDash([]); g.strokeStyle = LINE; g.lineWidth = 0.03 * k; g.strokeRect(X(bx), Z(bz), 6.9 * k, 1.9 * k);
-  text('Blueprint Clinic', bx + 0.3, bz + 0.5, 0.52, LINE, 'left', 700); text('An invented clinic. Not a design to build from.', bx + 0.3, bz + 1.02, 0.27, LINE, 'left', 500); text(`${plan.doctors} consulting room${plan.doctors > 1 ? 's' : ''}, ${plan.area.toFixed(0)} square metres, one square is 1 m`, bx + 0.3, bz + 1.45, 0.24, 'rgba(255,255,255,.8)', 'left', 500);
+  text('Blueprint Clinic', bx + 0.3, bz + 0.5, 0.52, LINE, 'left', 700); text('An invented clinic. Not a design to build from.', bx + 0.3, bz + 1.02, 0.27, LINE, 'left', 500); text(`${plan.doctors} consulting room${plan.doctors > 1 ? 's' : ''}, ${plan.area.toFixed(0)} square metres, one square is 1 m`, bx + 0.3, bz + 1.45, 0.215, 'rgba(255,255,255,.8)', 'left', 500);
   return cv;
 }
 

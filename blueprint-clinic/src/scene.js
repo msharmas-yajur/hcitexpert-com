@@ -3,7 +3,7 @@
 // smooth keys follow Nyxera0x/blueprint (houses/courtyard/film.py), MIT licence. See LICENSE-blueprint.txt.
 import { WebGLRenderer, Scene, PerspectiveCamera, Color, InstancedMesh, Mesh, BoxGeometry, CylinderGeometry, SphereGeometry, CapsuleGeometry, CircleGeometry, PlaneGeometry, MeshStandardMaterial, MeshBasicMaterial, CanvasTexture, SRGBColorSpace, DirectionalLight, HemisphereLight, Matrix4, Quaternion, Euler, Vector3, CatmullRomCurve3, PCFShadowMap, NeutralToneMapping, DynamicDrawUsage, Group } from 'three';
 import { makePlan, schedule, seeded, TIME, F } from './plan.js';
-import { pose, tintAt, smoother, clamp, sheetRect } from './motion.js';
+import { pose, tintAt, smoother, clamp, sheetRect, framePoints, fitView } from './motion.js';
 import { drawPlan, board } from './drawing.js';
 
 const RAD = Math.PI / 180, BG = '#E9E6F5';
@@ -17,8 +17,8 @@ function pchip(keys, t) {
   const h = keys[i + 1][0] - keys[i][0], s = (t - keys[i][0]) / h, s2 = s * s, s3 = s2 * s;
   return (2 * s3 - 3 * s2 + 1) * keys[i][1] + (s3 - 2 * s2 + s) * h * m[i] + (3 * s2 - 2 * s3) * keys[i + 1][1] + (s3 - s2) * h * m[i + 1];
 }
-const AZ = [[1.0, 0], [4.8, -34], [11, -64], [16.5, -8], [21, 28], [27, 28]];
-const EL = [[1.0, 89.9], [4.8, 50], [11, 41], [16.5, 44], [21, 25], [24.4, 25], [27, 45]];
+const AZ = [[1.0, 0], [4.8, -34], [11, -64], [16.5, -8], [21, 28], [24.4, 26], [27, 10]];
+const EL = [[1.0, 89.9], [4.8, 50], [11, 41], [16.5, 44], [21, 25], [24.4, 25], [27, 42]];
 const FOV = [[1.0, 9], [4.8, 33], [27, 33]];
 
 export function createScene(canvas, { onFrame, small }) {
@@ -35,7 +35,7 @@ export function createScene(canvas, { onFrame, small }) {
   const ground = new Mesh(new PlaneGeometry(400, 400), new MeshBasicMaterial({ color: BG, toneMapped: false })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; scene.add(ground);
   const sheetMat = new MeshStandardMaterial({ roughness: 0.95 }), sheet = new Mesh(new PlaneGeometry(1, 1), sheetMat); sheet.rotation.x = -Math.PI / 2; sheet.receiveShadow = true; scene.add(sheet);
 
-  let vw = 1, vh = 1, dotAt = [], dotLeg = [], dotShown = -1, shift = 0; let plan, batches = [], boards = [], people = new Group(), patient, dots, curve, legs, clay = new Color('#D9D7E2');
+  let vw = 1, vh = 1, dotAt = [], dotLeg = [], dotShown = -1, shift = 0; let plan, frame = [], batches = [], boards = [], people = new Group(), patient, dots, curve, legs, clay = new Color('#D9D7E2');
   const S = { t: 0, playing: false, roof: 0, cut: 0, roofTo: null, cutTo: null, mode: 'build', shiftTo: 0, walk: 0, walkTo: 0, eye: 1.6, dAz: 0, dEl: 0, zoom: 1, yaw: 0, pitch: 0, dirty: true, moved: true };
   const M = new Matrix4(), Q = new Quaternion(), E = new Euler(0, 0, 0, 'YXZ'), P = new Vector3(), K = new Vector3(), col = new Color(), c2 = new Color();
 
@@ -48,7 +48,7 @@ export function createScene(canvas, { onFrame, small }) {
     const groups = {};
     for (const p of plan.parts) { p.real = new Color(p.c).multiplyScalar(p.m ? 1 : p.sh); if (p.board) { const m = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ map: tex(board(p.board)), toneMapped: false })); scene.add(m); boards.push({ p, mesh: m }); } const k = p.k + ':' + (p.m === 'glass' ? 'glass' : p.m ? 'glow' : 'std'); (groups[k] ??= []).push(p); }
     for (const k in groups) { const [g, m] = k.split(':'), list = groups[k], mesh = new InstancedMesh(geo[g], mats[m], list.length); mesh.instanceMatrix.setUsage(DynamicDrawUsage); mesh.castShadow = m === 'std'; mesh.receiveShadow = m === 'std'; mesh.frustumCulled = false; if (m === 'glass') mesh.renderOrder = 2; for (let i = 0; i < list.length; i++) mesh.setColorAt(i, clay); scene.add(mesh); batches.push({ mesh, list }); }
-    const r = sheetRect(plan); sheet.scale.set(r.x1 - r.x0, r.z1 - r.z0, 1); sheet.position.set((r.x0 + r.x1) / 2, 0, (r.z0 + r.z1) / 2); sheetMat.map?.dispose(); sheetMat.map = tex(drawPlan(plan, small ? 2048 : 3072)); sheetMat.needsUpdate = true;
+    frame = framePoints(plan); const r = sheetRect(plan); sheet.scale.set(r.x1 - r.x0, r.z1 - r.z0, 1); sheet.position.set((r.x0 + r.x1) / 2, 0, (r.z0 + r.z1) / 2); sheetMat.map?.dispose(); sheetMat.map = tex(drawPlan(plan, small ? 2048 : 3072)); sheetMat.needsUpdate = true;
     const cx = plan.W / 2, cz = plan.D / 2; sun.position.set(cx + 13, 27, cz + 14.6); sun.target.position.set(cx, 0, cz); const c = sun.shadow.camera, e = plan.W / 2 + 7; c.left = -e; c.right = e; c.top = 13; c.bottom = -13; c.near = 4; c.far = 60; c.updateProjectionMatrix();
     const skin = new MeshStandardMaterial({ color: '#D9B08C', roughness: 0.8 });
     const person = (color, sit) => { const g = new Group(), h = sit ? 0.66 : 1.4, b = new Mesh(new CapsuleGeometry(0.17, h - 0.34, 6, 18), new MeshStandardMaterial({ color, roughness: 0.8 })), d = new Mesh(new SphereGeometry(0.135, 20, 16), skin); b.position.y = (sit ? 0.47 : 0.02) + h / 2; d.position.y = (sit ? 0.47 : 0.02) + h + 0.16; b.castShadow = d.castShadow = b.receiveShadow = true; g.add(b, d); return g; };
@@ -93,11 +93,15 @@ export function createScene(canvas, { onFrame, small }) {
     const k = smoother((90 - el) / 25); up.set(0, 0, -1).applyAxisAngle(a.set(0, 1, 0), az).lerp(a.set(0, 1, 0), k).normalize(); aim(out.pos, b, up);
   }
   const wide = () => { const asp = camera.aspect; return asp >= 1.7 ? 1 : (1.7 / asp) ** 0.86; };
+  // the building seen from outside: the direction is scripted, the distance is whatever keeps the whole sheet, building and trees in the picture
+  const X = new Vector3(), Y = new Vector3(), Z = new Vector3();
   function buildCam(t) {
-    const r = sheetRect(plan), fov = Math.exp(pchip(FOV.map(([k, v]) => [k, Math.log(v)]), t)), th = Math.tan(fov * RAD / 2), asp = camera.aspect;
-    const top = Math.max((r.z1 - r.z0) / 2 / th, (r.x1 - r.x0) / 2 / th / asp) * 1.04, far = (20.5 + plan.W * 0.52) * wide(), k = smoother((t - 1.0) / 3.8);
-    const R = Math.exp(Math.log(top) * (1 - k) + Math.log(far) * k); const sx = (r.x0 + r.x1) / 2, sz = (r.z0 + r.z1) / 2;
-    orbit(pchip(AZ, t), pchip(EL, t), R, sx + (plan.W / 2 - sx) * k, 0.9 * k, sz + (plan.D / 2 + 0.7 - sz) * k, fov);
+    const fov = Math.exp(pchip(FOV.map(([k, v]) => [k, Math.log(v)]), t)), th = Math.tan(fov * RAD / 2), pad = vw < 760 ? 10 : 26;
+    orbit(pchip(AZ, t), pchip(EL, t), 10, 0, 0, 0, fov);
+    X.set(1, 0, 0).applyQuaternion(out.q); Y.set(0, 1, 0).applyQuaternion(out.q); Z.set(0, 0, -1).applyQuaternion(out.q);
+    const [x, y, z] = fitView(frame, X, Y, Z, th * camera.aspect * (1 - 2 * (Math.abs(shift) + pad) / vw), th * (1 - 2 * pad / vh));
+    const mid = plan.W / 2 * Z.x + F * Z.y + plan.D / 2 * Z.z; // moving closer goes towards the middle of the building
+    out.pos.set(0, 0, 0).addScaledVector(X, x).addScaledVector(Y, y).addScaledVector(Z, mid - (mid - z) * S.zoom);
   }
   function legAt(w) { const i = clamp(Math.ceil(w - 1e-6), 0, legs.length - 1), u = i === 0 ? 1 : clamp(w - (i - 1)); return [i, u]; }
   function walker(w, target) { const [i, u] = legAt(w), p = legs[i].getPointAt(clamp(u, 0, 1)); target.set(p.x, groundAt(p.x, p.z), p.z); return [i, u]; }
@@ -112,7 +116,7 @@ export function createScene(canvas, { onFrame, small }) {
   }
   const lerpStop = (i) => plan.stops[clamp(i, 0, plan.stops.length - 1)].up;
   function stopCam() {
-    const i = Math.floor(S.walk), u = smoother(S.walk - i), A = lerpStop(i), B = lerpStop(i + 1), m = (x, y) => x + (y - x) * u, k = wide() ** 0.7, hop = Math.sin(Math.PI * u) * 3;
+    const i = Math.floor(S.walk), u = smoother(S.walk - i), A = lerpStop(i), B = lerpStop(i + 1), m = (x, y) => x + (y - x) * u, k = wide() ** 0.7 * (1.1 + 0.14 * clamp(1 - S.walk)), hop = Math.sin(Math.PI * u) * 3;
     orbit(m(A.az, B.az), m(A.el, B.el), (m(A.r, B.r) + hop) * k, m(A.t[0], B.t[0]), F + m(A.t[1], B.t[1]), m(A.t[2], B.t[2]), 38);
   }
   const cur = { pos: new Vector3(), q: new Quaternion(), fov: 33 }, from = { pos: new Vector3(), q: new Quaternion(), fov: 33 }; let blend = 1;

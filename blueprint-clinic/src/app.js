@@ -13,7 +13,7 @@ function start() {
   const small = Math.min(innerWidth, innerHeight) < 700;
   let W = 1, H = 1, V;
   try { V = createScene(canvas, { onFrame, small }); } catch (e) { root.classList.add('is-flat'); return; }
-  const S = V.S; let totals = {}, total = 0, visiting = false, stopNo = 0;
+  const S = V.S; let pinBtns = [], totals = {}, total = 0, visiting = false, stopNo = 0;
   root.classList.add('is-live');
 
   // ---------------------------------------------------------------- the counter
@@ -26,7 +26,7 @@ function start() {
     $$('.bc-doctors button').forEach((b) => b.setAttribute('aria-pressed', String(+b.value === plan.doctors)));
     for (const e of document.querySelectorAll('[data-bc]')) { const k = e.dataset.bc; e.textContent = { parts: fmt(total), area: plan.area.toFixed(0), seats: plan.seats, rooms: plan.rooms.length, doctors: plan.doctors }[k]; }
     const tb = document.getElementById('bc-rooms'); if (tb) tb.innerHTML = plan.rooms.map((r) => `<tr><td>${r.name}</td><td>${r.w.toFixed(1)}</td><td>${r.d.toFixed(1)}</td><td>${(r.w * r.d).toFixed(1)}</td></tr>`).join('');
-    pins.innerHTML = plan.stops.map((s, i) => `<button type="button" data-i="${i}"><b>${i + 1}</b><span>${short(i)}</span></button>`).join('');
+    pins.innerHTML = plan.stops.map((s, i) => `<button type="button" data-i="${i}"><b>${i + 1}</b><span>${short(i)}</span></button>`).join(''); pinBtns = $$('button', pins);
   }
   const items = [...document.querySelectorAll('#bc-stops > li')], title = (i) => items[i].querySelector('h3').textContent, short = (i) => items[i].dataset.name;
 
@@ -39,7 +39,12 @@ function start() {
     const open = S.roofTo === null ? S.roof > 0.5 : S.roofTo > 0.5, rb = $('.bc-roof'); rb.textContent = open ? 'Put the roof on' : 'Take the roof off'; rb.disabled = visiting || S.t < 20.8; S.shiftTo = W < 760 ? 0 : visiting ? 180 : done ? 0 : 118;
     // numbered pins on the rooms, once it is built and seen from outside
     const show = S.t >= TIME.end - 0.2 && S.mode === 'build' && S.cut > 0.8; pins.hidden = !show;
-    if (show) $$('button', pins).forEach((b, i) => { const s = V.plan.stops[i], p = i === 0 ? V.project(3.0, 0.8, V.plan.D + 2.2, W, H) : V.project(s.pin[0], F + 0.9, s.pin[1], W, H); if (!p) return; b.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) translate(-50%, -50%)`; });
+    if (show) {
+      const at = pinBtns.map((b, i) => { const s = V.plan.stops[i], p = i === 0 ? V.project(3.0, 0.8, V.plan.D + 2.2, W, H) : V.project(s.pin[0], F + 0.9, s.pin[1], W, H); if (!b.w) { b.w = b.offsetWidth + 6; b.h = b.offsetHeight + 5; } return p && [...p, b.w, b.h]; });
+      // names that would cover each other move apart, the short way
+      for (let n = 0; n < 12; n++) for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) { const p = at[i], q = at[j]; if (!p || !q) continue; const dx = q[0] - p[0], dy = q[1] - p[1], ox = (p[2] + q[2]) / 2 - Math.abs(dx), oy = (p[3] + q[3]) / 2 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue; const k = ox < oy ? 0 : 1, m = (k ? oy : ox) / 2 * ((k ? dy : dx) < 0 ? -1 : 1); p[k] -= m; q[k] += m; }
+      at.forEach((p, i) => { if (p) pinBtns[i].style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) translate(-50%, -50%)`; });
+    }
   }
 
   // ---------------------------------------------------------------- the clock
@@ -47,7 +52,7 @@ function start() {
   const loop = (n) => { raf = 0; const dt = Math.min(0.05, (n - last) / 1000 || 0.016); last = n; V.step(dt); if (seen && !document.hidden) raf = requestAnimationFrame(loop); };
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(stage); document.addEventListener('visibilitychange', wake);
-  const fit = () => { const r = stage.getBoundingClientRect(); W = r.width; H = r.height; V.resize(W, H, Math.min(devicePixelRatio || 1, small ? 2 : 2)); };
+  const fit = () => { const r = stage.getBoundingClientRect(); W = r.width; H = r.height; for (const b of pinBtns) b.w = 0; V.resize(W, H, Math.min(devicePixelRatio || 1, small ? 2 : 2)); };
   new ResizeObserver(fit).observe(stage); fit();
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('is-live'); root.classList.add('is-flat'); });
 
