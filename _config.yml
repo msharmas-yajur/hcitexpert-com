@@ -116,5 +116,6 @@ exclude:
   - AGENTS.md
   - body-atlas/
   - inside-the-machine/
+  - cutaway-robots/
   - blueprint-clinic/
   - hospital-simulator/

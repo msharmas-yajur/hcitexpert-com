@@ -1,0 +1,116 @@
+---
+layout: default
+title: "Cutaway's Robot Animals: Take Three Robots Apart in 3D"
+permalink: /cutaway-robots/
+description: "The three example robots from the open project cutaway by Nyxera0x: a tarantula, a piranha and a wasp. Take each one apart in your browser, part by part."
+image: /assets/cutaway-robots/share.jpg
+full_bleed: true
+---
+<link rel="stylesheet" href="{{ '/assets/inside-the-machine/app.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<style>
+  .itm-by { margin: 0; padding: 10px 20px; background: #17152E; color: #fff; font: 500 .92rem/1.45 Inter, system-ui, sans-serif; text-align: center; }
+  .itm-by a { color: #EADF4A; }
+  .itm .itm-spec { margin: 0 0 .75rem; padding-left: 1.1rem; font-size: .92rem; line-height: 1.55; color: #34324a; }
+  html.itm-on body { background: #F6FBF8; }
+  html.itm-on main { display: flex; flex-direction: column; }
+  html.itm-on .itm-by { flex: none; }
+  html.itm-on .itm { flex: 1; min-height: 0; height: auto; }
+  .itm-wait { position: absolute; left: var(--l); right: var(--r); top: 42%; margin: 0; text-align: center; font-weight: 500; color: #5D5B73; }
+  .itm-ui.ready .itm-wait { display: none; }
+  .itm-ui .itm-list button { background: rgba(246,251,248,.85); }
+  @media (max-width: 860px) { .itm-by { padding: 8px 14px; font-size: .82rem; } .itm-wait { top: 24%; } }
+  @media (max-height: 520px) { .itm-by { padding: 4px 14px; font-size: .78rem; } }
+</style>
+<p class="itm-by">These robots are Nyxera0x's own examples from <a href="https://github.com/Nyxera0x/cutaway" target="_blank" rel="noopener">cutaway</a>, made with whaleyxbt. They are not HCITExpert's work. <a href="{{ '/assets/cutaway-robots/LICENSES.txt' | relative_url }}">MIT licence</a></p>
+<div id="itm" class="itm">
+  <div class="itm-text">
+    <header>
+      <h1>Cutaway's Robot Animals</h1>
+      <noscript><p>The 3D view needs JavaScript. Every part is described below.</p></noscript>
+    </header>
+
+    <section data-device="tarantula" data-name="Tarantula">
+      <div class="itm-intro">
+        <h2>Robotic tarantula</h2>
+        <p>Theraphos TH-8 is one of the three example robots in <a href="https://github.com/Nyxera0x/cutaway" target="_blank" rel="noopener">cutaway</a>, an open project that turns a picture into a 3D object that takes itself apart.</p>
+        <p>We used the same method for our <a href="{{ '/inside-an-infusion-pump/' | relative_url }}">infusion pump</a> and <a href="{{ '/inside-a-ct-scanner/' | relative_url }}">CT scanner</a>.</p>
+        <p class="itm-note">The model, colours and lighting are the authors' own. We made only this viewer, in place of their film, and left out their sound and one shading effect.</p>
+        <p class="itm-note">Copyright (c) 2026 Nyxera0x. Copyright (c) 2026 whaleyxbt. <a href="{{ '/assets/cutaway-robots/LICENSES.txt' | relative_url }}">Full MIT licence</a>.</p>
+      </div>
+      <ol>
+        <li data-part="eyes"><h3>Eyes</h3><p>The two main lenses unscrew ring by ring, and the blades of each iris swing open. The six smaller lenses swivel.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Main optic: Ø 46 mm, 9 elements</li><li>Iris: 10 blades</li><li>Side optics: 6 lenses</li></ul></li>
+        <li data-part="leg"><h3>Front leg</h3><p>One front leg comes apart joint by joint, down to the claw at its tip.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Coxa servo: turns 45° each way</li><li>Knee ring: lit</li><li>Tibia piston: 60 mm</li><li>Claw tip: 14 mm</li></ul></li>
+        <li data-part="abdomen"><h3>Abdomen</h3><p>The glass cage opens band by band, and the lit coils rise out of it with their gears turning.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Glass cage: 5 hinged bands</li><li>Side gears: 7 on each side</li><li>Lit coils: 20</li></ul></li>
+        <li data-part="head"><h3>Head</h3><p>The top plates lift, the face slides forward and the fangs flare open.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Brow plate: lifts 40 mm</li><li>Spine channel: 8 gears</li><li>Eye plate: 8 lenses</li><li>Fangs: open 40°</li></ul></li>
+      </ol>
+    </section>
+
+    <section data-device="piranha" data-name="Piranha">
+      <div class="itm-intro">
+        <h2>Robotic piranha</h2>
+        <p>Serrasal PX-7 is one of the three example robots in <a href="https://github.com/Nyxera0x/cutaway" target="_blank" rel="noopener">cutaway</a>, an open project that turns a picture into a 3D object that takes itself apart.</p>
+        <p>We used the same method for our <a href="{{ '/inside-an-infusion-pump/' | relative_url }}">infusion pump</a> and <a href="{{ '/inside-a-ct-scanner/' | relative_url }}">CT scanner</a>.</p>
+        <p class="itm-note">The model, colours and lighting are the authors' own. We made only this viewer, in place of their film, and left out their sound and one shading effect.</p>
+        <p class="itm-note">Copyright (c) 2026 Nyxera0x. Copyright (c) 2026 whaleyxbt. <a href="{{ '/assets/cutaway-robots/LICENSES.txt' | relative_url }}">Full MIT licence</a>.</p>
+      </div>
+      <ol>
+        <li data-part="optics"><h3>Eye</h3><p>The rings around the eye unscrew outwards and the iris opens behind them.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Eye ring: lit, under the brow</li><li>Lens rings: 3, threaded</li><li>Iris: 10 blades</li></ul></li>
+        <li data-part="wing"><h3>Fin</h3><p>The near fin pulls out of its root and turns over once.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Pectoral fin: frosted film</li><li>Fin root: a pivot drum</li></ul></li>
+        <li data-part="leg"><h3>Tail</h3><p>The tail stalk slides apart into its segments, with a small servo turning in every gap.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Tail stalk: 4 segments</li><li>Tail fin: 11 rays</li></ul></li>
+        <li data-part="thorax"><h3>Glass flank</h3><p>The glass lifts off, the ribs swing up on their hinges, and the gears and coils slide out.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Glass barrel: clear</li><li>Drive gears: 2 big ones</li><li>Lit coils: 2</li></ul></li>
+        <li data-part="abdomen"><h3>Jaw</h3><p>The lower jaw drops off its hinge and the glass fangs fly out along both rims.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Lower fangs: 2 rows, glass</li><li>Upper fangs: 2 rows, glass</li></ul></li>
+      </ol>
+    </section>
+
+    <section data-device="wasp" data-name="Wasp">
+      <div class="itm-intro">
+        <h2>Robotic wasp</h2>
+        <p>Vespion VX-9 is one of the three example robots in <a href="https://github.com/Nyxera0x/cutaway" target="_blank" rel="noopener">cutaway</a>, an open project that turns a picture into a 3D object that takes itself apart.</p>
+        <p>We used the same method for our <a href="{{ '/inside-an-infusion-pump/' | relative_url }}">infusion pump</a> and <a href="{{ '/inside-a-ct-scanner/' | relative_url }}">CT scanner</a>.</p>
+        <p class="itm-note">The model, colours and lighting are the authors' own. We made only this viewer, in place of their film, and left out their sound and one shading effect.</p>
+        <p class="itm-note">Copyright (c) 2026 Nyxera0x. Copyright (c) 2026 whaleyxbt. <a href="{{ '/assets/cutaway-robots/LICENSES.txt' | relative_url }}">Full MIT licence</a>.</p>
+      </div>
+      <ol>
+        <li data-part="optics"><h3>Eye</h3><p>The near eye comes apart along its axis: front glass, rings, iris and barrel.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Front glass: Ø 40 mm</li><li>Inner element: Ø 15 mm</li><li>Iris: 10 blades</li></ul></li>
+        <li data-part="wing"><h3>Wing</h3><p>The near wing slides out of its hinge and turns over once, so you can see both sides of the film.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Wing film: 0.1 mm, frosted</li><li>Wing hinge: quick release</li></ul></li>
+        <li data-part="leg"><h3>Leg</h3><p>One middle leg comes apart, from the hip to the hooked foot.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Hip servo: turns and lifts</li><li>Knee servo</li><li>Foot claw: twin hooks</li></ul></li>
+        <li data-part="thorax"><h3>Thorax</h3><p>The back plate lifts off, and the gears, pistons and boards inside spread out.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Drive gears: 3</li><li>Actuator ring: 11 pistons</li><li>Flight boards: processor and motion sensor</li></ul></li>
+        <li data-part="abdomen"><h3>Abdomen</h3><p>The bands slide apart like a telescope and the glass stinger comes out.</p><p class="itm-note">The authors' labels, all invented:</p><ul class="itm-spec"><li>Waist stalk: 5 lit beads</li><li>Shell bands: 5</li><li>Stinger: glass, extends 30 mm</li></ul></li>
+      </ol>
+    </section>
+  </div>
+</div>
+<script type="module" src="{{ '/assets/cutaway-robots/robots.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "{{ page.url | absolute_url }}#app",
+      "name": "Cutaway's Robot Animals",
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "image": "{{ page.image | absolute_url }}",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. The 3D view needs WebGL.",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "isBasedOn": "https://github.com/Nyxera0x/cutaway",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "creator": [{ "@type": "Person", "name": "Nyxera0x", "url": "https://github.com/Nyxera0x" }, { "@type": "Person", "name": "whaleyxbt" }],
+      "license": "https://opensource.org/license/mit",
+      "publisher": { "@id": "{{ site.url }}/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Technology showcases", "item": "{{ '/showcases/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": "Cutaway's Robot Animals", "item": "{{ page.url | absolute_url }}" }
+      ]
+    }
+  ]
+}
+</script>
