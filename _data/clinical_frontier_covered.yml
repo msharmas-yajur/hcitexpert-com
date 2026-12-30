@@ -468,10 +468,30 @@ covered:
       - https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2026-05-21-002.aspx
       - https://ncdc.mohfw.gov.in/includes/About/CentresAndDivision/IDSP.php
 
+  - date: 2026-12-30
+    slug: 2026-12-30-medgemma-2-offline-guideline-assistant-primary-health-centre-india
+    angle: offline-guideline-assistant-primary-health-centre-india
+    regions: [India, US, Kenya, Nigeria]
+    models: ["MedGemma 2 (Google)"]
+    sources:
+      - https://blog.google/innovation-and-ai/technology/health/medgemma-2/
+      - https://developers.google.com/health-ai-developer-foundations/medgemma/model-card
+      - https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers
+      - https://arxiv.org/abs/2501.14654
+      - https://arxiv.org/abs/2406.12036
+      - https://huggingface.co/datasets/ncbi/MedCalc-Bench
+      - https://openai.com/index/ai-clinical-copilot-penda-health/
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC13472850/
+      - https://www.nber.org/papers/w34660
+      - https://www.icmr.gov.in/ethical-guidelines-for-application-of-artificial-intelligence-in-biomedical-research-and-healthcare
+      - https://www.who.int/publications/i/item/9789240084759
+      - https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software
+      - https://nrces.in/ndhm/fhir/r4/index.html
+
 held:
   - date: 2026-12-25
     reason: "held: could not meet the research standard. blog.google, research.google, blogs.nvidia.com and openai.com do not resolve in this session, and who.int, pubmed, arxiv, pib.gov.in, gov.uk, fda.gov and cdc.gov are refused by the network policy, so no source from outside the lab announcement could be fetched. Only anthropic.com loads, and its December items are already covered (Opus 5.6 and Sonnet 5.6 in Issue 040, Claude Conjectures in Issue 039; the Model Hardware Standard post of 2026-12-16 has no healthcare claim). Angle considered: lab-information-systems-qc (unused). Owner action: allow those hosts in the environment network policy. Filled later: Issue 042, published 2026-12-27."
   - date: 2026-12-26
     reason: "held: could not meet the research standard. Same network limits as 2026-12-25: only anthropic.com and export.arxiv.org resolve; blog.google, research.google, blogs.nvidia.com, openai.com, who.int, pubmed, arxiv.org, pib.gov.in, gov.uk, nhs.uk, fda.gov and cdc.gov are refused. Anthropic's newest items (21 Dec Opus 5.6 and Sonnet 5.6, Claude Conjectures, Model Hardware Standard) are already covered or carry no healthcare claim, and no source from outside the lab announcement could be fetched. Angle considered: lab-information-systems-qc (unused). Owner action: allow those hosts in the environment network policy. Filled later: Issue 043, published 2026-12-27."
   - date: 2026-12-30
-    reason: "held: Issue 044 draft (angle offline-guideline-assistant-primary-health-centre-india: Google MedGemma 2 of 3 December 2026 against an Indian primary health centre; sources from the US, Kenya, India, WHO and FDA) was not approved after three checker passes. Passes 1 and 2 found only wording errors; pass 3 verified every number, quote and link and left two small synthesis fixes (takeaway sentence on the Penda study: say it was funded by OpenAI and the authors say its gain depended on active deployment; add 'In our reading' to the sentence that code generation addresses arithmetic but not input extraction or rule choice). The unattended run may not extend the pass limit. Draft saved at drafts/2026-12-30-medgemma-2-held-draft.md on branch claude/laughing-darwin-yng6gd (not on main). Owner action: authorise one more checker pass, then publish; angle stays unused."
+    reason: "held: Issue 044 draft (angle offline-guideline-assistant-primary-health-centre-india: Google MedGemma 2 of 3 December 2026 against an Indian primary health centre; sources from the US, Kenya, India, WHO and FDA) was not approved after three checker passes. Passes 1 and 2 found only wording errors; pass 3 verified every number, quote and link and left two small synthesis fixes (takeaway sentence on the Penda study: say it was funded by OpenAI and the authors say its gain depended on active deployment; add 'In our reading' to the sentence that code generation addresses arithmetic but not input extraction or rule choice). The unattended run may not extend the pass limit. Draft saved at drafts/2026-12-30-medgemma-2-held-draft.md on branch claude/laughing-darwin-yng6gd (not on main). Owner action: authorise one more checker pass, then publish; angle stays unused. Filled later: Issue 044, published 2026-12-30."
