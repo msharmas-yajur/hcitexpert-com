@@ -1,0 +1,27 @@
+{%- comment -%}
+  Profile of a guest author, shown at the end of a post that has `guest_author:` in its front matter:
+  name, role, photo, linkedin, bio and credit (Markdown allowed in the last two). Used by _layouts/post.html.
+  seo-structured-data.html reads the same fields, so search engines name the guest as the author.
+{%- endcomment -%}
+{%- assign ga = page.guest_author -%}
+{%- if ga -%}
+<section class="guest-author" id="author" aria-label="About the author">
+  {%- if ga.photo %}
+  <img src="{{ ga.photo | relative_url }}" alt="Portrait of {{ ga.name | escape }}" width="132" height="132">
+  {%- endif %}
+  <div class="guest-author-body">
+    <p class="guest-author-kicker">About the author</p>
+    <h2>{{ ga.name | escape }}</h2>
+    {%- if ga.role %}
+    <p class="guest-author-role">{{ ga.role | escape }}</p>
+    {%- endif %}
+    {{ ga.bio | markdownify }}
+    {%- if ga.linkedin %}
+    <p><a class="btn btn-blue" href="{{ ga.linkedin }}" target="_blank" rel="author noopener">View profile on LinkedIn</a></p>
+    {%- endif %}
+  </div>
+  {%- if ga.credit %}
+  <div class="guest-author-credit">{{ ga.credit | markdownify }}</div>
+  {%- endif %}
+</section>
+{%- endif -%}
