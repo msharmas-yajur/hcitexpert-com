@@ -108,8 +108,8 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
     </div>
   </div>
 </section>
-<!-- Paper Tracker: the top paper of each topic -->
-{% if site.data.paper_tracker.papers.size > 0 %}
+<!-- Paper Tracker: a top paper for each topic. scripts/paper_tracker.py picks them, and a paper leaves after three days. -->
+{% if site.data.home_papers.shown.size > 0 %}
 <section class="home-papers" aria-labelledby="home-papers-title">
   <div class="wrap">
     <div class="section-head">
@@ -117,15 +117,13 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
       <a href="{{ '/papers/' | relative_url }}">Open the Paper Tracker &rarr;</a>
     </div>
     <ul>
-      {% assign shown_ids = "|" %}
-      {% for t in site.data.paper_topics.topics %}
+      {% for s in site.data.home_papers.shown %}
+        {% assign topic = site.data.paper_topics.topics | where: "key", s.topic | first %}
         {% for p in site.data.paper_tracker.papers %}
-          {% assign mark = "|" | append: p.id | append: "|" %}
-          {% if p.topics[t.key] %}{% unless shown_ids contains mark %}
-          {% assign shown_ids = shown_ids | append: p.id | append: "|" %}
-          <li><span>{{ t.name }}</span><a href="{{ '/papers/' | relative_url }}#p-{{ p.id | replace: '/', '-' | escape }}">{{ p.title | escape }}</a><span>{{ p.date | date: "%-d %b %Y" }}</span></li>
+          {% if p.id == s.id %}
+          <li><span>{{ topic.name }}</span><a href="{{ '/papers/' | relative_url }}#p-{{ p.id | replace: '/', '-' | escape }}">{{ p.title | escape }}</a><span>{{ p.date | date: "%-d %b %Y" }}</span></li>
           {% break %}
-          {% endunless %}{% endif %}
+          {% endif %}
         {% endfor %}
       {% endfor %}
     </ul>

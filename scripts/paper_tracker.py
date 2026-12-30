@@ -16,6 +16,10 @@ For each topic
 It also writes `_data/researchers.json` for /papers/researchers/: the people with the most
 papers in each topic over its "people_days" (see `researchers`).
 
+It also writes `_data/home_papers.json`: the paper shown for each topic under "Top papers
+right now" on the home page. A paper leaves after HOME_DAYS days there and the topic's next
+best takes its place (see `home_papers`). The ranking on /papers/ is not affected.
+
 Paper text is never rewritten. The slides on the page are the authors' abstract,
 split into parts by sentence. Journal abstracts are kept only when the article is open
 access under a Creative Commons licence; otherwise the card has the title and link.
@@ -47,6 +51,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CONFIG = os.path.join(ROOT, "_data/paper_topics.json")
 OUT = os.path.join(ROOT, "_data/paper_tracker.json")
 PEOPLE_OUT = os.path.join(ROOT, "_data/researchers.json")
+HOME_OUT = os.path.join(ROOT, "_data/home_papers.json")
 
 UA = "Mozilla/5.0 (compatible; HCITExpertPaperTracker/1.0; +https://hcitexpert.com/papers/)"
 ARXIV = "https://export.arxiv.org/api/query"
@@ -58,6 +63,8 @@ NEWEST = 12          # of those, how many are guaranteed to be the newest matche
 SLIDE_CHARS = 430    # longest text on one slide
 PEOPLE_MIN = 2       # papers in one topic needed to be listed
 PEOPLE_PER_TOPIC = 20
+HOME_DAYS = 3        # days a paper may lead its topic on the home page
+HOME_MEMORY = 200    # days to remember that a paper was shown there (longer than any topic's window)
 ARXIV_PAUSE = 3.2    # arXiv asks for at least 3 seconds between calls
 
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -455,6 +462,57 @@ def record(p, topics, people):
     }
 
 
+# ── Home page ─────────────────────────────────────────────────────────────────
+
+def home_papers(rows, topic_keys, previous, today):
+    """The paper to show for each topic on the home page, and the days each paper has been shown.
+
+    Each topic shows its best ranked paper that has not had its turn. A turn lasts HOME_DAYS days,
+    or less if a paper that has never been shown ranks higher; after it the paper does not come
+    back, under any topic. Only when every paper of a topic has had its turn does the one shown
+    longest ago get another. No paper is shown under two topics on the same day. Running twice on
+    one day counts as one day.
+
+    `previous` is the last saved result: {"shown": [{"topic", "id"}], "days": {id: [dates]}}."""
+    days = {i: set(d) for i, d in previous.get("days", {}).items()}
+    last = max((d for dates in days.values() for d in dates), default=None)
+    if last:  # days without a run: the last papers stayed on the page
+        d = dt.date.fromisoformat(last) + dt.timedelta(days=1)
+        while d < today:
+            for s in previous.get("shown", []):
+                days.setdefault(s["id"], set()).add(f"{d}")
+            d += dt.timedelta(days=1)
+    for dates in days.values():
+        dates.discard(f"{today}")
+    current = {s["id"]: s["topic"] for s in previous.get("shown", [])}
+
+    def has_turn(i, key):
+        """Never shown, or in the middle of its days (it then stays under the same topic)."""
+        return current.get(i, key) == key and (not days.get(i) or (i in current and len(days[i]) < HOME_DAYS))
+
+    shown, used = [], set()
+    for key in topic_keys:
+        ranked = [r["id"] for r in sorted((r for r in rows if key in r["topics"]), key=lambda r: r["topics"][key])]
+        ranked = [i for i in ranked if i not in used]
+        pick = next((i for i in ranked if has_turn(i, key)), None)
+        if pick is None and ranked:
+            pick = min(ranked, key=lambda i: max(days.get(i) or [""]))
+            if pick not in current or len(days.get(pick, ())) >= HOME_DAYS:
+                days[pick] = set()  # a new turn
+        if pick is not None:
+            used.add(pick)
+            shown.append({"topic": key, "id": pick})
+    for s in shown:
+        days.setdefault(s["id"], set()).add(f"{today}")
+    oldest = f"{today - dt.timedelta(days=HOME_MEMORY)}"
+    return {
+        "updated": f"{today}",
+        "shown": shown,
+        "days": {i: sorted(d) for i, d in sorted(days.items(), key=lambda x: (max(x[1] or [""]), x[0]), reverse=True)
+                 if d and max(d) >= oldest},
+    }
+
+
 # ── Headlines ─────────────────────────────────────────────────────────────────
 
 def parse_date(s):
@@ -546,12 +604,18 @@ def main():
         "papers": rows,
         "news": [headlines(g, previous, now.date()) for g in config["news"]],
     }
-    for path, data in ((OUT, result), (PEOPLE_OUT, people)):
+    shown_before = {}
+    if os.path.exists(HOME_OUT):
+        with open(HOME_OUT, encoding="utf-8") as f:
+            shown_before = json.load(f)
+    home = home_papers(rows, topic_keys, shown_before, now.date())
+    for path, data in ((OUT, result), (PEOPLE_OUT, people), (HOME_OUT, home)):
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
             f.write("\n")
     print(f"{len(rows)} papers, {len(people['people'])} researchers {result['counts']}; headlines "
-          + ", ".join(f"{g['key']} {len(g['items'])}" for g in result["news"]))
+          + ", ".join(f"{g['key']} {len(g['items'])}" for g in result["news"])
+          + "; home page " + ", ".join(f"{s['topic']} {s['id']}" for s in home["shown"]))
 
 
 if __name__ == "__main__":
