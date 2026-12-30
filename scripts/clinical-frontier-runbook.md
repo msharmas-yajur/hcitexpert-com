@@ -49,7 +49,10 @@ as `regions: [India, US]`. Over a run of issues, vary the angle so all three app
 ## Editorial process: maker-checker (MANDATORY, fully automated)
 
 Every article passes through two roles. **Nothing is published until an
-independent checker returns APPROVED.**
+independent checker has cleared it:** the checker returns APPROVED, or the draft is
+cleared under "Final wording pass" below. A draft cleared that way counts as APPROVED
+wherever this runbook, the Radar runbook or the scheduled job's prompt asks for an
+APPROVED draft.
 
 **Phase 1, MAKER (the main run).** Research and write the article to its
 `_posts/` file. Do NOT commit or push yet.
@@ -88,6 +91,13 @@ the checker with the Agent tool. The checker must be independent of the maker:
    deployment claims ("weights available on-premises" for an API-only model);
    wrong venues or dates; precise numbers that trace only to a secondary site;
    regulation described as in force when it is draft or proposed.
+   **Look for newer results (2026-12-30).** Whenever the draft calls a study or trial
+   ongoing, planned or not yet reported, or rests on an older study, search for later
+   results from the same study or group (its registry entry, PubMed, the group's own
+   pages). If the draft's statement is out of date, mark it WRONG; if nothing newer
+   turns up, judge the claim on its cited source as usual. The held draft of
+   2026-12-30 passed three checks while it called a trial ongoing whose results had
+   been published in June 2026.
 4. Check every outbound link returns 200 (`curl -sIL -o /dev/null -w '%{http_code}'`,
    with a browser user agent if a site blocks curl) and points where the text says.
    Some servers refuse HEAD (nrces.in returns 403 on HEAD, 200 on GET); if HEAD
@@ -95,20 +105,63 @@ the checker with the Agent tool. The checker must be independent of the maker:
    counting the link as broken.
 5. Check style: no em dashes or en dashes anywhere; masthead, issue number and
    date are right; front matter is valid YAML.
-6. Verdict: **APPROVED** only when every remaining claim is VERIFIED and every
-   link resolves. Otherwise **CHANGES REQUIRED**, listing each failing claim
-   and the fix (delete, or rewrite to what the source says).
+6. **Label every point you raise FACT or WORDING.** The checker decides the label. The
+   maker may raise a WORDING point to FACT, and never the other way. If in doubt, it
+   is FACT. Any point on a claim that is not VERIFIED is FACT.
+   - **WORDING** only when all three are true: every fact, number, date, name, quote,
+     attribution and link in the sentence is VERIFIED; a reader would understand the
+     same thing, with the same certainty, before and after the fix; and the fix needs
+     no new source or information. Examples: grammar, a clumsy or repeated sentence, a
+     house style slip, a heading, a dash.
+   - **FACT** is everything else, and always: anything UNSUPPORTED, WRONG or with NO
+     PRIMARY SOURCE; a word that changes the meaning of what a source says; a claim
+     shown as stronger, broader or more certain than its source; one result written as
+     a trend; our opinion readable as a source's finding; a missing funding,
+     affiliation, conflict of interest, sample or limitation that a reader needs to
+     weigh the claim; a detail that is not marked as coming from the full text where
+     the runbook asks for it; an out of date statement about a study; a planned thing
+     written as shipped; a missing required notice; a broken link.
+   For each WORDING point, give the exact replacement text.
+7. Verdict: **APPROVED** only when every remaining claim is VERIFIED, every
+   link resolves and no point is open. Otherwise **CHANGES REQUIRED**, listing each
+   failing point with its label and the fix (delete, or rewrite to what the source
+   says). State separately whether **every** claim in the claim table is VERIFIED.
 
 **Revise-and-recheck loop.** On CHANGES REQUIRED, the maker revises the draft
 (delete or correct each listed claim; never argue a claim back in without a
-primary source) and launches a **new** checker. Up to 3 checker passes.
+primary source) and launches a **new** checker. Up to 3 checker passes, then the
+final wording pass below if, and only if, it applies.
 
-**Hold rule.** If the third pass is still not APPROVED, **do not publish**.
-Either switch to a different, fully verifiable angle and restart at Phase 1
-once, or publish nothing and record the day in `held` (see Ledger). A missing
-day is acceptable; a false claim is not.
+**Final wording pass (owner's decision, 2026-12-30).** The owner approved this on
+30 December 2026, after a Radar and a Frontier were held in one week. It applies to
+both editions and to unattended runs. The scheduled job's prompt may still give the
+older, shorter limit ("up to 3 passes", publish "only an APPROVED draft", otherwise
+hold). This section is the newer decision and takes its place: the pass below is
+allowed without asking, and a draft cleared by it is approved for publishing.
 
-Only an **APPROVED** draft proceeds to Publish.
+1. **When it applies.** The third pass is not APPROVED, **every** point it lists is
+   labelled WORDING, and it says that every claim is VERIFIED. If a label is missing,
+   ask that same checker for it. One FACT point and it does not apply: go to the hold rule.
+2. **Fix.** Make each listed fix with the checker's replacement text. Change nothing else.
+3. **Look once more.** Launch one new checker on the whole draft, under the same
+   independence rules. Do not tell it that this is the final pass.
+4. **Publish or hold.**
+   - APPROVED: publish.
+   - Only WORDING points again, and every claim VERIFIED: make those fixes with the
+     checker's replacement text, change nothing else, and publish. No further pass.
+   - Any FACT point: do not publish. Go to the hold rule.
+
+There is at most one final look after a third pass. It never replaces one of the three
+passes, and it never makes a FACT point acceptable. Say in the run report that it was
+used and list the wording that was changed.
+
+**Hold rule.** If the third pass is still not APPROVED and the final wording pass does
+not apply or did not clear the draft, **do not publish**. Either switch to a different,
+fully verifiable angle and restart at Phase 1 once (the new draft gets its own three
+passes and final look), or publish nothing and record the day in `held` (see Ledger).
+A missing day is acceptable; a false claim is not.
+
+Only an **APPROVED** draft, or one cleared by the final wording pass, proceeds to Publish.
 
 ## Sourcing rule
 
@@ -272,15 +325,17 @@ error; do not force-push or rewrite history.
 - **Published:** append to `covered` one entry with `date`, `slug`, `angle`,
   `models`, `sources` (every URL referenced).
 - **Held:** append to `held` one entry with `date` and `reason` (for example
-  "held: could not verify <claim> after 3 checker passes"). Commit and push it
+  "held: could not verify <claim> after 3 checker passes"). Name each open FACT point;
+  a day is never held for WORDING points alone. Commit and push it
   alone with message `ledger: Clinical Frontier <YYYY-MM-DD> held`.
 
 ## Report (end of every run)
 
 End the run with a short summary, in this form:
 
-- **Published:** Issue NNN, title, live URL, angle, checker passes used, claims
-  removed or corrected by the checker.
+- **Published:** Issue NNN, title, live URL, angle, checker passes used, whether the
+  final wording pass was used and what it changed, claims removed or corrected by the
+  checker.
 - **Held:** reason, and the angle tried.
 - **Failed:** the step that failed and the error.
 
