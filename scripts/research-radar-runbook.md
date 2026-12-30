@@ -16,14 +16,23 @@ shortlists and then held because nobody was present. So:
 - **Do the whole job in the run:** three shortlists, every paper read, three apps
   researched, the article, the checker loop, publish, verify. A Radar being long, or
   nobody being there to confirm, is **not** a reason to hold.
-- **The gate does not change.** Only an APPROVED draft is published, with at most three
-  checker passes and one restart. For a Radar, the restart means: re-check the whole
-  draft yourself against the sources (the shortlist stays the same), then up to three new
-  checker passes. Say in the process section that the restart was used. Never extend this
-  limit unattended.
+- **The gate.** Only a draft that a checker has cleared is published, with at most three
+  checker passes and one restart, plus the **final wording pass** where it applies. For a
+  Radar, the restart means: re-check the whole draft yourself against the sources (the
+  shortlist stays the same), then up to three new checker passes. Say in the process
+  section that the restart was used. Never extend this limit unattended beyond the final
+  wording pass.
+- **Final wording pass (owner's decision, 2026-12-30).** When a third checker pass, before
+  or after the restart, leaves only points that the checker labelled WORDING and every
+  claim is VERIFIED, do not restart and do not hold: make those fixes, have one new
+  checker look at the whole draft, and publish if it returns APPROVED or only WORDING
+  points again (fix those as the checker says). Any FACT point means it does not apply:
+  use the restart if it is still unused, otherwise hold. The labels and the full steps are in the Frontier runbook ("Checker procedure" and "Final wording
+  pass"). The scheduled job's prompt may still give the older, shorter limit; this is the
+  owner's newer decision, and a draft cleared this way counts as APPROVED.
 - **Hold only for these reasons:** arXiv or Hugging Face still fails after the retry; the
-  checker limit is reached without APPROVED; or a git or deploy step fails. Record the
-  exact reason in `held`.
+  checker limit is reached with a FACT point still open; or a git or deploy step fails.
+  Record the exact reason in `held`. Wording alone is never a reason to hold.
 - **A short track is not a reason to hold.** If Track 2 or Track 3 has fewer than three
   papers in scope, show what exists and say so. If no app page can be read for one
   market, leave that market out and say so in the article.
@@ -302,7 +311,8 @@ can review how it was made after they have read it.
      Track 2 exclusions, and any paper brought back with `--allow`.
    - *Checking:* the independent reviewer (separate agent, sees only the draft and
      the written procedure, re-derives claims from primary sources, approves or
-     lists fixes, extra rounds need the human editor); what is and is not read
+     lists fixes, one last round when only wording is left, a point of fact still open
+     means no publication, other extra rounds need the human editor); what is and is not read
      (abstracts only unless said; apps not tested); "our reading" is opinion; an AI
      reviewer can miss errors.
    - Any **new concept or process added to the Radar** gets its own bullet or
@@ -323,7 +333,8 @@ Give the checker **only** the draft path, this runbook and the Frontier runbook'
 "Checker procedure". Do **not** pass the maker's notes or the `radar.json`
 conclusions about what each paper says. The checker may be given `radar.json`
 only to verify the method note's numbers. Use a new checker for every pass, up
-to 3, with the same revise-and-recheck and hold rules as the Frontier.
+to 3, with the same FACT or WORDING labels, revise-and-recheck, final wording pass and
+hold rules as the Frontier. The search for newer results applies here too.
 
 In addition to the Frontier checks, the checker must:
 
@@ -380,6 +391,7 @@ changes (a new track, a new rule, a new check).
 | 1 | 2026-11-15 | Ten papers (Track 1). Method note at the top of the issue. |
 | 2 | 2026-11-15 | Method note moved to the end as "How this issue was made". Track 2 added: personal health records spotlight (three papers from a 90 day shortlist plus three PHR apps, one each from India, the Middle East and the US, researched from primary sources). Geography focus rule, `geo` tags in the script, maker pre-flight and extra checker items added. |
 | 3 | 2026-11-15 | Track 3 added: biomedical research agents (three papers in their own labelled section, separate ranking, never merged into the ten). Per-track exclusion of skipped papers (`covered_ids(track)`), `--exclude` takes several files, `--allow` brings skipped papers back. First applies to Radar Issue 002 (its process line says version 3). |
+| 4 | 2026-12-30 | Checking (owner's decision): the checker labels each point FACT or WORDING. When only wording is left after the last allowed round and every claim is verified, the wording is fixed, a new checker looks once more, and the issue is published that night. The checker also searches for newer results when a draft calls a study ongoing or rests on an older one. First applies to Radar Issue 007. |
 
 
 ## Publish and ledger
