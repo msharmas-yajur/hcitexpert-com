@@ -6,7 +6,10 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
 {% assign frontier_posts = site.posts | where_exp: "p", "p.description contains 'The Clinical Frontier, Issue '" %}
 {% assign radar_posts = site.posts | where_exp: "p", "p.description contains 'The Research Radar, Issue '" %}
 {% assign series_posts = site.posts | where_exp: "p", "p.series" %}
-{% assign lead = site.posts.first %}
+{% comment %} The large card at the top shows the newest post, unless `home_pinned_post` in _config.yml names one. {% endcomment %}
+{% assign newest = site.posts.first %}
+{% assign lead = newest %}
+{% if site.home_pinned_post %}{% for p in site.posts %}{% if p.url == site.home_pinned_post %}{% assign lead = p %}{% break %}{% endif %}{% endfor %}{% endif %}
 {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% assign max_year = 1 %}
 {% for y in years %}{% if y.size > max_year %}{% assign max_year = y.size %}{% endif %}{% endfor %}
@@ -23,7 +26,7 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
   }
 }());
 </script>
-<!-- Hero: tagline and the latest issue -->
+<!-- Hero: tagline and the newest or pinned post -->
 <section class="home-hero dots">
   {% include xmas-scene.html %}
   <div class="wrap">
@@ -33,7 +36,7 @@ title: "HCIT Experts: Healthcare Information Technology Experts Blog"
       <h1>Healthcare IT, read against the <span class="hl">primary source.</span></h1>
       <p class="home-hero-lede">What the newest AI models, research and regulation mean for hospitals, health records and ABDM, written for people who build and run health systems in India, the Middle East and the US.</p>
       <div class="home-hero-ctas">
-        <a class="btn btn-yellow" href="{{ lead.url | relative_url }}">Read the latest issue</a>
+        <a class="btn btn-yellow" href="{{ newest.url | relative_url }}">Read the latest issue</a>
         <a class="btn btn-ghost-light" href="#editions">Browse the editions</a>
       </div>
     </div>
