@@ -110,6 +110,10 @@ In January 2026 the [press reported a proposal][press] to shorten the eighteen m
 
 **Still open:** we have not found a notification that names any Significant Data Fiduciary, or one that appoints the Chairperson or Members of the Data Protection Board. We will update this page when that changes.
 
+## Learn more
+
+[Certified Data Protection Officer course](https://www.dpdpa.com/cdpo/), by Adv. (Dr.) Prashant Mali, DPDPA.com. A free, self-paced course on the Act and the Rules: 15 modules, about 60 hours, with a quiz after each and a final exam. It isn't written for healthcare. The certificate records that you finished the course. It isn't a government or accredited qualification, and the Act doesn't set one for Data Protection Officers.
+
 ## Official sources
 
 - [Digital Personal Data Protection Act, 2023][act] (Gazette copy, Ministry of Electronics and IT)
