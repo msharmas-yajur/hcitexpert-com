@@ -47,7 +47,7 @@ Everything here is about process and state. It holds no secrets, and none should
      counts as the later edition, so the next day is a Frontier.
 4. Follow that edition's runbook end to end, including the maker-checker gate. **Nothing
    is published until an independent checker returns APPROVED, or clears it in the final
-   wording pass** (owner's decision, 2026-12-30; Frontier runbook, "Final wording pass").
+   pass** (owner's decision, 2026-12-30; Frontier runbook, "Final pass").
 
 ## 2. Repo map
 
@@ -157,9 +157,11 @@ The checker is a **fresh subagent** given only the draft path and the runbooks (
 maker's notes or conclusions). It re-derives each claim from the primary source, marks it
 VERIFIED / UNSUPPORTED / WRONG / NO PRIMARY SOURCE, and returns APPROVED or CHANGES
 REQUIRED, with each point labelled FACT or WORDING. Up to 3 passes, a new checker each
-time. If pass 3 leaves only WORDING points and every claim is verified: fix them, have one more
-new checker look, and publish unless it finds a FACT point (the final wording pass, owner's
-decision of 2026-12-30). If a FACT point is open: do not publish. You may restart Phase 1 once; otherwise record the day in `held`.
+time. If pass 3 leaves only WORDING and SMALL FACT points: correct the facts from their
+primary sources, fix the wording, have one more new checker look at the whole draft, and
+publish unless it finds a FACT point (the final pass, owner's decision of 2026-12-30).
+Otherwise do not publish: use the one restart as that edition's runbook says, or record
+the day in `held`.
 
 What actually went wrong (use this as a pre-flight list *before* sending a draft to a checker):
 
@@ -190,7 +192,7 @@ What actually went wrong (use this as a pre-flight list *before* sending a draft
    checker notes were not applied afterwards, because any edit after approval means the
    shipped text is not the approved text). Never extend the pass limit on your own
    authority; ask the owner. (Since 2026-12-30 the owner allows one exception, the final
-   wording pass in the Frontier runbook.)
+   pass in the Frontier runbook.)
 7. **Abstracts omit data provenance (found while updating Issue 001 to v2).** A spotlight
    paper's abstract did not say its dataset was semi-synthetic (the full text's ethics
    section says no real patient or wearable data were used and findings should not be
@@ -404,4 +406,4 @@ retry with GET before counting a link as broken.
 | 2026-12-30 (guest essay, author profiles) | **Guest essay by Guriqbal Singh Jaiya** on medical history, privacy and insurance (owner request: published as written, with full credit). It is under CC BY 4.0, so keep the credit, the licence link and the line saying what was changed. The owner had its section order, section and step numbers, one date and one leftover phrase corrected; do not edit its words further, or its own dashes, unless the author or the owner asks. **Any post can now end with a guest author's profile**: add `guest_author:` to its front matter (name, role, photo, linkedin, bio, credit) and set `author:` to the guest's name. `_includes/guest-author.html` draws it, and `seo-structured-data.html` then names the guest, not the founder editor, as the author. Photos go in `assets/images/authors/`. |
 | 2026-12-30 (pinned home card) | **The large card at the top of the home page can hold one post** (owner request: keep Dr. Jaiya's guest essay there). `home_pinned_post` in `_config.yml` is the post's address; `index.html` falls back to the newest post when the line is commented out or no post has that address. Newer posts still lead the "Latest" list, and the yellow "Read the latest issue" button goes to the newest one. **Leave the essay pinned until the owner says otherwise**; publishing an edition does not change it. |
 | 2026-12-30 (home page papers take turns) | **A paper leaves "Top papers right now" after three days** (owner request: three of the four had stayed since 25 December, the fourth since the 27th). `home_papers` in `scripts/paper_tracker.py` picks one paper for each topic, and `index.html` shows its picks from `_data/home_papers.json`, which also records the days each paper was shown. A paper leaves sooner if one that was never shown ranks higher, and does not come back until every paper of its topic has had a turn. The daily job writes the file: do not edit it by hand. The ranking on `/papers/` and the fields of `_data/paper_tracker.json` are unchanged. |
-| 2026-12-30 (final wording pass) | **The nightly job no longer skips a day over wording alone** (owner request, after Radar was held on 28 December and Frontier on 30 December). The checker labels each point FACT or WORDING; if the last allowed pass leaves only WORDING points and every claim is verified, the run fixes them, has a new checker look at the whole draft once more, and publishes unless that look finds a FACT point. A FACT point still holds the issue. The checker must also search for newer results when a draft calls a study ongoing or rests on an older one. In `scripts/clinical-frontier-runbook.md` ("Checker procedure", "Final wording pass") and `scripts/research-radar-runbook.md` (process version 4). The scheduled job's own prompt still states the older limit; the runbook is the newer decision. |
+| 2026-12-30 (final pass) | **The nightly job no longer skips a day over wording or a small factual point** (owner request, after Radar was held on 28 December and Frontier on 30 December; the owner first allowed wording, then small facts). The checker labels each point FACT or WORDING, and each FACT point SMALL or LARGE. If the last allowed pass leaves only WORDING and SMALL FACT points, the run corrects the facts from their primary sources, fixes the wording, has a new checker look at the whole draft once more, and publishes unless that look finds a FACT point. A LARGE point (no source that settles it, or a correction that changes the main point) still stops the issue: the one restart, otherwise held. The checker must also search for newer results when a draft calls a study ongoing or rests on an older one. In `scripts/clinical-frontier-runbook.md` ("Checker procedure", "Final pass") and `scripts/research-radar-runbook.md` (process version 4). The scheduled job's own prompt may state an older limit; the runbook is the newer decision. |
