@@ -23,12 +23,18 @@
         "@type": "WebPage",
         "@id": "{{ post_url }}"
       },
-      "author": {
+      "author": {% if page.guest_author %}{
+        "@type": "Person",
+        "@id": "{{ post_url }}#author",
+        "name": {{ author_name | jsonify }},
+        "url": {{ page.guest_author.linkedin | default: post_url | jsonify }}
+      }{% else %}{
         "@type": "Person",
         "@id": "{{ site_url }}/about-hcitexpert/#author",
         "name": {{ author_name | jsonify }},
         "url": "{{ site_url }}/about-hcitexpert/"
-      },
+      }{% endif %},{% if page.license %}
+      "license": {{ page.license | jsonify }},{% endif %}
       "publisher": {
         "@type": "Organization",
         "@id": "{{ site_url }}/#organization",
