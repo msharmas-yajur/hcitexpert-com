@@ -112,7 +112,7 @@ In January 2026 the [press reported a proposal][press] to shorten the eighteen m
 
 ## Learn more
 
-[Certified Data Protection Officer course](https://www.dpdpa.com/cdpo/), by Adv. (Dr.) Prashant Mali, DPDPA.com. A free, self-paced course on the Act and the Rules: 15 modules, about 60 hours, with a quiz after each and a final exam. It isn't written for healthcare. The certificate records that you finished the course. It isn't a government or accredited qualification, and the Act doesn't set one for Data Protection Officers.
+[Certified Data Protection Officer course](https://www.dpdpa.com/cdpo/), by Adv. (Dr.) Prashant Mali, DPDPA.com. A free, self-paced course on the Act and the Rules: 15 modules, about 60 hours, with a quiz after each and a final exam. It's a general course, and its last module includes a healthcare playbook. The certificate records that you finished the course. It isn't a government or accredited qualification, and the Act doesn't set one for Data Protection Officers.
 
 ## Official sources
 
