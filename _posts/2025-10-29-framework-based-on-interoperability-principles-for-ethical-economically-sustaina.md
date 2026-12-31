@@ -29,6 +29,22 @@ faq:
     a: "No. Manish Sharma drew it up in October 2025, during the discussions of a WHO Europe Knowledge Community. The ethical column draws on WHO's principles for AI in health. WHO has not endorsed the framework."
   - q: "Why use interoperability layers for AI ethics?"
     a: "Health IT teams already know that systems connect well only when rules, people, data and technology line up. The framework asks for the same alignment before an AI tool is trusted and paid for over the long term."
+author_profile:
+  name: "Manish Sharma"
+  role: "Founder and Editor, HCITExpert"
+  photo: /assets/images/authors/manish-sharma.jpg
+  linkedin: https://www.linkedin.com/in/manishsharmas/
+  bio: "Manish has worked in healthcare informatics since 2000, building interoperable health data platforms, AI-driven healthcare products and national-scale digital health systems."
+  startups:
+    - name: "Caladrius Ventures"
+      role: "Co-Founder"
+      years: "2026 to present"
+    - name: "Yajur Healthcare"
+      role: "Founder"
+      years: "2024 to present"
+    - name: "Karkinos Healthcare"
+      role: "Founding team"
+      years: "2020 to 2024"
 ---
 
 This framework sets the ethics of AI in health beside its economics, across four layers that are often used to describe interoperability: institutional, human, data and technology.
