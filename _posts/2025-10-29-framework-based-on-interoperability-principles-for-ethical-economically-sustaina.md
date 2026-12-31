@@ -1,7 +1,7 @@
 ---
 title: "Framework based on Interoperability Principles for Ethical & Economically Sustainable Ai in Health Systems"
 date: 2025-10-29 18:01:33 +0000
-last_modified_at: 2026-12-31 12:00:00 +0530
+last_modified_at: 2026-12-31 14:15:00 +0530
 author: Manish Sharma
 seo_title: "Ethical AI Framework for Healthcare: Four Layers"
 description: "An ethical AI framework for healthcare in four layers, explained in words, with WHO's principles, ICMR's 2023 guidelines and India's SAHI strategy."
