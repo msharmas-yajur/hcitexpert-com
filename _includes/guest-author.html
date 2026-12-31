@@ -1,9 +1,10 @@
 {%- comment -%}
-  Profile of a guest author, shown at the end of a post that has `guest_author:` in its front matter:
-  name, role, photo, linkedin, bio and credit (Markdown allowed in the last two). Used by _layouts/post.html.
-  seo-structured-data.html reads the same fields, so search engines name the guest as the author.
+  Profile of the author, shown at the end of a post that has `guest_author:` in its front matter:
+  name, role, photo, linkedin, bio and credit (Markdown allowed in the last two), and startups, a list of name, role and years.
+  Used by _layouts/post.html. seo-structured-data.html reads guest_author, so search engines name the guest as the author.
+  For the blog's own editor use `author_profile:` with the same fields: the box is the same and the structured data stays as it is.
 {%- endcomment -%}
-{%- assign ga = page.guest_author -%}
+{%- assign ga = page.guest_author | default: page.author_profile -%}
 {%- if ga -%}
 <section class="guest-author" id="author" aria-label="About the author">
   {%- if ga.photo %}
@@ -16,6 +17,14 @@
     <p class="guest-author-role">{{ ga.role | escape }}</p>
     {%- endif %}
     {{ ga.bio | markdownify }}
+    {%- if ga.startups %}
+    <h3>Startups</h3>
+    <ul class="guest-author-startups">
+      {%- for s in ga.startups %}
+      <li><strong>{{ s.name | escape }}</strong><span>{{ s.role | escape }}, {{ s.years | escape }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
     {%- if ga.linkedin %}
     <p><a class="btn btn-blue" href="{{ ga.linkedin }}" target="_blank" rel="author noopener">View profile on LinkedIn</a></p>
     {%- endif %}
