@@ -1,0 +1,20 @@
+{%- comment -%}
+  Shows a PDF inside an article, one page at a time, on computers and phones.
+  Usage: {% include pdf-reader.html src="/assets/documents/name.pdf" title="Name of the document" pages="34" foot="Credit and licence" %}
+  Only host a PDF here whose licence or owner allows a copy.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/pdf-reader/reader.css' | relative_url }}">
+<figure class="pdf-reader" data-src="{{ include.src | relative_url }}">
+<div class="pdf-bar" role="toolbar" aria-label="Pages of {{ include.title | escape }}">
+<button type="button" data-pdf="back">Previous</button>
+<label><span class="pdf-word">Page</span> <input type="number" inputmode="numeric" min="1" value="1" data-pdf="page" aria-label="Page"> of <span data-pdf="count">{{ include.pages }}</span></label>
+<button type="button" data-pdf="next">Next</button>
+<span class="pdf-gap"></span>
+<button type="button" data-pdf="smaller" aria-label="Zoom out">&minus;</button>
+<button type="button" data-pdf="larger" aria-label="Zoom in">+</button>
+<button type="button" data-pdf="full" hidden>Full screen</button>
+</div>
+<div class="pdf-stage" data-pdf="stage" tabindex="0" role="region" aria-label="{{ include.title | escape }}"><p class="pdf-note" data-pdf="note">{{ include.title | escape }}, {{ include.pages }} pages</p><div class="pdf-sheet" data-pdf="sheet"></div></div>
+<figcaption class="pdf-foot"><a href="{{ include.src | relative_url }}" target="_blank" rel="noopener">Open the PDF</a> ({{ include.pages }} pages). {{ include.foot }}</figcaption>
+</figure>
+<script type="module" src="{{ '/assets/pdf-reader/reader.js' | relative_url }}"></script>

@@ -1,0 +1,26 @@
+.pdf-reader { scroll-margin-top: 80px; margin: 2rem 0; border: 1px solid var(--border, #D9DBE3); border-radius: 12px; overflow: hidden; background: #fff; }
+.pdf-reader .pdf-bar { display: none; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem .75rem; border-bottom: 1px solid var(--border, #D9DBE3); font: 500 .95rem/1.2 Inter, sans-serif; }
+.pdf-reader.is-ready .pdf-bar { display: flex; }
+.pdf-reader .pdf-bar button { min-height: 44px; min-width: 44px; padding: 0 .9rem; border: 1px solid #C5C8D6; border-radius: 99px; background: #fff; color: #17152E; font: inherit; cursor: pointer; }
+.pdf-reader .pdf-bar button:hover:not(:disabled) { border-color: #4500C8; color: #4500C8; }
+.pdf-reader .pdf-bar button:disabled { opacity: .4; cursor: default; }
+.pdf-reader .pdf-bar button:focus-visible, .pdf-reader .pdf-bar input:focus-visible, .pdf-reader .pdf-stage:focus-visible { outline: 3px solid #4500C8; outline-offset: -3px; }
+.pdf-reader .pdf-bar label { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+.pdf-reader .pdf-bar input { width: 3.6rem; min-height: 44px; border: 1px solid #C5C8D6; border-radius: 8px; text-align: center; font: inherit; font-size: 16px; -moz-appearance: textfield; appearance: textfield; }
+.pdf-reader .pdf-bar input::-webkit-inner-spin-button { display: none; }
+.pdf-reader .pdf-gap { flex: 1 1 0; }
+.pdf-reader .pdf-stage { position: relative; overflow: auto; max-height: 88vh; min-height: 220px; scrollbar-gutter: stable; background: #E9EBF0; }
+.pdf-reader:fullscreen { display: flex; flex-direction: column; margin: 0; border: 0; border-radius: 0; }
+.pdf-reader:fullscreen .pdf-stage { flex: 1; max-height: none; }
+.pdf-reader .pdf-sheet { position: relative; background: #fff; }
+.pdf-reader .pdf-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pdf-reader .pdf-note { margin: 0; padding: 3rem 1.25rem; text-align: center; font: 500 1rem/1.5 Inter, sans-serif; color: #17152E; }
+.pdf-reader .pdf-foot { margin: 0; padding: .9rem 1rem; border-top: 1px solid var(--border, #D9DBE3); font: 400 .95rem/1.55 Inter, sans-serif; text-align: left; color: inherit; }
+/* Invisible words over the picture of the page, so text can be selected and read aloud. */
+.pdf-reader .pdf-words { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; text-size-adjust: none; -webkit-text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+.pdf-reader .pdf-words :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0% 0%; margin: 0; padding: 0; }
+.pdf-reader .pdf-words > :not(.markedContent), .pdf-reader .pdf-words .markedContent span:not(.markedContent) { z-index: 1; --font-height: 0; --scale-x: 1; --rotate: 0deg; font-size: calc(var(--text-scale-factor) * var(--font-height)); transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.pdf-reader .pdf-words .markedContent { display: contents; }
+.pdf-reader .pdf-words ::selection { background: rgb(69 0 200 / .25); }
+@media (max-width: 600px) { .pdf-reader .pdf-gap { flex: 1 1 100%; height: 0; } .pdf-reader .pdf-bar { justify-content: center; padding: .6rem .4rem; } .pdf-reader .pdf-word { display: none; } .pdf-reader .pdf-bar button { padding: 0 .8rem; } }
+.post-body h2[id], .post-body h3[id] { scroll-margin-top: 84px; }
