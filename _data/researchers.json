@@ -1,6 +1,6 @@
 {
  "min": 2,
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "people": [
   {
    "id": "avinatan-hassidim",
@@ -1097,8 +1097,8 @@
    ]
   },
   {
-   "id": "zhicheng-dou",
-   "name": "Zhicheng Dou",
+   "id": "hongcheng-gao",
+   "name": "Hongcheng Gao",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1107,52 +1107,52 @@
     }
    },
    "with": [
-    "Yuyang Hu",
-    "Zheng Liu",
-    "Hongjin Qian"
+    "Jianshu Zeng",
+    "Di Wu",
+    "Jay Zhu"
    ],
    "papers": [
     {
-     "id": "2612.13082",
-     "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
-     "url": "https://arxiv.org/abs/2612.13082",
-     "date": "2026-12-09"
+     "id": "2612.48731",
+     "title": "VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code",
+     "url": "https://arxiv.org/abs/2612.48731",
+     "date": "2026-12-30"
     },
     {
-     "id": "2610.17953",
-     "title": "Agent-Reflex: Teaching Language Agents to Act Reflectively",
-     "url": "https://arxiv.org/abs/2610.17953",
-     "date": "2026-10-13"
+     "id": "2612.11844",
+     "title": "Coding2Anything: Code as an Interface for Generation",
+     "url": "https://arxiv.org/abs/2612.11844",
+     "date": "2026-12-22"
     },
     {
-     "id": "2609.38288",
-     "title": "AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks",
-     "url": "https://arxiv.org/abs/2609.38288",
+     "id": "2611.10015",
+     "title": "Micius-Flash: Lightweight Agentic Intelligence for Engineering",
+     "url": "https://arxiv.org/abs/2611.10015",
+     "date": "2026-11-04"
+    },
+    {
+     "id": "2610.23479",
+     "title": "HexaShell: A Thin Harness for Exploring the Limits of VLM Agents as Robot Coding Agents",
+     "url": "https://arxiv.org/abs/2610.23479",
+     "date": "2026-10-16"
+    },
+    {
+     "id": "2609.37686",
+     "title": "EngiWorld: What Can Frontier Agents Deliver in Professional Engineering Environments?",
+     "url": "https://arxiv.org/abs/2609.37686",
      "date": "2026-09-29"
     },
     {
-     "id": "2609.15818",
-     "title": "Atria Dawn: The Dawn of Agentic Superintelligence",
-     "url": "https://arxiv.org/abs/2609.15818",
-     "date": "2026-09-14"
+     "id": "2609.35432",
+     "title": "Self-Evolving Coding Agents: From Digital Programs to Physical-World Intelligence",
+     "url": "https://arxiv.org/abs/2609.35432",
+     "date": "2026-09-28"
     },
     {
-     "id": "2609.02749",
-     "title": "Repo-To-Skill: Distilling GitHub Repositories Into AI4AI Skills",
-     "url": "https://arxiv.org/abs/2609.02749",
-     "date": "2026-09-02"
-    },
-    {
-     "id": "2607.21461",
-     "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
-     "url": "https://arxiv.org/abs/2607.21461",
-     "date": "2026-07-23"
-    },
-    {
-     "id": "2607.15257",
-     "title": "SearchOS-V1: Towards Robust Open-Domain Information-Seeking Agent Collaboration",
-     "url": "https://arxiv.org/abs/2607.15257",
-     "date": "2026-07-16"
+     "id": "2607.24653",
+     "title": "Kimi K3: Open Frontier Intelligence",
+     "url": "https://arxiv.org/abs/2607.24653",
+     "date": "2026-07-27"
     }
    ]
   },
@@ -1258,8 +1258,8 @@
    ]
   },
   {
-   "id": "yuyang-hu",
-   "name": "Yuyang Hu",
+   "id": "zhicheng-dou",
+   "name": "Zhicheng Dou",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1268,8 +1268,8 @@
     }
    },
    "with": [
+    "Yuyang Hu",
     "Zheng Liu",
-    "Zhicheng Dou",
     "Hongjin Qian"
    ],
    "papers": [
@@ -1284,12 +1284,6 @@
      "title": "Agent-Reflex: Teaching Language Agents to Act Reflectively",
      "url": "https://arxiv.org/abs/2610.17953",
      "date": "2026-10-13"
-    },
-    {
-     "id": "2610.13361",
-     "title": "AgentSWE: Can Coding Agents Build the Agent You Actually Want?",
-     "url": "https://arxiv.org/abs/2610.13361",
-     "date": "2026-10-09"
     },
     {
      "id": "2609.38288",
@@ -1314,6 +1308,12 @@
      "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
      "url": "https://arxiv.org/abs/2607.21461",
      "date": "2026-07-23"
+    },
+    {
+     "id": "2607.15257",
+     "title": "SearchOS-V1: Towards Robust Open-Domain Information-Seeking Agent Collaboration",
+     "url": "https://arxiv.org/abs/2607.15257",
+     "date": "2026-07-16"
     }
    ]
   },
@@ -1438,8 +1438,8 @@
    ]
   },
   {
-   "id": "kang-liu",
-   "name": "Kang Liu",
+   "id": "yuyang-hu",
+   "name": "Yuyang Hu",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1448,22 +1448,34 @@
     }
    },
    "with": [
-    "Jun Zhao",
-    "Jiaxiang Liu",
-    "Rui Wang"
+    "Zheng Liu",
+    "Zhicheng Dou",
+    "Hongjin Qian"
    ],
    "papers": [
     {
-     "id": "2611.06483",
-     "title": "What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?",
-     "url": "https://arxiv.org/abs/2611.06483",
-     "date": "2026-11-04"
+     "id": "2612.13082",
+     "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+     "url": "https://arxiv.org/abs/2612.13082",
+     "date": "2026-12-09"
     },
     {
-     "id": "2610.19698",
-     "title": "RuleTrek: Benchmarking Agentic Rule Reasoning in Complex Scenarios",
-     "url": "https://arxiv.org/abs/2610.19698",
-     "date": "2026-10-14"
+     "id": "2610.17953",
+     "title": "Agent-Reflex: Teaching Language Agents to Act Reflectively",
+     "url": "https://arxiv.org/abs/2610.17953",
+     "date": "2026-10-13"
+    },
+    {
+     "id": "2610.13361",
+     "title": "AgentSWE: Can Coding Agents Build the Agent You Actually Want?",
+     "url": "https://arxiv.org/abs/2610.13361",
+     "date": "2026-10-09"
+    },
+    {
+     "id": "2609.38288",
+     "title": "AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks",
+     "url": "https://arxiv.org/abs/2609.38288",
+     "date": "2026-09-29"
     },
     {
      "id": "2609.15818",
@@ -1472,22 +1484,10 @@
      "date": "2026-09-14"
     },
     {
-     "id": "2609.09113",
-     "title": "SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?",
-     "url": "https://arxiv.org/abs/2609.09113",
-     "date": "2026-09-08"
-    },
-    {
-     "id": "2608.02499",
-     "title": "SWE-Touch: Benchmarking Coding Agents When Users Touch the Code",
-     "url": "https://arxiv.org/abs/2608.02499",
-     "date": "2026-08-03"
-    },
-    {
-     "id": "2607.24720",
-     "title": "The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation",
-     "url": "https://arxiv.org/abs/2607.24720",
-     "date": "2026-07-27"
+     "id": "2609.02749",
+     "title": "Repo-To-Skill: Distilling GitHub Repositories Into AI4AI Skills",
+     "url": "https://arxiv.org/abs/2609.02749",
+     "date": "2026-09-02"
     },
     {
      "id": "2607.21461",
@@ -1616,8 +1616,8 @@
    ]
   },
   {
-   "id": "jun-zhao",
-   "name": "Jun Zhao",
+   "id": "kang-liu",
+   "name": "Kang Liu",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1626,9 +1626,9 @@
     }
    },
    "with": [
-    "Kang Liu",
+    "Jun Zhao",
     "Jiaxiang Liu",
-    "Qi Zhang"
+    "Rui Wang"
    ],
    "papers": [
     {
@@ -1642,12 +1642,6 @@
      "title": "RuleTrek: Benchmarking Agentic Rule Reasoning in Complex Scenarios",
      "url": "https://arxiv.org/abs/2610.19698",
      "date": "2026-10-14"
-    },
-    {
-     "id": "2610.09872",
-     "title": "LiveMACE: Process-Aware Evaluation of LLM Agent Capabilities in Evolving Markets",
-     "url": "https://arxiv.org/abs/2610.09872",
-     "date": "2026-10-07"
     },
     {
      "id": "2609.15818",
@@ -1672,6 +1666,12 @@
      "title": "The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation",
      "url": "https://arxiv.org/abs/2607.24720",
      "date": "2026-07-27"
+    },
+    {
+     "id": "2607.21461",
+     "title": "AREX: Towards a Recursively Self-Improving Agent for Deep Research",
+     "url": "https://arxiv.org/abs/2607.21461",
+     "date": "2026-07-23"
     }
    ]
   },
@@ -1785,8 +1785,8 @@
    ]
   },
   {
-   "id": "dahua-lin",
-   "name": "Dahua Lin",
+   "id": "jun-zhao",
+   "name": "Jun Zhao",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1795,52 +1795,52 @@
     }
    },
    "with": [
-    "Bowen Zhou",
-    "Yuhang Zang",
-    "Ziyi Wang"
+    "Kang Liu",
+    "Jiaxiang Liu",
+    "Qi Zhang"
    ],
    "papers": [
     {
-     "id": "2610.35138",
-     "title": "Co-Design Bench: Multimodal Collaborative Coding Evaluation for Agentic Models",
-     "url": "https://arxiv.org/abs/2610.35138",
-     "date": "2026-10-26"
+     "id": "2611.06483",
+     "title": "What Does Multi-Turn Reinforcement Learning Really Improve in LLM Agents?",
+     "url": "https://arxiv.org/abs/2611.06483",
+     "date": "2026-11-04"
     },
     {
-     "id": "2610.28578",
-     "title": "Sage-A1.5: From Long-Horizon Execution to Scientific Exploration with Capability Composition",
-     "url": "https://arxiv.org/abs/2610.28578",
-     "date": "2026-10-20"
-    },
-    {
-     "id": "2610.22471",
-     "title": "Has GPT-6-Astra Achieved Embodied Intelligence?",
-     "url": "https://arxiv.org/abs/2610.22471",
-     "date": "2026-10-15"
-    },
-    {
-     "id": "2610.23986",
-     "title": "BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References",
-     "url": "https://arxiv.org/abs/2610.23986",
+     "id": "2610.19698",
+     "title": "RuleTrek: Benchmarking Agentic Rule Reasoning in Complex Scenarios",
+     "url": "https://arxiv.org/abs/2610.19698",
      "date": "2026-10-14"
     },
     {
-     "id": "2610.20442",
-     "title": "Towards Agentic Robots: Model, Data, Environment, and Harness",
-     "url": "https://arxiv.org/abs/2610.20442",
-     "date": "2026-10-14"
+     "id": "2610.09872",
+     "title": "LiveMACE: Process-Aware Evaluation of LLM Agent Capabilities in Evolving Markets",
+     "url": "https://arxiv.org/abs/2610.09872",
+     "date": "2026-10-07"
     },
     {
-     "id": "2609.06703",
-     "title": "DianShi-RxnDB: A Large-Scale, Fine-Grained Organic Reaction Data Platform Built via a Fully Automated Pipeline for Researchers and AI Agents",
-     "url": "https://arxiv.org/abs/2609.06703",
-     "date": "2026-09-06"
+     "id": "2609.15818",
+     "title": "Atria Dawn: The Dawn of Agentic Superintelligence",
+     "url": "https://arxiv.org/abs/2609.15818",
+     "date": "2026-09-14"
     },
     {
-     "id": "2608.13505",
-     "title": "Intern-S2-Preview: Scientific Agentic Foundation Model",
-     "url": "https://arxiv.org/abs/2608.13505",
-     "date": "2026-08-13"
+     "id": "2609.09113",
+     "title": "SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?",
+     "url": "https://arxiv.org/abs/2609.09113",
+     "date": "2026-09-08"
+    },
+    {
+     "id": "2608.02499",
+     "title": "SWE-Touch: Benchmarking Coding Agents When Users Touch the Code",
+     "url": "https://arxiv.org/abs/2608.02499",
+     "date": "2026-08-03"
+    },
+    {
+     "id": "2607.24720",
+     "title": "The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation",
+     "url": "https://arxiv.org/abs/2607.24720",
+     "date": "2026-07-27"
     }
    ]
   },
@@ -1909,8 +1909,8 @@
    ]
   },
   {
-   "id": "mike-zheng-shou",
-   "name": "Mike Zheng Shou",
+   "id": "dahua-lin",
+   "name": "Dahua Lin",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -1919,52 +1919,52 @@
     }
    },
    "with": [
-    "Kevin Qinghong Lin",
-    "Yanzhe Chen",
-    "Alex Jinpeng Wang"
+    "Bowen Zhou",
+    "Yuhang Zang",
+    "Ziyi Wang"
    ],
    "papers": [
     {
-     "id": "2612.18082",
-     "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
-     "url": "https://arxiv.org/abs/2612.18082",
-     "date": "2026-12-11"
+     "id": "2610.35138",
+     "title": "Co-Design Bench: Multimodal Collaborative Coding Evaluation for Agentic Models",
+     "url": "https://arxiv.org/abs/2610.35138",
+     "date": "2026-10-26"
     },
     {
-     "id": "2611.39431",
-     "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
-     "url": "https://arxiv.org/abs/2611.39431",
-     "date": "2026-11-29"
-    },
-    {
-     "id": "2611.37149",
-     "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
-     "url": "https://arxiv.org/abs/2611.37149",
-     "date": "2026-11-27"
-    },
-    {
-     "id": "2611.33457",
-     "title": "Playfulness as Feedback for Agentic Game Development",
-     "url": "https://arxiv.org/abs/2611.33457",
-     "date": "2026-11-24"
-    },
-    {
-     "id": "2610.40191",
-     "title": "Video Generation Meets Agent Harness: Agentic Video Generation, Agentic World Modeling and Recursive Self-Improvement",
-     "url": "https://arxiv.org/abs/2610.40191",
-     "date": "2026-10-29"
-    },
-    {
-     "id": "2610.28630",
-     "title": "SolarRenderer: Few-Step Generative Reference Rendering",
-     "url": "https://arxiv.org/abs/2610.28630",
+     "id": "2610.28578",
+     "title": "Sage-A1.5: From Long-Horizon Execution to Scientific Exploration with Capability Composition",
+     "url": "https://arxiv.org/abs/2610.28578",
      "date": "2026-10-20"
     },
     {
-     "id": "2609.10522",
-     "title": "Show-Harness: Just a VLM Agent Can Play Robots",
-     "url": "https://arxiv.org/abs/2609.10522",
-     "date": "2026-09-09"
+     "id": "2610.22471",
+     "title": "Has GPT-6-Astra Achieved Embodied Intelligence?",
+     "url": "https://arxiv.org/abs/2610.22471",
+     "date": "2026-10-15"
+    },
+    {
+     "id": "2610.23986",
+     "title": "BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References",
+     "url": "https://arxiv.org/abs/2610.23986",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "2610.20442",
+     "title": "Towards Agentic Robots: Model, Data, Environment, and Harness",
+     "url": "https://arxiv.org/abs/2610.20442",
+     "date": "2026-10-14"
+    },
+    {
+     "id": "2609.06703",
+     "title": "DianShi-RxnDB: A Large-Scale, Fine-Grained Organic Reaction Data Platform Built via a Fully Automated Pipeline for Researchers and AI Agents",
+     "url": "https://arxiv.org/abs/2609.06703",
+     "date": "2026-09-06"
+    },
+    {
+     "id": "2608.13505",
+     "title": "Intern-S2-Preview: Scientific Agentic Foundation Model",
+     "url": "https://arxiv.org/abs/2608.13505",
+     "date": "2026-08-13"
     }
    ]
   },
@@ -2065,8 +2065,8 @@
    ]
   },
   {
-   "id": "zhengxi-lu",
-   "name": "Zhengxi Lu",
+   "id": "mike-zheng-shou",
+   "name": "Mike Zheng Shou",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -2075,52 +2075,52 @@
     }
    },
    "with": [
-    "Yongliang Shen",
-    "Zhiyuan Yao",
-    "Jinyang Wu"
+    "Kevin Qinghong Lin",
+    "Yanzhe Chen",
+    "Alex Jinpeng Wang"
    ],
    "papers": [
     {
-     "id": "2609.29444",
-     "title": "IterSynth: Rethinking Deep Search Agents via Role-Decoupled Iterative Synthesis",
-     "url": "https://arxiv.org/abs/2609.29444",
-     "date": "2026-09-24"
+     "id": "2612.18082",
+     "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+     "url": "https://arxiv.org/abs/2612.18082",
+     "date": "2026-12-11"
     },
     {
-     "id": "2609.20784",
-     "title": "RetireOPD: Self-Retiring On-Policy Distillation for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2609.20784",
-     "date": "2026-09-17"
+     "id": "2611.39431",
+     "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
+     "url": "https://arxiv.org/abs/2611.39431",
+     "date": "2026-11-29"
     },
     {
-     "id": "2608.23318",
-     "title": "Agent-G^2: Gaussian Guidance for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2608.23318",
-     "date": "2026-08-24"
+     "id": "2611.37149",
+     "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
+     "url": "https://arxiv.org/abs/2611.37149",
+     "date": "2026-11-27"
     },
     {
-     "id": "2608.06197",
-     "title": "EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2608.06197",
-     "date": "2026-08-06"
+     "id": "2611.33457",
+     "title": "Playfulness as Feedback for Agentic Game Development",
+     "url": "https://arxiv.org/abs/2611.33457",
+     "date": "2026-11-24"
     },
     {
-     "id": "2608.05987",
-     "title": "AgentOPSD: Recursive Self-Distillation for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2608.05987",
-     "date": "2026-08-06"
+     "id": "2610.40191",
+     "title": "Video Generation Meets Agent Harness: Agentic Video Generation, Agentic World Modeling and Recursive Self-Improvement",
+     "url": "https://arxiv.org/abs/2610.40191",
+     "date": "2026-10-29"
     },
     {
-     "id": "2607.26784",
-     "title": "SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution",
-     "url": "https://arxiv.org/abs/2607.26784",
-     "date": "2026-07-29"
+     "id": "2610.28630",
+     "title": "SolarRenderer: Few-Step Generative Reference Rendering",
+     "url": "https://arxiv.org/abs/2610.28630",
+     "date": "2026-10-20"
     },
     {
-     "id": "2607.14777",
-     "title": "SEED: Self-Evolving On-Policy Distillation for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2607.14777",
-     "date": "2026-07-16"
+     "id": "2609.10522",
+     "title": "Show-Harness: Just a VLM Agent Can Play Robots",
+     "url": "https://arxiv.org/abs/2609.10522",
+     "date": "2026-09-09"
     }
    ]
   },
@@ -2221,8 +2221,8 @@
    ]
   },
   {
-   "id": "yuanxing-zhang",
-   "name": "Yuanxing Zhang",
+   "id": "zhengxi-lu",
+   "name": "Zhengxi Lu",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -2231,52 +2231,52 @@
     }
    },
    "with": [
-    "Yang Shi",
-    "Shujie Li",
-    "Pengfei Wan"
+    "Yongliang Shen",
+    "Zhiyuan Yao",
+    "Jinyang Wu"
    ],
    "papers": [
     {
-     "id": "2612.10888",
-     "title": "ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies",
-     "url": "https://arxiv.org/abs/2612.10888",
-     "date": "2026-12-21"
+     "id": "2609.29444",
+     "title": "IterSynth: Rethinking Deep Search Agents via Role-Decoupled Iterative Synthesis",
+     "url": "https://arxiv.org/abs/2609.29444",
+     "date": "2026-09-24"
     },
     {
-     "id": "2612.03822",
-     "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
-     "url": "https://arxiv.org/abs/2612.03822",
-     "date": "2026-12-02"
+     "id": "2609.20784",
+     "title": "RetireOPD: Self-Retiring On-Policy Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2609.20784",
+     "date": "2026-09-17"
     },
     {
-     "id": "2611.32462",
-     "title": "MAGPIE: Agentic Multi-Reference Image Generation via Executable Scene Construction",
-     "url": "https://arxiv.org/abs/2611.32462",
-     "date": "2026-11-24"
+     "id": "2608.23318",
+     "title": "Agent-G^2: Gaussian Guidance for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.23318",
+     "date": "2026-08-24"
     },
     {
-     "id": "2611.26595",
-     "title": "Coda-DaVinci: Reimagining Video Generation with Code2Video",
-     "url": "https://arxiv.org/abs/2611.26595",
-     "date": "2026-11-19"
+     "id": "2608.06197",
+     "title": "EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.06197",
+     "date": "2026-08-06"
     },
     {
-     "id": "2611.04916",
-     "title": "Behind Video Generation: Observations and Insights on Multimodal Understanding from Kling",
-     "url": "https://arxiv.org/abs/2611.04916",
-     "date": "2026-11-03"
+     "id": "2608.05987",
+     "title": "AgentOPSD: Recursive Self-Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.05987",
+     "date": "2026-08-06"
     },
     {
-     "id": "2611.03602",
-     "title": "Reviso: Not All Visual Evidence Deserves Equal Attention in Video Captioning",
-     "url": "https://arxiv.org/abs/2611.03602",
-     "date": "2026-11-02"
+     "id": "2607.26784",
+     "title": "SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution",
+     "url": "https://arxiv.org/abs/2607.26784",
+     "date": "2026-07-29"
     },
     {
-     "id": "2607.28595",
-     "title": "Beacon: Knowing When and How to Perform Agentic Visual Reasoning",
-     "url": "https://arxiv.org/abs/2607.28595",
-     "date": "2026-07-30"
+     "id": "2607.14777",
+     "title": "SEED: Self-Evolving On-Policy Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2607.14777",
+     "date": "2026-07-16"
     }
    ]
   },
@@ -2359,8 +2359,8 @@
    ]
   },
   {
-   "id": "xiaodong-gu",
-   "name": "Xiaodong Gu",
+   "id": "feng-zhao",
+   "name": "Feng Zhao",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -2369,52 +2369,52 @@
     }
    },
    "with": [
-    "Yuling Shi",
-    "Silin Chen",
-    "Chengcheng Wan"
+    "Lin Chen",
+    "Zhen Fang",
+    "Zehui Chen"
    ],
    "papers": [
     {
-     "id": "2611.01484",
-     "title": "CrossSWE: Benchmarking Cross-Repository Joint Development for Coding Agents",
-     "url": "https://arxiv.org/abs/2611.01484",
-     "date": "2026-11-01"
+     "id": "2612.43824",
+     "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
+     "url": "https://arxiv.org/abs/2612.43824",
+     "date": "2026-12-27"
     },
     {
-     "id": "2610.21359",
-     "title": "SWE-at-Scale: Scalable Issue Synthesis from Historical Bug Fixes",
-     "url": "https://arxiv.org/abs/2610.21359",
-     "date": "2026-10-15"
+     "id": "2611.36206",
+     "title": "ReWorldBench: Evaluating Code-Based Reconstruction and Editing of Realistic 3D Scenes",
+     "url": "https://arxiv.org/abs/2611.36206",
+     "date": "2026-11-26"
     },
     {
-     "id": "2609.02783",
-     "title": "EarlyEval: Cheaper Agent Evaluation via Early Outcome Prediction",
-     "url": "https://arxiv.org/abs/2609.02783",
-     "date": "2026-09-02"
+     "id": "2610.15166",
+     "title": "ExeWorldBench: Benchmarking Code-Based Executable 3D World Modeling",
+     "url": "https://arxiv.org/abs/2610.15166",
+     "date": "2026-10-10"
     },
     {
-     "id": "2609.27891",
-     "title": "Schrödinger's Code Repository: Have LLMs Learned SWE-bench or Memorized It?",
-     "url": "https://arxiv.org/abs/2609.27891",
-     "date": "2026-08-21"
+     "id": "2610.13166",
+     "title": "Scaling Agentic Data for Long-Horizon Terminal Intelligence",
+     "url": "https://arxiv.org/abs/2610.13166",
+     "date": "2026-10-09"
     },
     {
-     "id": "2608.09802",
-     "title": "SWE-Bench ProMax: Benchmarking Agents on Large-Scale Multilingual Code Refactoring",
-     "url": "https://arxiv.org/abs/2608.09802",
-     "date": "2026-08-10"
+     "id": "2608.18580",
+     "title": "FACET: Preserving Source Intent and Executable State in Terminal Task Synthesis",
+     "url": "https://arxiv.org/abs/2608.18580",
+     "date": "2026-08-19"
     },
     {
-     "id": "2607.18213",
-     "title": "SWE-Pruner Pro: The Coder LLM Already Knows What to Prune",
-     "url": "https://arxiv.org/abs/2607.18213",
-     "date": "2026-07-20"
+     "id": "2608.03979",
+     "title": "Video-DeepResearch: Towards the Next-Generation Multimodal Deepresearch Agent",
+     "url": "https://arxiv.org/abs/2608.03979",
+     "date": "2026-08-04"
     },
     {
-     "id": "2607.11111",
-     "title": "Know Before Fix: QA-Driven Repository Knowledge Acquisition for Software Issue Resolution",
-     "url": "https://arxiv.org/abs/2607.11111",
-     "date": "2026-07-13"
+     "id": "2607.27380",
+     "title": "VideoCoCo: Code-as-CoT for Physically-Consistent Video Generation via an Agentic Dual-Engine System",
+     "url": "https://arxiv.org/abs/2607.27380",
+     "date": "2026-07-29"
     }
    ]
   },
@@ -2485,8 +2485,8 @@
    ]
   },
   {
-   "id": "yongliang-shen",
-   "name": "Yongliang Shen",
+   "id": "lin-chen",
+   "name": "Lin Chen",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -2495,51 +2495,51 @@
     }
    },
    "with": [
-    "Zhengxi Lu",
-    "Hongxing Li",
-    "Jun Xiao"
+    "Feng Zhao",
+    "Zhen Fang",
+    "Zehui Chen"
    ],
    "papers": [
     {
-     "id": "2611.08219",
-     "title": "Agent-R^2: Scaling Agents for Realistic Productivity Work via Real-Source Data Synthesis",
-     "url": "https://arxiv.org/abs/2611.08219",
-     "date": "2026-11-05"
+     "id": "2612.43824",
+     "title": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
+     "url": "https://arxiv.org/abs/2612.43824",
+     "date": "2026-12-27"
     },
     {
-     "id": "2610.12403",
-     "title": "ViSkill: Reinforcing VLM Agents with Evolving Visual-Native Skills",
-     "url": "https://arxiv.org/abs/2610.12403",
-     "date": "2026-10-08"
+     "id": "2611.36206",
+     "title": "ReWorldBench: Evaluating Code-Based Reconstruction and Editing of Realistic 3D Scenes",
+     "url": "https://arxiv.org/abs/2611.36206",
+     "date": "2026-11-26"
     },
     {
-     "id": "2609.29444",
-     "title": "IterSynth: Rethinking Deep Search Agents via Role-Decoupled Iterative Synthesis",
-     "url": "https://arxiv.org/abs/2609.29444",
-     "date": "2026-09-24"
+     "id": "2610.15166",
+     "title": "ExeWorldBench: Benchmarking Code-Based Executable 3D World Modeling",
+     "url": "https://arxiv.org/abs/2610.15166",
+     "date": "2026-10-10"
     },
     {
-     "id": "2609.20784",
-     "title": "RetireOPD: Self-Retiring On-Policy Distillation for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2609.20784",
-     "date": "2026-09-17"
+     "id": "2610.13166",
+     "title": "Scaling Agentic Data for Long-Horizon Terminal Intelligence",
+     "url": "https://arxiv.org/abs/2610.13166",
+     "date": "2026-10-09"
     },
     {
-     "id": "2608.23318",
-     "title": "Agent-G^2: Gaussian Guidance for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2608.23318",
-     "date": "2026-08-24"
+     "id": "2608.18580",
+     "title": "FACET: Preserving Source Intent and Executable State in Terminal Task Synthesis",
+     "url": "https://arxiv.org/abs/2608.18580",
+     "date": "2026-08-19"
     },
     {
-     "id": "2608.05987",
-     "title": "AgentOPSD: Recursive Self-Distillation for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2608.05987",
-     "date": "2026-08-06"
+     "id": "2608.03979",
+     "title": "Video-DeepResearch: Towards the Next-Generation Multimodal Deepresearch Agent",
+     "url": "https://arxiv.org/abs/2608.03979",
+     "date": "2026-08-04"
     },
     {
-     "id": "2607.26784",
-     "title": "SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution",
-     "url": "https://arxiv.org/abs/2607.26784",
+     "id": "2607.27380",
+     "title": "VideoCoCo: Code-as-CoT for Physically-Consistent Video Generation via an Agentic Dual-Engine System",
+     "url": "https://arxiv.org/abs/2607.27380",
      "date": "2026-07-29"
     }
    ]
@@ -2617,8 +2617,8 @@
    ]
   },
   {
-   "id": "weiwen-liu",
-   "name": "Weiwen Liu",
+   "id": "yuanxing-zhang",
+   "name": "Yuanxing Zhang",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -2627,58 +2627,58 @@
     }
    },
    "with": [
-    "Weinan Zhang",
-    "Yong Yu",
-    "Zishan Xu"
+    "Yang Shi",
+    "Shujie Li",
+    "Pengfei Wan"
    ],
    "papers": [
     {
-     "id": "2612.04946",
-     "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
-     "url": "https://arxiv.org/abs/2612.04946",
-     "date": "2026-12-03"
+     "id": "2612.10888",
+     "title": "ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies",
+     "url": "https://arxiv.org/abs/2612.10888",
+     "date": "2026-12-21"
     },
     {
-     "id": "2610.19425",
-     "title": "Evaluating Agentic Capabilities Before Post-Training: An End-to-End Approach",
-     "url": "https://arxiv.org/abs/2610.19425",
-     "date": "2026-10-14"
+     "id": "2612.03822",
+     "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
+     "url": "https://arxiv.org/abs/2612.03822",
+     "date": "2026-12-02"
     },
     {
-     "id": "2608.28695",
-     "title": "Weaving Visual Narratives: Agentic Image Bundle Composition Beyond Atomic Visual Matching",
-     "url": "https://arxiv.org/abs/2608.28695",
-     "date": "2026-08-27"
+     "id": "2611.32462",
+     "title": "MAGPIE: Agentic Multi-Reference Image Generation via Executable Scene Construction",
+     "url": "https://arxiv.org/abs/2611.32462",
+     "date": "2026-11-24"
     },
     {
-     "id": "2608.27260",
-     "title": "What Makes Good Agentic Data? An ACE Lens on Data Generation for LLM Agents",
-     "url": "https://arxiv.org/abs/2608.27260",
-     "date": "2026-08-27"
+     "id": "2611.26595",
+     "title": "Coda-DaVinci: Reimagining Video Generation with Code2Video",
+     "url": "https://arxiv.org/abs/2611.26595",
+     "date": "2026-11-19"
     },
     {
-     "id": "2608.18852",
-     "title": "SkillGate: Training In-Policy Skill Selection in Long-Horizon Agents",
-     "url": "https://arxiv.org/abs/2608.18852",
-     "date": "2026-08-19"
+     "id": "2611.04916",
+     "title": "Behind Video Generation: Observations and Insights on Multimodal Understanding from Kling",
+     "url": "https://arxiv.org/abs/2611.04916",
+     "date": "2026-11-03"
     },
     {
-     "id": "2608.06197",
-     "title": "EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2608.06197",
-     "date": "2026-08-06"
+     "id": "2611.03602",
+     "title": "Reviso: Not All Visual Evidence Deserves Equal Attention in Video Captioning",
+     "url": "https://arxiv.org/abs/2611.03602",
+     "date": "2026-11-02"
     },
     {
-     "id": "2607.26784",
-     "title": "SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution",
-     "url": "https://arxiv.org/abs/2607.26784",
-     "date": "2026-07-29"
+     "id": "2607.28595",
+     "title": "Beacon: Knowing When and How to Perform Agentic Visual Reasoning",
+     "url": "https://arxiv.org/abs/2607.28595",
+     "date": "2026-07-30"
     }
    ]
   },
   {
-   "id": "weinan-zhang",
-   "name": "Weinan Zhang",
+   "id": "xiaodong-gu",
+   "name": "Xiaodong Gu",
    "count": 7,
    "topics": {
     "agentic-ai": {
@@ -2687,106 +2687,112 @@
     }
    },
    "with": [
-    "Weiwen Liu",
-    "Yong Yu",
-    "Jianghao Lin"
+    "Yuling Shi",
+    "Silin Chen",
+    "Chengcheng Wan"
    ],
    "papers": [
     {
-     "id": "2612.04946",
-     "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
-     "url": "https://arxiv.org/abs/2612.04946",
-     "date": "2026-12-03"
+     "id": "2611.01484",
+     "title": "CrossSWE: Benchmarking Cross-Repository Joint Development for Coding Agents",
+     "url": "https://arxiv.org/abs/2611.01484",
+     "date": "2026-11-01"
     },
     {
-     "id": "2611.36327",
-     "title": "EnRealWorld: 4D World Creation as Agentic Engineering",
-     "url": "https://arxiv.org/abs/2611.36327",
-     "date": "2026-11-26"
+     "id": "2610.21359",
+     "title": "SWE-at-Scale: Scalable Issue Synthesis from Historical Bug Fixes",
+     "url": "https://arxiv.org/abs/2610.21359",
+     "date": "2026-10-15"
     },
     {
-     "id": "2610.19425",
-     "title": "Evaluating Agentic Capabilities Before Post-Training: An End-to-End Approach",
-     "url": "https://arxiv.org/abs/2610.19425",
-     "date": "2026-10-14"
+     "id": "2609.02783",
+     "title": "EarlyEval: Cheaper Agent Evaluation via Early Outcome Prediction",
+     "url": "https://arxiv.org/abs/2609.02783",
+     "date": "2026-09-02"
     },
     {
-     "id": "2608.28695",
-     "title": "Weaving Visual Narratives: Agentic Image Bundle Composition Beyond Atomic Visual Matching",
-     "url": "https://arxiv.org/abs/2608.28695",
-     "date": "2026-08-27"
+     "id": "2609.27891",
+     "title": "Schrödinger's Code Repository: Have LLMs Learned SWE-bench or Memorized It?",
+     "url": "https://arxiv.org/abs/2609.27891",
+     "date": "2026-08-21"
     },
     {
-     "id": "2608.27260",
-     "title": "What Makes Good Agentic Data? An ACE Lens on Data Generation for LLM Agents",
-     "url": "https://arxiv.org/abs/2608.27260",
-     "date": "2026-08-27"
+     "id": "2608.09802",
+     "title": "SWE-Bench ProMax: Benchmarking Agents on Large-Scale Multilingual Code Refactoring",
+     "url": "https://arxiv.org/abs/2608.09802",
+     "date": "2026-08-10"
     },
     {
-     "id": "2608.18852",
-     "title": "SkillGate: Training In-Policy Skill Selection in Long-Horizon Agents",
-     "url": "https://arxiv.org/abs/2608.18852",
-     "date": "2026-08-19"
+     "id": "2607.18213",
+     "title": "SWE-Pruner Pro: The Coder LLM Already Knows What to Prune",
+     "url": "https://arxiv.org/abs/2607.18213",
+     "date": "2026-07-20"
     },
     {
-     "id": "2608.06197",
-     "title": "EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning",
-     "url": "https://arxiv.org/abs/2608.06197",
-     "date": "2026-08-06"
+     "id": "2607.11111",
+     "title": "Know Before Fix: QA-Driven Repository Knowledge Acquisition for Software Issue Resolution",
+     "url": "https://arxiv.org/abs/2607.11111",
+     "date": "2026-07-13"
     }
    ]
   },
   {
-   "id": "lei-li",
-   "name": "Lei Li",
-   "count": 6,
+   "id": "yongliang-shen",
+   "name": "Yongliang Shen",
+   "count": 7,
    "topics": {
     "agentic-ai": {
      "rank": 19,
-     "count": 6
+     "count": 7
     }
    },
    "with": [
-    "Fuli Luo",
-    "Liang Zhao",
-    "Linghao Zhang"
+    "Zhengxi Lu",
+    "Hongxing Li",
+    "Jun Xiao"
    ],
    "papers": [
     {
-     "id": "2611.22115",
-     "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks",
-     "url": "https://arxiv.org/abs/2611.22115",
-     "date": "2026-11-17"
+     "id": "2611.08219",
+     "title": "Agent-R^2: Scaling Agents for Realistic Productivity Work via Real-Source Data Synthesis",
+     "url": "https://arxiv.org/abs/2611.08219",
+     "date": "2026-11-05"
     },
     {
-     "id": "2610.40256",
-     "title": "When Requirements Interact: Scaling Long-Horizon Coding via Interdependent Specifications",
-     "url": "https://arxiv.org/abs/2610.40256",
-     "date": "2026-10-29"
-    },
-    {
-     "id": "2610.11959",
-     "title": "MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement",
-     "url": "https://arxiv.org/abs/2610.11959",
+     "id": "2610.12403",
+     "title": "ViSkill: Reinforcing VLM Agents with Evolving Visual-Native Skills",
+     "url": "https://arxiv.org/abs/2610.12403",
      "date": "2026-10-08"
     },
     {
-     "id": "2609.32577",
-     "title": "Groupwise Agentic Grading and Advantage Redistribution for Code Agent RL",
-     "url": "https://arxiv.org/abs/2609.32577",
-     "date": "2026-09-26"
+     "id": "2609.29444",
+     "title": "IterSynth: Rethinking Deep Search Agents via Role-Decoupled Iterative Synthesis",
+     "url": "https://arxiv.org/abs/2609.29444",
+     "date": "2026-09-24"
     },
     {
-     "id": "2609.22068",
-     "title": "CodeMidas: Scaling Agentic Coding RL Environments from Code Itself",
-     "url": "https://arxiv.org/abs/2609.22068",
-     "date": "2026-09-18"
+     "id": "2609.20784",
+     "title": "RetireOPD: Self-Retiring On-Policy Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2609.20784",
+     "date": "2026-09-17"
     },
     {
-     "id": "2607.24653",
-     "title": "Kimi K3: Open Frontier Intelligence",
-     "url": "https://arxiv.org/abs/2607.24653",
-     "date": "2026-07-27"
+     "id": "2608.23318",
+     "title": "Agent-G^2: Gaussian Guidance for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.23318",
+     "date": "2026-08-24"
+    },
+    {
+     "id": "2608.05987",
+     "title": "AgentOPSD: Recursive Self-Distillation for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.05987",
+     "date": "2026-08-06"
+    },
+    {
+     "id": "2607.26784",
+     "title": "SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution",
+     "url": "https://arxiv.org/abs/2607.26784",
+     "date": "2026-07-29"
     }
    ]
   },
@@ -2875,56 +2881,62 @@
    ]
   },
   {
-   "id": "hongcheng-gao",
-   "name": "Hongcheng Gao",
-   "count": 6,
+   "id": "weiwen-liu",
+   "name": "Weiwen Liu",
+   "count": 7,
    "topics": {
     "agentic-ai": {
      "rank": 20,
-     "count": 6
+     "count": 7
     }
    },
    "with": [
-    "Jianshu Zeng",
-    "Jingjing Zhou",
-    "Bohan Zeng"
+    "Weinan Zhang",
+    "Yong Yu",
+    "Zishan Xu"
    ],
    "papers": [
     {
-     "id": "2612.11844",
-     "title": "Coding2Anything: Code as an Interface for Generation",
-     "url": "https://arxiv.org/abs/2612.11844",
-     "date": "2026-12-22"
+     "id": "2612.04946",
+     "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
+     "url": "https://arxiv.org/abs/2612.04946",
+     "date": "2026-12-03"
     },
     {
-     "id": "2611.10015",
-     "title": "Micius-Flash: Lightweight Agentic Intelligence for Engineering",
-     "url": "https://arxiv.org/abs/2611.10015",
-     "date": "2026-11-04"
+     "id": "2610.19425",
+     "title": "Evaluating Agentic Capabilities Before Post-Training: An End-to-End Approach",
+     "url": "https://arxiv.org/abs/2610.19425",
+     "date": "2026-10-14"
     },
     {
-     "id": "2610.23479",
-     "title": "HexaShell: A Thin Harness for Exploring the Limits of VLM Agents as Robot Coding Agents",
-     "url": "https://arxiv.org/abs/2610.23479",
-     "date": "2026-10-16"
+     "id": "2608.28695",
+     "title": "Weaving Visual Narratives: Agentic Image Bundle Composition Beyond Atomic Visual Matching",
+     "url": "https://arxiv.org/abs/2608.28695",
+     "date": "2026-08-27"
     },
     {
-     "id": "2609.37686",
-     "title": "EngiWorld: What Can Frontier Agents Deliver in Professional Engineering Environments?",
-     "url": "https://arxiv.org/abs/2609.37686",
-     "date": "2026-09-29"
+     "id": "2608.27260",
+     "title": "What Makes Good Agentic Data? An ACE Lens on Data Generation for LLM Agents",
+     "url": "https://arxiv.org/abs/2608.27260",
+     "date": "2026-08-27"
     },
     {
-     "id": "2609.35432",
-     "title": "Self-Evolving Coding Agents: From Digital Programs to Physical-World Intelligence",
-     "url": "https://arxiv.org/abs/2609.35432",
-     "date": "2026-09-28"
+     "id": "2608.18852",
+     "title": "SkillGate: Training In-Policy Skill Selection in Long-Horizon Agents",
+     "url": "https://arxiv.org/abs/2608.18852",
+     "date": "2026-08-19"
     },
     {
-     "id": "2607.24653",
-     "title": "Kimi K3: Open Frontier Intelligence",
-     "url": "https://arxiv.org/abs/2607.24653",
-     "date": "2026-07-27"
+     "id": "2608.06197",
+     "title": "EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2608.06197",
+     "date": "2026-08-06"
+    },
+    {
+     "id": "2607.26784",
+     "title": "SkillRise: Agentic Reinforcement Learning for Cross-Task Skill Evolution",
+     "url": "https://arxiv.org/abs/2607.26784",
+     "date": "2026-07-29"
     }
    ]
   }
