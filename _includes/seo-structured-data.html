@@ -32,7 +32,11 @@
         "@type": "Person",
         "@id": "{{ site_url }}/about-hcitexpert/#author",
         "name": {{ author_name | jsonify }},
-        "url": "{{ site_url }}/about-hcitexpert/"
+        "url": "{{ site_url }}/about-hcitexpert/"{% if page.author_profile %},
+        "jobTitle": {{ page.author_profile.role | jsonify }},
+        "description": {{ page.author_profile.bio | jsonify }},
+        "image": {{ page.author_profile.photo | absolute_url | jsonify }},
+        "sameAs": [{{ page.author_profile.linkedin | jsonify }}]{% endif %}
       }{% endif %},{% if page.license %}
       "license": {{ page.license | jsonify }},{% endif %}
       "publisher": {

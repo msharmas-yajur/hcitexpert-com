@@ -23,6 +23,14 @@
   {%- assign logo_url = '/assets/images/logo.png' | absolute_url %}
   {%- assign seo_tags = seo_tags | replace: logo_url, share_url | replace: '<meta name="twitter:card" content="summary" />', '<meta name="twitter:card" content="summary_large_image" />' %}
   {%- endif %}
+  {%- comment -%} A post with a long title can set seo_title: a shorter title for search results and browser tabs.
+  The heading on the page and the share previews keep the full title. {%- endcomment %}
+  {%- if page.seo_title %}
+  {%- assign long_title = seo_tags | split: '<title>' | last | split: '</title>' | first %}
+  {%- assign old_tag = '<title>' | append: long_title | append: '</title>' %}
+  {%- assign new_tag = page.seo_title | escape | append: ' | HCITExpert</title>' | prepend: '<title>' %}
+  {%- assign seo_tags = seo_tags | replace: old_tag, new_tag %}
+  {%- endif %}
   {{ seo_tags }}
   {%- if share_image %}
   {%- comment -%} og:image:width and the rest describe the og:image tag above them, so they come after it {%- endcomment %}
