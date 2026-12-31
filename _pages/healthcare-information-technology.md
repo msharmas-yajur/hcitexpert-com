@@ -79,6 +79,7 @@ India's national network uses FHIR. The [national guide][fhir] sets out how each
 - **[NHCX](/nhcx/):** the national exchange for insurance claims.
 - **[NABH digital health standards](/nabh-digital-health-standards/):** separate programmes for hospitals, hospital software and clinic software.
 - **[The DPDP Act](/dpdp/):** India's data protection law. Its main duties start on 13 May 2027.
+- **Ethical use of AI:** our [ethical AI framework for healthcare](/2025/10/29/framework-based-on-interoperability-principles-for-ethical-economically-sustaina/) has page guides to ICMR's guidelines and the health ministry's SAHI strategy.
 - **State laws:** some states add their own. See our article on [Maharashtra's 2026 Bill](/2026/12/28/maharashtra-clinical-establishments-bill-2026-healthcare-technology/).
 
 ## Where to start

@@ -1,14 +1,15 @@
 ---
 title: "Framework based on Interoperability Principles for Ethical & Economically Sustainable Ai in Health Systems"
 date: 2025-10-29 18:01:33 +0000
-last_modified_at: 2026-12-31 12:00:00 +0530
+last_modified_at: 2026-12-31 14:15:00 +0530
 author: Manish Sharma
-description: "A framework that sets the ethics of health AI beside its costs across four layers of interoperability: institutional, human, data and technology. Each layer explained in words, checked against WHO's six principles, with examples from India."
-keywords: "ethical AI in healthcare, economically sustainable AI, interoperability layers, WHO AI principles, responsible AI, health AI governance, SNOMED CT, LOINC, ABDM, NHCX, DPDP, India"
+seo_title: "Ethical AI Framework for Healthcare: Four Layers"
+description: "An ethical AI framework for healthcare in four layers, explained in words, with WHO's principles, ICMR's 2023 guidelines and India's SAHI strategy."
+keywords: "ethical AI framework for healthcare, ethical AI in healthcare, responsible AI in healthcare India, economically sustainable AI, AI governance in hospitals, WHO principles for AI in health, ICMR ethical guidelines for AI in healthcare, SAHI, interoperability layers, SNOMED CT, LOINC, ABDM, NHCX, DPDP Act"
 original_url: https://hcitexpert.com/2025/10/framework-based-on-interoperability-principles-for-ethical-economically-sustainable-ai-in-health-systems.html/
 categories:
   - "#DIGITALHEALTH"
-tags: [responsible AI, AI ethics, interoperability, AI governance, WHO, SNOMED CT, LOINC, FHIR, ABDM, NHCX, DPDP, India]
+tags: [responsible AI, AI ethics, interoperability, AI governance, WHO, ICMR, SAHI, SNOMED CT, LOINC, FHIR, ABDM, NHCX, DPDP, India]
 mentions:
   - name: "Report of the Knowledge Community on responsible artificial intelligence in health (WHO Regional Office for Europe, 2026)"
     description: "Report on the five-week online dialogue, October to December 2025, during which this framework was drawn up."
@@ -16,6 +17,9 @@ mentions:
   - name: "Ethics and governance of artificial intelligence for health: WHO guidance (2021)"
     description: "The guidance that sets out WHO's six principles for AI in health."
     url: "https://www.who.int/publications/i/item/9789240029200"
+  - name: "Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare (ICMR, 2023)"
+    description: "India's ethical guidelines for AI in health research and care: 10 principles, guidance for stakeholders and an ethics checklist."
+    url: "https://www.icmr.gov.in/icmrobject/custom_data/pdf/Ethical-guidelines/Ethical_Guidelines_AI_Healthcare_2023.pdf"
   - name: "Strategy for Artificial Intelligence in Healthcare for India (SAHI), Ministry of Health and Family Welfare, 2026"
     description: "India's national strategy for AI in health care: 7 principles, 5 pillars and 32 recommendations."
     url: "https://abdm.gov.in/sahi/"
@@ -23,10 +27,18 @@ mentions:
     description: "Chapter that looks at interoperability as four layers: technology, data, human and institutional."
     url: "https://rd.springer.com/chapter/10.1007/978-3-319-30370-3_2"
 faq:
+  - q: "What is ethical and economically sustainable AI in healthcare?"
+    a: "It is AI that respects and protects the people it is used on, and that a health system can also afford to run, maintain and check after the pilot ends. This framework asks for both in each of its four layers."
   - q: "What are the four layers of the framework?"
     a: "Institutional (governance and policy), human (people and process), data (semantic integrity) and technology (infrastructure and design). Each layer has an ethical side and an economic side."
   - q: "Is this a WHO framework?"
     a: "No. Manish Sharma drew it up in October 2025, during the discussions of a WHO Europe Knowledge Community. The ethical column draws on WHO's principles for AI in health. WHO has not endorsed the framework."
+  - q: "What are WHO's six principles for AI in health?"
+    a: "Protect human autonomy. Promote human well-being, safety and the public interest. Ensure transparency, explainability and intelligibility. Foster responsibility and accountability. Ensure inclusiveness and equity. Promote AI that is responsive and sustainable. WHO published them in 2021."
+  - q: "What do ICMR's ethical guidelines for AI in healthcare cover?"
+    a: "ICMR's 2023 guidelines set out 10 principles: autonomy; safety and risk minimization; trustworthiness; data privacy; accountability and liability; optimization of data quality; accessibility, equity and inclusiveness; collaboration; non-discrimination and fairness; and validity. They also cover ethics review, informed consent and governance."
+  - q: "What is SAHI, India's AI strategy for healthcare?"
+    a: "SAHI is the Strategy for Artificial Intelligence in Healthcare for India, published by the Ministry of Health and Family Welfare in February 2026. It has 7 guiding principles, 5 pillars and 32 recommendations."
   - q: "Why use interoperability layers for AI ethics?"
     a: "Health IT teams already know that systems connect well only when rules, people, data and technology line up. The framework asks for the same alignment before an AI tool is trusted and paid for over the long term."
 author_profile:
@@ -47,7 +59,7 @@ author_profile:
       years: "2020 to 2024"
 ---
 
-This framework sets the ethics of AI in health beside its economics, across four layers that are often used to describe interoperability: institutional, human, data and technology.
+This ethical AI framework for healthcare sets the ethics of AI beside its economics, across four layers that are often used to describe interoperability: institutional, human, data and technology.
 
 I came up with it in October 2025, during the discussions of the WHO Regional Office for Europe's Knowledge Community on responsible AI in health, where I took part as a volunteer contributor. The diagram has been on this blog since 29 October 2025. This article puts it into words, one layer at a time.
 
@@ -62,7 +74,7 @@ I came up with it in October 2025, during the discussions of the WHO Regional Of
 - Each layer has an ethical side and an economic side, and the framework asks for both.
 - The ethical column draws on WHO's principles for AI in health. The layers come from interoperability.
 - The idea is that an AI tool that is strong in one layer and weak in another will be hard to trust, and hard to keep paying for.
-- You can [read the WHO Europe report in this article](#read-the-two-documents), and use our page guide to India's SAHI strategy.
+- You can [read the WHO Europe report and ICMR's guidelines in this article](#read-the-documents), and use our page guides to ICMR's guidelines and India's SAHI strategy.
 
 ## Where the framework comes from
 
@@ -72,7 +84,7 @@ When we work on interoperability between healthcare systems, we look at four lay
 
 I applied the same thinking to AI. The question becomes an "interoperability of sorts" between the four layers.
 
-WHO published [the report on the discussions][kc] on 1 September 2026, about ten months after the diagram. The report does not contain this framework. I refer to it below where it helps to explain a layer, and you can [read it in full here](#read-the-two-documents). It gives the collective views of the participants and does not necessarily represent WHO's decisions or policies.
+WHO published [the report on the discussions][kc] on 1 September 2026, about ten months after the diagram. The report does not contain this framework. I refer to it below where it helps to explain a layer, and you can [read it in full here](#read-the-documents). It gives the collective views of the participants and does not necessarily represent WHO's decisions or policies.
 
 ## How to read the diagram
 
@@ -100,7 +112,8 @@ WHO's guidance asks that [humans remain in control][whonews] of health systems a
 
 **In India**
 
-- The health ministry launched [SAHI, the Strategy for AI in Healthcare for India][sahi], in February 2026. The minister described it as "a governance framework, policy compass, and national roadmap". BODH, launched with it, is a platform to test AI models on anonymised health data. The strategy asks for clear accountability, so that liability for harm can be allocated (recommendation 2, [page 36](#read-the-two-documents)).
+- The health ministry launched [SAHI, the Strategy for AI in Healthcare for India][sahi], in February 2026. The minister described it as "a governance framework, policy compass, and national roadmap". BODH, launched with it, is a platform to test AI models on anonymised health data. The strategy asks for clear accountability, so that liability for harm can be allocated (recommendation 2, [page 36](#read-the-documents)).
+- AI vendors set rules too. An earlier article looks at [what one vendor's usage policy means for clinical AI governance in India](/2026/10/15/anthropic-usage-policy-clinical-ai-governance-india/).
 - Under the DPDP Act, a hospital [stays responsible for what its data processor does][dpdpduties]. An AI vendor that handles patient data for the hospital can be one. The Act's main duties start on 13 May 2027.
 
 **Ask this:** if the tool is wrong, who answers to the patient, and is that written down?
@@ -123,7 +136,7 @@ On the economic side, a hospital whose own staff can check a tool and spot a dro
 
 **In India**
 
-[ICMR's 2023 ethical guidelines][icmr] for AI in health ask for a human in the loop, proper training of healthcare providers and telling the patient that AI is being used. SAHI asks that AI tools sit inside existing workflows without adding to the burden on staff (recommendation 21, [page 37](#read-the-two-documents)).
+[ICMR's 2023 ethical guidelines][icmr] for AI in health ask for a human in the loop ([page 22](#read-the-documents)), proper training of healthcare providers (page 36) and telling the patient that AI is being used (page 38). SAHI asks that AI tools sit inside existing workflows without adding to the burden on staff (recommendation 21, [page 37](#read-the-documents)).
 
 **Ask this:** does the person who signs off the result have the time, the training and the authority to say no to it?
 
@@ -147,7 +160,7 @@ The savings come from the same work. Once the data is coded, the next AI tool sh
 
 - SNOMED CT is [free to use within India][nrces], though you still need a licence. LOINC is free of charge too, under its own terms.
 - The [national FHIR guide][fhirguide] covers both health records on ABDM and claims on NHCX. So clean, coded data in a hospital can serve care, claims and AI.
-- SAHI wants ABDM-aligned standards adopted across public and private care, in line with HL7 FHIR, SNOMED CT, LOINC and DICOM ([page 23](#read-the-two-documents)).
+- SAHI wants ABDM-aligned standards adopted across public and private care, in line with HL7 FHIR, SNOMED CT, LOINC and DICOM ([page 23](#read-the-documents)).
 - When a hospital uses a patient's data to make a decision about them, the DPDP Act wants it to be [complete, accurate and consistent][dpdpduties].
 
 **Ask this:** if we replace this tool next year, can the next one use the same data?
@@ -232,7 +245,7 @@ Three points from [the report][kc] go well with the framework. They are the part
 4. Give each box an owner by name.
 5. Look at it again when the model, the vendor or the contract changes.
 
-## Read the two documents
+## Read the documents
 
 ### 1. The WHO Europe report
 
@@ -261,7 +274,36 @@ The Strategy for Artificial Intelligence in Healthcare for India was published b
 
 The 7 principles are on pages 12 and 13, and all the recommendations are on pages 36 to 38. These are printed page numbers too: printed page 17 is page 31 of the PDF.
 
+### 3. India's ethical guidelines: ICMR
+
+The Indian Council of Medical Research released its Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare in March 2023. They set out 10 ethical principles for AI in health. Printed page 11 is page 24 in this reader.
+
+{::nomarkdown}
+{% include pdf-reader.html src="/assets/documents/icmr-ethical-guidelines-ai-healthcare-2023.pdf" title="Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare" pages="78" foot="Source: Indian Council of Medical Research, <a href='https://www.icmr.gov.in/icmrobject/custom_data/pdf/Ethical-guidelines/Ethical_Guidelines_AI_Healthcare_2023.pdf' target='_blank' rel='noopener'>Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare</a>, New Delhi, 2023. &copy; Indian Council of Medical Research. Shared under <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC BY 4.0</a> in <a href='https://zenodo.org/record/8262489' target='_blank' rel='noopener'>its Zenodo record</a>. We compressed the file by turning the decorative page backgrounds into pictures. The text is unchanged. ICMR does not endorse this blog or the framework." %}
+{:/nomarkdown}
+
+The matching of pages to layers is ours.
+
+<div class="table-scroll" markdown="1">
+
+| Layer | Where to read in ICMR's guidelines | What you will find |
+| --- | --- | --- |
+| Institutional | Pages 21 to 23, and pages 47 and 48 | Who is responsible when AI causes harm, audits, and how health AI is regulated in India |
+| Human | Pages 11 and 12, and pages 36 to 39 | The patient's right to refuse, a human in the loop, training, and telling patients that AI was used |
+| Data | Pages 18 to 21, and pages 23 to 25 | Privacy, consent, data that represents the population, and checks for bias |
+| Technology | Pages 16 to 18, page 27, and pages 34 to 36 | Results that can be explained, software that works across platforms, and validation |
+
+</div>
+
+The 10 principles are on pages 11 to 30, and an ethics checklist starts on page 49. The guidelines touch the economic column too: page 39 asks for information on cost effectiveness and operational cost when it is available.
+
+The guidelines are older than the DPDP Act of August 2023, so page 19 describes earlier law. For the current law, see [our DPDP guide for healthcare](/dpdp/).
+
 ## Common questions
+
+### What is ethical and economically sustainable AI in healthcare?
+
+It is AI that respects and protects the people it is used on, and that a health system can also afford to run, maintain and check after the pilot ends. This framework asks for both in each of its four layers.
 
 ### What are the four layers of the framework?
 
@@ -270,6 +312,18 @@ Institutional (governance and policy), human (people and process), data (semanti
 ### Is this a WHO framework?
 
 No. Manish Sharma drew it up in October 2025, during the discussions of a WHO Europe Knowledge Community. The ethical column draws on WHO's principles for AI in health. WHO has not endorsed the framework.
+
+### What are WHO's six principles for AI in health?
+
+Protect human autonomy. Promote human well-being, safety and the public interest. Ensure transparency, explainability and intelligibility. Foster responsibility and accountability. Ensure inclusiveness and equity. Promote AI that is responsive and sustainable. WHO published them in 2021.
+
+### What do ICMR's ethical guidelines for AI in healthcare cover?
+
+ICMR's 2023 guidelines set out 10 principles: autonomy; safety and risk minimization; trustworthiness; data privacy; accountability and liability; optimization of data quality; accessibility, equity and inclusiveness; collaboration; non-discrimination and fairness; and validity. They also cover ethics review, informed consent and governance.
+
+### What is SAHI, India's AI strategy for healthcare?
+
+SAHI is the Strategy for Artificial Intelligence in Healthcare for India, published by the Ministry of Health and Family Welfare in February 2026. It has 7 guiding principles, 5 pillars and 32 recommendations.
 
 ### Why use interoperability layers for AI ethics?
 
