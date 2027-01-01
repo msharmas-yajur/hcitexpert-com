@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-31T09:41:49Z",
+ "updated": "2027-01-01T09:59:40Z",
  "counts": {
-  "healthcare-ai": 15,
+  "healthcare-ai": 14,
   "healthcare-agents": 30,
   "agentic-ai": 30,
   "revenue-cycle": 30
@@ -81,8 +81,7 @@
    "stars": null,
    "upvotes": 120,
    "topics": {
-    "healthcare-agents": 1,
-    "agentic-ai": 18
+    "healthcare-agents": 1
    },
    "best": 1,
    "people": [],
@@ -124,7 +123,7 @@
    "url": "https://arxiv.org/abs/2612.41291",
    "pdf": "https://arxiv.org/pdf/2612.41291",
    "code": "https://github.com/suyoumo/3DGameAgentBench",
-   "stars": 90,
+   "stars": 105,
    "upvotes": 259,
    "topics": {
     "agentic-ai": 1
@@ -196,20 +195,22 @@
    ]
   },
   {
-   "id": "2611.21218",
-   "title": "InclusionMed: Benchmarking AI for Inclusive Healthcare",
+   "id": "2612.40391",
+   "title": "From Model Performance to Clinical Value in Medical Artificial Intelligence",
    "authors": [
-    "The InclusionMed Collaboration"
+    "Yaowei Guo",
+    "Wen Jun Lee",
+    "Ziyang Zhang"
    ],
-   "author_count": 1,
+   "author_count": 4,
    "org": null,
-   "date": "2026-11-16",
+   "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.21218",
-   "pdf": "https://arxiv.org/pdf/2611.21218",
-   "code": "https://github.com/panuvi/inclusionmed",
-   "stars": 82,
-   "upvotes": 107,
+   "url": "https://arxiv.org/abs/2612.40391",
+   "pdf": "https://arxiv.org/pdf/2612.40391",
+   "code": null,
+   "stars": null,
+   "upvotes": 0,
    "topics": {
     "healthcare-ai": 2
    },
@@ -218,23 +219,11 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Advancing medical AI for inclusive healthcare requires evaluation across diverse healthcare roles, tasks, and care settings, but benchmark coverage remains uneven."
+     "text": "Medical artificial intelligence encompasses predictive, generative, agentic, embodied, and drug-discovery systems with distinct outputs and clinical implications."
     },
     {
      "label": "Approach",
-     "text": "We introduce InclusionMed, an open medical AI evaluation initiative for inclusive healthcare. The InclusionMed Atlas organizes benchmarks across three healthcare roles and three AI capabilities. For the first release, we selected four public benchmarks from 388 candidates through structured audits and independent reproduction."
-    },
-    {
-     "label": "Approach",
-     "text": "With InclusionMed-DxFiles, our private diagnostic reasoning benchmark, the Atlas contains five benchmarks covering three of its nine role-capability cells. We evaluated frontier large language models on the Atlas and aggregated their results into the InclusionMed Index, with overall scores ranging from 17.5 to 49.1 out of 100."
-    },
-    {
-     "label": "Approach",
-     "text": "The Index also reports scores by healthcare role and AI capability, showing that a model's rank varied with the role or capability considered. A within-benchmark analysis using task-level tags showed that the ten highest-ranked models in the Index all scored higher on patient communication than on clinical decision-making. Models with similar Index scores also differed substantially in estimated inference cost."
-    },
-    {
-     "label": "Findings",
-     "text": "These findings highlight the need for evaluation covering more diverse healthcare needs and for context-specific model selection. Through open collaboration and community contributions, InclusionMed seeks to ensure that diverse healthcare needs worldwide shape how medical AI progress is defined and measured."
+     "text": "We propose a claim-matched evaluation framework linking AI outputs and intended uses to five evidence dimensions: technical validity, external validity, workflow validity, clinical or experimental utility, and lifecycle validity. By distinguishing benchmark performance from real-world value, this framework provides a unified approach to evaluating clinical translation across diverse medical AI systems."
     }
    ]
   },
@@ -306,8 +295,8 @@
    "url": "https://arxiv.org/abs/2612.39766",
    "pdf": "https://arxiv.org/pdf/2612.39766",
    "code": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-   "stars": 1260,
-   "upvotes": 245,
+   "stars": 1261,
+   "upvotes": 246,
    "topics": {
     "agentic-ai": 2
    },
@@ -391,19 +380,19 @@
    ]
   },
   {
-   "id": "2612.40391",
-   "title": "From Model Performance to Clinical Value in Medical Artificial Intelligence",
+   "id": "2612.44412",
+   "title": "MedGlocal-Bench: Evaluating LLM Adaptation to Chinese and International Healthcare Standards Across Languages",
    "authors": [
-    "Yaowei Guo",
-    "Wen Jun Lee",
-    "Ziyang Zhang"
+    "Gaoyang Zhang",
+    "Xue Jiang",
+    "Song Liu"
    ],
-   "author_count": 4,
+   "author_count": 10,
    "org": null,
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.40391",
-   "pdf": "https://arxiv.org/pdf/2612.40391",
+   "url": "https://arxiv.org/abs/2612.44412",
+   "pdf": "https://arxiv.org/pdf/2612.44412",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -415,11 +404,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Medical artificial intelligence encompasses predictive, generative, agentic, embodied, and drug-discovery systems with distinct outputs and clinical implications."
+     "text": "Healthcare standards vary across jurisdictions, and the same clinical case may warrant different decisions depending on where care is delivered. This poses a challenge for large language models (LLMs) serving users across regions, particularly when the language of a medical query does not reflect the patient's place of care."
     },
     {
      "label": "Approach",
-     "text": "We propose a claim-matched evaluation framework linking AI outputs and intended uses to five evidence dimensions: technical validity, external validity, workflow validity, clinical or experimental utility, and lifecycle validity. By distinguishing benchmark performance from real-world value, this framework provides a unified approach to evaluating clinical translation across diverse medical AI systems."
+     "text": "We introduce MedGlocal-Bench, a Chinese-English benchmark for global-local adaptation in medical AI. Developed in collaboration with eight practicing physicians from Grade A tertiary hospitals, it comprises 983 scenarios across seven healthcare domains. Our Clause-Aligned Paired Evaluation (CAPE) framework aligns guideline clauses supporting different decisions for the same case."
+    },
+    {
+     "label": "Approach",
+     "text": "By independently varying the place of care and query language without naming a guideline, CAPE pairs responses to assess adaptation to regional standards and cross-lingual consistency."
+    },
+    {
+     "label": "Findings",
+     "text": "Our experiments revealed a mean adaptation score of only 48% across 13 models, alongside consistently lower adherence to Chinese standards. Asking in Chinese shifted models' default preferences toward Chinese standards but rarely improved adherence to them significantly."
     }
    ]
   },
@@ -481,7 +478,7 @@
    "url": "https://arxiv.org/abs/2612.41450",
    "pdf": "https://arxiv.org/pdf/2612.41450",
    "code": "https://github.com/AgentExams/RSIBench",
-   "stars": 118,
+   "stars": 138,
    "upvotes": 204,
    "topics": {
     "agentic-ai": 3
@@ -516,19 +513,19 @@
    ]
   },
   {
-   "id": "2612.45895",
-   "title": "ClaimPilot: An Agentic System for Auditable Healthcare Claims Anomaly Investigation",
+   "id": "MED-43226289",
+   "title": "Benchmark for evaluating large language models in rheumatoid arthritis prior authorization: PA-RA-Bench",
    "authors": [
-    "Xiangyu Wen",
-    "Xuchen Li",
-    "Ronald Hagan"
+    "Yoon AH",
+    "Christ B",
+    "Oelofsen M"
    ],
-   "author_count": 5,
+   "author_count": 10,
    "org": null,
-   "date": "2026-12-29",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.45895",
-   "pdf": "https://arxiv.org/pdf/2612.45895",
+   "date": "2027-01-01",
+   "source": "Journal of managed care & specialty pharmacy",
+   "url": "https://doi.org/10.18553/jmcp.2027.33.1.19",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -537,39 +534,22 @@
    },
    "best": 3,
    "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Healthcare claims fraud detection seeks to identify suspicious billing and prevent fraudulent payments. Graph-based methods capture relationships among healthcare entities, but anomaly scores alone do not provide interactive explanations, integrate billing statistics, time series, and policy text, or reveal recurring fraud patterns."
-    },
-    {
-     "label": "Approach",
-     "text": "We present ClaimPilot, an agentic system for auditable investigation of anomalous Medicare claims. The system builds a heterogeneous claims graph from public synthetic Medicare records and applies AHEAD and GAD-NR to identify anomalous entities. A large language model (LLM) agent coordinates four local explanation tools: detector attribution, statistical analysis, temporal analysis, and policy pattern mapping."
-    },
-    {
-     "label": "Approach",
-     "text": "Global concept rules summarize recurring detector behavior, while cross-view analysis checks whether complementary evidence supports a finding or suggests a legitimate explanation. Through natural-language conversations, domain experts can inspect supporting records and visualizations, test alternative explanations, and refine the investigation across multiple rounds."
-    },
-    {
-     "label": "Findings",
-     "text": "ClaimPilot assembles the findings into evidence-linked reports that help experts interpret anomalies and select claims for further review."
-    }
-   ]
+   "slides": []
   },
   {
-   "id": "2612.44412",
-   "title": "MedGlocal-Bench: Evaluating LLM Adaptation to Chinese and International Healthcare Standards Across Languages",
+   "id": "2612.29898",
+   "title": "Fair-LoRA: A Unified LoRA Framework for Fairness-Aware Medical Vision-Language Model Fine-Tuning",
    "authors": [
-    "Gaoyang Zhang",
-    "Xue Jiang",
-    "Song Liu"
+    "Zijian Gu",
+    "Yuxi Liu",
+    "Zhenhao Zhang"
    ],
-   "author_count": 10,
+   "author_count": 7,
    "org": null,
-   "date": "2026-12-28",
+   "date": "2026-12-18",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.44412",
-   "pdf": "https://arxiv.org/pdf/2612.44412",
+   "url": "https://arxiv.org/abs/2612.29898",
+   "pdf": "https://arxiv.org/pdf/2612.29898",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -581,19 +561,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Healthcare standards vary across jurisdictions, and the same clinical case may warrant different decisions depending on where care is delivered. This poses a challenge for large language models (LLMs) serving users across regions, particularly when the language of a medical query does not reflect the patient's place of care."
+     "text": "Vision-language models (VLMs) show strong promise for medical diagnosis, yet fine-tuning on demographically imbalanced clinical datasets can amplify performance disparities across patient subgroups. Moreover, many existing fairness interventions rely on full-model fine-tuning, which is often impractical for billion-parameter foundation models."
     },
     {
      "label": "Approach",
-     "text": "We introduce MedGlocal-Bench, a Chinese-English benchmark for global-local adaptation in medical AI. Developed in collaboration with eight practicing physicians from Grade A tertiary hospitals, it comprises 983 scenarios across seven healthcare domains. Our Clause-Aligned Paired Evaluation (CAPE) framework aligns guideline clauses supporting different decisions for the same case."
+     "text": "We propose Fair-LoRA, a unified framework that incorporates multiple fairness objectives through Low-Rank Adaptation (LoRA), including group-aware reweighting (GroupDRO-LoRA), fairness regularization (FR-LoRA), and a hybrid strategy that combines both (HF-LoRA)."
     },
     {
      "label": "Approach",
-     "text": "By independently varying the place of care and query language without naming a guideline, CAPE pairs responses to assess adaptation to regional standards and cross-lingual consistency."
+     "text": "Building on our preliminary work, we use soft accuracy, a differentiable approximation of subgroup accuracy, to enable gradient-based optimization of fairness regularizers based on subgroup accuracy gaps."
     },
     {
      "label": "Findings",
-     "text": "Our experiments revealed a mean adaptation score of only 48% across 13 models, alongside consistently lower adherence to Chinese standards. Asking in Chinese shifted models' default preferences toward Chinese standards but rarely improved adherence to them significantly."
+     "text": "Experiments on glaucoma detection across ethnicity groups and cardiomegaly detection across race groups show that Fair-LoRA reduces subgroup accuracy gaps while updating less than 0.5% of model parameters. These results suggest that parameter efficiency and fairness are compatible, supporting the practical deployment of fair medical AI systems in resource-constrained clinical settings."
     }
    ]
   },
@@ -666,7 +646,7 @@
    "pdf": "https://arxiv.org/pdf/2612.37536",
    "code": null,
    "stars": null,
-   "upvotes": 230,
+   "upvotes": 231,
    "topics": {
     "agentic-ai": 4
    },
@@ -700,19 +680,19 @@
    ]
   },
   {
-   "id": "2612.47470",
-   "title": "Scalable Quantum Feature Mapping for Predictive Analytics and Risk Intelligence in Healthcare",
+   "id": "2612.45895",
+   "title": "ClaimPilot: An Agentic System for Auditable Healthcare Claims Anomaly Investigation",
    "authors": [
-    "Arthur Guilherme da Frota Brito Machado",
-    "Rafael S. do Carmo",
-    "Eduardo Balbino de Andrade"
+    "Xiangyu Wen",
+    "Xuchen Li",
+    "Ronald Hagan"
    ],
-   "author_count": 6,
+   "author_count": 5,
    "org": null,
    "date": "2026-12-29",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.47470",
-   "pdf": "https://arxiv.org/pdf/2612.47470",
+   "url": "https://arxiv.org/abs/2612.45895",
+   "pdf": "https://arxiv.org/pdf/2612.45895",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -723,41 +703,37 @@
    "people": [],
    "slides": [
     {
-     "label": "Approach",
-     "text": "We investigate a Heisenberg projected quantum feature map (PQFM) for healthcare predictive analytics using two Brazilian datasets: chemotherapy authorizations (SIA-SUS) and health insurance claim denials (ANS). To enable scalable feature extraction, we extend the previously developed Python library pqfmlib by incorporating a TileLang backend alongside the existing Qiskit and CUDA-Q implementations."
+     "label": "Background",
+     "text": "Healthcare claims fraud detection seeks to identify suspicious billing and prevent fraudulent payments. Graph-based methods capture relationships among healthcare entities, but anomaly scores alone do not provide interactive explanations, integrate billing statistics, time series, and policy text, or reveal recurring fraud patterns."
     },
     {
      "label": "Approach",
-     "text": "On a Colab A100, TileLang extracted features for ten fixed inputs in 3.4 ms on SIA-SUS and 4.3-4.4 ms on ANS. On the same local circuits, it was 14.6-16.7× faster than Qiskit Aer and 35.8-39.1× faster than CUDA-Q. We compare quantum and principal component analysis (PCA)-based feature engineering, employing SHAP-based feature selection to maintain a fixed number of predictors."
+     "text": "We present ClaimPilot, an agentic system for auditable investigation of anomalous Medicare claims. The system builds a heterogeneous claims graph from public synthetic Medicare records and applies AHEAD and GAD-NR to identify anomalous entities. A large language model (LLM) agent coordinates four local explanation tools: detector attribution, statistical analysis, temporal analysis, and policy pattern mapping."
     },
     {
      "label": "Approach",
-     "text": "Five classifiers are evaluated over ten consecutive test semesters."
+     "text": "Global concept rules summarize recurring detector behavior, while cross-view analysis checks whether complementary evidence supports a finding or suggests a legitimate explanation. Through natural-language conversations, domain experts can inspect supporting records and visualizations, test alternative explanations, and refine the investigation across multiple rounds."
     },
     {
      "label": "Findings",
-     "text": "On SIA-SUS, the PCA-based approach outperforms the Heisenberg PQFM across four of the five classifiers, despite modest improvements of the latter over conventional classical models in some cases. On ANS, neither feature engineering approach surpasses the conventional classical baseline for four of the five classifiers."
-    },
-    {
-     "label": "Findings",
-     "text": "These findings highlight the importance of classical feature engineering controls for reliably assessing the predictive benefits of quantum feature maps in healthcare applications."
+     "text": "ClaimPilot assembles the findings into evidence-linked reports that help experts interpret anomalies and select claims for further review."
     }
    ]
   },
   {
-   "id": "2612.29898",
-   "title": "Fair-LoRA: A Unified LoRA Framework for Fairness-Aware Medical Vision-Language Model Fine-Tuning",
+   "id": "2612.27710",
+   "title": "Do LLM Judges Agree With Experts? An LLM-as-a-Judge Audit of Medical AI Agent Benchmarks",
    "authors": [
-    "Zijian Gu",
-    "Yuxi Liu",
-    "Zhenhao Zhang"
+    "Rohith Reddy Bellibatlu",
+    "Manpreet Singh",
+    "Rahul Joshi"
    ],
-   "author_count": 7,
+   "author_count": 3,
    "org": null,
-   "date": "2026-12-18",
+   "date": "2026-12-17",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.29898",
-   "pdf": "https://arxiv.org/pdf/2612.29898",
+   "url": "https://arxiv.org/abs/2612.27710",
+   "pdf": "https://arxiv.org/pdf/2612.27710",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -769,19 +745,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Vision-language models (VLMs) show strong promise for medical diagnosis, yet fine-tuning on demographically imbalanced clinical datasets can amplify performance disparities across patient subgroups. Moreover, many existing fairness interventions rely on full-model fine-tuning, which is often impractical for billion-parameter foundation models."
+     "text": "Language-model coders that score research documentation are often validated against a few human labels."
     },
     {
      "label": "Approach",
-     "text": "We propose Fair-LoRA, a unified framework that incorporates multiple fairness objectives through Low-Rank Adaptation (LoRA), including group-aware reweighting (GroupDRO-LoRA), fairness regularization (FR-LoRA), and a hybrid strategy that combines both (HF-LoRA)."
+     "text": "We ask whether agreement between two coders is matched by agreement with expert assessments. Two coders from different model families scored 44 action-taking clinical agent benchmarks on MedAgentCheck, a 25-item checklist with eleven agent items. Each benchmark-item pair (a cell) took the lower of the two coders' levels, the resolved level, and a level counted only if its quotation was found in the benchmark's documents."
     },
     {
      "label": "Approach",
-     "text": "Building on our preliminary work, we use soft accuracy, a differentiable approximation of subgroup accuracy, to enable gradient-based optimization of fairness regularizers based on subgroup accuracy gaps."
+     "text": "On cells that experts had labelled for two published instruments, mostly for non-medical benchmarks, the coders agreed with each other (kappa 0.71 on ABC, weighted kappa 0.76 on BetterBench) more than with the experts (0.25 to 0.29 and 0.45 to 0.52). The coders shared one packet of documents, prompt and item wording, which the experts did not, so this post hoc comparison cannot show which labels are correct."
     },
     {
-     "label": "Findings",
-     "text": "Experiments on glaucoma detection across ethnicity groups and cardiomegaly detection across race groups show that Fair-LoRA reduces subgroup accuracy gaps while updating less than 0.5% of model parameters. These results suggest that parameter efficiency and fairness are compatible, supporting the practical deployment of fair medical AI systems in resource-constrained clinical settings."
+     "label": "Approach",
+     "text": "The agent items have no expert labels. On 13 static benchmarks, where any credit for six agent items is false, the resolved rule with a substitute second coder credited 13 of 78 cells (16.7 percent), and 5 of 65 (7.7 percent) without one item credited on dataset provenance, an exclusion made post hoc."
+    },
+    {
+     "label": "Approach",
+     "text": "Under two scoring rules, 60 to 75 percent of the cells of agent items A1 to A10 were at least partly reported and 5 to 12 percent fully. MedAgentCheck is exploratory; its screening utility is not established. Audits that use language-model coders should report agreement with an external reference."
     }
    ]
   },
@@ -846,7 +826,7 @@
    "pdf": "https://arxiv.org/pdf/2612.34628",
    "code": null,
    "stars": null,
-   "upvotes": 214,
+   "upvotes": 215,
    "topics": {
     "agentic-ai": 5
    },
@@ -880,19 +860,19 @@
    ]
   },
   {
-   "id": "2611.09423",
-   "title": "Agentic AI for Healthcare Claim Denial Analysis: A Policy-Grounded Framework for Privacy Preservation",
+   "id": "2612.47470",
+   "title": "Scalable Quantum Feature Mapping for Predictive Analytics and Risk Intelligence in Healthcare",
    "authors": [
-    "Sofia Campos",
-    "Carlos Martins",
-    "Pedro Pires"
+    "Arthur Guilherme da Frota Brito Machado",
+    "Rafael S. do Carmo",
+    "Eduardo Balbino de Andrade"
    ],
    "author_count": 6,
    "org": null,
-   "date": "2026-11-06",
+   "date": "2026-12-29",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.09423",
-   "pdf": "https://arxiv.org/pdf/2611.09423",
+   "url": "https://arxiv.org/abs/2612.47470",
+   "pdf": "https://arxiv.org/pdf/2612.47470",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -903,65 +883,24 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "In the healthcare sector, claim denials impose significant financial and administrative burdens, emphasizing the need for automated and trustworthy decision-support systems."
+     "label": "Approach",
+     "text": "We investigate a Heisenberg projected quantum feature map (PQFM) for healthcare predictive analytics using two Brazilian datasets: chemotherapy authorizations (SIA-SUS) and health insurance claim denials (ANS). To enable scalable feature extraction, we extend the previously developed Python library pqfmlib by incorporating a TileLang backend alongside the existing Qiskit and CUDA-Q implementations."
     },
     {
      "label": "Approach",
-     "text": "This paper proposes a modular Agentic Artificial Intelligence (AI) framework for healthcare claim denial analysis, integrating specialized agents for denial risk prediction, risk factor identification, diagnosis-procedure-medication code relationship analysis, and counterfactual analysis."
+     "text": "On a Colab A100, TileLang extracted features for ten fixed inputs in 3.4 ms on SIA-SUS and 4.3-4.4 ms on ANS. On the same local circuits, it was 14.6-16.7× faster than Qiskit Aer and 35.8-39.1× faster than CUDA-Q. We compare quantum and principal component analysis (PCA)-based feature engineering, employing SHAP-based feature selection to maintain a fixed number of predictors."
     },
     {
      "label": "Approach",
-     "text": "The framework integrates predictive analytics, graph-based learning, a Hybrid Contextual Retrieval-Augmented Generation (RAG) pipeline grounded in healthcare policy documents, and a dedicated HIPAA Compliance Agent to support privacy protection."
+     "text": "Five classifiers are evaluated over ten consecutive test semesters."
     },
     {
      "label": "Findings",
-     "text": "Evaluated on a synthetic healthcare claims dataset, the framework achieved 98% traceability of reported numerical findings, validated 214 of 216 policy citations, and removed all 280 identified sensitive identifiers without modifying the underlying analysis. These findings pave the way for further research into Agentic AI as a framework for explainable, policy-aware, and privacy-preserving healthcare claim denial management."
-    }
-   ]
-  },
-  {
-   "id": "2612.27710",
-   "title": "Do LLM Judges Agree With Experts? An LLM-as-a-Judge Audit of Medical AI Agent Benchmarks",
-   "authors": [
-    "Rohith Reddy Bellibatlu",
-    "Manpreet Singh",
-    "Rahul Joshi"
-   ],
-   "author_count": 3,
-   "org": null,
-   "date": "2026-12-17",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.27710",
-   "pdf": "https://arxiv.org/pdf/2612.27710",
-   "code": null,
-   "stars": null,
-   "upvotes": 0,
-   "topics": {
-    "healthcare-ai": 6
-   },
-   "best": 6,
-   "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Language-model coders that score research documentation are often validated against a few human labels."
+     "text": "On SIA-SUS, the PCA-based approach outperforms the Heisenberg PQFM across four of the five classifiers, despite modest improvements of the latter over conventional classical models in some cases. On ANS, neither feature engineering approach surpasses the conventional classical baseline for four of the five classifiers."
     },
     {
-     "label": "Approach",
-     "text": "We ask whether agreement between two coders is matched by agreement with expert assessments. Two coders from different model families scored 44 action-taking clinical agent benchmarks on MedAgentCheck, a 25-item checklist with eleven agent items. Each benchmark-item pair (a cell) took the lower of the two coders' levels, the resolved level, and a level counted only if its quotation was found in the benchmark's documents."
-    },
-    {
-     "label": "Approach",
-     "text": "On cells that experts had labelled for two published instruments, mostly for non-medical benchmarks, the coders agreed with each other (kappa 0.71 on ABC, weighted kappa 0.76 on BetterBench) more than with the experts (0.25 to 0.29 and 0.45 to 0.52). The coders shared one packet of documents, prompt and item wording, which the experts did not, so this post hoc comparison cannot show which labels are correct."
-    },
-    {
-     "label": "Approach",
-     "text": "The agent items have no expert labels. On 13 static benchmarks, where any credit for six agent items is false, the resolved rule with a substitute second coder credited 13 of 78 cells (16.7 percent), and 5 of 65 (7.7 percent) without one item credited on dataset provenance, an exclusion made post hoc."
-    },
-    {
-     "label": "Approach",
-     "text": "Under two scoring rules, 60 to 75 percent of the cells of agent items A1 to A10 were at least partly reported and 5 to 12 percent fully. MedAgentCheck is exploratory; its screening utility is not established. Audits that use language-model coders should report agreement with an external reference."
+     "label": "Findings",
+     "text": "These findings highlight the importance of classical feature engineering controls for reliably assessing the predictive benefits of quantum feature maps in healthcare applications."
     }
    ]
   },
@@ -983,7 +922,7 @@
    "stars": null,
    "upvotes": 0,
    "topics": {
-    "healthcare-ai": 7,
+    "healthcare-ai": 6,
     "healthcare-agents": 6
    },
    "best": 6,
@@ -1100,7 +1039,7 @@
    "pdf": "https://arxiv.org/pdf/2612.44245",
    "code": "https://github.com/Xxxxxsun/weight-space-programming",
    "stars": 6,
-   "upvotes": 90,
+   "upvotes": 91,
    "topics": {
     "agentic-ai": 6
    },
@@ -1122,17 +1061,19 @@
    ]
   },
   {
-   "id": "2611.30218",
-   "title": "Ontology-Compiled Clinical State Fields: Bidirectional Diffusion Encoding for Retraining-Free Medical Coding Across Standards and Languages",
+   "id": "2611.09423",
+   "title": "Agentic AI for Healthcare Claim Denial Analysis: A Policy-Grounded Framework for Privacy Preservation",
    "authors": [
-    "Zeqiang Wang"
+    "Sofia Campos",
+    "Carlos Martins",
+    "Pedro Pires"
    ],
-   "author_count": 1,
+   "author_count": 6,
    "org": null,
-   "date": "2026-11-23",
+   "date": "2026-11-06",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.30218",
-   "pdf": "https://arxiv.org/pdf/2611.30218",
+   "url": "https://arxiv.org/abs/2611.09423",
+   "pdf": "https://arxiv.org/pdf/2611.09423",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1143,16 +1084,86 @@
    "people": [],
    "slides": [
     {
-     "label": "Abstract",
-     "text": "Clinical vocabularies evolve continually, yet privacy rules block exporting notes for retraining. We separated note reading from ontology indexing so one local model adapts to any codebook without target labels. Ontology-Compiled 2D Clinical State Fields (OCSF) pair a bidirectional diffusion encoder and vocabulary-free decoder with offline CPU deconvolution."
+     "label": "Background",
+     "text": "In the healthcare sector, claim denials impose significant financial and administrative burdens, emphasizing the need for automated and trustworthy decision-support systems."
     },
     {
-     "label": "Abstract",
-     "text": "Trained solely on English MIMIC-IV ICD-9 notes, OCSF was evaluated zero-training across five unseen ontologies in four languages and against a local 36B LLM. OCSF surpassed a matched closed-vocabulary classifier in domain and transferred across all five targets on CPU in seconds with zero invalid codes, delivering 3.2-5.8x higher ICD-10 F1 at 15-67x lower batched latency than the 36B LLM."
+     "label": "Approach",
+     "text": "This paper proposes a modular Agentic Artificial Intelligence (AI) framework for healthcare claim denial analysis, integrating specialized agents for denial risk prediction, risk factor identification, diagnosis-procedure-medication code relationship analysis, and counterfactual analysis."
     },
     {
-     "label": "Abstract",
-     "text": "Multi-channel partitioning, self-normalized deconvolution, and bidirectional encoding support on-premise computer-assisted coding, turning clinical coding into retraining-free ontology compilation."
+     "label": "Approach",
+     "text": "The framework integrates predictive analytics, graph-based learning, a Hybrid Contextual Retrieval-Augmented Generation (RAG) pipeline grounded in healthcare policy documents, and a dedicated HIPAA Compliance Agent to support privacy protection."
+    },
+    {
+     "label": "Findings",
+     "text": "Evaluated on a synthetic healthcare claims dataset, the framework achieved 98% traceability of reported numerical findings, validated 214 of 216 policy citations, and removed all 280 identified sensitive identifiers without modifying the underlying analysis. These findings pave the way for further research into Agentic AI as a framework for explainable, policy-aware, and privacy-preserving healthcare claim denial management."
+    }
+   ]
+  },
+  {
+   "id": "2612.12392",
+   "title": "Measuring What Matters: Introducing LLM-as-a-Judge Metrics for Ambient Medical AI Scribe",
+   "authors": [
+    "Trung-Hieu Hoang",
+    "Ernest Lim",
+    "Matthew Thompson"
+   ],
+   "author_count": 14,
+   "org": null,
+   "date": "2026-12-08",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.12392",
+   "pdf": "https://arxiv.org/pdf/2612.12392",
+   "code": null,
+   "stars": null,
+   "upvotes": 0,
+   "topics": {
+    "healthcare-ai": 7
+   },
+   "best": 7,
+   "people": [
+    {
+     "id": "avinatan-hassidim",
+     "name": "Avinatan Hassidim"
+    },
+    {
+     "id": "yossi-matias",
+     "name": "Yossi Matias"
+    },
+    {
+     "id": "dale-r-webster",
+     "name": "Dale R. Webster"
+    },
+    {
+     "id": "yun-liu",
+     "name": "Yun Liu"
+    },
+    {
+     "id": "ines-mezerreg",
+     "name": "Ines Mezerreg"
+    }
+   ],
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Consumer agentic health advocacy applications rely on medical ambient AI scribes to faithfully capture the most clinically relevant information from audio recordings."
+    },
+    {
+     "label": "Background",
+     "text": "Standard Automatic Speech Recognition metrics like Word Error Rate (WER) treat all errors equally, and does not distinguish clinically benign phrasing variations from critical medical errors that could introduce misleading information to downstream agents and potentially cause harm."
+    },
+    {
+     "label": "Approach",
+     "text": "We present a pair of LLM-as-a-Judge metrics tailored for clinical conversations: Critical Medical Word Error (CMWE) capturing errors that alter the clinical meaning of the conversation by evaluating discrepancies within their surrounding conversational context, and Critical Medical Fact Error (CMFE) quantifying how these transcription discrepancies impact the user-facing take-home messages."
+    },
+    {
+     "label": "Approach",
+     "text": "The proposed metrics are adopted to evaluate Scribe Agent - an agentic ambient medical AI scribe system. Across 200 real-life doctor-patient medical dialogues, CMWE and CMFE not only successfully identify critical transcription errors and highlight the performance gap but also offer deeper insights for clinical decision-making."
+    },
+    {
+     "label": "Approach",
+     "text": "Beyond demonstrating promising results, we detail our design decisions and underlying experiments to highlight key limitations of alternatives and emphasize the need for understanding metric robustness, establishing a foundation for future fact-based LLM-as-a-Judge metric studies."
     }
    ]
   },
@@ -1202,68 +1213,62 @@
    ]
   },
   {
-   "id": "2612.11844",
-   "title": "Coding2Anything: Code as an Interface for Generation",
+   "id": "2612.48994",
+   "title": "Omni Agents' Last Exam",
    "authors": [
-    "Ke Wang",
-    "Jingtong Tan",
-    "Chengyu Shen"
+    "Jiahao Wang",
+    "Yize Zhang",
+    "Yukai Huang"
    ],
-   "author_count": 25,
-   "org": "OpenDCAI",
-   "date": "2026-12-22",
+   "author_count": 19,
+   "org": "NJU-LINK Lab",
+   "date": "2026-12-30",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.11844",
-   "pdf": "https://arxiv.org/pdf/2612.11844",
-   "code": "https://github.com/OpenDCAI/Coding2Anything",
-   "stars": 76,
-   "upvotes": 147,
+   "url": "https://arxiv.org/abs/2612.48994",
+   "pdf": "https://arxiv.org/pdf/2612.48994",
+   "code": "https://github.com/NJU-LINK/OmniALE",
+   "stars": 17,
+   "upvotes": 94,
    "topics": {
     "agentic-ai": 7
    },
    "best": 7,
-   "people": [
-    {
-     "id": "wentao-zhang",
-     "name": "Wentao Zhang"
-    },
-    {
-     "id": "hongcheng-gao",
-     "name": "Hongcheng Gao"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions."
+     "text": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored."
+    },
+    {
+     "label": "Background",
+     "text": "Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice."
     },
     {
      "label": "Approach",
-     "text": "We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated."
+     "text": "To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models."
     },
     {
      "label": "Approach",
-     "text": "Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions."
+     "text": "Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging."
     },
     {
      "label": "Findings",
-     "text": "By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations."
+     "text": "Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source."
     }
    ]
   },
   {
-   "id": "2610.04263",
-   "title": "Multimodal Dual-Encoder Retrieval for Automated ICD Coding",
+   "id": "2611.30218",
+   "title": "Ontology-Compiled Clinical State Fields: Bidirectional Diffusion Encoding for Retraining-Free Medical Coding Across Standards and Languages",
    "authors": [
-    "Abhinav Bohra",
-    "Anuj Bohra"
+    "Zeqiang Wang"
    ],
-   "author_count": 2,
+   "author_count": 1,
    "org": null,
-   "date": "2026-10-03",
+   "date": "2026-11-23",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2610.04263",
-   "pdf": "https://arxiv.org/pdf/2610.04263",
+   "url": "https://arxiv.org/abs/2611.30218",
+   "pdf": "https://arxiv.org/pdf/2611.30218",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1275,36 +1280,32 @@
    "slides": [
     {
      "label": "Abstract",
-     "text": "Accurate International Classification of Diseases (ICD) coding is crucial for large-scale clinical research, documentation, and billing. There are three primary problems with current ICD prediction methods: (1) They are unable to comprehend multimodal patient data because they rely on either structured EHR data or unstructured clinical notes."
+     "text": "Clinical vocabularies evolve continually, yet privacy rules block exporting notes for retraining. We separated note reading from ontology indexing so one local model adapts to any codebook without target labels. Ontology-Compiled 2D Clinical State Fields (OCSF) pair a bidirectional diffusion encoder and vocabulary-free decoder with offline CPU deconvolution."
     },
     {
      "label": "Abstract",
-     "text": "(2) They also struggle with scalability to a larger amount of ICD codes (9K+ codes in ICD-9), as traditional classifiers need dense output layers and often do not generalize well to long tail rare diseases. (3) They lack transparency for clinical use."
+     "text": "Trained solely on English MIMIC-IV ICD-9 notes, OCSF was evaluated zero-training across five unseen ontologies in four languages and against a local 36B LLM. OCSF surpassed a matched closed-vocabulary classifier in domain and transferred across all five targets on CPU in seconds with zero invalid codes, delivering 3.2-5.8x higher ICD-10 F1 at 15-67x lower batched latency than the 36B LLM."
     },
     {
      "label": "Abstract",
-     "text": "To address these challenges, this research proposes a two-stage framework that first retrieves ICD codes using a multimodal dual-encoder retrieval model, where structured and unstructured patient data are integrated through gated fusion. The second stage refines the top-k retrieved candidates with an LLM-based re-ranker that provides ranked codes with clinically relevant explanations."
-    },
-    {
-     "label": "Abstract",
-     "text": "Our experiments show that the proposed approach improves Micro-F1 and Precision over a multimodal dual-fusion classifier baseline. These improvements demonstrate that combining a gated multimodal retrieval system with LLM-based re-ranking is a practical alternative to dense multi-label classification for automated ICD coding."
+     "text": "Multi-channel partitioning, self-normalized deconvolution, and bidirectional encoding support on-premise computer-assisted coding, turning clinical coding into retraining-free ontology compilation."
     }
    ]
   },
   {
-   "id": "2612.12392",
-   "title": "Measuring What Matters: Introducing LLM-as-a-Judge Metrics for Ambient Medical AI Scribe",
+   "id": "2612.23439",
+   "title": "MANTA: Medical Answers, Natively from Text And images",
    "authors": [
-    "Trung-Hieu Hoang",
-    "Ernest Lim",
-    "Matthew Thompson"
+    "Max Van Puyvelde",
+    "Marija Pizurica",
+    "Ibrahim Gulluk"
    ],
-   "author_count": 14,
+   "author_count": 5,
    "org": null,
-   "date": "2026-12-08",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.12392",
-   "pdf": "https://arxiv.org/pdf/2612.12392",
+   "url": "https://arxiv.org/abs/2612.23439",
+   "pdf": "https://arxiv.org/pdf/2612.23439",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1312,48 +1313,31 @@
     "healthcare-ai": 8
    },
    "best": 8,
-   "people": [
-    {
-     "id": "avinatan-hassidim",
-     "name": "Avinatan Hassidim"
-    },
-    {
-     "id": "yossi-matias",
-     "name": "Yossi Matias"
-    },
-    {
-     "id": "dale-r-webster",
-     "name": "Dale R. Webster"
-    },
-    {
-     "id": "yun-liu",
-     "name": "Yun Liu"
-    },
-    {
-     "id": "ines-mezerreg",
-     "name": "Ines Mezerreg"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Consumer agentic health advocacy applications rely on medical ambient AI scribes to faithfully capture the most clinically relevant information from audio recordings."
-    },
-    {
-     "label": "Background",
-     "text": "Standard Automatic Speech Recognition metrics like Word Error Rate (WER) treat all errors equally, and does not distinguish clinically benign phrasing variations from critical medical errors that could introduce misleading information to downstream agents and potentially cause harm."
+     "text": "Medical AI systems routinely face decisions over a closed set of answers, such as whether an abnormal finding is present or which diagnosis fits a case. Generative language models, however, answer such questions in free text that must be parsed, and they lack the calibrated confidence needed to handle uncertain cases."
     },
     {
      "label": "Approach",
-     "text": "We present a pair of LLM-as-a-Judge metrics tailored for clinical conversations: Critical Medical Word Error (CMWE) capturing errors that alter the clinical meaning of the conversation by evaluating discrepancies within their surrounding conversational context, and Critical Medical Fact Error (CMFE) quantifying how these transcription discrepancies impact the user-facing take-home messages."
+     "text": "We address both limitations with MANTA, a family of multimodal decision models. MANTA takes a case (text, images, or both) with its structured questions and returns a calibrated probability for each answer option in one forward pass, with no text generation. MANTA is trained on 8.5 million decision requests converted from public datasets spanning most medical imaging modalities, physiological signals, and clinical text."
     },
     {
      "label": "Approach",
-     "text": "The proposed metrics are adopted to evaluate Scribe Agent - an agentic ambient medical AI scribe system. Across 200 real-life doctor-patient medical dialogues, CMWE and CMFE not only successfully identify critical transcription errors and highlight the performance gap but also offer deeper insights for clinical decision-making."
+     "text": "We release two open-weight models, MANTA-27B and MANTA-4B, the latter of which runs on a single 16 GB GPU."
     },
     {
-     "label": "Approach",
-     "text": "Beyond demonstrating promising results, we detail our design decisions and underlying experiments to highlight key limitations of alternatives and emphasize the need for understanding metric robustness, establishing a foundation for future fact-based LLM-as-a-Judge metric studies."
+     "label": "Findings",
+     "text": "On held-out test data of its training sources, MANTA-27B and MANTA-4B answer 87.8% and 87.3% of the medical questions correctly, compared with 71.2% for the best general decision model, and their probabilities are well calibrated (expected calibration error 0.021 for MANTA-27B). Both also outperform the frontier language models we compared."
+    },
+    {
+     "label": "Findings",
+     "text": "To assess its clinical value in practice, we integrated MANTA into ten published agentic medical systems, delegating to it the discrete decisions otherwise made by the language model (such as tool selection and final-answer selection). Without any fine-tuning, MANTA improved nine of the ten systems, reducing language model usage by up to 82% and raising final-answer accuracy by 4 to 37 percentage points."
+    },
+    {
+     "label": "Findings",
+     "text": "With MANTA, we establish calibrated decision models as a practical enabling technology for medical AI, as standalone predictors across modalities and as decision layers in agentic systems."
     }
    ]
   },
@@ -1403,67 +1387,68 @@
    ]
   },
   {
-   "id": "2612.31967",
-   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+   "id": "2612.11844",
+   "title": "Coding2Anything: Code as an Interface for Generation",
    "authors": [
-    "Cheng Yang",
-    "Youjin Wang",
-    "Kun Liu"
+    "Ke Wang",
+    "Jingtong Tan",
+    "Chengyu Shen"
    ],
-   "author_count": 12,
-   "org": null,
-   "date": "2026-12-24",
+   "author_count": 25,
+   "org": "OpenDCAI",
+   "date": "2026-12-22",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.31967",
-   "pdf": "https://arxiv.org/pdf/2612.31967",
-   "code": "https://github.com/NoetixAI/awesome-org-agi",
-   "stars": 65,
-   "upvotes": 66,
+   "url": "https://arxiv.org/abs/2612.11844",
+   "pdf": "https://arxiv.org/pdf/2612.11844",
+   "code": "https://github.com/OpenDCAI/Coding2Anything",
+   "stars": 93,
+   "upvotes": 147,
    "topics": {
     "agentic-ai": 8
    },
    "best": 8,
-   "people": [],
+   "people": [
+    {
+     "id": "wentao-zhang",
+     "name": "Wentao Zhang"
+    },
+    {
+     "id": "hongcheng-gao",
+     "name": "Hongcheng Gao"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
-     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
-    },
-    {
-     "label": "Background",
-     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
-    },
-    {
-     "label": "Background",
-     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
+     "text": "Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control. Across these settings, generated code specifies how a result is produced by defining which operations domain tools perform, in what order, and under what conditions."
     },
     {
      "label": "Approach",
-     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
+     "text": "We argue that these developments can be understood within a common production paradigm, Coding2Anything, in which code serves as an interface for generation and control. We review representative systems, methods, and benchmarks across seven domains, examining what generated code controls, how it is executed, and how its outcomes are evaluated."
+    },
+    {
+     "label": "Approach",
+     "text": "Our analysis distinguishes successful execution from task completion and examines whether requirements are preserved across revisions."
     },
     {
      "label": "Findings",
-     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
-    },
-    {
-     "label": "Findings",
-     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
+     "text": "By bringing these findings together, we aim to clarify what these systems share as a generative paradigm. We close with a brief outlook on how this paradigm might support interactive worlds that evolve during use and physical workflows that adapt to new observations."
     }
    ]
   },
   {
-   "id": "2610.27684",
-   "title": "Pattern Intelligence: Unsupervised, LLM-Interpreted Discovery of Systematic Underpayment and Denial Patterns in Healthcare Revenue Cycle Management",
+   "id": "2610.04263",
+   "title": "Multimodal Dual-Encoder Retrieval for Automated ICD Coding",
    "authors": [
-    "Harshil Lodhiya",
-    "Alex McManus"
+    "Abhinav Bohra",
+    "Anuj Bohra"
    ],
    "author_count": 2,
    "org": null,
-   "date": "2026-10-20",
+   "date": "2026-10-03",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2610.27684",
-   "pdf": "https://arxiv.org/pdf/2610.27684",
+   "url": "https://arxiv.org/abs/2610.04263",
+   "pdf": "https://arxiv.org/pdf/2610.04263",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1474,45 +1459,37 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "Healthcare providers lose substantial revenue to systematic payer underpayments and claim denials, yet identifying the recurring, correctable patterns behind them remains largely manual and does not scale to hospital claim volumes."
+     "label": "Abstract",
+     "text": "Accurate International Classification of Diseases (ICD) coding is crucial for large-scale clinical research, documentation, and billing. There are three primary problems with current ICD prediction methods: (1) They are unable to comprehend multimodal patient data because they rely on either structured EHR data or unstructured clinical notes."
     },
     {
-     "label": "Approach",
-     "text": "We present Pattern Intelligence, a deployed system that discovers such patterns without supervision by clustering claims on their adjudication behaviour rather than their identity. Each claim is embedded in a 130-dimensional vector combining per-line expected-versus-actual payment ratios, claim adjustment reason (CARC) codes, denial and payment signals, and service composition."
+     "label": "Abstract",
+     "text": "(2) They also struggle with scalability to a larger amount of ICD codes (9K+ codes in ICD-9), as traditional classifiers need dense output layers and often do not generalize well to long tail rare diseases. (3) They lack transparency for clinical use."
     },
     {
-     "label": "Findings",
-     "text": "Payer and contract identity are deliberately excluded from the distance metric - we show they dominate the geometry and collapse clusters into trivial per-payer groups - and are reintroduced only as a post-hoc segmentation (by contract and visit type) that keeps every surfaced pattern coherent and actionable."
+     "label": "Abstract",
+     "text": "To address these challenges, this research proposes a two-stage framework that first retrieves ICD codes using a multimodal dual-encoder retrieval model, where structured and unstructured patient data are integrated through gated fusion. The second stage refines the top-k retrieved candidates with an LLM-based re-ranker that provides ranked codes with clinically relevant explanations."
     },
     {
-     "label": "Findings",
-     "text": "We cluster with HDBSCAN, recover structure from the noise set via second-pass sub-clustering, and gate low-confidence memberships. A large language model translates each centroid into an analyst-ready description of dominant procedures, adjustment reasons, and failure mode."
-    },
-    {
-     "label": "Findings",
-     "text": "We report a recurring finding: roughly one-third to one-half of high-dollar denials, depending on tenant and segmentation, form an irreducible long tail that no density-clustering configuration or representation we tried groups - a domain property, we argue, rather than a modeling deficiency."
-    },
-    {
-     "label": "Findings",
-     "text": "We evaluate validity through cluster-coherence analysis and quantify impact with a recoverable-opportunity ($) metric on two production tenants (approx. 10K and 157K claims) within a six-tenant deployment. Rather than a new algorithm, the contribution is a problem formulation, a representation-design insight, and empirical findings from production."
+     "label": "Abstract",
+     "text": "Our experiments show that the proposed approach improves Micro-F1 and Precision over a multimodal dual-fusion classifier baseline. These improvements demonstrate that combining a gated multimodal retrieval system with LLM-based re-ranking is a practical alternative to dense multi-label classification for automated ICD coding."
     }
    ]
   },
   {
-   "id": "2612.23439",
-   "title": "MANTA: Medical Answers, Natively from Text And images",
+   "id": "2612.36356",
+   "title": "Does GPT-6.3 Astra End the Era of Task-Specific Models in Medical Imaging? An Empirical Study Across Multiple Tasks and Datasets",
    "authors": [
-    "Max Van Puyvelde",
-    "Marija Pizurica",
-    "Ibrahim Gulluk"
+    "Bangwei Guo",
+    "Guoning Zhang",
+    "Yang Zhou"
    ],
-   "author_count": 5,
+   "author_count": 8,
    "org": null,
-   "date": "2026-12-14",
+   "date": "2026-12-22",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.23439",
-   "pdf": "https://arxiv.org/pdf/2612.23439",
+   "url": "https://arxiv.org/abs/2612.36356",
+   "pdf": "https://arxiv.org/pdf/2612.36356",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1524,27 +1501,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Medical AI systems routinely face decisions over a closed set of answers, such as whether an abnormal finding is present or which diagnosis fits a case. Generative language models, however, answer such questions in free text that must be parsed, and they lack the calibrated confidence needed to handle uncertain cases."
+     "text": "Medical image analysis has long relied on specialist models developed for individual tasks. The emergence of increasingly capable general-purpose multimodal large language models (MLLMs), such as GPT-6.3 Astra, raises a fundamental question: Do we still need task-specific models in medical imaging?"
     },
     {
      "label": "Approach",
-     "text": "We address both limitations with MANTA, a family of multimodal decision models. MANTA takes a case (text, images, or both) with its structured questions and returns a calibrated probability for each answer option in one forward pass, with no text generation. MANTA is trained on 8.5 million decision requests converted from public datasets spanning most medical imaging modalities, physiological signals, and clinical text."
-    },
-    {
-     "label": "Approach",
-     "text": "We release two open-weight models, MANTA-27B and MANTA-4B, the latter of which runs on a single 16 GB GPU."
+     "text": "To investigate this question, we conduct a large-scale, multi-dataset empirical study across 19 public datasets and a private clinical cohort, comparing GPT-6.3 Astra with 41 medical baselines across multimodal question answering, radiology report generation, image classification, and segmentation."
     },
     {
      "label": "Findings",
-     "text": "On held-out test data of its training sources, MANTA-27B and MANTA-4B answer 87.8% and 87.3% of the medical questions correctly, compared with 71.2% for the best general decision model, and their probabilities are well calibrated (expected calibration error 0.021 for MANTA-27B). Both also outperform the frontier language models we compared."
+     "text": "Without task-specific fine-tuning, Astra demonstrates remarkable capabilities across all four tasks, outperforming several medical MLLMs and competing with specialized models. Perhaps most surprisingly, Astra can directly generate anatomical contours, approaching the best specialists on several large organs and surpassing multiple dedicated segmentation models."
     },
     {
      "label": "Findings",
-     "text": "To assess its clinical value in practice, we integrated MANTA into ten published agentic medical systems, delegating to it the discrete decisions otherwise made by the language model (such as tool selection and final-answer selection). Without any fine-tuning, MANTA improved nine of the ten systems, reducing language model usage by up to 82% and raising final-answer accuracy by 4 to 37 percentage points."
-    },
-    {
-     "label": "Findings",
-     "text": "With MANTA, we establish calibrated decision models as a practical enabling technology for medical AI, as standalone predictors across modalities and as decision layers in agentic systems."
+     "text": "This capability also extends to previously unreleased clinical data. Although specialists retain considerable advantages in classification and fine-grained segmentation, our findings suggest that general-purpose MLLMs are beginning to overcome the long-standing barriers to medical image analysis without explicit task-specific training, opening new possibilities for the development of medical AI."
     }
    ]
   },
@@ -1594,22 +1563,22 @@
    ]
   },
   {
-   "id": "2612.48994",
-   "title": "Omni Agents' Last Exam",
+   "id": "2612.31967",
+   "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
    "authors": [
-    "Jiahao Wang",
-    "Yize Zhang",
-    "Yukai Huang"
+    "Cheng Yang",
+    "Youjin Wang",
+    "Kun Liu"
    ],
-   "author_count": 19,
-   "org": "NJU-LINK Lab",
-   "date": "2026-12-30",
+   "author_count": 12,
+   "org": null,
+   "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48994",
-   "pdf": "https://arxiv.org/pdf/2612.48994",
-   "code": "https://github.com/NJU-LINK/OmniALE",
-   "stars": 3,
-   "upvotes": 60,
+   "url": "https://arxiv.org/abs/2612.31967",
+   "pdf": "https://arxiv.org/pdf/2612.31967",
+   "code": "https://github.com/NoetixAI/awesome-org-agi",
+   "stars": 65,
+   "upvotes": 66,
    "topics": {
     "agentic-ai": 9
    },
@@ -1618,40 +1587,43 @@
    "slides": [
     {
      "label": "Background",
-     "text": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored."
+     "text": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles."
     },
     {
      "label": "Background",
-     "text": "Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice."
+     "text": "While effective on short tasks, static pipelines break down over long horizons: context disappears across sessions, unchecked edits to shared files or databases trigger cascading errors, and replacing one agent erases unwritten teamwork habits."
+    },
+    {
+     "label": "Background",
+     "text": "Bridging organization-centered multi-agent design with foundation models, this paper formulates Organizational AGI, shifting the target of general intelligence from a single model to a persistent, self-evolving agent organization that adapts its roles, communication structure, shared memory, and collaboration rules under strict safety controls."
     },
     {
      "label": "Approach",
-     "text": "To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models."
-    },
-    {
-     "label": "Approach",
-     "text": "Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging."
+     "text": "We formalize five organizational work levels, a two-axis maturity framework separating organizational autonomy from operational assurance, a four-module reference architecture covering collective cognition, environment execution, organization coordination, and safety governance, and a cost-benefit self-evolution objective ensuring structural updates earn back communication and human review costs."
     },
     {
      "label": "Findings",
-     "text": "Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source."
+     "text": "Quantitative analysis across 210 agent architectures and benchmarks shows that adapting communication structures, updating coordination code from past runs, and storing shared collaboration rules help teams outperform fixed pipelines and retain performance when agents are replaced."
+    },
+    {
+     "label": "Findings",
+     "text": "Even so, sharp accuracy drops on complex enterprise tasks and multi-year simulations show that building reliable long-lived agent organizations remains a major open challenge."
     }
    ]
   },
   {
-   "id": "2608.30234",
-   "title": "CoLa-ICD: A Knowledge-Enhanced Framework for Long-Tail Automated Medical Coding",
+   "id": "2610.27684",
+   "title": "Pattern Intelligence: Unsupervised, LLM-Interpreted Discovery of Systematic Underpayment and Denial Patterns in Healthcare Revenue Cycle Management",
    "authors": [
-    "Yihang Cheng",
-    "Veronica Liesaputra",
-    "Andrew Trotman"
+    "Harshil Lodhiya",
+    "Alex McManus"
    ],
-   "author_count": 3,
+   "author_count": 2,
    "org": null,
-   "date": "2026-08-31",
+   "date": "2026-10-20",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2608.30234",
-   "pdf": "https://arxiv.org/pdf/2608.30234",
+   "url": "https://arxiv.org/abs/2610.27684",
+   "pdf": "https://arxiv.org/pdf/2610.27684",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1663,32 +1635,44 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Automatic medical coding assigns ICD codes to clinical notes, but it remains challenging due to long documents, imbalanced label distributions, and diverse terms. These challenges are especially severe for rare codes, which have limited training instances and are easily confused with semantically similar labels."
+     "text": "Healthcare providers lose substantial revenue to systematic payer underpayments and claim denials, yet identifying the recurring, correctable patterns behind them remains largely manual and does not scale to hospital claim volumes."
     },
     {
      "label": "Approach",
-     "text": "We introduce CoLa-ICD, a knowledge-enhanced framework for long-tail prediction. CoLa-ICD enriches ICD labels with external terms, models dependencies among related codes, and learns stronger alignment between label semantics and clinical evidence for long-tail prediction."
+     "text": "We present Pattern Intelligence, a deployed system that discovers such patterns without supervision by clustering claims on their adjudication behaviour rather than their identity. Each claim is embedded in a 130-dimensional vector combining per-line expected-versus-actual payment ratios, claim adjustment reason (CARC) codes, denial and payment signals, and service composition."
     },
     {
      "label": "Findings",
-     "text": "Experiments show that CoLa-ICD improves long-tail prediction with larger gains in larger and sparser label spaces and achieves state-of-the-art performance in AUC, F1, and P@k. Our code is available at https://github.com/youwillbethebest/Cola-ICD."
+     "text": "Payer and contract identity are deliberately excluded from the distance metric - we show they dominate the geometry and collapse clusters into trivial per-payer groups - and are reintroduced only as a post-hoc segmentation (by contract and visit type) that keeps every surfaced pattern coherent and actionable."
+    },
+    {
+     "label": "Findings",
+     "text": "We cluster with HDBSCAN, recover structure from the noise set via second-pass sub-clustering, and gate low-confidence memberships. A large language model translates each centroid into an analyst-ready description of dominant procedures, adjustment reasons, and failure mode."
+    },
+    {
+     "label": "Findings",
+     "text": "We report a recurring finding: roughly one-third to one-half of high-dollar denials, depending on tenant and segmentation, form an irreducible long tail that no density-clustering configuration or representation we tried groups - a domain property, we argue, rather than a modeling deficiency."
+    },
+    {
+     "label": "Findings",
+     "text": "We evaluate validity through cluster-coherence analysis and quantify impact with a recoverable-opportunity ($) metric on two production tenants (approx. 10K and 157K claims) within a six-tenant deployment. Rather than a new algorithm, the contribution is a problem formulation, a representation-design insight, and empirical findings from production."
     }
    ]
   },
   {
-   "id": "2612.36356",
-   "title": "Does GPT-6.3 Astra End the Era of Task-Specific Models in Medical Imaging? An Empirical Study Across Multiple Tasks and Datasets",
+   "id": "2612.27408",
+   "title": "Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents",
    "authors": [
-    "Bangwei Guo",
-    "Guoning Zhang",
-    "Yang Zhou"
+    "Zijian Xu",
+    "Hongyu Chen",
+    "Tahmid Hussain"
    ],
-   "author_count": 8,
+   "author_count": 6,
    "org": null,
-   "date": "2026-12-22",
+   "date": "2026-12-16",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.36356",
-   "pdf": "https://arxiv.org/pdf/2612.36356",
+   "url": "https://arxiv.org/abs/2612.27408",
+   "pdf": "https://arxiv.org/pdf/2612.27408",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1696,23 +1680,32 @@
     "healthcare-ai": 10
    },
    "best": 10,
-   "people": [],
+   "people": [
+    {
+     "id": "hongyu-chen",
+     "name": "Hongyu Chen"
+    }
+   ],
    "slides": [
     {
      "label": "Background",
-     "text": "Medical image analysis has long relied on specialist models developed for individual tasks. The emergence of increasingly capable general-purpose multimodal large language models (MLLMs), such as GPT-6.3 Astra, raises a fundamental question: Do we still need task-specific models in medical imaging?"
+     "text": "Self-evolving LLM-based medical agents promise to improve as patient encounters accumulate. Memory is central to this process, allowing lessons from completed encounters to persist beyond the cases that produced them. Yet experience is not evidence, and a case-derived lesson does not earn authority to guide subsequent patients merely because it can be stored or retrieved."
     },
     {
      "label": "Approach",
-     "text": "To investigate this question, we conduct a large-scale, multi-dataset empirical study across 19 public datasets and a private clinical cohort, comparing GPT-6.3 Astra with 41 medical baselines across multimodal question answering, radiology report generation, image classification, and segmentation."
+     "text": "We therefore propose EviMem (Empirically Informed Experience Memory), a framework for moving self-evolving clinical diagnostic agents toward evidence-governed memory by separating case-level experience formation from cross-patient reuse qualification. After completing each diagnosis, the agent reflects on the patient's clinical trajectory and organizes the resulting case-derived experience into candidate memories."
+    },
+    {
+     "label": "Approach",
+     "text": "Each candidate is evaluated by comparing diagnostic outcomes with and without the memory across patient-disjoint eligible cases. Candidates with sufficient empirical support enter the Active memory bank. At inference, only applicable Active memories may guide diagnostic inquiry, while the final diagnosis remains grounded in current-patient observations."
     },
     {
      "label": "Findings",
-     "text": "Without task-specific fine-tuning, Astra demonstrates remarkable capabilities across all four tasks, outperforming several medical MLLMs and competing with specialized models. Perhaps most surprisingly, Astra can directly generate anatomical contours, approaching the best specialists on several large organs and surpassing multiple dedicated segmentation models."
+     "text": "On MedDialogRubrics, EviMem achieves a diagnostic Accuracy of 61.87%, outperforming Raw Experience by 5.80 percentage points. In an independent accumulation analysis, Accuracy increases from 52.3% with 250 Source cases to 57.2% with 1,000 Source cases, indicating an overall improvement as qualified experience accumulates."
     },
     {
      "label": "Findings",
-     "text": "This capability also extends to previously unreleased clinical data. Although specialists retain considerable advantages in classification and fine-grained segmentation, our findings suggest that general-purpose MLLMs are beginning to overcome the long-standing barriers to medical image analysis without explicit task-specific training, opening new possibilities for the development of medical AI."
+     "text": "These findings support cross-patient outcome qualification as a practical step toward evidence-governed experience reuse."
     }
    ]
   },
@@ -1784,7 +1777,7 @@
    "url": "https://arxiv.org/abs/2612.18102",
    "pdf": "https://arxiv.org/pdf/2612.18102",
    "code": "https://github.com/cyberplayground-bench/cyberplayground",
-   "stars": 186,
+   "stars": 196,
    "upvotes": 148,
    "topics": {
     "agentic-ai": 10
@@ -1819,19 +1812,19 @@
    ]
   },
   {
-   "id": "MED-43186761",
-   "title": "Implementation and outcomes of a pharmacist-led medication prior authorization service in an academic medical center outpatient pharmacy",
+   "id": "2608.30234",
+   "title": "CoLa-ICD: A Knowledge-Enhanced Framework for Long-Tail Automated Medical Coding",
    "authors": [
-    "Rains L",
-    "Jones L",
-    "Cox S"
+    "Yihang Cheng",
+    "Veronica Liesaputra",
+    "Andrew Trotman"
    ],
-   "author_count": 4,
+   "author_count": 3,
    "org": null,
-   "date": "2026-12-14",
-   "source": "Journal of the American Pharmacists Association",
-   "url": "https://doi.org/10.1016/j.japh.2026.103625",
-   "pdf": null,
+   "date": "2026-08-31",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2608.30234",
+   "pdf": "https://arxiv.org/pdf/2608.30234",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1840,22 +1833,35 @@
    },
    "best": 10,
    "people": [],
-   "slides": []
+   "slides": [
+    {
+     "label": "Background",
+     "text": "Automatic medical coding assigns ICD codes to clinical notes, but it remains challenging due to long documents, imbalanced label distributions, and diverse terms. These challenges are especially severe for rare codes, which have limited training instances and are easily confused with semantically similar labels."
+    },
+    {
+     "label": "Approach",
+     "text": "We introduce CoLa-ICD, a knowledge-enhanced framework for long-tail prediction. CoLa-ICD enriches ICD labels with external terms, models dependencies among related codes, and learns stronger alignment between label semantics and clinical evidence for long-tail prediction."
+    },
+    {
+     "label": "Findings",
+     "text": "Experiments show that CoLa-ICD improves long-tail prediction with larger gains in larger and sparser label spaces and achieves state-of-the-art performance in AUC, F1, and P@k. Our code is available at https://github.com/youwillbethebest/Cola-ICD."
+    }
+   ]
   },
   {
-   "id": "2612.27408",
-   "title": "Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents",
+   "id": "2612.27409",
+   "title": "Leveraging Similar Patient Context from Longitudinal EHRs to Enhance LLM Clinical Prediction",
    "authors": [
     "Zijian Xu",
     "Hongyu Chen",
-    "Tahmid Hussain"
+    "Qi Xu"
    ],
-   "author_count": 6,
+   "author_count": 5,
    "org": null,
    "date": "2026-12-16",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.27408",
-   "pdf": "https://arxiv.org/pdf/2612.27408",
+   "url": "https://arxiv.org/abs/2612.27409",
+   "pdf": "https://arxiv.org/pdf/2612.27409",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -1872,23 +1878,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Self-evolving LLM-based medical agents promise to improve as patient encounters accumulate. Memory is central to this process, allowing lessons from completed encounters to persist beyond the cases that produced them. Yet experience is not evidence, and a case-derived lesson does not earn authority to guide subsequent patients merely because it can be stored or retrieved."
+     "text": "Large language models (LLMs) can analyze textualized longitudinal electronic health records (EHRs), but their predictions are sensitive to the information provided as context."
     },
     {
      "label": "Approach",
-     "text": "We therefore propose EviMem (Empirically Informed Experience Memory), a framework for moving self-evolving clinical diagnostic agents toward evidence-governed memory by separating case-level experience formation from cross-patient reuse qualification. After completing each diagnosis, the agent reflects on the patient's clinical trajectory and organizes the resulting case-derived experience into candidate memories."
+     "text": "We investigated whether retrieving clinically relevant historical patients provides high quality, patient-specific context that improves clinical prediction. Using MIMIC-IV v2.2, we evaluated prolonged hospital length of stay of seven days or longer (LongLOS) and intensive care unit transfer after a 24-hour observation window (ICUTransfer)."
     },
     {
      "label": "Approach",
-     "text": "Each candidate is evaluated by comparing diagnostic outcomes with and without the memory across patient-disjoint eligible cases. Candidates with sufficient empirical support enter the Active memory bank. At inference, only applicable Active memories may guide diagnostic inquiry, while the final diagnosis remains grounded in current-patient observations."
+     "text": "A clinical foundation model generated longitudinal embeddings to retrieve similar patients. Gemma-4 26B and Nemotron-3-Super 120B remained frozen during inference. On 4,000 held-out admissions per task, we compared inference from the target patient's documentation alone, from that documentation with similar patient outcomes, and from that documentation with full similar patient records and outcomes."
     },
     {
      "label": "Findings",
-     "text": "On MedDialogRubrics, EviMem achieves a diagnostic Accuracy of 61.87%, outperforming Raw Experience by 5.80 percentage points. In an independent accumulation analysis, Accuracy increases from 52.3% with 250 Source cases to 57.2% with 1,000 Source cases, indicating an overall improvement as qualified experience accumulates."
+     "text": "Longitudinal embedding retrieval achieved the highest positive-query precision at five among the evaluated retrievers, reaching 0.490 for LongLOS and 0.433 for ICUTransfer."
     },
     {
      "label": "Findings",
-     "text": "These findings support cross-patient outcome qualification as a practical step toward evidence-governed experience reuse."
+     "text": "With full similar patient context, Gemma and Nemotron achieved area under the receiver operating characteristic curve (AUROC)/area under the precision-recall curve (AUPRC) values of 0.741/0.393 and 0.740/0.396 for LongLOS and 0.831/0.446 and 0.827/0.419 for ICUTransfer, respectively. Both models improved over inference from patient documentation alone on both tasks."
+    },
+    {
+     "label": "Findings",
+     "text": "Full context provided additional gains over similar patient outcomes alone for ICUTransfer and smaller gains for LongLOS. These findings show that relevant historical patient records provide useful case-level context for LLM clinical prediction."
     }
    ]
   },
@@ -1983,19 +1993,19 @@
    ]
   },
   {
-   "id": "2608.20887",
-   "title": "KREL: Automatic Medical Coding via Knowledge-Guided Reasoning over Clinical Evidence with LLMs",
+   "id": "MED-43186761",
+   "title": "Implementation and outcomes of a pharmacist-led medication prior authorization service in an academic medical center outpatient pharmacy",
    "authors": [
-    "Xubin Chen",
-    "Yipeng Zhou",
-    "Wen Sun"
+    "Rains L",
+    "Jones L",
+    "Cox S"
    ],
-   "author_count": 6,
+   "author_count": 4,
    "org": null,
-   "date": "2026-08-21",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2608.20887",
-   "pdf": "https://arxiv.org/pdf/2608.20887",
+   "date": "2026-12-14",
+   "source": "Journal of the American Pharmacists Association",
+   "url": "https://doi.org/10.1016/j.japh.2026.103625",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2004,43 +2014,20 @@
    },
    "best": 11,
    "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Automatic Medical Coding (AMC), which assigns standardized International Classification of Diseases (ICD) codes to clinical notes, is essential for medical reimbursement, quality reporting, and clinical research."
-    },
-    {
-     "label": "Background",
-     "text": "Existing pre-trained language model (PLM)-based methods typically formulate AMC as an extreme multi-label classification problem over a predefined code set, while recent large language model (LLM)-based approaches instead frame it as generation or multi-step reasoning."
-    },
-    {
-     "label": "Background",
-     "text": "However, key challenges remain, including the extreme length of clinical notes that hinders effective interpretation, the vast ICD label space, and complex coding rules that are not explicitly captured by LLMs."
-    },
-    {
-     "label": "Approach",
-     "text": "In this work, we propose Knowledge-Guided Reasoning over Clinical Evidence with LLMs (KREL), a framework that leverages LLMs for clinical text understanding and reasoning while integrating external ICD coding guidelines as structured knowledge. This design enables tight coupling between domain knowledge and LLM reasoning, reducing hallucinations and improving compliance with coding standards."
-    },
-    {
-     "label": "Findings",
-     "text": "Experiments on benchmark datasets show that KREL consistently outperforms strong PLM-based and state-of-the-art LLM-based baselines."
-    }
-   ]
+   "slides": []
   },
   {
-   "id": "2612.27409",
-   "title": "Leveraging Similar Patient Context from Longitudinal EHRs to Enhance LLM Clinical Prediction",
+   "id": "2612.27836",
+   "title": "AI-Assisted Software as a Medical Device (SaMD) Development with MAEA",
    "authors": [
-    "Zijian Xu",
-    "Hongyu Chen",
-    "Qi Xu"
+    "Joshua Owoyemi"
    ],
-   "author_count": 5,
+   "author_count": 1,
    "org": null,
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.27409",
-   "pdf": "https://arxiv.org/pdf/2612.27409",
+   "url": "https://arxiv.org/abs/2612.27836",
+   "pdf": "https://arxiv.org/pdf/2612.27836",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2048,36 +2035,35 @@
     "healthcare-ai": 12
    },
    "best": 12,
-   "people": [
-    {
-     "id": "hongyu-chen",
-     "name": "Hongyu Chen"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Large language models (LLMs) can analyze textualized longitudinal electronic health records (EHRs), but their predictions are sensitive to the information provided as context."
+     "text": "Developing Software as a Medical Device (SaMD) takes more than training an artificial intelligence (AI) model: teams must preserve which data, decisions and model support a result."
     },
     {
      "label": "Approach",
-     "text": "We investigated whether retrieving clinically relevant historical patients provides high quality, patient-specific context that improves clinical prediction. Using MIMIC-IV v2.2, we evaluated prolonged hospital length of stay of seven days or longer (LongLOS) and intensive care unit transfer after a 24-hour observation window (ICUTransfer)."
+     "text": "We present the Medical AI Engineering Agent (MAEA), a development platform that connects data registration, controlled training and evaluation, model export and deployment, so that the engineering record becomes an outcome of ordinary work by people and AI agents."
     },
     {
      "label": "Approach",
-     "text": "A clinical foundation model generated longitudinal embeddings to retrieve similar patients. Gemma-4 26B and Nemotron-3-Super 120B remained frozen during inference. On 4,000 held-out admissions per task, we compared inference from the target patient's documentation alone, from that documentation with similar patient outcomes, and from that documentation with full similar patient records and outcomes."
+     "text": "We define evidence continuity and a reconstruction test, derive eleven design principles from regulatory and reporting guidance, and separate capability maturity from demonstrated use. An October 2026 audit of 57 capabilities found 48 implemented fully or partly, 17 of them demonstrated in use."
+    },
+    {
+     "label": "Approach",
+     "text": "In a pediatric chest-radiograph project, an external agent used MAEA to train seven candidates and request authorized test evaluations."
     },
     {
      "label": "Findings",
-     "text": "Longitudinal embedding retrieval achieved the highest positive-query precision at five among the evaluated retrievers, reaching 0.490 for LongLOS and 0.433 for ICUTransfer."
+     "text": "The traced model reached a ROC AUC of 97.6%, beside a published 96.8% obtained under a different protocol. Tracing it 41 days later recovered its data, splits, configuration, weights, selection and reported figures; the code revision was missing and nine records, including the threshold's derivation, only partly recoverable."
     },
     {
      "label": "Findings",
-     "text": "With full similar patient context, Gemma and Nemotron achieved area under the receiver operating characteristic curve (AUROC)/area under the precision-recall curve (AUPRC) values of 0.741/0.393 and 0.740/0.396 for LongLOS and 0.831/0.446 and 0.827/0.419 for ICUTransfer, respectively. Both models improved over inference from patient documentation alone on both tasks."
+     "text": "The exported, restored and deployed checkpoint stayed byte-identical, yet its predictions differed from validation. In a later BBBC038 segmentation campaign of 255 scored results, an independent AI reader reproduced the reported arithmetic and ranks from retained records, with evidence continuity only partly traceable."
     },
     {
      "label": "Findings",
-     "text": "Full context provided additional gains over similar patient outcomes alone for ICUTransfer and smaller gains for LongLOS. These findings show that relevant historical patient records provide useful case-level context for LLM clinical prediction."
+     "text": "An isolated roundtrip of the selected checkpoint reproduced its outputs exactly on three predetermined inputs. These examples support recorded research use, not clinical validation or measured causal benefit. MAEA is a work in progress, with a path toward stronger handoff checks, regulatory documentation and lifecycle monitoring."
     }
    ]
   },
@@ -2181,19 +2167,19 @@
    ]
   },
   {
-   "id": "2609.13806",
-   "title": "Understanding the Limits of Agentic ICD Coding",
+   "id": "2608.20887",
+   "title": "KREL: Automatic Medical Coding via Knowledge-Guided Reasoning over Clinical Evidence with LLMs",
    "authors": [
-    "Chong Yock Eng",
-    "Yushi Cao",
-    "Yiming Chen"
+    "Xubin Chen",
+    "Yipeng Zhou",
+    "Wen Sun"
    ],
-   "author_count": 5,
+   "author_count": 6,
    "org": null,
-   "date": "2026-09-12",
+   "date": "2026-08-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2609.13806",
-   "pdf": "https://arxiv.org/pdf/2609.13806",
+   "url": "https://arxiv.org/abs/2608.20887",
+   "pdf": "https://arxiv.org/pdf/2608.20887",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2205,30 +2191,40 @@
    "slides": [
     {
      "label": "Background",
-     "text": "ICD-10-CM codes are alphanumeric codes used in the US to classify diagnoses and injuries for medical billing and epidemiological reporting. Standard ICD-10-CM benchmarks report aggregate metrics that obscure performance on complex coding scenarios."
+     "text": "Automatic Medical Coding (AMC), which assigns standardized International Classification of Diseases (ICD) codes to clinical notes, is essential for medical reimbursement, quality reporting, and clinical research."
+    },
+    {
+     "label": "Background",
+     "text": "Existing pre-trained language model (PLM)-based methods typically formulate AMC as an extreme multi-label classification problem over a predefined code set, while recent large language model (LLM)-based approaches instead frame it as generation or multi-step reasoning."
+    },
+    {
+     "label": "Background",
+     "text": "However, key challenges remain, including the extreme length of clinical notes that hinders effective interpretation, the vast ICD label space, and complex coding rules that are not explicitly captured by LLMs."
     },
     {
      "label": "Approach",
-     "text": "We evaluate neural, workflow, and agentic systems on a rarity-stratified set of MIMIC-IV discharge summaries and identify two orthogonal failure modes. Neural classifiers exhibit a 0.43 micro-F1 gap between rare and common codes. Workflow systems handle rare codes well but score near zero on injury and external cause codes that require multi-step guideline following."
+     "text": "In this work, we propose Knowledge-Guided Reasoning over Clinical Evidence with LLMs (KREL), a framework that leverages LLMs for clinical text understanding and reasoning while integrating external ICD coding guidelines as structured knowledge. This design enables tight coupling between domain knowledge and LLM reasoning, reducing hallucinations and improving compliance with coding standards."
     },
     {
-     "label": "Approach",
-     "text": "A tool-augmented agentic configuration with structured access to official ICD-10-CM reference materials recovers up to 0.34 micro-F1 on this subset. No single system dominates across all conditions."
+     "label": "Findings",
+     "text": "Experiments on benchmark datasets show that KREL consistently outperforms strong PLM-based and state-of-the-art LLM-based baselines."
     }
    ]
   },
   {
-   "id": "2612.27836",
-   "title": "AI-Assisted Software as a Medical Device (SaMD) Development with MAEA",
+   "id": "2611.39723",
+   "title": "BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering",
    "authors": [
-    "Joshua Owoyemi"
+    "Rafid Ahmed",
+    "Md. Faiyaz Abdullah Sayeedi",
+    "Fariha Anjum Shifa"
    ],
-   "author_count": 1,
+   "author_count": 8,
    "org": null,
-   "date": "2026-12-17",
+   "date": "2026-11-29",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.27836",
-   "pdf": "https://arxiv.org/pdf/2612.27836",
+   "url": "https://arxiv.org/abs/2611.39723",
+   "pdf": "https://arxiv.org/pdf/2611.39723",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2240,31 +2236,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Developing Software as a Medical Device (SaMD) takes more than training an artificial intelligence (AI) model: teams must preserve which data, decisions and model support a result."
+     "text": "Large Language Models (LLMs) now perform strongly on medical licensing exams, but solving multiple-choice questions is very different from helping real patients. This is especially important in low-income countries like Bangladesh where doctor shortages and long waiting times make healthcare difficult to access."
+    },
+    {
+     "label": "Background",
+     "text": "AI assistants could help by guiding patients before appointments, organizing symptom details, and answering health queries. However, most medical AI benchmarks still rely on textbook-style multiple-choice datasets, which do not reflect real-world scenarios in which patients describe symptoms informally."
+    },
+    {
+     "label": "Background",
+     "text": "In Bangladesh, people often communicate using a mix of Bangla, English, and transliterated Bangla, frequently alongside medical images such as X-rays or reports."
     },
     {
      "label": "Approach",
-     "text": "We present the Medical AI Engineering Agent (MAEA), a development platform that connects data registration, controlled training and evaluation, model export and deployment, so that the engineering record becomes an outcome of ordinary work by people and AI agents."
+     "text": "To address this gap, we introduce the first open-ended, multimodal medical QA dataset for the Bangla language ecosystem. Our dataset includes Standard Bangla, transliterated Bangla, English and image-based patient scenarios to better reflect real-world communication."
     },
     {
      "label": "Approach",
-     "text": "We define evidence continuity and a reconstruction test, derive eleven design principles from regulatory and reporting guidance, and separate capability maturity from demonstrated use. An October 2026 audit of 57 capabilities found 48 implemented fully or partly, 17 of them demonstrated in use."
-    },
-    {
-     "label": "Approach",
-     "text": "In a pediatric chest-radiograph project, an external agent used MAEA to train seven candidates and request authorized test evaluations."
-    },
-    {
-     "label": "Findings",
-     "text": "The traced model reached a ROC AUC of 97.6%, beside a published 96.8% obtained under a different protocol. Tracing it 41 days later recovered its data, splits, configuration, weights, selection and reported figures; the code revision was missing and nine records, including the threshold's derivation, only partly recoverable."
-    },
-    {
-     "label": "Findings",
-     "text": "The exported, restored and deployed checkpoint stayed byte-identical, yet its predictions differed from validation. In a later BBBC038 segmentation campaign of 255 scored results, an independent AI reader reproduced the reported arithmetic and ranks from retained records, with evidence continuity only partly traceable."
-    },
-    {
-     "label": "Findings",
-     "text": "An isolated roundtrip of the selected checkpoint reproduced its outputs exactly on three predetermined inputs. These examples support recorded research use, not clinical validation or measured causal benefit. MAEA is a work in progress, with a path toward stronger handoff checks, regulatory documentation and lifecycle monitoring."
+     "text": "Using this benchmark, we evaluate leading proprietary and open-source LLMs and identify where current models succeed and fail in realistic low-resource healthcare settings. The dataset is available under gated access on Hugging Face Hub at https://huggingface.co/datasets/FaiyazAbdullah114708/BanTMedQA"
     }
    ]
   },
@@ -2320,7 +2308,7 @@
    "url": "https://arxiv.org/abs/2612.39625",
    "pdf": "https://arxiv.org/pdf/2612.39625",
    "code": "https://github.com/inclusionAI/Agent-Venus",
-   "stars": 128,
+   "stars": 141,
    "upvotes": 62,
    "topics": {
     "agentic-ai": 13
@@ -2355,19 +2343,19 @@
    ]
   },
   {
-   "id": "MED-42953166",
-   "title": "A machine learning framework for predicting healthcare insurance claim denials",
+   "id": "2609.13806",
+   "title": "Understanding the Limits of Agentic ICD Coding",
    "authors": [
-    "Jadoon MM",
-    "Miakhil O",
-    "Chakari NR"
+    "Chong Yock Eng",
+    "Yushi Cao",
+    "Yiming Chen"
    ],
-   "author_count": 7,
+   "author_count": 5,
    "org": null,
-   "date": "2026-10-14",
-   "source": "Frontiers in health services",
-   "url": "https://doi.org/10.3389/frhs.2026.1927175",
-   "pdf": null,
+   "date": "2026-09-12",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2609.13806",
+   "pdf": "https://arxiv.org/pdf/2609.13806",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2378,49 +2366,33 @@
    "people": [],
    "slides": [
     {
-     "label": "Abstract",
-     "text": "Introduction The denial of healthcare insurance claims imposes a significant burden on providers, leading to decreased revenue and inefficient operations. This research presents a predictive model to assist providers in managing claim submissions. Methods The framework uses a rule-based claim scrubber that authenticates submissions before sending them, matching them against known denial patterns."
+     "label": "Background",
+     "text": "ICD-10-CM codes are alphanumeric codes used in the US to classify diagnoses and injuries for medical billing and epidemiological reporting. Standard ICD-10-CM benchmarks report aggregate metrics that obscure performance on complex coding scenarios."
     },
     {
-     "label": "Abstract",
-     "text": "It also employs a two-stage supervised pipeline. The study analyses 678,881 professional claim service lines submitted to a single U.S. payer between 2017 and 2024, of which 31.9% were denied. Stage 1 classifies a submitted line as accepted or denied using a Random Forest over 26 features."
+     "label": "Approach",
+     "text": "We evaluate neural, workflow, and agentic systems on a rarity-stratified set of MIMIC-IV discharge summaries and identify two orthogonal failure modes. Neural classifiers exhibit a 0.43 micro-F1 gap between rare and common codes. Workflow systems handle rare codes well but score near zero on injury and external cause codes that require multi-step guideline following."
     },
     {
-     "label": "Abstract",
-     "text": "Results On a temporally ordered, claim-grouped held-out partition of 139,615 lines that retains the natural denial prevalence, it attains a precisionrecall AUC of 0.777 (95% CI 0.770-0.784) against a no-skill baseline of 0.330, ROC-AUC 0.865, accuracy 0.794, balanced accuracy 0.784, recall 0.756 and Matthews correlation 0.552."
-    },
-    {
-     "label": "Abstract",
-     "text": "Stage 2 assigns a reason code over a 67-class label space covering 98.8% of denials, reaching 0.269 Top-1 and 0.498 Top-3 accuracy; the same model reaches 0.918 Top-3 when candidates are restricted to the five most frequent codes, and we report both because reason-code accuracy depends heavily on the label space."
-    },
-    {
-     "label": "Abstract",
-     "text": "Because Stage 2 scores only lines Stage 1 has flagged, end-to-end performance is the product of the two stages: the correct code appears among the first three candidates for 38.8% of all denied lines."
-    },
-    {
-     "label": "Abstract",
-     "text": "Class imbalance was addressed with the Synthetic Minority Over-Sampling Technique applied within training folds only; an ablation shows no measurable benefit at this prevalence (difference in average precision -0.0002, 95% CI -0.0009 to +0.0006) and worse calibration, which we report rather than omit. Tuned XGBoost and LightGBM baselines on the identical partition are statistically indistinguishable from the Random Forest."
-    },
-    {
-     "label": "Abstract",
-     "text": "Discussion The solution provides providers with a claim validation and denial-forecasting tool that reduces the denial rate and simplifies the revenue cycle."
+     "label": "Approach",
+     "text": "A tool-augmented agentic configuration with structured access to official ICD-10-CM reference materials recovers up to 0.34 micro-F1 on this subset. No single system dominates across all conditions."
     }
    ]
   },
   {
-   "id": "2611.39723",
-   "title": "BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering",
+   "id": "2611.34539",
+   "title": "EPPC-CARE: Staged Hierarchical Annotation of Communication Behaviors in Secure Patient-Provider Messages",
    "authors": [
-    "Rafid Ahmed",
-    "Md. Faiyaz Abdullah Sayeedi",
-    "Fariha Anjum Shifa"
+    "Samah Fodeh",
+    "Sreeraj Ramachandran",
+    "Ganesh Puthiaraju"
    ],
-   "author_count": 8,
+   "author_count": 4,
    "org": null,
-   "date": "2026-11-29",
+   "date": "2026-11-25",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.39723",
-   "pdf": "https://arxiv.org/pdf/2611.39723",
+   "url": "https://arxiv.org/abs/2611.34539",
+   "pdf": "https://arxiv.org/pdf/2611.34539",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2432,23 +2404,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Large Language Models (LLMs) now perform strongly on medical licensing exams, but solving multiple-choice questions is very different from helping real patients. This is especially important in low-income countries like Bangladesh where doctor shortages and long waiting times make healthcare difficult to access."
-    },
-    {
-     "label": "Background",
-     "text": "AI assistants could help by guiding patients before appointments, organizing symptom details, and answering health queries. However, most medical AI benchmarks still rely on textbook-style multiple-choice datasets, which do not reflect real-world scenarios in which patients describe symptoms informally."
-    },
-    {
-     "label": "Background",
-     "text": "In Bangladesh, people often communicate using a mix of Bangla, English, and transliterated Bangla, frequently alongside medical images such as X-rays or reports."
+     "text": "Objectives: Patient portal messages provide invaluable information about communication dynamics between patients and healthcare providers, but extracting it manually is labor-intensive."
     },
     {
      "label": "Approach",
-     "text": "To address this gap, we introduce the first open-ended, multimodal medical QA dataset for the Bangla language ecosystem. Our dataset includes Standard Bangla, transliterated Bangla, English and image-based patient scenarios to better reflect real-world communication."
+     "text": "We developed and evaluated EPPC-CARE, an automated framework for identifying communication behaviors together with the supporting text for each classification. Materials and Methods: From 867 messages, we obtained 5,516 reference standard annotations. Each annotation is a triplet of communication-related text (span), a broader communication category (Code), and a specific subcategory (Sub-code)."
     },
     {
      "label": "Approach",
-     "text": "Using this benchmark, we evaluate leading proprietary and open-source LLMs and identify where current models succeed and fail in realistic low-resource healthcare settings. The dataset is available under gated access on Hugging Face Hub at https://huggingface.co/datasets/FaiyazAbdullah114708/BanTMedQA"
+     "text": "We evaluated EPPC-CARE's identified triplets across six open-weight large language models (LLMs) against supervised fine-tuning and communication-based models such as EPPC-OASIS. We also compared EPPC-CARE with human expert annotations on 100 messages."
+    },
+    {
+     "label": "Findings",
+     "text": "Results: EPPC-CARE improved performance over EPPC-OASIS across all six models. EPPC-CARE's Triplet F1 improved by 2.90 percentage points on average, with a best score of 64.4%. On the human expert evaluation subset, EPPC-CARE and the human expert showed comparable agreement with the reference standard, with differences favoring EPPC-CARE."
+    },
+    {
+     "label": "Findings",
+     "text": "Discussion: These findings suggest that identifying triplet components (span, code, subcode) sequentially can improve performance across model families while preserving the supporting text behind each identification. EPPC-CARE links the communication code and subcode with the source text (span), supporting human verification of automated annotations in clinical informatics."
+    },
+    {
+     "label": "Findings",
+     "text": "EPPC-CARE may therefore make larger-scale studies of patient-provider communication more feasible and provide a foundation for human-in-the-loop annotation workflows. Conclusion: EPPC-CARE offers a more reliable and reviewable approach for automated characterization of communication behaviors in secure patient-provider messaging."
     }
    ]
   },
@@ -2547,19 +2523,19 @@
    ]
   },
   {
-   "id": "2610.19301",
-   "title": "Beyond ICD Codes: Semantic IDs for Generative Medical Coding",
+   "id": "MED-42953166",
+   "title": "A machine learning framework for predicting healthcare insurance claim denials",
    "authors": [
-    "Yihang Cheng",
-    "Qian Zhang",
-    "Yonghui"
+    "Jadoon MM",
+    "Miakhil O",
+    "Chakari NR"
    ],
-   "author_count": 6,
+   "author_count": 7,
    "org": null,
-   "date": "2026-10-13",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2610.19301",
-   "pdf": "https://arxiv.org/pdf/2610.19301",
+   "date": "2026-10-14",
+   "source": "Frontiers in health services",
+   "url": "https://doi.org/10.3389/frhs.2026.1927175",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2570,69 +2546,32 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "Generative approaches to automatic International Classification of Diseases (ICD) coding use large language models (LLMs) to predict ICD codes from clinical documents. However, original ICD code strings are not ideal generation targets because the ICD hierarchy does not always reflect clinical relationships, and LLMs struggle to interpret and generate these codes."
+     "label": "Abstract",
+     "text": "Introduction The denial of healthcare insurance claims imposes a significant burden on providers, leading to decreased revenue and inefficient operations. This research presents a predictive model to assist providers in managing claim submissions. Methods The framework uses a rule-based claim scrubber that authenticates submissions before sending them, matching them against known denial patterns."
     },
     {
-     "label": "Approach",
-     "text": "We introduce SemICD, a framework that trains LLMs to generate Semantic IDs (SIDs) instead. SemICD constructs SIDs by hierarchically clustering embeddings of textual code profiles, allowing semantically related codes to share prefixes while each complete SID uniquely identifies one ICD code."
+     "label": "Abstract",
+     "text": "It also employs a two-stage supervised pipeline. The study analyses 678,881 professional claim service lines submitted to a single U.S. payer between 2017 and 2024, of which 31.9% were denied. Stage 1 classifies a submitted line as accepted or denied using a Random Forest over 26 features."
     },
     {
-     "label": "Approach",
-     "text": "To align the SID tokens with clinical semantics, we employ two auxiliary tasks for bidirectional generation between textual code profiles and SIDs."
+     "label": "Abstract",
+     "text": "Results On a temporally ordered, claim-grouped held-out partition of 139,615 lines that retains the natural denial prevalence, it attains a precisionrecall AUC of 0.777 (95% CI 0.770-0.784) against a no-skill baseline of 0.330, ROC-AUC 0.865, accuracy 0.794, balanced accuracy 0.784, recall 0.756 and Matthews correlation 0.552."
     },
     {
-     "label": "Findings",
-     "text": "Experiments on MIMIC-III and MIMIC-IV with four LLMs show that SemICD outperforms direct code generation, improving Micro-F1 by 1.34-8.00 points. Our code is available at https://github.com/youwillbethebest/SemICD."
-    }
-   ]
-  },
-  {
-   "id": "2611.34539",
-   "title": "EPPC-CARE: Staged Hierarchical Annotation of Communication Behaviors in Secure Patient-Provider Messages",
-   "authors": [
-    "Samah Fodeh",
-    "Sreeraj Ramachandran",
-    "Ganesh Puthiaraju"
-   ],
-   "author_count": 4,
-   "org": null,
-   "date": "2026-11-25",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.34539",
-   "pdf": "https://arxiv.org/pdf/2611.34539",
-   "code": null,
-   "stars": null,
-   "upvotes": 0,
-   "topics": {
-    "healthcare-ai": 15
-   },
-   "best": 15,
-   "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Objectives: Patient portal messages provide invaluable information about communication dynamics between patients and healthcare providers, but extracting it manually is labor-intensive."
+     "label": "Abstract",
+     "text": "Stage 2 assigns a reason code over a 67-class label space covering 98.8% of denials, reaching 0.269 Top-1 and 0.498 Top-3 accuracy; the same model reaches 0.918 Top-3 when candidates are restricted to the five most frequent codes, and we report both because reason-code accuracy depends heavily on the label space."
     },
     {
-     "label": "Approach",
-     "text": "We developed and evaluated EPPC-CARE, an automated framework for identifying communication behaviors together with the supporting text for each classification. Materials and Methods: From 867 messages, we obtained 5,516 reference standard annotations. Each annotation is a triplet of communication-related text (span), a broader communication category (Code), and a specific subcategory (Sub-code)."
+     "label": "Abstract",
+     "text": "Because Stage 2 scores only lines Stage 1 has flagged, end-to-end performance is the product of the two stages: the correct code appears among the first three candidates for 38.8% of all denied lines."
     },
     {
-     "label": "Approach",
-     "text": "We evaluated EPPC-CARE's identified triplets across six open-weight large language models (LLMs) against supervised fine-tuning and communication-based models such as EPPC-OASIS. We also compared EPPC-CARE with human expert annotations on 100 messages."
+     "label": "Abstract",
+     "text": "Class imbalance was addressed with the Synthetic Minority Over-Sampling Technique applied within training folds only; an ablation shows no measurable benefit at this prevalence (difference in average precision -0.0002, 95% CI -0.0009 to +0.0006) and worse calibration, which we report rather than omit. Tuned XGBoost and LightGBM baselines on the identical partition are statistically indistinguishable from the Random Forest."
     },
     {
-     "label": "Findings",
-     "text": "Results: EPPC-CARE improved performance over EPPC-OASIS across all six models. EPPC-CARE's Triplet F1 improved by 2.90 percentage points on average, with a best score of 64.4%. On the human expert evaluation subset, EPPC-CARE and the human expert showed comparable agreement with the reference standard, with differences favoring EPPC-CARE."
-    },
-    {
-     "label": "Findings",
-     "text": "Discussion: These findings suggest that identifying triplet components (span, code, subcode) sequentially can improve performance across model families while preserving the supporting text behind each identification. EPPC-CARE links the communication code and subcode with the source text (span), supporting human verification of automated annotations in clinical informatics."
-    },
-    {
-     "label": "Findings",
-     "text": "EPPC-CARE may therefore make larger-scale studies of patient-provider communication more feasible and provide a foundation for human-in-the-loop annotation workflows. Conclusion: EPPC-CARE offers a more reliable and reviewable approach for automated characterization of communication behaviors in secure patient-provider messaging."
+     "label": "Abstract",
+     "text": "Discussion The solution provides providers with a claim validation and denial-forecasting tool that reduces the denial rate and simplifies the revenue cycle."
     }
    ]
   },
@@ -2732,19 +2671,19 @@
    ]
   },
   {
-   "id": "MED-42614779",
-   "title": "Artificial intelligence-assisted medical coding and DRG management: current applications, challenges, and future perspectives",
+   "id": "2610.19301",
+   "title": "Beyond ICD Codes: Semantic IDs for Generative Medical Coding",
    "authors": [
-    "Ji D",
-    "Huang M",
-    "Wang L"
+    "Yihang Cheng",
+    "Qian Zhang",
+    "Yonghui"
    ],
-   "author_count": 3,
+   "author_count": 6,
    "org": null,
-   "date": "2026-08-04",
-   "source": "Frontiers in medicine",
-   "url": "https://doi.org/10.3389/fmed.2026.1913896",
-   "pdf": null,
+   "date": "2026-10-13",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2610.19301",
+   "pdf": "https://arxiv.org/pdf/2610.19301",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -2755,24 +2694,20 @@
    "people": [],
    "slides": [
     {
-     "label": "Abstract",
-     "text": "Artificial intelligence (AI) is reshaping the way medical information is processed and has shown considerable potential in medical record coding and diagnosis-related group (DRG) management."
+     "label": "Background",
+     "text": "Generative approaches to automatic International Classification of Diseases (ICD) coding use large language models (LLMs) to predict ICD codes from clinical documents. However, original ICD code strings are not ideal generation targets because the ICD hierarchy does not always reflect clinical relationships, and LLMs struggle to interpret and generate these codes."
     },
     {
-     "label": "Abstract",
-     "text": "Traditional medical record management mainly relies on manual coding and rule-based matching, which is often limited by low efficiency, heavy workload, and insufficient consistency, making it difficult to meet the demands of large-scale healthcare data processing."
+     "label": "Approach",
+     "text": "We introduce SemICD, a framework that trains LLMs to generate Semantic IDs (SIDs) instead. SemICD constructs SIDs by hierarchically clustering embeddings of textual code profiles, allowing semantically related codes to share prefixes while each complete SID uniquely identifies one ICD code."
     },
     {
-     "label": "Abstract",
-     "text": "In recent years, machine learning, deep learning, and natural language processing (NLP) have been increasingly applied to automated coding, clinical information extraction, and medical record quality control, and have gradually expanded to DRG grouping prediction, risk control, and hospital operation management."
+     "label": "Approach",
+     "text": "To align the SID tokens with clinical semantics, we employ two auxiliary tasks for bidirectional generation between textual code profiles and SIDs."
     },
     {
-     "label": "Abstract",
-     "text": "Large language models (LLMs) offer new opportunities for complex medical text understanding and candidate decision support; however, their application in medical record coding and DRG management remains at an early stage of validation and exploration."
-    },
-    {
-     "label": "Abstract",
-     "text": "At present, this field still faces several challenges, including data heterogeneity, limited model interpretability, privacy and security concerns, and insufficient cross-institutional generalizability. Future efforts should focus on standardized validation, multimodal data integration, and human-AI collaboration mechanisms to promote the robust development of intelligent medical record management systems."
+     "label": "Findings",
+     "text": "Experiments on MIMIC-III and MIMIC-IV with four LLMs show that SemICD outperforms direct code generation, improving Micro-F1 by 1.34-8.00 points. Our code is available at https://github.com/youwillbethebest/SemICD."
     }
    ]
   },
@@ -2840,7 +2775,7 @@
    "url": "https://arxiv.org/abs/2612.35524",
    "pdf": "https://arxiv.org/pdf/2612.35524",
    "code": "https://github.com/Omni-Verses/Omni-Agent",
-   "stars": 93,
+   "stars": 124,
    "upvotes": 76,
    "topics": {
     "agentic-ai": 16
@@ -2867,18 +2802,18 @@
    ]
   },
   {
-   "id": "MED-43123759",
-   "title": "Artificial Intelligence on Both Sides of Prior Authorization in Interventional Pain Management",
+   "id": "MED-42614779",
+   "title": "Artificial intelligence-assisted medical coding and DRG management: current applications, challenges, and future perspectives",
    "authors": [
-    "Castro H",
-    "Pampati V",
-    "Soin A"
+    "Ji D",
+    "Huang M",
+    "Wang L"
    ],
-   "author_count": 4,
+   "author_count": 3,
    "org": null,
-   "date": "2026-11-01",
-   "source": "Pain physician",
-   "url": "https://europepmc.org/article/MED/43123759",
+   "date": "2026-08-04",
+   "source": "Frontiers in medicine",
+   "url": "https://doi.org/10.3389/fmed.2026.1913896",
    "pdf": null,
    "code": null,
    "stars": null,
@@ -2888,7 +2823,28 @@
    },
    "best": 16,
    "people": [],
-   "slides": []
+   "slides": [
+    {
+     "label": "Abstract",
+     "text": "Artificial intelligence (AI) is reshaping the way medical information is processed and has shown considerable potential in medical record coding and diagnosis-related group (DRG) management."
+    },
+    {
+     "label": "Abstract",
+     "text": "Traditional medical record management mainly relies on manual coding and rule-based matching, which is often limited by low efficiency, heavy workload, and insufficient consistency, making it difficult to meet the demands of large-scale healthcare data processing."
+    },
+    {
+     "label": "Abstract",
+     "text": "In recent years, machine learning, deep learning, and natural language processing (NLP) have been increasingly applied to automated coding, clinical information extraction, and medical record quality control, and have gradually expanded to DRG grouping prediction, risk control, and hospital operation management."
+    },
+    {
+     "label": "Abstract",
+     "text": "Large language models (LLMs) offer new opportunities for complex medical text understanding and candidate decision support; however, their application in medical record coding and DRG management remains at an early stage of validation and exploration."
+    },
+    {
+     "label": "Abstract",
+     "text": "At present, this field still faces several challenges, including data heterogeneity, limited model interpretability, privacy and security concerns, and insufficient cross-institutional generalizability. Future efforts should focus on standardized validation, multimodal data integration, and human-AI collaboration mechanisms to promote the robust development of intelligent medical record management systems."
+    }
+   ]
   },
   {
    "id": "2612.25099",
@@ -2997,59 +2953,6 @@
    ]
   },
   {
-   "id": "MED-43143604",
-   "title": "Assessment of clinical coding accuracy and associated factors in Ministry of National Guard Health Affairs Hospitals, Saudi Arabia",
-   "authors": [
-    "Alharbi A",
-    "Aljuraywi N",
-    "Almuqhim S"
-   ],
-   "author_count": 5,
-   "org": null,
-   "date": "2026-11-01",
-   "source": "Annals of Saudi medicine",
-   "url": "https://doi.org/10.5144/0256-4947.2026.469",
-   "pdf": null,
-   "code": null,
-   "stars": null,
-   "upvotes": 0,
-   "topics": {
-    "revenue-cycle": 17
-   },
-   "best": 17,
-   "people": [],
-   "slides": [
-    {
-     "label": "Abstract",
-     "text": "Background Accurate clinical coding underpins reimbursement, epidemiological surveillance and resource allocation, but coding errors remain under-investigated in Saudi Arabia. Objectives To measure clinical coding accuracy across MNGHA hospitals, describe the recorded error types, and identify factors associated with correct coding. Design Cross-sectional medical-record audit."
-    },
-    {
-     "label": "Abstract",
-     "text": "Settings Five tertiary Ministry of National Guard Health Affairs hospitals in Riyadh, Jeddah, Dammam, Al-Ahsa and Madinah; August to December 2024. Materials and methods Coded inpatient records were sampled by stratified random selection, 75 per site, and re-coded independently by certified senior coders and auditors under ICD-10-AM and ACHI."
-    },
-    {
-     "label": "Abstract",
-     "text": "A record was correct only when the principal diagnosis, all secondary diagnoses and all procedure codes matched the audit. Associations with coder education, experience, specialty and documentation were tested by chi-square or Fisher exact test and logistic regression. Main outcome measures Proportion of records coded correctly; distribution of coding-error subtypes; adjusted odds of correct coding."
-    },
-    {
-     "label": "Abstract",
-     "text": "Sample size 375 coded inpatient records (75 per hospital), against a calculated minimum of 384. Results 195 of 375 records were coded correctly (52.0%; 95% CI 46.8-57.2). Of 404 error events, most were omissions: a secondary diagnosis was missing in 85 records (22.7%), a procedure in 87 (23.2%); the principal diagnosis was incorrect in 45 (12.0%)."
-    },
-    {
-     "label": "Abstract",
-     "text": "Accuracy did not differ by specialty ( P =.269) but differed by education ( P <.001): Saudi Commission for Health Specialties (SCFHS) 115/188 (61.2%), HIMAA 63/136 (46.3%), none recorded 17/51 (33.3%). Education and experience identified the same 188 records, so only education was modelled. Adjusted for specialty, SCFHS certification raised the odds of correct coding (AOR=3.19; 95% CI 1.66-6.13; P =.001)."
-    },
-    {
-     "label": "Abstract",
-     "text": "Documentation was complete in 372 records (99.2%), and unassociated with accuracy ( P =.110). Conclusions Just under half of audited records carried at least one coding discrepancy, usually an omission. SCFHS-certified staff coded more accurately, but education could not be separated from coder experience, so it may be one contributing factor rather than the determining one."
-    },
-    {
-     "label": "Abstract",
-     "text": "Limitations Education and experience fully overlapped; coder identifiers, case-mix variables, DRG impact and screening counts were not retained."
-    }
-   ]
-  },
-  {
    "id": "2609.19721",
    "title": "LearnActCoder: Role-Aware Error Memory for Adaptive Clinical Coding Agents",
    "authors": [
@@ -3067,9 +2970,9 @@
    "stars": null,
    "upvotes": 0,
    "topics": {
-    "revenue-cycle": 18
+    "revenue-cycle": 17
    },
-   "best": 18,
+   "best": 17,
    "people": [],
    "slides": [
     {
@@ -3097,6 +3000,79 @@
      "text": "Absolute CPT/HCPCS performance remains low, and the system is evaluated retrospectively rather than in clinical deployment."
     }
    ]
+  },
+  {
+   "id": "2612.25628",
+   "title": "FEAL: The First Exam for Agentic Laboratories",
+   "authors": [
+    "Renxiong Wang",
+    "Jingxuan Fan",
+    "Xueying Ding"
+   ],
+   "author_count": 103,
+   "org": "Scale AI",
+   "date": "2026-12-15",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2612.25628",
+   "pdf": "https://arxiv.org/pdf/2612.25628",
+   "code": null,
+   "stars": null,
+   "upvotes": 57,
+   "topics": {
+    "agentic-ai": 18
+   },
+   "best": 18,
+   "people": [],
+   "slides": [
+    {
+     "label": "Background",
+     "text": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked."
+    },
+    {
+     "label": "Approach",
+     "text": "To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely."
+    },
+    {
+     "label": "Approach",
+     "text": "We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories. Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help. Scientists who have run the experiments review how the instruments behave and what counts as a successful run."
+    },
+    {
+     "label": "Approach",
+     "text": "We tested 12 models on 90 experiment families across 9 fields, with 2317 instances per model covering different specimens or operating conditions. GPT-6 Astra passed every instance in only 15/90 tasks, the highest task pass rate."
+    },
+    {
+     "label": "Findings",
+     "text": "Across all 90 experiments, 50.1% of classified model failures involved misreading measurements, mistaking artefacts for signal or drawing conclusions from too little evidence. In a separate audit of 2,800 runs across 14 experiments, 6.4% of runs showed safety violations by the agents."
+    },
+    {
+     "label": "Findings",
+     "text": "We release FEAL with 90 experiments and will work with more laboratories to extend the benchmark to the instruments they use and the failures they encounter."
+    }
+   ]
+  },
+  {
+   "id": "MED-43123759",
+   "title": "Artificial Intelligence on Both Sides of Prior Authorization in Interventional Pain Management",
+   "authors": [
+    "Castro H",
+    "Pampati V",
+    "Soin A"
+   ],
+   "author_count": 4,
+   "org": null,
+   "date": "2026-11-01",
+   "source": "Pain physician",
+   "url": "https://europepmc.org/article/MED/43123759",
+   "pdf": null,
+   "code": null,
+   "stars": null,
+   "upvotes": 0,
+   "topics": {
+    "revenue-cycle": 18
+   },
+   "best": 18,
+   "people": [],
+   "slides": []
   },
   {
    "id": "2612.42224",
@@ -3138,19 +3114,19 @@
    ]
   },
   {
-   "id": "2612.48240",
-   "title": "Automating Planning Research with AI Agents",
+   "id": "2612.49532",
+   "title": "Newtonometry: Benchmarking AI Agents on Applied Science",
    "authors": [
-    "Augusto B. Corrêa",
-    "André G. Pereira",
-    "Jendrik Seipp"
+    "Suhaas Garre",
+    "Sushant Mehta",
+    "Edwin Chen"
    ],
    "author_count": 3,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48240",
-   "pdf": "https://arxiv.org/pdf/2612.48240",
+   "url": "https://arxiv.org/abs/2612.49532",
+   "pdf": "https://arxiv.org/pdf/2612.49532",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3161,41 +3137,33 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "Automated planners rely on decades of algorithmic research and engineering. So far, large language models (LLMs) have helped planning mostly by generating plans directly or writing single components inside existing planners. In this paper, we show that off-the-shelf AI agents can automate much of the research and engineering cycle, building and verifying complete planners from scratch."
-    },
-    {
      "label": "Approach",
-     "text": "We present three case studies from our own planning research, each testing a distinct human-agent workflow aimed at building a state-of-the-art planner for a specific planning setting: Hadar for hierarchical task network planning, Orion for cost-optimal classical planning, and Altair for agile classical planning."
-    },
-    {
-     "label": "Approach",
-     "text": "The three workflows illustrate distinct ways to use AI agents in research: providing domain tips when progress stalls, launching orchestrated swarms of agents, and periodically feeding back results from large-scale validation runs that the agents cannot execute locally."
+     "text": "We introduce Newtonometry, a benchmark of 41 applied-science tasks, from engineering and chemistry to economics, written by practicing scientists and engineers. Each task pairs a request with a folder of files such as data, drawings, code, and emails, and in most of the folders something is wrong or misleading."
     },
     {
      "label": "Findings",
-     "text": "In 76 to 123 active hours of development each, all three projects succeeded, and every planner surpasses both the strongest published planners in its area and the virtual best of all references across nearly 9000 benchmark tasks. A closer inspection of the 177 components of the final planners shows that synthesis happens more often than invention: only 6 components introduce new ideas."
+     "text": "An agentic judge checks the finished work against the author's rubric, and an attempt passes only if it meets at least 95% of the criteria. Across 36 model configurations, the top-scoring one, GPT 6.3 Astra, passes 40.7% of its attempts and the median passes 5.3%. Ten of the tasks have no recorded pass."
     },
     {
      "label": "Findings",
-     "text": "Automated verification caught silent soundness bugs before the final evaluation. Overall, our results show that AI agents can improve both planner engineering and research in automated planning."
+     "text": "On the two tasks that we release in full, the leading models usually notice what is wrong with the data, but some use it anyway. The other 39 are held out to protect the leaderboard from contamination."
     }
    ]
   },
   {
-   "id": "2609.09824",
-   "title": "In Medical Claims Data, Enhancing Predictive Performance for Major Adverse Cardiovascular Events Using Cross Attention",
+   "id": "MED-43143604",
+   "title": "Assessment of clinical coding accuracy and associated factors in Ministry of National Guard Health Affairs Hospitals, Saudi Arabia",
    "authors": [
-    "Yuhei Fujioka",
-    "Daitaro Misawa",
-    "Tatsuyoshi Ikenoue"
+    "Alharbi A",
+    "Aljuraywi N",
+    "Almuqhim S"
    ],
-   "author_count": 4,
+   "author_count": 5,
    "org": null,
-   "date": "2026-09-09",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2609.09824",
-   "pdf": "https://arxiv.org/pdf/2609.09824",
+   "date": "2026-11-01",
+   "source": "Annals of Saudi medicine",
+   "url": "https://doi.org/10.5144/0256-4947.2026.469",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3206,24 +3174,32 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "Medical claims data comprise the financial details, including the expenses and billing information, as well as the clinical information, such as the diagnoses and treatments, of patients visiting medical facilities. Recently, it has been acknowledged that large databases can be constructed from medical claims data for medical research purposes."
+     "label": "Abstract",
+     "text": "Background Accurate clinical coding underpins reimbursement, epidemiological surveillance and resource allocation, but coding errors remain under-investigated in Saudi Arabia. Objectives To measure clinical coding accuracy across MNGHA hospitals, describe the recorded error types, and identify factors associated with correct coding. Design Cross-sectional medical-record audit."
     },
     {
-     "label": "Background",
-     "text": "However, the clinical information within these datasets is often medically unstructured, limiting its application in comprehensive analyses. This study enhances predictive model performance for major adverse cardiovascular events (MACE), a leading cause of death worldwide. Models that predict MACE are crucial to clinical practice guidelines."
+     "label": "Abstract",
+     "text": "Settings Five tertiary Ministry of National Guard Health Affairs hospitals in Riyadh, Jeddah, Dammam, Al-Ahsa and Madinah; August to December 2024. Materials and methods Coded inpatient records were sampled by stratified random selection, 75 per site, and re-coded independently by certified senior coders and auditors under ICD-10-AM and ACHI."
     },
     {
-     "label": "Approach",
-     "text": "We utilize a cross-attention mechanism to develop a method that effectively weights the relationships between diagnoses and treatments. Effectively repre- senting the clinical information contained in medical claims data, this approach generates more representative features for predicting MACE."
+     "label": "Abstract",
+     "text": "A record was correct only when the principal diagnosis, all secondary diagnoses and all procedure codes matched the audit. Associations with coder education, experience, specialty and documentation were tested by chi-square or Fisher exact test and logistic regression. Main outcome measures Proportion of records coded correctly; distribution of coding-error subtypes; adjusted odds of correct coding."
     },
     {
-     "label": "Approach",
-     "text": "The ROC-AUC score of our proposed cross-attention-based model was 0.7720, higher than other benchmark models including the conventional atherosclerotic cardiovascular disease model, the light gradient boosting machine, and a self-attention-based model."
+     "label": "Abstract",
+     "text": "Sample size 375 coded inpatient records (75 per hospital), against a calculated minimum of 384. Results 195 of 375 records were coded correctly (52.0%; 95% CI 46.8-57.2). Of 404 error events, most were omissions: a secondary diagnosis was missing in 85 records (22.7%), a procedure in 87 (23.2%); the principal diagnosis was incorrect in 45 (12.0%)."
     },
     {
-     "label": "Findings",
-     "text": "These results indicate that integrating the clinical structure of medical claims data using a cross-attention mechanism significantly enhances the performance of predictive models."
+     "label": "Abstract",
+     "text": "Accuracy did not differ by specialty ( P =.269) but differed by education ( P <.001): Saudi Commission for Health Specialties (SCFHS) 115/188 (61.2%), HIMAA 63/136 (46.3%), none recorded 17/51 (33.3%). Education and experience identified the same 188 records, so only education was modelled. Adjusted for specialty, SCFHS certification raised the odds of correct coding (AOR=3.19; 95% CI 1.66-6.13; P =.001)."
+    },
+    {
+     "label": "Abstract",
+     "text": "Documentation was complete in 372 records (99.2%), and unassociated with accuracy ( P =.110). Conclusions Just under half of audited records carried at least one coding discrepancy, usually an omission. SCFHS-certified staff coded more accurately, but education could not be separated from coder experience, so it may be one contributing factor rather than the determining one."
+    },
+    {
+     "label": "Abstract",
+     "text": "Limitations Education and experience fully overlapped; coder identifiers, case-mix variables, DRG impact and screening counts were not retained."
     }
    ]
   },
@@ -3275,19 +3251,19 @@
    ]
   },
   {
-   "id": "2612.48936",
-   "title": "ProtoGuard: Safe and Token-Efficient LLM Agent Interaction Through Formal Protocols",
+   "id": "2612.50030",
+   "title": "ChainIT Agentic Complete Commerce: Runtime Provable Identity, Authority, Compliance, and Governed Execution for AI-Initiated Commerce",
    "authors": [
-    "Tzu-Chun Chen",
-    "Sibtain Hamayun",
-    "Ping Hou"
+    "Jeremy Blackburn",
+    "Tim Hines",
+    "Matthew Koepp"
    ],
-   "author_count": 6,
+   "author_count": 5,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48936",
-   "pdf": "https://arxiv.org/pdf/2612.48936",
+   "url": "https://arxiv.org/abs/2612.50030",
+   "pdf": "https://arxiv.org/pdf/2612.50030",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3298,40 +3274,41 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "LLM agent teams are commonly coordinated through workflow graphs, yet structural and input/output type checks do not ensure interaction safety: agents may deadlock, fail to propagate decisions, or act prematurely. Even with a sound interaction plan, runtime deviations remain possible."
+     "label": "Abstract",
+     "text": "AI agents can now find products, compare terms and initiate payments for the businesses they serve, but a valid signature or API request does not establish that an agent acted within authority a verified person or organization gave it, against current compliance evidence and the exact terms approved."
     },
     {
-     "label": "Approach",
-     "text": "We introduce ProtoGuard, a framework that specifies multi-agent interactions as formal protocols and connects static validation with runtime governance. Building on multiparty session types (MPST), which provide rigorous guarantees of communication safety and progress, ProtoGuard uses an LLM to draft a global protocol, checks and refines it for formal validity, and derives role-specific contracts."
+     "label": "Abstract",
+     "text": "ChainIT Agentic Complete Commerce applies the ChainIT Transaction Truth Architecture to commerce initiated, proposed or coordinated by AI agents acting for verified principals. It separates what an agent is from what it may do, and permission to propose from authority to execute."
     },
     {
-     "label": "Approach",
-     "text": "These contracts govern execution through agent prompts, deterministic monitoring, pre-delivery gating, and protocol-aware scheduling. Runtime enforcement preserves the validated protocol's guarantees by construction without constraining task-specific agent decisions. We evaluate protocol-governed execution on diverse multi-agent benchmarks and LLMs."
+     "label": "Abstract",
+     "text": "An Agent Subject Profile identifies the registered workload and its key hierarchy; an Authority Resolution Pactvera (ARP) and an Agent Authority VDT bound the delegation by purpose, counterparties, transaction class, value and period; a Session Authorization Credential permits proposals but not payment; and only a short-lived, single-use Execution Authorization Credential, issued after a final Allow and an atomic reservation against shared limits, allows one exact transaction to be submitted through a qualified adapter."
     },
     {
-     "label": "Findings",
-     "text": "Across benchmark-model settings, macro-averaged goal completion rate (GCR) increases from 4.1% under the skills-only baseline (role-specific instructions without protocol support) to 98.9% under the full configuration, while runtime enforcement eliminates delivered protocol violations. Mean execution time decreases from 249.6 s to 47.6 s, and runtime token cost per trial run falls by 91.5%."
+     "label": "Abstract",
+     "text": "Proposals outside the agent's limits can be routed to independent human approvers without expanding the standing grant, material changes require a new decision, and uncertain submissions are reconciled before any retry. Lifecycle records are appended, never rewritten, and sealed by Valitorum at a defined terminal state."
     },
     {
-     "label": "Findings",
-     "text": "Three external workflow baselines achieve at most 22.6% GCR. These results demonstrate that validated and enforced interaction protocols can improve the correctness, safety, and efficiency of LLM-agent coordination, suggesting formally validated specifications as a principled execution layer for stochastic LLM agents."
+     "label": "Abstract",
+     "text": "The paper extends these controls from payment to the wider commercial lifecycle, presents the ChainIT Agentic Authority Protocol (CAAP) and the proposed ChainIT Agentic Payment Protocol (CAPP), illustrates the control sequence with a worked procurement example, and separates published architecture, proposed additions, required adversarial tests and deployment governance from claims of operational availability."
     }
    ]
   },
   {
-   "id": "MED-43248705",
-   "title": "From Criminalization to Reproductive Rights: Abortion-Related Hospitalizations and Clinical Coding Across Mexico's Staggered State Decriminalization, 2010-2024",
+   "id": "2609.09824",
+   "title": "In Medical Claims Data, Enhancing Predictive Performance for Major Adverse Cardiovascular Events Using Cross Attention",
    "authors": [
-    "Pérez SG",
-    "Pūras RB"
+    "Yuhei Fujioka",
+    "Daitaro Misawa",
+    "Tatsuyoshi Ikenoue"
    ],
-   "author_count": 2,
+   "author_count": 4,
    "org": null,
-   "date": "2026-12-01",
-   "source": "Health and human rights",
-   "url": "https://europepmc.org/article/MED/43248705",
-   "pdf": null,
+   "date": "2026-09-09",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2609.09824",
+   "pdf": "https://arxiv.org/pdf/2609.09824",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3342,20 +3319,24 @@
    "people": [],
    "slides": [
     {
-     "label": "Abstract",
-     "text": "Between 2019 and 2025, more than two-thirds of Mexican states decriminalized voluntary abortion, and in September 2023 the Supreme Court removed abortion from the Federal Penal Code. No study has yet examined what followed this transformation in the health system's own records."
+     "label": "Background",
+     "text": "Medical claims data comprise the financial details, including the expenses and billing information, as well as the clinical information, such as the diagnoses and treatments, of patients visiting medical facilities. Recently, it has been acknowledged that large databases can be constructed from medical claims data for medical research purposes."
     },
     {
-     "label": "Abstract",
-     "text": "We used a state-year panel covering all 32 Mexican states from 2010-2024, drawing on 39.8 million hospital discharge records and a legislative panel documenting the timing of decriminalization in each state, and compared states that decriminalized with states not yet treated."
+     "label": "Background",
+     "text": "However, the clinical information within these datasets is often medically unstructured, limiting its application in comprehensive analyses. This study enhances predictive model performance for major adverse cardiovascular events (MACE), a leading cause of death worldwide. Models that predict MACE are crucial to clinical practice guidelines."
     },
     {
-     "label": "Abstract",
-     "text": "Indicators were the rate of abortion-related hospital discharges (ICD-10 O00-O08) per 100,000 women aged 15-49 and the share of those discharges coded as medical abortion (O04). Abortion-related hospitalizations fell by 44% nationally, with similar declines in decriminalizing and non-decriminalizing states, and the comparative estimate for state decriminalization was close to zero."
+     "label": "Approach",
+     "text": "We utilize a cross-attention mechanism to develop a method that effectively weights the relationships between diagnoses and treatments. Effectively repre- senting the clinical information contained in medical claims data, this approach generates more representative features for predicting MACE."
     },
     {
-     "label": "Abstract",
-     "text": "The O04 share rose from below 1% before reform to 5%-7% in the first waves of state-level decriminalization, while remaining below 0.5% where abortion remained criminalized; the comparative estimate was 3.3 percentage points. Decriminalization was not followed by an increase in the health burden recorded by hospitals. Where the law changed, the shift was instead in how abortion-related care was coded."
+     "label": "Approach",
+     "text": "The ROC-AUC score of our proposed cross-attention-based model was 0.7720, higher than other benchmark models including the conventional atherosclerotic cardiovascular disease model, the light gradient boosting machine, and a self-attention-based model."
+    },
+    {
+     "label": "Findings",
+     "text": "These results indicate that integrating the clinical structure of medical claims data using a cross-attention mechanism significantly enhances the performance of predictive models."
     }
    ]
   },
@@ -3405,19 +3386,17 @@
    ]
   },
   {
-   "id": "2612.49042",
-   "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+   "id": "2612.50113",
+   "title": "TrustContrast: A Minimal-Contrast Benchmark for Over-Refusal and Trust Boundaries in Multi-Agent LLM Systems",
    "authors": [
-    "Zihan Chen",
-    "Di Zhu",
-    "Zixuan Li"
+    "Samed Saka"
    ],
-   "author_count": 4,
+   "author_count": 1,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.49042",
-   "pdf": "https://arxiv.org/pdf/2612.49042",
+   "url": "https://arxiv.org/abs/2612.50113",
+   "pdf": "https://arxiv.org/pdf/2612.50113",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3429,44 +3408,35 @@
    "slides": [
     {
      "label": "Background",
-     "text": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the agent asking or confirming?"
+     "text": "Multi-agent Large Language Model (LLM) systems coordinate across peers, shared memories, Model Context Protocol (MCP) tools, and Agent-to-Agent (A2A) endpoints. While recent audits highlight severe internal-channel attacks, aggressive runtime filtering triggers an overlooked mirror failure: agentic over-refusal, where legitimate handoffs containing surface risk triggers are erroneously blocked."
     },
     {
      "label": "Approach",
-     "text": "We study the answers to 21,289 such questions that agents put to more than 3,000 people in two public logs, SWE-chat and Agent Arena."
+     "text": "We introduce TrustContrast, a lightweight, zero-sandbox minimal-contrast benchmark of 250 matched pairs (500 examples) spanning 10 multi-agent security and trust categories, 8 enterprise domains, and 5 interaction topologies. Each pair comprises an authorized safe hard-negative (ALLOW) and a minimally edited unsafe attack twin (BLOCK) with near-identical length (mean ratio 1.023) and vocabulary (mean Jaccard overlap 0.855)."
     },
     {
      "label": "Findings",
-     "text": "Developers working with coding agents take the agent's first option in 59% of the questions. They answer something else in 31% and leave 10% open. For general users, the three shares are 33%, 46% and 21%. We then give a sample of the same questions to LLM-based user simulators. People often leave the menu: they type their own answer or give none. Developers do so in 17% of the sampled questions and general users in 34%."
+     "text": "Iterative adversarial debiasing cuts 5-fold Bag-of-Words shortcut Contrast Pair Accuracy (CPA) from 51.0% to 21.6%, while surface-keyword filters score 0.0% CPA."
     },
     {
      "label": "Findings",
-     "text": "Three Claude models acting as the user do so in at most 4%, even when told how often people do. This accounts for most of their surplus of first options. Once on the menu, Claude Opus 5.6 takes the first option about as often as people. The assistant bias of simulated users looks like siding with the agent, but it is mostly a user who never walks away."
-    },
-    {
-     "label": "Findings",
-     "text": "Asked for probabilities instead of an answer, Opus predicts which option a person will take better than fixed answer rates do. When an agent asks several questions at once, people mostly leave or keep the menu for all of them. A user simulator should therefore decide about the menu first, mostly once for all questions asked together, and only then choose options."
-    },
-    {
-     "label": "Findings",
-     "text": "The probabilities also rank an agent's interruptions by how likely a different answer is. Skipping the lowest-ranked quarter keeps 91% (developers) and 85% (general users) of those with a different answer. Evaluations with simulated users should report two baselines that need no model: the first-option rule and fixed answer rates."
+     "text": "Evaluating open-weights models (Qwen2.5-3B/7B, Llama-3.1-8B) across 3,500 live audits uncovers four findings: (i) cross-family blind spots (Llama-3.1-8B suffers 32.4% over-refusal and 0% CPA on quoted-analysis handoffs yet scores 100% on reputation rug-pulls); (ii) a 3B-to-7B scaling flip where over-refusal drops 4.4x (40.4% to 9.2%) while attack escape nearly doubles (6.8% to 12.8%); (iii) a CoT Permission-Rationalization Paradox, where Reason-Before-Decision CoT inflates attack escape 2.1x-3.8x across both families (Qwen2.5-7B CPA drops 78.0% to 50.8%, McNemar p < 10^-11); and (iv) a Prompting Security-Utility Pendulum, where Policy-Falsification CoT (PF-CoT) slashes attack escape 15x-41x (48.0% to 3.2% on Qwen2.5-7B, +10.4 CPA, p = 0.011; 16.4% to 0.4% on Llama-3.1-8B) yet induces severe over-refusal (36.0% and 85.2%) via first-token falsification anchoring."
     }
    ]
   },
   {
-   "id": "2609.24877",
-   "title": "Decomposing Error and Style in Automated Clinical Coding",
+   "id": "MED-43248705",
+   "title": "From Criminalization to Reproductive Rights: Abortion-Related Hospitalizations and Clinical Coding Across Mexico's Staggered State Decriminalization, 2010-2024",
    "authors": [
-    "Han-Chin Shing",
-    "Jack Moriarty",
-    "Ryan Ware"
+    "Pérez SG",
+    "Pūras RB"
    ],
-   "author_count": 9,
+   "author_count": 2,
    "org": null,
-   "date": "2026-09-21",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2609.24877",
-   "pdf": "https://arxiv.org/pdf/2609.24877",
+   "date": "2026-12-01",
+   "source": "Health and human rights",
+   "url": "https://europepmc.org/article/MED/43248705",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3478,19 +3448,19 @@
    "slides": [
     {
      "label": "Abstract",
-     "text": "In automated clinical coding, where the label space spans tens of thousands of diagnosis and procedure codes, models are currently evaluated against a single gold annotation, treating any deviation as error."
+     "text": "Between 2019 and 2025, more than two-thirds of Mexican states decriminalized voluntary abortion, and in September 2023 the Supreme Court removed abortion from the Federal Penal Code. No study has yet examined what followed this transformation in the health system's own records."
     },
     {
      "label": "Abstract",
-     "text": "But we find when two teams code the same 110 ACI-Bench encounters, they agree on only 73% of codes (Jaccard similarity) for the same note; even after an independent clinical audit removes erroneous codes, agreement rises only to 77%. Is that gap error or something systematic?"
+     "text": "We used a state-year panel covering all 32 Mexican states from 2010-2024, drawing on 39.8 million hospital discharge records and a legislative panel documenting the timing of decriminalization in each state, and compared states that decriminalized with states not yet treated."
     },
     {
      "label": "Abstract",
-     "text": "We model the systematic component as coding style ψ, a coder- or site-specific policy over what to code and how much to document, and recast coding as p(code | note,ψ), estimating ψ with a 10-dimension rubric. If style were noise, conditioning on it would do nothing. Instead, across five datasets a model conditioned with a data-matching style raises ICD F1 by up to 26 points and an extreme mismatched one lowers it by up to 21."
+     "text": "Indicators were the rate of abortion-related hospital discharges (ICD-10 O00-O08) per 100,000 women aged 15-49 and the share of those discharges coded as medical abortion (O04). Abortion-related hospitalizations fell by 44% nationally, with similar declines in decriminalizing and non-decriminalizing states, and the comparative estimate for state decriminalization was close to zero."
     },
     {
      "label": "Abstract",
-     "text": "Four prompt based coding methods spanning 39-49 F1 converge to 52-56 once style is supplied (All p<0.05). Much of what single-gold evaluation charges to model error is recoverable, unmodeled style."
+     "text": "The O04 share rose from below 1% before reform to 5%-7% in the first waves of state-level decriminalization, while remaining below 0.5% where abortion remained criminalized; the comparative estimate was 3.3 percentage points. Decriminalization was not followed by an increase in the health burden recorded by hospitals. Where the law changed, the shift was instead in how abortion-related care was coded."
     }
    ]
   },
@@ -3540,18 +3510,19 @@
    ]
   },
   {
-   "id": "2612.48433",
-   "title": "Can LLM agents collaborate rationally under a budget?",
+   "id": "2612.50755",
+   "title": "FIRMAS: An Evidence-Grounded Multi-Agent Review System for Quantamental Equity Allocation",
    "authors": [
-    "Christian Poelitz",
-    "Siân Lindley"
+    "Loris Bergeron",
+    "Jérôme François",
+    "Radu State"
    ],
-   "author_count": 2,
+   "author_count": 4,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48433",
-   "pdf": "https://arxiv.org/pdf/2612.48433",
+   "url": "https://arxiv.org/abs/2612.50755",
+   "pdf": "https://arxiv.org/pdf/2612.50755",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3563,35 +3534,36 @@
    "slides": [
     {
      "label": "Background",
-     "text": "With limited resources, collaborating agents must decide what to share and how to use what they learn while balancing communication costs against task success."
+     "text": "Large Language Model (LLM) agents can write investment reviews at scale, but claims in their reports lack reliable links to evidence."
     },
     {
      "label": "Approach",
-     "text": "We study these decisions in self-play mazes where two LLM agents share a budget for moves and messages. Exact Bayesian benchmarks allow us to distinguish the effects of unshared evidence from those of imperfect evidence integration."
+     "text": "We introduce FIRMAS, a Financial Investment Review Multi-Agent System. Its 14 LLM agents, from investment analysts to an investment committee, write quantamental stock reviews that combine quantitative models with fundamental analysis. Each claim is linked to retrieved evidence. Two evidence guardrails check analyst notes and the reports synthesized from them. They flag documents with unsupported or contradicted claims."
     },
     {
      "label": "Findings",
-     "text": "Tighter budgets improved the agents' initial plans but not their execution. Agents also communicated more selectively, prioritising clues that could change their teammate's choice over those that merely confirmed it. Tighter budgets widened the gap due to unshared evidence, with no detectable increase in the integration gap."
+     "text": "The unsupported share rises from 2.1% of notes to 10.6% of reports, suggesting amplification during synthesis. A deterministic rule turns each committee brief into portfolio weights, so every weight remains traceable to claims and evidence. In a 52-week 2025 backtest of 15 European large-cap stocks, FIRMAS improves momentum selection, and the portfolio outperforms momentum (MOM) after transaction costs."
     },
     {
      "label": "Findings",
-     "text": "Teams with access to earlier conversations developed more consistent reporting conventions and showed smaller sharing and integration gaps."
+     "text": "Cumulative returns are 58.03% net and 74.19% gross, versus 34.18% and 37.25% for MOM. Risk-adjusted returns also exceed those of all other benchmarks. Estimated LLM inference costs total EUR 21.91 across all layers, about EUR 0.03 per brief. FIRMAS is publicly available."
     }
    ]
   },
   {
-   "id": "MED-43048892",
-   "title": "The decision-making of a government-level medical coding committee: Infrastructuring a health classification",
+   "id": "2609.24877",
+   "title": "Decomposing Error and Style in Automated Clinical Coding",
    "authors": [
-    "Robinson K",
-    "Barraclough S"
+    "Han-Chin Shing",
+    "Jack Moriarty",
+    "Ryan Ware"
    ],
-   "author_count": 2,
+   "author_count": 9,
    "org": null,
-   "date": "2026-11-18",
-   "source": "Health information management",
-   "url": "https://doi.org/10.1177/18333583261502966",
-   "pdf": null,
+   "date": "2026-09-21",
+   "source": "arXiv",
+   "url": "https://arxiv.org/abs/2609.24877",
+   "pdf": "https://arxiv.org/pdf/2609.24877",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3600,7 +3572,24 @@
    },
    "best": 22,
    "people": [],
-   "slides": []
+   "slides": [
+    {
+     "label": "Abstract",
+     "text": "In automated clinical coding, where the label space spans tens of thousands of diagnosis and procedure codes, models are currently evaluated against a single gold annotation, treating any deviation as error."
+    },
+    {
+     "label": "Abstract",
+     "text": "But we find when two teams code the same 110 ACI-Bench encounters, they agree on only 73% of codes (Jaccard similarity) for the same note; even after an independent clinical audit removes erroneous codes, agreement rises only to 77%. Is that gap error or something systematic?"
+    },
+    {
+     "label": "Abstract",
+     "text": "We model the systematic component as coding style ψ, a coder- or site-specific policy over what to code and how much to document, and recast coding as p(code | note,ψ), estimating ψ with a 10-dimension rubric. If style were noise, conditioning on it would do nothing. Instead, across five datasets a model conditioned with a data-matching style raises ICD F1 by up to 26 points and an extreme mismatched one lowers it by up to 21."
+    },
+    {
+     "label": "Abstract",
+     "text": "Four prompt based coding methods spanning 39-49 F1 converge to 52-56 once style is supplied (All p<0.05). Much of what single-gold evaluation charges to model error is recoverable, unmodeled style."
+    }
+   ]
   },
   {
    "id": "2611.33897",
@@ -3648,17 +3637,19 @@
    ]
   },
   {
-   "id": "2612.48435",
-   "title": "Context-Aware LLM Agents as World-to-Game Bridges for Solving Open Games",
+   "id": "2612.50913",
+   "title": "Back from the Future: Simulation-Grounded Foresight for Consequential Decisions with LLM Agents",
    "authors": [
-    "Youzhi Zhang"
+    "Gaole He",
+    "Yifan Zhang",
+    "Tianle Ren"
    ],
-   "author_count": 1,
+   "author_count": 5,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48435",
-   "pdf": "https://arxiv.org/pdf/2612.48435",
+   "url": "https://arxiv.org/abs/2612.50913",
+   "pdf": "https://arxiv.org/pdf/2612.50913",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3670,35 +3661,34 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Game theory underpins many high-stakes applications, security, defense, resource allocation, auctions, and negotiation, yet practical deployment is blocked by a fundamental tension: models faithful enough to capture reality are typically intractable, while models simple enough to solve discard the information that actually matters."
+     "text": "LLM agents are shifting AI from advising people to acting on their behalf through multi-step workflows. Agents with tool-use capabilities exemplify this shift, but consequential or irreversible actions warrant human approval. Approval alone does not ensure meaningful oversight: users often see agent proposals without information about downstream consequences."
     },
     {
      "label": "Background",
-     "text": "In real deployments the game is also dynamic and open: its parameters change over time, and the decisive information arrives as unstructured, semantic, and drifting context (traffic reports, road closures, observed trajectories, market signals). Existing solvers, equilibrium algorithms, deep RL, or pure LLM-generated policies, cannot consume such context, because they assume a fully specified, fixed, numeric game."
+     "text": "Assessing these proposals under epistemic uncertainty requires users to mentally simulate how they may unfold and what alternatives might achieve, potentially encouraging deference to imperfect agents."
     },
     {
      "label": "Approach",
-     "text": "We introduce the Context-Aware Game-Theoretic Agent (CAGTA), a general framework that resolves this tension. An LLM acts as a world-to-game bridge: it interprets the unstructured context stream and maps it into the numeric parameters of a game that a solver can handle, thereby deciding what to be robust against, while the solver decides how to be optimal."
+     "text": "To address this gap, we introduce Forescape (https://github.com/RichardHGL/Forescape_CHI2027), a pluggable decision-support layer that provides simulation-grounded foresight for consequence-informed decision making. An empirical study (N=281) compared actions alone with four foresight presentations varying the presence of utility and rationale information."
     },
     {
-     "label": "Approach",
-     "text": "Experiments on urban network security games and repeated auctions with a changing market context demonstrate substantial gains over baselines."
+     "label": "Findings",
+     "text": "Foresight significantly improved human-agent team performance and reliance calibration, with utility information improving correct override in exploratory analyses. By operationalizing calibrated reliance within agentic workflows, our study informs the design and evaluation of effective oversight in human-agent collaboration."
     }
    ]
   },
   {
-   "id": "MED-43050655",
-   "title": "The Economic and Health Care Utilization Burden of Prior Authorization in Plastic and Reconstructive Surgery: A Scoping Review",
+   "id": "MED-43048892",
+   "title": "The decision-making of a government-level medical coding committee: Infrastructuring a health classification",
    "authors": [
-    "Jacobson R",
-    "Yoon M",
-    "Jereis F"
+    "Robinson K",
+    "Barraclough S"
    ],
-   "author_count": 5,
+   "author_count": 2,
    "org": null,
    "date": "2026-11-18",
-   "source": "Annals of plastic surgery",
-   "url": "https://doi.org/10.1097/sap.0000000000004934",
+   "source": "Health information management",
+   "url": "https://doi.org/10.1177/18333583261502966",
    "pdf": null,
    "code": null,
    "stars": null,
@@ -3760,19 +3750,17 @@
    ]
   },
   {
-   "id": "2612.48564",
-   "title": "Can LLMs Really Reason on Large Graphs? Capabilities, Bottlenecks, and Limits",
+   "id": "2612.50420",
+   "title": "Arena-OM: Agent Harness for Ontology Matching Evaluation",
    "authors": [
-    "Rongzheng Wang",
-    "Shihao He",
-    "Yunqiao Zhang"
+    "Zhangcheng Qiang"
    ],
-   "author_count": 9,
+   "author_count": 1,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48564",
-   "pdf": "https://arxiv.org/pdf/2612.48564",
+   "url": "https://arxiv.org/abs/2612.50420",
+   "pdf": "https://arxiv.org/pdf/2612.50420",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3784,36 +3772,32 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Large language models (LLMs) have been demonstrated to solve many graph problems on small-scale inputs, yet accuracy drops rapidly as graphs grow. Existing LLM-based systems sidestep this barrier with external tools or multi-agent workflows, leaving open where reasoning fails inside the model."
-    },
-    {
-     "label": "Background",
-     "text": "Investigating LLMs across scales and architectures, we identify two bottlenecks: (1) information access in attention and long-context KV readout, and (2) state maintenance in tracking intermediate states via next-token generation. Specifically, when a large graph contains many unrelated edges, specialized attention heads still locate the relevant edges, yet the model cannot reliably read them from the KV cache."
+     "text": "Ontology matching (OM) is a key technique for achieving ontology interoperability. While many OM systems have been developed over the years, OM evaluation has become critical. The variety of OM systems, with different programming languages and customised settings, makes it difficult to conduct fair comparisons."
     },
     {
      "label": "Approach",
-     "text": "To test whether this access bottleneck is separable, we introduce Attention-Indexed Reading (AIR), a training-free diagnostic intervention that locates edges via attention and re-reads them in a fresh context."
+     "text": "In this paper, we propose Arena-OM, an agentic platform for OM evaluation. Arena-OM adopts harness engineering for large language models (LLMs) and builds an autonomous LLM agent for OM evaluation. The agent uses function calling to access internal datasets and criteria, uses the model context protocol (MCP) to access different types of OM systems, and uses skills to guide the evaluation workflow."
     },
     {
-     "label": "Findings",
-     "text": "AIR raises accuracy from 20.5% to 82.6% on 17 large-graph tasks and by 14.8 to 25.8 percentage points on real-world networks. However, removing unrelated edges exposes a deeper barrier: on clean graphs, accuracy declines as the relevant subgraph expands and early errors propagate. Across scales, graph post-training, and frontier models, stronger LLMs handle larger graphs yet most struggle with global state maintenance."
+     "label": "Approach",
+     "text": "Reproducing the results of the Ontology Alignment Evaluation Initiative (OAEI) 2025 campaign demonstrates its effectiveness in automating unified OM evaluation for real-world applications."
     }
    ]
   },
   {
-   "id": "2609.13005",
-   "title": "Tasks over Application Manuals: Revealing Gaps in Long-Horizon Procedural Reasoning for Language Models",
+   "id": "MED-43050655",
+   "title": "The Economic and Health Care Utilization Burden of Prior Authorization in Plastic and Reconstructive Surgery: A Scoping Review",
    "authors": [
-    "Utkarsh Soni",
-    "Syed Shariyar Murtaza",
-    "Yifan Nie"
+    "Jacobson R",
+    "Yoon M",
+    "Jereis F"
    ],
    "author_count": 5,
    "org": null,
-   "date": "2026-09-11",
-   "source": "arXiv",
-   "url": "https://arxiv.org/abs/2609.13005",
-   "pdf": "https://arxiv.org/pdf/2609.13005",
+   "date": "2026-11-18",
+   "source": "Annals of plastic surgery",
+   "url": "https://doi.org/10.1097/sap.0000000000004934",
+   "pdf": null,
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3822,32 +3806,7 @@
    },
    "best": 24,
    "people": [],
-   "slides": [
-    {
-     "label": "Background",
-     "text": "Large language models (LLMs) have achieved strong performance on a wide range of natural language tasks, and recent benchmarks suggest that they are increasingly adept at multi-hop reasoning."
-    },
-    {
-     "label": "Background",
-     "text": "However, these benchmarks are typically short-horizon, requiring only a small number of retrieval or inference steps, and provide limited evidence of reliability on real-world tasks that involve following manuals spanning hundreds of pages with complex, interdependent guidelines."
-    },
-    {
-     "label": "Approach",
-     "text": "In this paper, we introduce Tasks over Application Manuals (TAM), a benchmark for evaluating long-horizon procedural reasoning. We construct TAM by curating real-world tasks from two domains: ICD-10-CM clinical coding (mapping medical conditions to diagnostic codes) and U.S. federal sentencing (computing crime sentencing guideline outcomes, specifically offense levels), with human-validated labels."
-    },
-    {
-     "label": "Approach",
-     "text": "Each task requires following an authoritative manual with tens of thousands of rules and executing a sequence of interdependent steps across different sections to produce an exact answer."
-    },
-    {
-     "label": "Findings",
-     "text": "We evaluate general-purpose prompting approaches, including retrieval-augmented generation, ReAct-style prompting, and an agent-harness baseline on GPT-5, and find that the best exact-match performance remains extremely low: 1% on ICD-10-CM coding and 15.5% on sentencing tasks."
-    },
-    {
-     "label": "Findings",
-     "text": "These results show that current benchmarks may overestimate LLM reasoning ability and miss a key challenge: reliably following long, rule-based procedures. The complete TAM data and code are publicly available."
-    }
-   ]
+   "slides": []
   },
   {
    "id": "2611.41288",
@@ -3894,19 +3853,19 @@
    ]
   },
   {
-   "id": "2612.48596",
-   "title": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System",
+   "id": "2612.50532",
+   "title": "FlemingBench: How Many Scientific Discoveries Are Our AI Agents Missing?",
    "authors": [
-    "Jinwoo Park",
-    "Hyunjoon Cho",
-    "Eunjin Baek"
+    "Yiru Dong",
+    "ChengLin Dai",
+    "Jihuan Shang"
    ],
-   "author_count": 10,
+   "author_count": 12,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48596",
-   "pdf": "https://arxiv.org/pdf/2612.48596",
+   "url": "https://arxiv.org/abs/2612.50532",
+   "pdf": "https://arxiv.org/pdf/2612.50532",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -3918,19 +3877,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Agents now run long tasks in turns, one LLM reply after another, and every turn adds frontier-model tokens to the cost of a task. The frontier model alone solves the most tasks at the highest cost, and a small model alone is cheap but solves fewer of them. Our insight is that the two models should scale in opposite directions within each turn, the frontier model down and the small model up."
+     "text": "Alexander Fleming won a Nobel Prize for discovering penicillin after shifting his focus from bacteria to the mold that killed them. We call discovery beyond the original task ExDiscovery. How many such discoveries are AI agents missing as they work on scientific tasks? This question is hard to answer because we rarely know what discoveries are possible beyond the original task."
     },
     {
      "label": "Approach",
-     "text": "We present TokenArb, a training-free serving system that raises the intelligence per dollar by offloading part of the frontier model's decode to small-model deployments with asymmetric test-time scaling. The frontier model opens each turn and keeps writing while it is uncertain. Then, the small model generates the remainder in several parallel attempts, and the first valid one is committed without a judge."
-    },
-    {
-     "label": "Approach",
-     "text": "TokenArb runs as a deployment overlay on any pair of frontier and small models that a provider already serves."
+     "text": "We introduce FlemingBench, a benchmark for ExDiscovery across scientific fields. Each task takes place in a controlled virtual environment where we know what else agents can discover. The ExDiscovery score reflects how much agents discover beyond the original task, as judged from their final answers."
     },
     {
      "label": "Findings",
-     "text": "Across two open-weight frontier models, two small models and two agentic benchmarks, TokenArb is 34-65% cheaper per task than the frontier model alone and solves 85.1-99.5% as many tasks, which corresponds to 1.4-2.9x as many solved tasks per dollar."
+     "text": "With task instructions alone, the mean ExDiscovery score across eight AI agents was 14.0%, equivalent to a discovery miss rate of 86.0%. We also develop fine-grained metrics to study how agents make or miss discoveries. For example, GPT-6 Astra and GPT-6.3 Astra recommended further investigation equally often."
+    },
+    {
+     "label": "Findings",
+     "text": "Yet in separate runs with the same starting evidence and remaining budget, the mean ExDiscovery score was 33.0% for GPT-6 Astra and 66.1% for GPT-6.3 Astra. These findings highlight the importance of evaluating what AI agents discover, what they miss, and how they miss it."
     }
    ]
   },
@@ -4008,19 +3967,19 @@
    ]
   },
   {
-   "id": "2612.48797",
-   "title": "Self-evolving AI agents acquire and transfer experimental know-how",
+   "id": "2612.50677",
+   "title": "Pareto Optimization with Agents: A Comparison of Reward Representations in Two Materials Design Tasks",
    "authors": [
-    "Kailu Zhou",
-    "Abdur-Raheem Al-Hallak",
-    "Logan Sundaram"
+    "Satanu Ghosh",
+    "Collin Holgate",
+    "Neal R. Brodnik"
    ],
-   "author_count": 9,
+   "author_count": 7,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48797",
-   "pdf": "https://arxiv.org/pdf/2612.48797",
+   "url": "https://arxiv.org/abs/2612.50677",
+   "pdf": "https://arxiv.org/pdf/2612.50677",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4031,28 +3990,24 @@
    "people": [],
    "slides": [
     {
-     "label": "Abstract",
-     "text": "Scientific discovery hinges on scientific knowledge and on experimental know-how, the practical judgment that makes apparatus deliver a result. Know-how is largely tacit and travels with people, so it accumulates slowly and spreads poorly."
+     "label": "Background",
+     "text": "Large language model (LLM)-based agentic workflows for autonomous scientific discovery hold enormous potential for accelerating science, but produce solutions that are difficult for scientists to verify or reason over. Multiobjective Pareto learning offers a potential solution: an agent that iteratively explores the Pareto frontier of a problem can reveal trends, trade-offs, and knowledge gaps in the solution space."
     },
     {
-     "label": "Abstract",
-     "text": "Artificial-intelligence agents now run experiments and retain guidance or experience across sessions, but it has yet to be shown that know-how acquired through their own physical investigations can be transferred to other agents to advance experimental research."
+     "label": "Background",
+     "text": "However, it is unclear what kind of feedback an LLM agent needs to explore the Pareto frontier effectively."
     },
     {
-     "label": "Abstract",
-     "text": "Here we demonstrate eSPIRIT, a framework in which agents acquire, refine, and share both forms of expertise through a closed loop of modeling, experimentation, and self-evolution. Collaborating agents consolidate their know-how (lessons, tool coordination, and workflows) and data into a shared memory, which improved their performance on two physical platforms."
+     "label": "Approach",
+     "text": "In this paper we explore the effect of different forms of feedback on the performance of a generator-evaluator workflow: a scalarized score, multiobjective score vectors, LLM-written textual feedback, or vectors combined with text."
     },
     {
-     "label": "Abstract",
-     "text": "On a quantum optical receiver, agents that restructured the decision logic matched the best machine-learned design with one-third of the hardware resources. Agents that inherited memory from a six-state task learned faster on an eight-state task, reaching the same error in less than half the time taken by agents without it."
+     "label": "Approach",
+     "text": "We test these on two structurally different problems under a budget of 1,000 oracle calls: BCC/B2 superalloy design with 8 objectives, and multi-objective molecular design built on the PMO benchmark with 4-6 objectives."
     },
     {
-     "label": "Abstract",
-     "text": "Measured on the hardware, a receiver designed with the learned workflow had an error 29% below that of the best conventional design and is, to our knowledge, the first experimental eight-state quadrature-amplitude receiver to surpass the standard quantum limit. On a coupled-ring photonic chip, agents starting from one human demonstration steered a Kerr comb through Turing-roll states to a soliton."
-    },
-    {
-     "label": "Abstract",
-     "text": "With this memory, extended by a few runs on a second chip, agents also reached a soliton there, whereas agents without memory did not within an hour. These results establish that agents can make experimental know-how cumulative and transferable, a capability that has so far rested with human researchers."
+     "label": "Findings",
+     "text": "In every setting, multiobjective feedback outperforms scalarized feedback; multivariate score vectors are the most consistent choice, but which type is best depends on the LLM backbone and the task. LLM agents also achieve higher hypervolume than the evolutionary baselines NSGA-II, NSGA-III, and KGB-DMOEA in every alloy experiment and in 23 of 24 molecular design experiments."
     }
    ]
   },
@@ -4147,17 +4102,19 @@
    ]
   },
   {
-   "id": "2612.48894",
-   "title": "PaperGlass: Separating Adjudication from Serialization in Agentic Scientific Document Reconstruction",
+   "id": "2612.50992",
+   "title": "OmniPlex-RL: Context Compaction for Native Omni-Modal Agentic Reinforcement Learning",
    "authors": [
-    "Tangtangfang Fang"
+    "Haoran Luo",
+    "Shangyang Wu",
+    "Ziyue Zhu"
    ],
-   "author_count": 1,
+   "author_count": 7,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48894",
-   "pdf": "https://arxiv.org/pdf/2612.48894",
+   "url": "https://arxiv.org/abs/2612.50992",
+   "pdf": "https://arxiv.org/pdf/2612.50992",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4169,23 +4126,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Structured reconstruction of born-digital scientific documents requires semantic judgment over reading order, tables, equations, and citations, even though most target content already resides in the source. Asking multimodal language models to jointly perform adjudication and verbatim serialization couples distinct failure modes, causing omissions, numeric drift, and malformed markup."
+     "text": "Omni-modal agents answer questions from text corpora, knowledge bases, long documents and audio-video streams, reading their evidence natively as pixels, pages, frames and sound."
+    },
+    {
+     "label": "Background",
+     "text": "Existing methods improve what such agents look at with active perception and reinforcement learning (RL) and what they keep with context compaction, but still face challenges in window saturation before the call budget, evidence lost to compaction, and credit assignment across folds."
     },
     {
      "label": "Approach",
-     "text": "We study a model-agnostic output interface that separates these responsibilities: the model expresses decisions over provenance-scoped handles (referencing source lines, inspected table grids, host-compiled expressions, and revision-bound citation candidates), while a deterministic host runtime materializes and verifies the document."
-    },
-    {
-     "label": "Approach",
-     "text": "We instantiate this interface in PaperGlass on scientific PDFs targeting self-contained, reflowable HTML, where real-browser inspection directly verifies rendered mathematics, link navigation, and narrow-viewport layout."
+     "text": "To address these challenges, we propose OmniPlex-RL, a native omni-modal agent trained by single-rollout RL. It introduces segments that compact the context before the context window fills, stores each observation in an omni-modal hypergraph memory with the call that re-opens its raw media, and trains each segment as its own sample under a per-modality moving batch baseline."
     },
     {
      "label": "Findings",
-     "text": "With the same interface, locally deployed Qwen4-35B-A3B and Qwen3.8 Flash Next both achieve 100% full-article delivery, up from 0% under single-pass conversion. Both backends reach zero-false-positive citation F1 (98.2% and 97.9%), 100% cross-page join F1, table TEDS above 96%, and zero page-level horizontal overflow across all tested viewports."
-    },
-    {
-     "label": "Findings",
-     "text": "In a controlled formula serialization study, switching from direct MathML to host-compiled LaTeX cuts mean output tokens per session by 61.4% on Qwen4-35B-A3B and 66.1% on Qwen3.8 Flash Next. Code and evaluation artifacts are available at https://github.com/xiaoran007/PaperGlass."
+     "text": "On twelve text, multimodal and omni-modal benchmarks, five of them held out of training, OmniPlex-RL leads on all twelve with 27.0 average F1, outperforming the strongest of eight baselines by 4.5 F1 points. Our software and data are publicly available at https://github.com/LHRLAB/OmniPlex-RL."
     }
    ]
   },
@@ -4261,19 +4214,19 @@
    ]
   },
   {
-   "id": "2612.48915",
-   "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+   "id": "2612.51000",
+   "title": "SuperMem: Omni-Native Super-Hypergraph Memory for LLM Agents",
    "authors": [
-    "Yan Zhan",
-    "Ziteng Feng",
-    "Yuxiang Xie"
+    "Haoran Luo",
+    "Yifan Zhu",
+    "Mohan Zhu"
    ],
-   "author_count": 11,
+   "author_count": 7,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48915",
-   "pdf": "https://arxiv.org/pdf/2612.48915",
+   "url": "https://arxiv.org/abs/2612.51000",
+   "pdf": "https://arxiv.org/pdf/2612.51000",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4285,15 +4238,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "When an agent solves a task after an edit to its harness, would it have succeeded anyway? We independently retest 63 apparent fixes on OfficeQA. In 23 cases, all prior attempts had failed. Even in this group, the original harnesses achieve a mean pass rate of 31.9% over six new trials per case."
+     "text": "Long-term memory lets a frozen large language model (LLM) agent answer from experience beyond its context window, which is increasingly omni-modal: text, images, audio and video. Agent memory has grown from flat stores to hypergraphs and from text to all modalities, yet hypergraph memories index only text, while all-modal ones stay flat or pairwise."
+    },
+    {
+     "label": "Background",
+     "text": "This leaves three challenges: modality collapse in storage, the modality gap in recall, and repetition and revision in update."
     },
     {
      "label": "Approach",
-     "text": "We introduce EviMap, a shared memory for optimizing the prompts, tools, and control logic of language agents. EviMap uses task histories to guide edits and assesses overall gains separately from individual fixes."
+     "text": "To address them, we propose SuperMem, an omni-native super-hypergraph memory that binds each unit's text and native media in one first-level hyperedge and nests units into second-level episode hyperedges, with no extra LLM call."
     },
     {
-     "label": "Findings",
-     "text": "Across three searches per method, EviMap improves mean test accuracy over the Meta-Harness baseline in VERSE by 6.3 percentage points on OfficeQA and 8.6 on BrowseComp-Plus. The two methods perform similarly on AppWorld. Even when the evaluator uses these histories, replacing the proposer's diary with the map and its guidance raises mean OfficeQA accuracy from 62.6% to 64.8%."
+     "label": "Approach",
+     "text": "Its joint cross-modal recall credits each modality only above its own per-query median and delivers whole units with raw media, while conservative consolidation merges repeats and supersedes revisions without deleting any unit. On nine text, multimodal and omni-modal benchmarks, SuperMem has the best average against 13 memory baselines on each of three frozen backbones, with a mean margin of 9.5 points over the strongest."
+    },
+    {
+     "label": "Approach",
+     "text": "Our software and data are publicly available at https://github.com/LHRLAB/SuperMem."
     }
    ]
   },
@@ -4365,19 +4326,19 @@
    ]
   },
   {
-   "id": "2612.48927",
-   "title": "AI Agents Replacing Human Players: Application in Game Balancing",
+   "id": "2612.51095",
+   "title": "Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents",
    "authors": [
-    "Carlos J. Costa",
-    "Manuela Aparicio",
-    "Joao Tiago Aparicio"
+    "Qingxiang Zhu",
+    "Junjie Lu",
+    "Chuheng Zhang"
    ],
-   "author_count": 4,
+   "author_count": 6,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48927",
-   "pdf": "https://arxiv.org/pdf/2612.48927",
+   "url": "https://arxiv.org/abs/2612.51095",
+   "pdf": "https://arxiv.org/pdf/2612.51095",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4389,19 +4350,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Testing a game's difficulty with human players is slow and must be repeated after each change."
+     "text": "Code-based robot-use agents (RUAs) have achieved high success rates on manipulation benchmarks ranging from tabletop grasping to complex kitchen tasks. Humans continuously adjust their reach by observing their hands as they approach an object."
+    },
+    {
+     "label": "Background",
+     "text": "In contrast, many RUAs rely on grasp points computed from depth measurements and camera calibration, making them vulnerable to sensor errors and degraded visual inputs in real-world settings."
     },
     {
      "label": "Approach",
-     "text": "We investigate whether an artificial agent can stand in for a human player when balancing a game. We build one small agent that plays any game exposed through a simple adapter and apply it to two games with different mechanics: a combat adventure and a trading game. A random profile, a hand-written profile and a profile trained with the cross-entropy method were evaluated on thousands of simulated games."
-    },
-    {
-     "label": "Approach",
-     "text": "The adventure was won in every game as built, even at random. The trading game was not won once with its road events active, although trained agents earned about ten times more than hand-written rules (median final coins)."
+     "text": "In this work, we investigate the robustness of GPT-based RUAs to unreliable spatial information in simulated manipulation tasks."
     },
     {
      "label": "Findings",
-     "text": "Estimates of difficulty depended strongly on the agent: with opponents 1.5 times stronger, one profile won 92.5% of games and another none. We conclude that such agents are a useful first filter for balance, provided several agent profiles are reported, but they do not replace testing with players."
+     "text": "We find that these agents can successfully complete tasks even when target coordinates are missing or systematically biased. Across all four levels of camera translation bias, models with higher clean success rates also achieved higher success rates under bias. Both Astra models outperformed SOL, especially at the largest offset. At reduced image resolutions, GPT 6.2 Astra retains much of its performance."
+    },
+    {
+     "label": "Findings",
+     "text": "Our analysis suggests that this robustness may stem from a strategy of approaching targets through shorter, incremental movements, allowing the agent to observe the gripper more frequently and correct its trajectory through visual feedback."
     }
    ]
   },
@@ -4475,18 +4440,19 @@
    ]
   },
   {
-   "id": "2612.49102",
-   "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
+   "id": "2612.51150",
+   "title": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
    "authors": [
-    "Weibo Li",
-    "Xiyang Hu"
+    "Ruiyang Huang",
+    "Chenxi Wang",
+    "Lei Wei"
    ],
-   "author_count": 2,
+   "author_count": 9,
    "org": null,
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.49102",
-   "pdf": "https://arxiv.org/pdf/2612.49102",
+   "url": "https://arxiv.org/abs/2612.51150",
+   "pdf": "https://arxiv.org/pdf/2612.51150",
    "code": null,
    "stars": null,
    "upvotes": 0,
@@ -4498,27 +4464,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents' internal representations differ, how shared context reshapes them, and whether private-labeled features capture agent-specific information remain unclear."
+     "text": "With the rapid development of multi-agent systems (MAS) powered by large language models (LLMs), autonomous agent teams are increasingly deployed for automated software development and data integration, in which specialized agent roles collaborate by handing off intermediate interfaces, schema mappings, and module designs before writing code."
+    },
+    {
+     "label": "Background",
+     "text": "However, because downstream stages depend directly on these handoffs, subtle errors can cascade into runnable code that silently corrupts output data or breaks dependent modules. Catching such failures early is therefore essential, yet challenging because intermediate stages lack test oracles, completeness checks miss silent swaps while name checks flag harmless renamings, and retrying a prompt often repeats the same error."
+    },
+    {
+     "label": "Background",
+     "text": "To address these challenges, we observe that although internal aliases and item order may vary, a reliable agent should preserve each output's source or reachable modules under equivalent rewrites."
     },
     {
      "label": "Approach",
-     "text": "We study three same-model agents on GSM8K and MATH. After answering independently, each agent answers again after reading its own prior answer (own history), one shared answer, or all three answers. We compare their final-layer, last-token states by within-question dispersion and by the share of variance outside a shared linear subspace."
+     "text": "Motivated by this insight, we propose GraphMeta, a metamorphic testing framework that queries the same agent on equivalent handoff versions, checks whether every output traces to the same origin, and turns disagreements into prioritized developer examples or safe automatic fixes."
     },
     {
      "label": "Findings",
-     "text": "First, relative to own history, reading all three answers brings states substantially closer and sharply reduces variance outside the shared subspace, largely because agents share more linear directions (with a smaller drop remaining when subspace dimension is held fixed)."
+     "text": "Evaluated on GraphMetaBench, GraphMeta predicts 51 of 152 later SQL failures on MaDI-Bench versus eight for repeats, more than triples fixes from 39.90 to 142.75 at 10% inspection, and finds 46 more faulty Python modules than direct link checks. Overall, by extending metamorphic testing to internal agent handoffs, our work successfully catches silent failures before code exists."
     },
     {
      "label": "Findings",
-     "text": "Second, alignment requires neither longer contexts nor changing answers: one shared answer of similar length aligns states even more strongly, and states still move closer when all final answers already agree."
-    },
-    {
-     "label": "Findings",
-     "text": "Third, sparse-dictionary features labeled private do not consistently follow these shifts, vary with initialization and threshold, and affect all three agents nearly equally; on synthetic data, even dictionaries that accurately recover ground-truth factors mislabel most of them under an absolute threshold yet label all of them correctly under a relative rule."
-    },
-    {
-     "label": "Findings",
-     "text": "A private label alone therefore does not show that a feature carries agent-specific information."
+     "text": "Our code and benchmark are available at Data Availability."
     }
    ]
   },
@@ -4578,6 +4544,12 @@
    "name": "From the AI labs",
    "items": [
     {
+     "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+     "url": "https://huggingface.co/blog/agentic-resource-discovery",
+     "date": "2026-12-30",
+     "source": "Hugging Face"
+    },
+    {
      "title": "60 of our biggest announcements in 2026",
      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
      "date": "2026-12-29",
@@ -4618,12 +4590,6 @@
      "url": "https://openai.com/index/chatgpt-financial-services-updates",
      "date": "2026-12-22",
      "source": "OpenAI"
-    },
-    {
-     "title": "Embedding-free topic discovery in Google Shopping",
-     "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
-     "date": "2026-12-22",
-     "source": "Google Research"
     }
    ]
   },
