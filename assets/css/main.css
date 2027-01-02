@@ -468,6 +468,18 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .guest-author-credit { flex: 1 1 100%; border-top: 1px solid var(--border); padding-top: 1.1rem; }
 .post-body .guest-author-credit p { font-size: .875rem; margin: 0; }
 
+/* One expert's entry in a round-up of forecasts (the 2027 predictions post) */
+.post-body .expert-updated { font: 500 .8rem/1.5 var(--mono); color: var(--muted); }
+.post-body .expert-entry { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 2rem; margin: 2rem 0; scroll-margin-top: 72px; }
+.post-body .expert-entry h3 { font-family: var(--serif); font-weight: 500; font-size: 1.75rem; letter-spacing: 0; margin: .3rem 0 0; }
+.post-body .expert-entry .expert-kicker { font: 500 .72rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin: 0; }
+.post-body .expert-entry .expert-role { font: 600 .975rem/1.5 'Inter', sans-serif; margin: .3rem 0 1.25rem; }
+.post-body .expert-entry .expert-label { font: 600 .975rem/1.5 'Inter', sans-serif; margin: 0; }
+.post-body .expert-entry .expert-about { font: 400 .925rem/1.6 'Inter', sans-serif; color: #4A4862; border-top: 1px solid var(--border); padding-top: 1.1rem; margin-bottom: 1.25rem; }
+.post-body .expert-entry a.btn { color: #fff; text-decoration: none; }
+.post-body .expert-entry > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) { .post-body .expert-entry { padding: 1.5rem 1.25rem; } }
+
 /* WP block compat */
 .post-body .wp-block-image, .post-body .wp-block-embed { margin: 2rem 0; }
 .post-body .alignfull, .post-body .alignwide { width: 100%; }
