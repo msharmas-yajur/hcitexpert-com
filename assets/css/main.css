@@ -404,6 +404,8 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .post-body img[hidden] { display: none; }
 .post-body figure { margin: 2rem 0; }
 .post-body figcaption { font-family: 'Inter', sans-serif; font-size: .8rem; color: var(--muted); text-align: center; margin-top: .5rem; }
+.post-body .pin-post { container-type: inline-size; }
+.post-body .pin-post iframe { display: block; width: 100%; max-width: 400px; height: 660px; height: calc(min(100cqw, 400px) * 1.407 + 98px); margin: 0 auto; border: 0; }
 
 .post-body blockquote {
   border-left: 3px solid var(--text);
