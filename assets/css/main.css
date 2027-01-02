@@ -338,6 +338,7 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .person-body { flex: 1 1 220px; min-width: 0; }
 .person h3, .guests h3 { font-family: var(--body); font-weight: 400; font-size: var(--fs-h3); line-height: 1.25; }
 .person-role { font-family: var(--body); font-variant-numeric: lining-nums; font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; }
+.person .person-role { font-size: var(--fs-label); }
 .person p, .guests p { margin-top: .85rem; font-size: .975rem; line-height: 1.6; color: #4A4862; }
 .person a, .guests a { color: var(--blue); font-weight: 700; }
 .guests { flex: 1 1 400px; min-width: 0; background: var(--faint); border-radius: 20px; padding: 1.75rem; }
@@ -360,6 +361,8 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
   .latest-card { padding: 1.5rem; }
   .post-card { gap: 1rem; }
   .card-date { flex-basis: 56px; }
+  .card-title { font-size: 1.1875rem; }
+  .latest-card h2 { font-size: 1.5rem; }
 }
 
 /* ── Infinite scroll sentinel ──────────────────────────── */
@@ -648,7 +651,7 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .pt-card[hidden], .pt-more[hidden], .pt-links[hidden], .pt-bar[hidden] { display: none; }
 .pt-bar { position: sticky; top: 69px; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--border); }
 .pt-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-top: .7rem; padding-bottom: .7rem; }
-.pt-bar button { font: 700 .925rem/1 var(--body); color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 0 .9rem; min-height: 40px; white-space: nowrap; cursor: pointer; }
+.pt-bar button { font: 700 .875rem/1 var(--body); color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 0 .9rem; min-height: 40px; white-space: nowrap; cursor: pointer; }
 .pt-bar button span { font-weight: 400; opacity: .75; }
 .pt-bar button:hover { color: var(--blue); }
 .pt-bar button[aria-pressed="true"] { background: var(--blue); color: #fff; }
