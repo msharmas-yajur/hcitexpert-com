@@ -41,7 +41,7 @@ faq:
     a: "An electronic medical record (EMR) holds the clinical record of a patient. A hospital information system (HIS) runs the hospital around it, such as registration, beds, billing and stores. Many products do both."
 ---
 
-Healthcare information technology is the software, hardware and networks used to record, store, share and use health information. People also call it health IT, HIT or HCIT, which is where our name comes from.
+Healthcare information technology is the software, hardware and networks used to record, store, share and use health information. People also call it health IT, HIT or HCIT, which is where our name comes from. It is one part of [healthcare technology in India](/healthcare-technology/), which also covers devices, telemedicine and AI.
 
 *Last checked: 28 December 2026. HCITExpert is published by Yajur Healthcare, which works in healthcare technology. This page recommends no product.*
 

@@ -29,6 +29,7 @@ Founder and editor: Manish Sharma. Publisher: Yajur Healthcare (https://yajur.ai
 - [Knee in Motion](https://hcitexpert.com/knee-in-motion/): an interactive drawing of a knee that bends and straightens, with the muscles, tendons and kneecap, the tendon's lever and how sure a measured knee angle is, with sources. Idea from the open project anatomy by Nyxera0x and whaleyxbt. General education, not medical advice.
 - [Cutaway's Robot Animals](https://hcitexpert.com/cutaway-robots/): three example robots (a tarantula, a piranha and a wasp) that come apart in 3D. They are the work of Nyxera0x and whaleyxbt, from the open source project cutaway (MIT), not of HCITExpert.
 - [About HCITExpert](https://hcitexpert.com/about-hcitexpert/)
+- [Healthcare technology in India](https://hcitexpert.com/healthcare-technology/): the main types, examples in use with official figures and dates, the rules that apply, and six questions to ask before buying.
 - [Healthcare information technology in India](https://hcitexpert.com/healthcare-information-technology/): the main hospital systems, how they share data, and the rules that apply in India.
 - [ABDM guide](https://hcitexpert.com/abdm/): what the Ayushman Bharat Digital Mission is, who must join and by when, and what milestones M1 to M3 mean.
 - [NHCX guide](https://hcitexpert.com/nhcx/): what the National Health Claims Exchange does, whether hospitals must use it, and what they need.
