@@ -395,6 +395,7 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
   font-size: var(--fs-title);
   font-weight: 600; line-height: 1.14;
   letter-spacing: -.015em; color: var(--text);
+  overflow-wrap: break-word;
   margin-bottom: 1.5rem;
 }
 
@@ -406,6 +407,7 @@ body.filtered .home-hero, body.filtered .editions, body.filtered .friend-link { 
 .post-body {
   font-family: var(--body);
   font-size: var(--fs-read); line-height: 1.75;
+  overflow-wrap: break-word;   /* a long web address wraps on a phone, so the page never scrolls sideways */
   color: #292929;
 }
 .post-body p { margin-bottom: 1.6rem; }
