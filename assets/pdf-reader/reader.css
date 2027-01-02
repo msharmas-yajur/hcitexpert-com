@@ -1,5 +1,5 @@
 .pdf-reader { scroll-margin-top: 80px; margin: 2rem 0; border: 1px solid var(--border, #D9DBE3); border-radius: 12px; overflow: hidden; background: #fff; }
-.pdf-reader .pdf-bar { display: none; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem .75rem; border-bottom: 1px solid var(--border, #D9DBE3); font: 500 .95rem/1.2 Inter, sans-serif; }
+.pdf-reader .pdf-bar { display: none; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem .75rem; border-bottom: 1px solid var(--border, #D9DBE3); font: 400 .95rem/1.2 var(--body, Georgia, serif); }
 .pdf-reader.is-ready .pdf-bar { display: flex; }
 .pdf-reader .pdf-bar button { min-height: 44px; min-width: 44px; padding: 0 .9rem; border: 1px solid #C5C8D6; border-radius: 99px; background: #fff; color: #17152E; font: inherit; cursor: pointer; }
 .pdf-reader .pdf-bar button:hover:not(:disabled) { border-color: #4500C8; color: #4500C8; }
@@ -14,8 +14,8 @@
 .pdf-reader:fullscreen .pdf-stage { flex: 1; max-height: none; }
 .pdf-reader .pdf-sheet { position: relative; background: #fff; }
 .pdf-reader .pdf-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.pdf-reader .pdf-note { margin: 0; padding: 3rem 1.25rem; text-align: center; font: 500 1rem/1.5 Inter, sans-serif; color: #17152E; }
-.pdf-reader .pdf-foot { margin: 0; padding: .9rem 1rem; border-top: 1px solid var(--border, #D9DBE3); font: 400 .95rem/1.55 Inter, sans-serif; text-align: left; color: inherit; }
+.pdf-reader .pdf-note { margin: 0; padding: 3rem 1.25rem; text-align: center; font: 400 1rem/1.5 var(--body, Georgia, serif); color: #17152E; }
+.pdf-reader .pdf-foot { margin: 0; padding: .9rem 1rem; border-top: 1px solid var(--border, #D9DBE3); font: 400 .95rem/1.55 var(--body, Georgia, serif); text-align: left; color: inherit; }
 /* Invisible words over the picture of the page, so text can be selected and read aloud. */
 .pdf-reader .pdf-words { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; text-size-adjust: none; -webkit-text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
 .pdf-reader .pdf-words :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0% 0%; margin: 0; padding: 0; }
