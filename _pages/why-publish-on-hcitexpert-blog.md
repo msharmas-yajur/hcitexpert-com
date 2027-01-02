@@ -44,7 +44,7 @@ There are quite a few healthcare magazines and blogs in India. We wanted to focu
 - **Your work, in your name.** Your article is published on the blog and properly attributed to you.
 - **Context for your story.** I believe it is not about going viral, it is about providing context to a story. That is when it can make an impact.
 - **A link you can refer to.** The more a journal article is referred to, the better. In the same way, your article here becomes one more reference to your work, along with your own blog or LinkedIn.
-- **A wider audience.** Once your article is live, we share it on our [LinkedIn](https://www.linkedin.com/company/hcitexpert), [X](https://twitter.com/HCITExpert), [Facebook](https://www.facebook.com/HCITExpert/) and [Telegram](https://telegram.me/HCITExpertDHNews) pages.
+- **A wider audience.** Once your article is live, we share it on our [LinkedIn](https://www.linkedin.com/company/hcitexpert), [X](https://twitter.com/HCITExpert) and [Facebook](https://www.facebook.com/HCITExpert/) pages.
 
 ## How it helps us
 

@@ -60,7 +60,6 @@ description: "Contact the HCITExperts editorial team. Reach Manish Sharma, Found
       <a href="https://twitter.com/HCITExpert" target="_blank" rel="noopener">Twitter</a>
       <a href="http://www.linkedin.com/company/hcitexpert" target="_blank" rel="noopener">LinkedIn</a>
       <a href="http://www.facebook.com/HCITExpert/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://telegram.me/HCITExpertDHNews" target="_blank" rel="noopener">Telegram</a>
       <a href="/feed.xml" target="_blank" rel="noopener">RSS</a>
     </div>
   </div>
