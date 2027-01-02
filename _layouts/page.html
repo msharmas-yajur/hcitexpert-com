@@ -16,7 +16,7 @@ layout: default
   <div class="wrap list-hero-wrap">
     <div>
       <p class="kicker">{{ page.hero.kicker }}</p>
-      <h1>{{ page.title | escape }}</h1>
+      <h1 class="title-face">{{ page.title | escape }}</h1>
       <p class="lede">{{ page.hero.lede | default: page.description }}</p>
       {%- if page.hero.meta %}
       <p class="list-hero-meta">{{ page.hero.meta }}</p>
