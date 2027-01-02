@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:59:40Z",
+ "updated": "2027-01-02T09:27:27Z",
  "counts": {
   "healthcare-ai": 14,
   "healthcare-agents": 30,
@@ -79,7 +79,7 @@
    "pdf": "https://arxiv.org/pdf/2612.16318",
    "code": null,
    "stars": null,
-   "upvotes": 120,
+   "upvotes": 126,
    "topics": {
     "healthcare-agents": 1
    },
@@ -123,8 +123,8 @@
    "url": "https://arxiv.org/abs/2612.41291",
    "pdf": "https://arxiv.org/pdf/2612.41291",
    "code": "https://github.com/suyoumo/3DGameAgentBench",
-   "stars": 105,
-   "upvotes": 259,
+   "stars": 127,
+   "upvotes": 260,
    "topics": {
     "agentic-ai": 1
    },
@@ -243,7 +243,7 @@
    "pdf": "https://arxiv.org/pdf/2612.37946",
    "code": null,
    "stars": null,
-   "upvotes": 6,
+   "upvotes": 7,
    "topics": {
     "healthcare-agents": 2
    },
@@ -296,7 +296,7 @@
    "pdf": "https://arxiv.org/pdf/2612.39766",
    "code": "https://github.com/TIGER-AI-Lab/WebsiteBench",
    "stars": 1261,
-   "upvotes": 246,
+   "upvotes": 247,
    "topics": {
     "agentic-ai": 2
    },
@@ -478,8 +478,8 @@
    "url": "https://arxiv.org/abs/2612.41450",
    "pdf": "https://arxiv.org/pdf/2612.41450",
    "code": "https://github.com/AgentExams/RSIBench",
-   "stars": 138,
-   "upvotes": 204,
+   "stars": 161,
+   "upvotes": 206,
    "topics": {
     "agentic-ai": 3
    },
@@ -646,7 +646,7 @@
    "pdf": "https://arxiv.org/pdf/2612.37536",
    "code": null,
    "stars": null,
-   "upvotes": 231,
+   "upvotes": 232,
    "topics": {
     "agentic-ai": 4
    },
@@ -826,7 +826,7 @@
    "pdf": "https://arxiv.org/pdf/2612.34628",
    "code": null,
    "stars": null,
-   "upvotes": 215,
+   "upvotes": 216,
    "topics": {
     "agentic-ai": 5
    },
@@ -1024,22 +1024,22 @@
    ]
   },
   {
-   "id": "2612.44245",
-   "title": "When Agents Can Rewrite Model Weights",
+   "id": "2612.48994",
+   "title": "Omni Agents' Last Exam",
    "authors": [
-    "Yutao Sun",
-    "Yue Xu",
-    "Mingshuai Chen"
+    "Jiahao Wang",
+    "Yize Zhang",
+    "Yukai Huang"
    ],
-   "author_count": 4,
-   "org": null,
-   "date": "2026-12-28",
+   "author_count": 19,
+   "org": "NJU-LINK Lab",
+   "date": "2026-12-30",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.44245",
-   "pdf": "https://arxiv.org/pdf/2612.44245",
-   "code": "https://github.com/Xxxxxsun/weight-space-programming",
-   "stars": 6,
-   "upvotes": 91,
+   "url": "https://arxiv.org/abs/2612.48994",
+   "pdf": "https://arxiv.org/pdf/2612.48994",
+   "code": "https://github.com/NJU-LINK/OmniALE",
+   "stars": 17,
+   "upvotes": 107,
    "topics": {
     "agentic-ai": 6
    },
@@ -1047,16 +1047,24 @@
    "people": [],
    "slides": [
     {
-     "label": "Abstract",
-     "text": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures."
+     "label": "Background",
+     "text": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored."
     },
     {
-     "label": "Abstract",
-     "text": "GPT-6.3 achieved 95.6% mean compliance across five output rules, and across twelve damaged RL runs recovered 78.2% of the lost score, compared with 23.5% for a fixed script. In an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. This ability emerged only in recent months: an earlier frontier model (GPT-5.6) failed almost completely without gradients."
+     "label": "Background",
+     "text": "Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice."
     },
     {
-     "label": "Abstract",
-     "text": "Directly editing a model's weights could now offer a third way to steer training, alongside data engineering and algorithm design. The sheer number of weights changing at each step has long put this beyond human reach; agent teams could monitor behaviours, trace failures to specific weights and repair them as the model learns."
+     "label": "Approach",
+     "text": "To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models."
+    },
+    {
+     "label": "Approach",
+     "text": "Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging."
+    },
+    {
+     "label": "Findings",
+     "text": "Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source."
     }
    ]
   },
@@ -1213,22 +1221,22 @@
    ]
   },
   {
-   "id": "2612.48994",
-   "title": "Omni Agents' Last Exam",
+   "id": "2612.44245",
+   "title": "When Agents Can Rewrite Model Weights",
    "authors": [
-    "Jiahao Wang",
-    "Yize Zhang",
-    "Yukai Huang"
+    "Yutao Sun",
+    "Yue Xu",
+    "Mingshuai Chen"
    ],
-   "author_count": 19,
-   "org": "NJU-LINK Lab",
-   "date": "2026-12-30",
+   "author_count": 4,
+   "org": null,
+   "date": "2026-12-28",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.48994",
-   "pdf": "https://arxiv.org/pdf/2612.48994",
-   "code": "https://github.com/NJU-LINK/OmniALE",
-   "stars": 17,
-   "upvotes": 94,
+   "url": "https://arxiv.org/abs/2612.44245",
+   "pdf": "https://arxiv.org/pdf/2612.44245",
+   "code": "https://github.com/Xxxxxsun/weight-space-programming",
+   "stars": 8,
+   "upvotes": 100,
    "topics": {
     "agentic-ai": 7
    },
@@ -1236,24 +1244,16 @@
    "people": [],
    "slides": [
     {
-     "label": "Background",
-     "text": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored."
+     "label": "Abstract",
+     "text": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures."
     },
     {
-     "label": "Background",
-     "text": "Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice."
+     "label": "Abstract",
+     "text": "GPT-6.3 achieved 95.6% mean compliance across five output rules, and across twelve damaged RL runs recovered 78.2% of the lost score, compared with 23.5% for a fixed script. In an 800M model, editing about a thousand weights nearly eliminated post-answer restarts. This ability emerged only in recent months: an earlier frontier model (GPT-5.6) failed almost completely without gradients."
     },
     {
-     "label": "Approach",
-     "text": "To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models."
-    },
-    {
-     "label": "Approach",
-     "text": "Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging."
-    },
-    {
-     "label": "Findings",
-     "text": "Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source."
+     "label": "Abstract",
+     "text": "Directly editing a model's weights could now offer a third way to steer training, alongside data engineering and algorithm design. The sheer number of weights changing at each step has long put this beyond human reach; agent teams could monitor behaviours, trace failures to specific weights and repair them as the model learns."
     }
    ]
   },
@@ -1401,8 +1401,8 @@
    "url": "https://arxiv.org/abs/2612.11844",
    "pdf": "https://arxiv.org/pdf/2612.11844",
    "code": "https://github.com/OpenDCAI/Coding2Anything",
-   "stars": 93,
-   "upvotes": 147,
+   "stars": 96,
+   "upvotes": 149,
    "topics": {
     "agentic-ai": 8
    },
@@ -1577,8 +1577,8 @@
    "url": "https://arxiv.org/abs/2612.31967",
    "pdf": "https://arxiv.org/pdf/2612.31967",
    "code": "https://github.com/NoetixAI/awesome-org-agi",
-   "stars": 65,
-   "upvotes": 66,
+   "stars": 66,
+   "upvotes": 67,
    "topics": {
     "agentic-ai": 9
    },
@@ -1763,22 +1763,22 @@
    ]
   },
   {
-   "id": "2612.18102",
-   "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+   "id": "2612.22396",
+   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
    "authors": [
-    "Yiyang Chen",
-    "Longfei Chen",
-    "Junjie Li"
+    "Hao Ai",
+    "Qi Cai",
+    "Jingwen Chen"
    ],
-   "author_count": 9,
-   "org": "Tsinghua University",
-   "date": "2026-12-11",
+   "author_count": 23,
+   "org": "HiDream.ai",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.18102",
-   "pdf": "https://arxiv.org/pdf/2612.18102",
-   "code": "https://github.com/cyberplayground-bench/cyberplayground",
-   "stars": 196,
-   "upvotes": 148,
+   "url": "https://arxiv.org/abs/2612.22396",
+   "pdf": "https://arxiv.org/pdf/2612.22396",
+   "code": "https://github.com/HiDream-ai/API-World",
+   "stars": 260,
+   "upvotes": 128,
    "topics": {
     "agentic-ai": 10
    },
@@ -1787,27 +1787,23 @@
    "slides": [
     {
      "label": "Background",
-     "text": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism."
+     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
     },
     {
      "label": "Background",
-     "text": "More fundamentally, with inflexible designs and outcome-only evaluation, prior benchmarks mostly reveal which models find more vulnerabilities, while providing limited insight into why auditing agents find some and miss others."
+     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
+    },
+    {
+     "label": "Background",
+     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
+    },
+    {
+     "label": "Background",
+     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
     },
     {
      "label": "Approach",
-     "text": "We introduce CyberPlayground, a controllable, realistic, and challenging benchmark to systematically evaluate repository-level agentic vulnerability discovery. CyberPlayground comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects."
-    },
-    {
-     "label": "Approach",
-     "text": "Rather than transplanting known CVEs, which is constrained by their limited portability and fixed patterns, CyberPlayground synthesizes novel vulnerabilities, from local flaws to project-level flaws that require agents to connect clues scattered across the codebase, and systematically verifies their realism."
-    },
-    {
-     "label": "Approach",
-     "text": "This synthesis offers considerable flexibility in where vulnerabilities reside, what patterns they exhibit, and how coexisting ones interact, enabling us to curate a multi-dimensional benchmark to analyze how each of these factors shapes agentic auditing behavior."
-    },
-    {
-     "label": "Findings",
-     "text": "Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall. Our multi-dimensional analysis exposes key structural bottlenecks across exploration scaling, vulnerability identification, and audit exhaustiveness, revealing that current agentic auditing paradigms still leave substantial model capability untapped."
+     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
     }
    ]
   },
@@ -1948,22 +1944,22 @@
    ]
   },
   {
-   "id": "2612.22396",
-   "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+   "id": "2611.32884",
+   "title": "Lazy Agents Answer Too Early: Reinforcement Learning with Verifiable Beliefs Teaches Them to Gather Evidence First",
    "authors": [
-    "Hao Ai",
-    "Qi Cai",
-    "Jingwen Chen"
+    "Richmond Sin Jing Xuan",
+    "Peilin Feng",
+    "Wenbin Wang"
    ],
-   "author_count": 23,
-   "org": "HiDream.ai",
-   "date": "2026-12-14",
+   "author_count": 4,
+   "org": "Nanyang Technological University",
+   "date": "2026-12-24",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22396",
-   "pdf": "https://arxiv.org/pdf/2612.22396",
-   "code": "https://github.com/HiDream-ai/API-World",
-   "stars": 260,
-   "upvotes": 118,
+   "url": "https://arxiv.org/abs/2611.32884",
+   "pdf": "https://arxiv.org/pdf/2611.32884",
+   "code": "https://github.com/declare-lab/RLVB",
+   "stars": 36,
+   "upvotes": 79,
    "topics": {
     "agentic-ai": 11
    },
@@ -1972,23 +1968,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
-    },
-    {
-     "label": "Background",
-     "text": "HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text-video-audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards."
-    },
-    {
-     "label": "Background",
-     "text": "It supports content-adaptive 5-20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds."
-    },
-    {
-     "label": "Background",
-     "text": "A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity."
+     "text": "AI agents on long-horizon tasks often commit to an answer before they have enough evidence, a behavior called laziness. They do so even when their stated belief allows several answers. On the same turn, a lucky guess earns the same outcome reward as a well-supported correct answer."
     },
     {
      "label": "Approach",
-     "text": "We specifically construct a new API World Bench to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes."
+     "text": "We propose Reinforcement Learning with Verifiable Beliefs (RLVB), which uses the simulator's exact posterior only during training. RLVB rewards agents for gathering evidence while several answers remain possible and for committing once the evidence is sufficient. It needs no judge, critic, or reward model."
+    },
+    {
+     "label": "Approach",
+     "text": "We introduce Pro-Worlds, a visual puzzle benchmark where agents view a large world through a small window and must decide when they have seen enough. We evaluate four vision-language models on five benchmarks, four unseen in training."
+    },
+    {
+     "label": "Findings",
+     "text": "With standard move budgets on the three main benchmarks, RLVB improves all three smaller models in all nine settings. Mean gains over the base models are 17.1 percentage points with policy gradient and 11.0 with expectation maximization. With 150 moves, RLVB outperforms the base model with a belief line and PPO with an LLM-judged reward in all nine settings by 21.4 and 16.5 percentage points on average, respectively."
+    },
+    {
+     "label": "Findings",
+     "text": "Its mean Pro-Worlds accuracy rises from 30.2% to 50.6%. On Qwen3.8-27B, mean gains across the three main benchmarks are 8.6 points over the base model and 4.9 over the base model with a belief line. CodeARC accuracy rises from 66.3% to 82.9%. RLVB gains most when the base agent answers early and more moves can still reveal the answer."
+    },
+    {
+     "label": "Findings",
+     "text": "On Pro-Worlds with 150 moves, RLVB gives only 1 to 2% of its answers with moves left, insufficient evidence and no conclusion in its belief line, compared with 59 to 94% for the smaller base models with a belief line. With RLVB, agents learn to distinguish a plausible answer from one supported by sufficient evidence."
     }
    ]
   },
@@ -2308,8 +2308,8 @@
    "url": "https://arxiv.org/abs/2612.39625",
    "pdf": "https://arxiv.org/pdf/2612.39625",
    "code": "https://github.com/inclusionAI/Agent-Venus",
-   "stars": 141,
-   "upvotes": 62,
+   "stars": 143,
+   "upvotes": 64,
    "topics": {
     "agentic-ai": 13
    },
@@ -2474,22 +2474,22 @@
    ]
   },
   {
-   "id": "2611.32884",
-   "title": "Lazy Agents Answer Too Early: Reinforcement Learning with Verifiable Beliefs Teaches Them to Gather Evidence First",
+   "id": "2612.35524",
+   "title": "Omni-Agent: Harnessing Agents for Any Modality",
    "authors": [
-    "Richmond Sin Jing Xuan",
-    "Peilin Feng",
-    "Wenbin Wang"
+    "Hao Fei",
+    "Mingyang Hao",
+    "Tianjie Ju"
    ],
-   "author_count": 4,
-   "org": "Nanyang Technological University",
-   "date": "2026-12-24",
+   "author_count": 5,
+   "org": "Omni Verses",
+   "date": "2026-12-21",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2611.32884",
-   "pdf": "https://arxiv.org/pdf/2611.32884",
-   "code": "https://github.com/declare-lab/RLVB",
-   "stars": 36,
-   "upvotes": 69,
+   "url": "https://arxiv.org/abs/2612.35524",
+   "pdf": "https://arxiv.org/pdf/2612.35524",
+   "code": "https://github.com/Omni-Verses/Omni-Agent",
+   "stars": 145,
+   "upvotes": 77,
    "topics": {
     "agentic-ai": 14
    },
@@ -2498,27 +2498,19 @@
    "slides": [
     {
      "label": "Background",
-     "text": "AI agents on long-horizon tasks often commit to an answer before they have enough evidence, a behavior called laziness. They do so even when their stated belief allows several answers. On the same turn, a lucky guess earns the same outcome reward as a well-supported correct answer."
+     "text": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content."
     },
     {
      "label": "Approach",
-     "text": "We propose Reinforcement Learning with Verifiable Beliefs (RLVB), which uses the simulator's exact posterior only during training. RLVB rewards agents for gathering evidence while several answers remain possible and for committing once the evidence is sufficient. It needs no judge, critic, or reward model."
+     "text": "We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine."
     },
     {
      "label": "Approach",
-     "text": "We introduce Pro-Worlds, a visual puzzle benchmark where agents view a large world through a small window and must decide when they have seen enough. We evaluate four vision-language models on five benchmarks, four unseen in training."
+     "text": "Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters."
     },
     {
      "label": "Findings",
-     "text": "With standard move budgets on the three main benchmarks, RLVB improves all three smaller models in all nine settings. Mean gains over the base models are 17.1 percentage points with policy gradient and 11.0 with expectation maximization. With 150 moves, RLVB outperforms the base model with a belief line and PPO with an LLM-judged reward in all nine settings by 21.4 and 16.5 percentage points on average, respectively."
-    },
-    {
-     "label": "Findings",
-     "text": "Its mean Pro-Worlds accuracy rises from 30.2% to 50.6%. On Qwen3.8-27B, mean gains across the three main benchmarks are 8.6 points over the base model and 4.9 over the base model with a belief line. CodeARC accuracy rises from 66.3% to 82.9%. RLVB gains most when the base agent answers early and more moves can still reveal the answer."
-    },
-    {
-     "label": "Findings",
-     "text": "On Pro-Worlds with 150 moves, RLVB gives only 1 to 2% of its answers with moves left, insufficient evidence and no conclusion in its belief line, compared with 59 to 94% for the smaller base models with a belief line. With RLVB, agents learn to distinguish a plausible answer from one supported by sufficient evidence."
+     "text": "Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks."
     }
    ]
   },
@@ -2617,56 +2609,47 @@
    ]
   },
   {
-   "id": "2612.18501",
-   "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+   "id": "2612.48539",
+   "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
    "authors": [
-    "Yixiong Chen",
-    "Yue Ma",
-    "Shujia Liang"
+    "Yingbo Xiao",
+    "Zhenyu Li",
+    "Bin Hu"
    ],
-   "author_count": 73,
-   "org": "OpenRSI-Physics",
-   "date": "2026-12-11",
+   "author_count": 9,
+   "org": "GenuX",
+   "date": "2026-12-30",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.18501",
-   "pdf": "https://arxiv.org/pdf/2612.18501",
-   "code": "https://github.com/OpenRSI-Foundation/openphysics-bench",
-   "stars": 17,
-   "upvotes": 160,
+   "url": "https://arxiv.org/abs/2612.48539",
+   "pdf": "https://arxiv.org/pdf/2612.48539",
+   "code": null,
+   "stars": null,
+   "upvotes": 39,
    "topics": {
     "agentic-ai": 15
    },
    "best": 15,
-   "people": [
-    {
-     "id": "alan-yuille",
-     "name": "Alan Yuille"
-    },
-    {
-     "id": "yixiong-chen",
-     "name": "Yixiong Chen"
-    }
-   ],
+   "people": [],
    "slides": [
     {
      "label": "Background",
-     "text": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown."
+     "text": "Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the task harder, because rigid free-form objects are difficult to express in code and take many render-and-compare edits to approximate."
     },
     {
      "label": "Approach",
-     "text": "We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems. Each task establishes a research reference from the literature or verified results and uses a programmatic verifier to measure further progress. The benchmark is validated through domain-expert review, adversarial verifier testing, and trajectory audits."
+     "text": "We argue that such objects should be generated by a dedicated 3D model, so that the VLM can focus on the room structure, objects with moving parts, materials and lighting."
     },
     {
-     "label": "Approach",
-     "text": "Using OpenPhysics-Bench, we evaluate 20 model-harness configurations across 1,200 autonomous research runs, with a six-hour budget per task. AI agents advance beyond established research references on 30 of the 41 open problems. Agents are more successful at advancing existing results through rigorous proofs and certified computations than through new constructions or optimization."
+     "label": "Findings",
+     "text": "Based on this insight, we introduce ReconViaGen-Agent, a framework that improves the scene reconstruction capability of open-weight VLMs without changing their weights. To learn accurate object placement in real scenes, we construct ReconSceneNet, which pairs real RGB-D observations with complete meshes and geometrically verified poses for 61,062 object instances from over 1,000 indoor scenes."
     },
     {
-     "label": "Approach",
-     "text": "Beyond benchmark performance, these experiments yield 35 new scientific results identified through independent verification and literature comparison."
+     "label": "Findings",
+     "text": "We use it to fine-tune the pose branch of ReconViaGen-Occ, an object model that generates posed meshes from RGB-D views and achieves state-of-the-art surface accuracy on SCANnotate++ and ADT Static. Geometric alignment then refines the mesh poses against the input views, and a coding agent builds the rest of the scene around the aligned meshes with per-object error feedback."
     },
     {
-     "label": "Approach",
-     "text": "Among them, agents establish optimal distances for seven quantum error-correcting code-table entries, rigorously prove the existence of periodic three-body orbits, and construct a configuration of five equal positive charges with more equilibrium points than conjectured by Maxwell."
+     "label": "Findings",
+     "text": "On ScanNet++ rooms, ReconViaGen-Agent improves the rendering quality and depth accuracy of both DeepSeek-V4.1-Flash and Mistral 5 Flash."
     }
    ]
   },
@@ -2761,22 +2744,22 @@
    ]
   },
   {
-   "id": "2612.35524",
-   "title": "Omni-Agent: Harnessing Agents for Any Modality",
+   "id": "2612.22951",
+   "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
    "authors": [
-    "Hao Fei",
-    "Mingyang Hao",
-    "Tianjie Ju"
+    "Canyu Zhao",
+    "Xunzhi Xiang",
+    "Zhu Yu"
    ],
-   "author_count": 5,
-   "org": "Omni Verses",
-   "date": "2026-12-21",
+   "author_count": 13,
+   "org": "ARC Lab, Tencent",
+   "date": "2026-12-14",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.35524",
-   "pdf": "https://arxiv.org/pdf/2612.35524",
-   "code": "https://github.com/Omni-Verses/Omni-Agent",
-   "stars": 124,
-   "upvotes": 76,
+   "url": "https://arxiv.org/abs/2612.22951",
+   "pdf": "https://arxiv.org/pdf/2612.22951",
+   "code": "https://github.com/TencentARC/JiT-World",
+   "stars": 140,
+   "upvotes": 77,
    "topics": {
     "agentic-ai": 16
    },
@@ -2785,19 +2768,31 @@
    "slides": [
     {
      "label": "Background",
-     "text": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content."
+     "text": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
+    },
+    {
+     "label": "Background",
+     "text": "Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time."
+    },
+    {
+     "label": "Background",
+     "text": "Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors."
     },
     {
      "label": "Approach",
-     "text": "We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine."
+     "text": "Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose."
     },
     {
      "label": "Approach",
-     "text": "Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters."
+     "text": "Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction."
     },
     {
      "label": "Findings",
-     "text": "Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks."
+     "text": "Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone."
+    },
+    {
+     "label": "Findings",
+     "text": "By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically."
     }
    ]
   },
@@ -2900,22 +2895,22 @@
    ]
   },
   {
-   "id": "2612.22951",
-   "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+   "id": "2612.39189",
+   "title": "MetaEnv: Learning to Build an Agent-Native World",
    "authors": [
-    "Canyu Zhao",
-    "Xunzhi Xiang",
-    "Zhu Yu"
+    "Zihao Li",
+    "Sirui Chen",
+    "Xuying Ning"
    ],
-   "author_count": 13,
-   "org": "ARC Lab, Tencent",
-   "date": "2026-12-14",
+   "author_count": 6,
+   "org": "University of Illinois at Urbana-Champaign",
+   "date": "2026-12-23",
    "source": "arXiv",
-   "url": "https://arxiv.org/abs/2612.22951",
-   "pdf": "https://arxiv.org/pdf/2612.22951",
-   "code": "https://github.com/TencentARC/JiT-World",
-   "stars": 139,
-   "upvotes": 77,
+   "url": "https://arxiv.org/abs/2612.39189",
+   "pdf": "https://arxiv.org/pdf/2612.39189",
+   "code": "https://github.com/Violet24K/MetaEnv",
+   "stars": 1,
+   "upvotes": 47,
    "topics": {
     "agentic-ai": 17
    },
@@ -2924,31 +2919,27 @@
    "slides": [
     {
      "label": "Background",
-     "text": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
-    },
-    {
-     "label": "Background",
-     "text": "Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time."
-    },
-    {
-     "label": "Background",
-     "text": "Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors."
+     "text": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be adapted to better support AI agents."
     },
     {
      "label": "Approach",
-     "text": "Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose."
+     "text": "We introduce Agentic World Optimization, a new optimization paradigm that adapts the interconnected ecosystem of human-oriented environments to the distinct capabilities and constraints of AI agents."
     },
     {
      "label": "Approach",
-     "text": "Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction."
+     "text": "As an initial step toward realizing this paradigm in existing human-oriented environments, we introduce MetaEnv, an experience-guided framework that uses shared human-centered conventions to motivate experience transfer across environments."
+    },
+    {
+     "label": "Approach",
+     "text": "MetaEnv draws on adaptation experience at two complementary levels: it distills general principles reflecting differences between agents and humans in their capabilities and constraints, and retrieves environment-specific experiences based on similarity to the target environment, combining experience with local exploration to construct environment-specific adapters."
+    },
+    {
+     "label": "Approach",
+     "text": "Theoretically, we analyze the gain from experience transfer and the expressiveness of MetaEnv adapters. We evaluate MetaEnv across a diverse set of benchmarks spanning various real-world scenarios."
     },
     {
      "label": "Findings",
-     "text": "Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone."
-    },
-    {
-     "label": "Findings",
-     "text": "By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically."
+     "text": "Compared with a range of baselines, MetaEnv consistently achieves state-of-the-art performance."
     }
    ]
   },
@@ -4546,7 +4537,7 @@
     {
      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-     "date": "2026-12-30",
+     "date": "2026-12-31",
      "source": "Hugging Face"
     },
     {
